@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>2-2 對數與對數函數｜互動學具</title>
+<style>
+:root{--bg:#EAF1F3;--ink:#15323B;--pn:#fff;--ac:#E8A317;--ac2:#FFF3D1;--ok:#2E8B6A;--okb:#DDF3EA;--er:#C8453B;--erb:#FBE3E0;--ln:#C9D8DC;--tl:#1F5A6B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation}
+html{font-size:clamp(14px,2.5vh,22px)}
+body{margin:0;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{height:2.6rem;background:var(--tl);color:#fff;display:flex;align-items:center;padding:0 1rem;font-weight:700;letter-spacing:.05em;flex:none}
+header span{margin-left:auto;font-weight:400;font-size:.8rem;opacity:.85}
+#wrap{flex:1;display:flex;min-height:0}
+#nav{width:11rem;flex:none;padding:.6rem;display:flex;flex-direction:column;gap:.45rem;background:#DCE8EB}
+.nv{display:flex;align-items:center;gap:.5rem;text-align:left;border:2px solid transparent;background:#fff;border-radius:.6rem;padding:.55rem .5rem;font:inherit;font-size:.82rem;color:var(--ink);cursor:pointer;flex:1}
+.nv b{width:1.6rem;height:1.6rem;border-radius:50%;background:var(--ln);display:grid;place-items:center;flex:none;font-size:.8rem}
+.nv.on{border-color:var(--ac);background:var(--ac2)}.nv.ok b{background:var(--ok);color:#fff}.nv:disabled{opacity:.5;cursor:default}
+#main{flex:1;display:flex;gap:.8rem;padding:.8rem;min-width:0}
+#info{width:30%;flex:none;background:var(--pn);border-radius:.8rem;padding:.9rem 1rem;overflow:auto;font-size:.88rem;line-height:1.75;border-left:.4rem solid var(--ac)}
+#info h3{margin:.1rem 0 .5rem;font-size:1.05rem}#info p{margin:.4rem 0}
+.bx{background:var(--ac2);border-radius:.5rem;padding:.4rem .6rem;text-align:center;font-size:1.05rem;margin:.5rem 0}
+#play{flex:1;background:var(--pn);border-radius:.8rem;padding:.9rem 1.2rem;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.bar{display:flex;gap:.4rem;margin-bottom:.5rem}.dot{height:.45rem;flex:1;border-radius:1rem;background:var(--ln)}.dot.d{background:var(--ok)}.dot.c{background:var(--ac)}
+.pr{font-size:1.15rem;line-height:1.7;margin-bottom:.5rem}
+#area{flex:1;min-height:0;overflow:auto}
+#fb{min-height:2.2rem;margin-top:.4rem;border-radius:.5rem;padding:.35rem .7rem;font-size:.88rem;line-height:1.6}
+#fb.g{background:var(--okb);color:#175c43}#fb.r{background:var(--erb);color:#8d2a22}#fb.n{background:#EEE;color:#444}
+#act{margin-top:.4rem;text-align:right;min-height:2.6rem}
+.big{font:inherit;font-weight:700;background:var(--tl);color:#fff;border:0;border-radius:.6rem;padding:.55rem 1.3rem;cursor:pointer}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem}
+.op{font:inherit;font-size:1.1rem;background:#F5F9FA;border:2px solid var(--ln);border-radius:.6rem;padding:.6rem;cursor:pointer;color:var(--ink);min-height:2.8rem}
+.op.sel{border-color:var(--tl);background:#DCEEF3}.op.g{border-color:var(--ok);background:var(--okb)}.op.r{border-color:var(--er);background:var(--erb)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}.mt>div{display:flex;flex-direction:column;gap:.5rem}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.card{background:var(--tl);color:#fff;border-radius:.7rem;padding:.8rem;min-height:4.6rem;display:grid;place-items:center;text-align:center;font-size:.95rem;line-height:1.6;cursor:pointer}
+.card.seen{background:#E4EFF2;color:var(--ink);border:2px solid var(--tl)}.card .t{font-size:1.3rem;font-weight:700}
+.fillrow{font-size:1.3rem;margin:.3rem 0 .6rem}.dsp{display:inline-block;min-width:6rem;border-bottom:3px solid var(--ink);text-align:center;padding:0 .4rem}
+.kp{display:grid;grid-template-columns:repeat(4,3.4rem);gap:.4rem}.kp button{font:inherit;font-size:1.15rem;height:2.7rem;border:2px solid var(--ln);background:#F5F9FA;border-radius:.5rem;cursor:pointer;color:var(--ink)}
+.kp .w{grid-column:span 3;background:var(--tl);color:#fff;border-color:var(--tl);font-size:1rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.15;margin:0 .15em}.fr i{font-style:normal;padding:0 .2em}.fr i:first-child{border-bottom:.09em solid currentColor}
+sub,sup{line-height:0}sub{font-size:.7em}sup{font-size:.7em}
+sup.se{display:inline-block;vertical-align:.9em;font-size:.72em;line-height:1.05;margin-left:.1em;white-space:nowrap}sup.se .fr{font-size:.8em;line-height:1.05;vertical-align:middle;margin:0}
+.fw{display:flex;gap:1rem;height:100%;min-height:12rem}.pd{flex:1;min-height:7rem;position:relative;border:2px dashed var(--ln);border-radius:.6rem;background:repeating-linear-gradient(0deg,transparent 0 1.4rem,#EEF4F5 1.4rem calc(1.4rem + 1px))}.pd canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.pt{position:absolute;top:.3rem;right:.3rem;display:flex;gap:.3rem;z-index:1}.pt button{font:inherit;font-size:.75rem;padding:.3rem .5rem;border:1px solid var(--ln);background:#fff;border-radius:.4rem;color:var(--ink)}.pt button.on{background:var(--ac2);border-color:var(--ac)}.ph{position:absolute;left:.6rem;bottom:.3rem;font-size:.7rem;color:#7d9aa2;pointer-events:none}
+.res{text-align:center;padding-top:1.5rem}.res ul{text-align:left;display:inline-block;font-size:.9rem;line-height:1.8}
+@media (orientation:portrait){html{font-size:clamp(14px,1.9vh,20px)}#nav{width:7.5rem}.fw{flex-direction:column}.pd{min-height:9rem}.nv{font-size:.72rem;flex-direction:column;gap:.2rem;text-align:center;justify-content:center}#main{flex-direction:column}#info{width:100%;max-height:30%}.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>2-2 對數與對數函數｜闖關學具<span id="hs"></span></header>
+<div id="wrap"><div id="nav"></div><div id="main"><div id="info"></div><div id="play"></div></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)],SH=a=>[...a].sort(()=>Math.random()-.5);
+const FR=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
+const fm=n=>n<0?'−'+(-n):''+n;
+const rh=([n,d])=>d==1?fm(n):(n<0?'−':'')+FR(Math.abs(n),d);
+const bh=b=>b.d>1?FR(b.n,b.d):''+b.n, pa=b=>b.d>1?`(${bh(b)})`:''+b.n;
+const pe=s=>/fr|−/.test(s)?`(${s})`:s;
+const L=(a,b)=>`log<sub>${a}</sub> ${b}`;
+const pw=(b,k)=>k>=0?[b.n**k,b.d**k]:[b.d**-k,b.n**-k];
+const NAMES=['指數的定義','指數律','對數的起源','生活中的對數','定義的由來','有意義與符號','對數求值','小測驗'];
+const INFO=[
+`<h3>指數的定義</h3><div class="bx">正整數指數：a<sup>n</sup> = a×a×…×a（n 個 a）</div><div class="bx">零指數：a<sup>0</sup> = 1（a ≠ 0）</div><div class="bx">負指數：a<sup>−n</sup> = ${FR(1,'a<sup>n</sup>')}（a ≠ 0）</div><div class="bx">分數指數：a<sup>${FR('m','n')}</sup> = (<sup>n</sup>√a)<sup>m</sup>（a &gt; 0）</div><p>填空題的空白區可用觸控筆或手指手寫計算。</p>`,
+`<h3>指數律</h3><p>a、b &gt; 0，m、n 為實數：</p><div class="bx">① a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></div><div class="bx">② a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup></div><div class="bx">③ (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></div><div class="bx">④ (ab)<sup>n</sup> = a<sup>n</sup>b<sup>n</sup></div><div class="bx">⑤ (${FR('a','b')})<sup>n</sup> = ${FR('a<sup>n</sup>','b<sup>n</sup>')}</div><p>填空題的空白區可用觸控筆或手指手寫計算。</p>`,
+`<h3>對數的起源</h3><p>先翻閱卡片，閱讀四位人物與對數的關係，再完成配對。</p>`,
+`<h3>生活中的對數</h3><p>教材指出：自然界與生活中常遇到對數的應用問題，這些例子將在 2-3 節介紹。</p><p>先翻卡閱讀，再作答。</p>`,
+`<h3>定義的由來</h3><p>2<sup>3</sup> = 8，所以 2<sup>x</sup> = 8 的解是 3，記作 log<sub>2</sub> 8 = 3。</p><p>2<sup>x</sup> = 10 的解無法立即求出，記作 log<sub>2</sub> 10 = x。</p><div class="bx">a<sup>x</sup> = b ⇔ log<sub>a</sub> b = x</div><p>例：5<sup>2</sup> = 25 ⇔ log<sub>5</sub> 25 = 2</p>`,
+`<h3>名詞與有意義的條件</h3><p>log<sub>a</sub> b：a 稱為<b>底數</b>，b 稱為<b>真數</b>。</p><p>log<sub>a</sub> b 有意義需同時滿足：</p><div class="bx">a &gt; 0　a ≠ 1　b &gt; 0</div><p>原因：a &gt; 0 且 a ≠ 1 時 b = a<sup>x</sup> &gt; 0；若 a = 1，1<sup>5</sup> = 1<sup>8</sup> = 1，無法確定 log<sub>1</sub> 1 的值。</p>`,
+`<h3>對數求值</h3><p>填空題的空白區可用觸控筆或手指手寫計算。</p><p>令 log<sub>a</sub> b = x，改寫成 a<sup>x</sup> = b，再求 x。</p><p>例：log<sub>3</sub> 81 = x ⇒ 3<sup>x</sup> = 81 ⇒ x = 4</p><p>答案可輸入整數或分數（如 3/2），負號用「−」。</p>`,
+`<h3>小測驗</h3><p>填空題的空白區可用觸控筆或手指手寫計算。</p><p>共 6 題，每題只能作答一次，不提供即時提示。</p><p>全部答對才通過；未全對則重新測驗，題目重新產生。</p>`];
+const HC=["指數式 a<sup>x</sup> = b 與對數式 log<sub>a</sub> b = x 互為改寫，請對照 a、x、b 各自擺放的位置。","把選項逐一改寫回另一種形式，檢查是否與題目的式子相同。"];
+/* ---------- 題目產生 ---------- */
+function perms(x,mk){const ps=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];const ch=[ps[0],...SH(ps.slice(1)).slice(0,3)];const o=SH(ch);return{o:o.map(p=>mk(p.map(i=>x[i]))),a:o.indexOf(ch[0])}}
+function qConv(rev){let a,n;do{a=R(2,5);n=P([2,3,4,-1,-2])}while(a==n);const b=rh(pw({n:a,d:1},n)),A=''+a,N=fm(n);
+ const lg=v=>`${L(v[0],v[1])} = ${v[2]}`,ex=v=>`${pe(v[0])}<sup>${v[1]}</sup> = ${v[2]}`;
+ if(!rev){const r=perms([A,b,N],lg);return{t:'choice',tag:'指數式與對數式互換',p:`指數式 ${ex([A,N,b])}，改寫成對數式為？`,o:r.o,a:r.a,h:HC}}
+ const r=perms([A,N,b],ex);return{t:'choice',tag:'指數式與對數式互換',p:`對數式 ${lg([A,b,N])}，改寫成指數式為？`,o:r.o,a:r.a,h:HC}}
+function qFill(){const a=R(2,6),n=R(2,4);return{t:'fill',tag:'指數式與對數式互換',p:`因 ${a}<sup>${n}</sup> = ${a**n}，故 ${L(a,a**n)} = ？`,a:[n,1],h:["依定義 a<sup>x</sup> = b ⇔ log<sub>a</sub> b = x，所求的是指數式中的哪一個數？"]}}
+function qName(role){role=role||P(['底數','真數']);let a,x;do{a=R(2,5);x=R(2,4)}while(a==x);const v=[a,a**x,x];const o=SH([0,1,2]);
+ return{t:'choice',tag:'名詞：底數、真數',p:`在 ${L(a,a**x)} = ${x} 中，「${role}」是哪一個數？`,o:o.map(i=>v[i]),a:o.indexOf(role=='底數'?0:1),h:["對照 a<sup>x</sup> = b ⇔ log<sub>a</sub> b = x，思考 a、b 在兩個式子中的角色。","底數是指數式中被連乘的那個數；真數是指數式運算後的結果。"]}}
+function qSym(){let a,b;do{a=R(2,9);b=R(2,9)}while(a==b);const o=SH([L(a,b),L(b,a),`${a}<sup>${b}</sup>`,`${b}<sup>${a}</sup>`]);
+ return{t:'choice',tag:'符號寫法',p:`「以 ${a} 為底數時 ${b} 的對數」的符號寫法為？`,o:o,a:o.indexOf(L(a,b)),h:["定義：log<sub>a</sub> b 稱為「以 a 為底數時 b 的對數」，請比對底數與真數的位置。"]}}
+const BS=[{h:'2',v:2},{h:'3',v:3},{h:'5',v:5},{h:'√2',v:1.4},{h:FR(1,2),v:.5},{h:'π',v:3.14},{h:'1',v:1},{h:'0',v:0},{h:'−2',v:-2},{h:'−3',v:-3}];
+const AR=[{h:'1',v:1},{h:'4',v:4},{h:'7',v:7},{h:FR(1,9),v:.11},{h:'√3',v:1.7},{h:'0',v:0},{h:'−1',v:-1},{h:'−5',v:-5}];
+function qMean(){const ok=x=>x[0].v>0&&x[0].v!=1&&x[1].v>0;let it,c;do{it=[];while(it.length<5){const x=[P(BS),P(AR)];if(!it.some(y=>y[0]==x[0]&&y[1]==x[1]))it.push(x)}c=it.filter(ok).length}while(c<1||c>3);
+ return{t:'multi',tag:'對數有意義的條件',p:'下列對數哪些有意義？（複選）',o:it.map(x=>L(x[0].h,x[1].h)),a:it.map((x,i)=>ok(x)?i:-1).filter(i=>i>=0),h:["每個選項都要同時檢查底數 &gt; 0、底數 ≠ 1、真數 &gt; 0 三個條件，只要有一項不符就沒有意義。"]}}
+function qVal(t){let B={n:P([2,3,5,7]),d:1},arg,ans,h3;
+ if(t==1){const n=R(2,4);B.n=R(2,5);arg=B.n**n;ans=[n,1];h3="依序計算底數的 2 次方、3 次方……，看看哪一次等於真數。"}
+ else if(t==2){const k=R(1,3);B.n=R(2,5);arg=FR(1,B.n**k);ans=[-k,1];h3="負指數的意義：a<sup>−n</sup> = "+FR(1,'a<sup>n</sup>')+"。"}
+ else if(t==3){B.n=R(2,9);const z=Math.random()<.5;arg=z?'1':''+B.n;ans=[z?0:1,1];h3="符合條件的底數 a，a 的 0 次方與 1 次方各等於多少？"}
+ else if(t==4){const m=R(2,3),k=R(2,4);B={n:1,d:m};if(Math.random()<.5){arg=m**k;ans=[-k,1]}else{arg=FR(1,m**k);ans=[k,1]}h3="先把底數與真數都改寫成同一個整數的次方，例如 "+FR(1,2)+" = 2<sup>−1</sup>。"}
+ else{B.n=P([2,3,5,6,7]);const z=Math.random()<.5;arg=z?`√${B.n}`:`${B.n}√${B.n}`;ans=z?[1,2]:[3,2];h3="√a 可寫成 a 的 "+FR(1,2)+" 次方：√a = a<sup>"+FR(1,2)+"</sup>。"}
+ return{t:'fill',tag:'對數求值',p:`求 ${L(bh(B),arg)} 的值。`,a:ans,h:["依定義：log<sub>a</sub> b = x ⇔ a<sup>x</sup> = b，先改寫成指數式。",`令 ${L(bh(B),arg)} = x，則 ${pa(B)}<sup>x</sup> = ${arg}，請把右邊改寫成底數的次方。`,h3]}}
+const E=(b,e)=>`${b}<sup>${e}</sup>`;
+function qPos(){const a=R(2,6),n=R(2,4),v=a**n;const d=[...new Set([a*n,a+n,a**(n-1),a**(n+1),n**a])].filter(x=>x!=v);const o=SH([v,...SH(d).slice(0,3)]);
+ return{t:'choice',tag:'正整數指數',p:`${E(a,n)} = ？`,o,a:o.indexOf(v),h:["a<sup>n</sup> 表示 n 個 a 連乘，不是 a 乘以 n。"]}}
+function qZero(){const a=R(2,9),b=R(2,9);return{t:'fill',tag:'零指數',p:`${E(a,0)} + ${b} = ？`,a:[b+1,1],h:["回想零指數的定義：a ≠ 0 時，a<sup>0</sup> 是固定的值，與 a 是多少無關。"]}}
+function qNegE(){const a=R(2,5),n=R(1,3);return{t:'fill',tag:'負指數',p:`${E(a,'−'+n)} = ？（以分數作答）`,a:[1,a**n],h:["對照左側負指數的定義，a<sup>−n</sup> 與 a<sup>n</sup> 是什麼關係？","先算出正指數 a<sup>n</sup> 的值，再依定義改寫。"]}}
+function qFE(){const k=P([2,3]),n=k==2?P([2,3,4]):P([2,3]);const m=P([1,2,3].filter(x=>x!=n)),ng=Math.random()<.5;return{t:'fill',tag:'分數指數',p:`${E(k**n,(ng?'−':'')+FR(m,n))} = ？（整數或分數作答）`,a:ng?[1,k**m]:[k**m,1],h:["對照左側分數指數的定義：先開 n 次方根，再取 m 次方。","試著把底數寫成某個整數的 n 次方，例如 8 = 2<sup>3</sup>。","指數若帶負號，先算出正指數的結果，再依負指數定義處理。"]}}
+function qLaw(t){const a=R(2,5);let p,ans,h,m=R(2,6),n=R(2,6);
+ if(t==1){p=`${E(a,m)} × ${E(a,n)} = ${E(a,'□')}，□ = ？`;ans=m+n;h=["對照左側指數律中，同底數相乘的那一條。","把每一項寫成連乘，數數共有幾個 "+a+" 相乘。"]}
+ else if(t==2){do{m=R(1,8);n=R(1,8)}while(m==n);p=`${E(a,m)} ÷ ${E(a,n)} = ${E(a,'□')}，□ = ？`;ans=m-n;h:["對照左側指數律中，同底數相除的那一條，注意誰減誰。"];h=["對照左側指數律中，同底數相除的那一條，注意被除數與除數的指數誰減誰。","以約分想：分子與分母各有幾個 "+a+"，約去後剩多少？（若剩在分母，指數為負）"]}
+ else if(t==3){m=R(2,4);n=R(2,4);p=`(${E(a,m)})<sup>${n}</sup> = ${E(a,'□')}，□ = ？`;ans=m*n;h=["對照左側指數律中，「次方的次方」那一條。","(a<sup>m</sup>)<sup>n</sup> 表示 n 個 a<sup>m</sup> 相乘，數數共有幾個 "+a+"。"]}
+ else{const q=R(1,4);p=`${E(a,m)} × ${E(a,n)} ÷ ${E(a,q)} = ${E(a,'□')}，□ = ？`;ans=m+n-q;h=["由左到右依序運算：先處理乘法，再處理除法，各自對照指數律。","先把前兩項合併成一個 "+a+" 的次方，再與第三項運算。"]}
+ return{t:'fill',tag:'指數律',p,a:[ans,1],h}}
+function qLawC(){const f=Math.random()<.5,A=E('a','n'),B=E('b','n');let o,c;
+ if(!f){o=[`${A}${B}`,`a${B}`,`${A} + ${B}`,`${A}b`];c=o[0]}else{o=[FR(A,B),FR('a',B),FR(A,'b'),`${A} − ${B}`];c=o[0]}
+ o=SH(o);return{t:'choice',tag:'指數律',p:f?`(${FR('a','b')})<sup>n</sup> = ？（b ≠ 0）`:`(ab)<sup>n</sup> = ？`,o,a:o.indexOf(c),h:["對照左側指數律中，乘積或商的次方那兩條：n 次方要分配給哪些部分？"]}}
+const MH=["再回頭翻閱卡片，比對每個項目的敘述；注意各項說法是不同的內容。"];
+const OC=[['笛卡兒','法國數學家，1637 年提出指數符號。'],['納皮爾','蘇格蘭人，對數的創始人。'],['尤拉','最先將指數與對數的關係結合在一起。'],['拉普拉斯','法國天文學家與數學家（1749～1827），曾說對數縮短了計算時間、增長了計算者的生命。']];
+const OM=[['笛卡兒','1637 年提出指數符號'],['納皮爾','對數的創始人'],['尤拉','最先結合指數與對數的關係'],['拉普拉斯','稱讚對數縮短計算時間']];
+const AP=[['地震','測量地震強度'],['聲音','聲音的分貝'],['酸鹼','酸鹼值'],['星星','星星的亮度']];
+const AM=[['地震','強度'],['聲音','分貝'],['酸鹼','酸鹼值'],['星星','亮度']];
+const DIS=['長方形面積','圓周長','三角形內角和','直線斜率','平均數'];
+function qApp(){const o=SH([...AP.map(x=>x[1]),...SH(DIS).slice(0,2)]);return{t:'multi',tag:'生活應用',p:'依教材所述，哪些是對數的應用？（複選）',o,a:o.map((x,i)=>AP.some(y=>y[1]==x)?i:-1).filter(i=>i>=0),h:["回到上一題的卡片，只選教材列出的項目，逐項核對。"]}}
+const G=[
+()=>[qPos(),qZero(),qNegE(),qFE()],
+()=>[qLaw(1),qLaw(2),qLaw(3),qLawC(),qLaw(4)],
+()=>[{t:'flip',p:'翻開全部卡片閱讀（點一下翻面）',c:OC},{t:'match',tag:'起源',p:'配對：人物與其貢獻',pairs:OM,h:MH}],
+()=>[{t:'flip',p:'翻開全部卡片閱讀',c:AP},qApp(),{t:'match',tag:'生活應用',p:'配對：現象與對應的量',pairs:AM,h:["回到卡片，核對每個現象所對應的量。"]}],
+()=>[qConv(false),qConv(true),qFill(),qConv(false)],
+()=>[qName('底數'),qName('真數'),qSym(),qMean(),qMean()],
+()=>[qVal(1),qVal(2),qVal(3),qVal(4),qVal(5)],
+()=>[qConv(Math.random()<.5),qName(),qMean(),qVal(P([1,2])),qVal(P([3,4])),qVal(P([2,4,5]))]];
+/* ---------- 引擎 ---------- */
+let S={un:0,pass:new Set(),cur:0,qi:0,qs:[],tries:0,res:[],quiz:false,ok:false};
+function nav(){$('#nav').innerHTML=NAMES.map((n,i)=>`<button class="nv ${i==S.cur?'on':''} ${S.pass.has(i)?'ok':''}" ${i>S.un?'disabled':''} onclick="openStage(${i})"><b>${S.pass.has(i)?'✓':i>S.un?'🔒':i+1}</b>${n}</button>`).join('');$('#hs').textContent=`已通過 ${S.pass.size}/${NAMES.length}`}
+function openStage(i){S.cur=i;S.quiz=i==NAMES.length-1;S.qs=G[i]();S.qi=0;S.res=[];show()}
+function show(){nav();$('#info').innerHTML=INFO[S.cur];if(S.qi>=S.qs.length)return fin();
+ const q=S.qs[S.qi];S.tries=0;S.ok=false;
+ $('#play').innerHTML=`<div class="bar">${S.qs.map((_,i)=>`<span class="dot ${i<S.qi?'d':i==S.qi?'c':''}"></span>`).join('')}</div><div class="pr">${q.p}</div><div id="area"></div><div id="fb"></div><div id="act"></div>`;
+ fb('','');RD[q.t](q,$('#area'));fixAll()}
+function fixAll(){document.querySelectorAll('sup:not(.se)').forEach(x=>{if(x.querySelector('.fr'))x.classList.add('se')})}
+function fb(m,c){const e=$('#fb');e.className=c;e.innerHTML=m;fixAll()}
+function nextBtn(){$('#act').innerHTML=`<button class="big" onclick="S.qi++;show()">${S.qi==S.qs.length-1?'完成本關':'下一題'} ›</button>`}
+function judge(ok,q){if(S.quiz){S.ok=true;S.res[S.qi]=ok?1:0;fb('已記錄作答。','n');nextBtn();return}
+ if(ok){S.ok=true;fb('正確。','g');nextBtn()}else{S.tries++;fb('不正確。提示：'+q.h[Math.min(S.tries-1,q.h.length-1)],'r')}}
+const RD={
+choice(q,a){a.innerHTML=`<div class="opts">${q.o.map((o,i)=>`<button class="op" data-i="${i}">${o}</button>`).join('')}</div>`;
+ a.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(S.ok)return;const ok=+b.dataset.i==q.a;b.classList.add(S.quiz?'sel':ok?'g':'r');judge(ok,q)})},
+multi(q,a){a.innerHTML=`<div class="opts">${q.o.map((o,i)=>`<button class="op" data-i="${i}">${o}</button>`).join('')}</div><button class="big" id="cf">確認答案</button>`;
+ a.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(!S.ok)b.classList.toggle('sel')});
+ $('#cf').onclick=()=>{if(S.ok)return;const s=[...a.querySelectorAll('.op.sel')].map(b=>+b.dataset.i);judge(s.length==q.a.length&&q.a.every(i=>s.includes(i)),q)}},
+match(q,a){const mk=(s,l)=>SH(q.pairs.map((p,i)=>[i,p[l]])).map(([i,t])=>`<button class="op" data-s="${s}" data-i="${i}">${t}</button>`).join('');
+ a.innerHTML=`<div class="mt"><div>${mk('l',0)}</div><div>${mk('r',1)}</div></div>`;let sel=null,n=0;
+ a.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(b.classList.contains('g'))return;
+  if(b.dataset.s=='l'){a.querySelectorAll('.op.sel').forEach(x=>x.classList.remove('sel'));sel=b;b.classList.add('sel')}
+  else if(sel){if(sel.dataset.i==b.dataset.i){sel.className=b.className='op g';sel=null;if(++n==q.pairs.length){S.ok=true;fb('全部配對正確。','g');nextBtn()}else fb('','')}
+   else{S.tries++;sel.classList.remove('sel');sel=null;fb('不正確。提示：'+q.h[0],'r')}}})},
+flip(q,a){a.innerHTML=`<div class="fl">${q.c.map((c,i)=>`<div class="card" data-i="${i}"><div class="t">${c[0]}</div></div>`).join('')}</div>`;const seen=new Set;fb('點選卡片翻面，全部翻過後可繼續。','n');
+ a.querySelectorAll('.card').forEach(d=>d.onclick=()=>{const i=+d.dataset.i;const f=d.classList.toggle('seen');d.innerHTML=f?q.c[i][1]:`<div class="t">${q.c[i][0]}</div>`;seen.add(i);if(seen.size==q.c.length)nextBtn()})},
+fill(q,a){let v='';a.innerHTML=`<div class="fw"><div><div class="fillrow">答案：<span class="dsp" id="dsp">&nbsp;</span></div><div class="kp">${['7','8','9','⌫','4','5','6','/','1','2','3','−','0'].map(k=>`<button>${k}</button>`).join('')}<button class="w">確認</button></div></div><div class="pd"></div></div>`;pad(a.querySelector(".pd"));
+ const up=()=>$('#dsp').innerHTML=v||'&nbsp;';
+ a.querySelectorAll('.kp button').forEach(b=>b.onclick=()=>{if(S.ok)return;const k=b.textContent;
+  if(k=='⌫')v=v.slice(0,-1);else if(k=='確認'){const m=v.replace('−','-').match(/^(-?\d+)(?:\/(\d+))?$/);if(!m||m[2]==0){fb('格式不正確，請輸入整數或分數（如 3/2）。','r');return}
+   const x=[+m[1],m[2]?+m[2]:1];judge(x[0]*q.a[1]==q.a[0]*x[1],q);return}else v+=k;up()})}};
+function pad(box){box.innerHTML='<canvas></canvas><div class="pt"><button data-a="u">復原</button><button data-a="e">橡皮擦</button><button data-a="c">清除</button></div><span class="ph">手寫計算區</span>';
+ const cv=box.querySelector('canvas'),cx=cv.getContext('2d');let st=[],cur=null,er=false,pen=false,d=1;
+ const dr=()=>{cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,cv.width,cv.height);st.forEach(s=>{cx.globalCompositeOperation=s.e?'destination-out':'source-over';cx.lineWidth=s.e?24:2.5;cx.lineCap=cx.lineJoin='round';cx.strokeStyle='#15323B';cx.beginPath();s.p.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));if(s.p.length==1)cx.lineTo(s.p[0][0]+.1,s.p[0][1]);cx.stroke()})};
+ const fit=()=>{const r=box.getBoundingClientRect();d=window.devicePixelRatio||1;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);dr()};
+ new ResizeObserver(fit).observe(box);fit();
+ const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.onpointerdown=e=>{if(e.pointerType=='pen')pen=true;if(e.pointerType=='touch'&&pen)return;cv.setPointerCapture(e.pointerId);cur={e:er,p:[pt(e)]};st.push(cur);dr();e.preventDefault()};
+ cv.onpointermove=e=>{if(!cur)return;(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(x=>cur.p.push(pt(x)));dr()};
+ cv.onpointerup=cv.onpointercancel=()=>{cur=null};
+ box.querySelectorAll('.pt button').forEach(b=>b.onclick=()=>{const k=b.dataset.a;if(k=='u')st.pop();else if(k=='c')st=[];else{er=!er;b.classList.toggle('on',er)}dr()})}
+function fin(){let html;
+ if(S.quiz){const w=S.qs.filter((q,i)=>!S.res[i]);
+  if(w.length){html=`<h2>小測驗未通過（答對 ${S.qs.length-w.length}/${S.qs.length}）</h2><p>需全部答對才能通過。需加強的項目：</p><ul>${w.map(q=>`<li>${q.tag}：${q.h[0]}</li>`).join('')}</ul><button class="big" onclick="openStage(NAMES.length-1)">重新測驗（題目重新產生）</button>`;$('#play').innerHTML=`<div class="res">${html}</div>`;return}}
+ S.pass.add(S.cur);S.un=Math.min(NAMES.length-1,Math.max(S.un,S.cur+1));nav();
+ html=S.cur==NAMES.length-1?`<h2>全部關卡通過</h2><p>可從左側選擇任一關卡重新練習。</p><button class="big" onclick="openStage(NAMES.length-1)">再測驗一次</button>`:`<h2>「${NAMES[S.cur]}」通過</h2><p>下一關已開啟。</p><button class="big" onclick="openStage(${S.cur+1})">進入下一關 ›</button> <button class="big" style="background:#6b8a94" onclick="openStage(${S.cur})">重做本關</button>`;
+ $('#play').innerHTML=`<div class="res">${html}</div>`;fixAll()}
+openStage(0);
+</script>
+</body>
+</html>
