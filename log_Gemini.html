@@ -32,6 +32,7 @@
     -webkit-tap-highlight-color: transparent;
     user-select: none;
     -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
 
   html, body {
@@ -102,7 +103,7 @@
     align-items: center;
     justify-content: center;
     font-weight: 800;
-    font-size: 16px;
+    font-size: 15px;
     box-shadow: var(--shadow-sm);
     flex-shrink: 0;
   }
@@ -275,6 +276,9 @@
     padding: 16px 22px 26px;
     -webkit-overflow-scrolling: touch;
   }
+  .workspace.writing-lock {
+    overflow-y: hidden !important;
+  }
 
   .card {
     background: var(--bg-card);
@@ -358,27 +362,83 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* =====================================================
-     精準數學排版（嚴格確保對數底數位於 log 底下且字體略小）
-     ===================================================== */
+  /* =========================================================
+     精準數學排版系統（右上角分數指數 & 自適應伸縮括號 & log 下標）
+     ========================================================= */
   .math {
     font-family: "Times New Roman", "Georgia", serif;
-    font-size: 1.16em;
+    font-size: 1.15em;
     font-weight: 600;
     display: inline-flex;
-    align-items: baseline;
-    vertical-align: baseline;
+    align-items: center;
+    vertical-align: middle;
     letter-spacing: 0.2px;
-    line-height: 1.25;
+    line-height: 1.2;
   }
   .math-italic { font-style: italic; }
 
-  /* 對數專屬結構：log + 右下偏低小字底數 + 主基準線真數 */
+  .math-pow-group {
+    display: inline-flex;
+    align-items: flex-start;
+    vertical-align: middle;
+    margin: 0 2px;
+  }
+  .math-pow-base {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.08;
+  }
+  .math-sup {
+    font-size: 0.66em;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 1.5px;
+    transform: translateY(-38%);
+  }
+  .math-sup.is-frac-exp {
+    font-size: 0.58em;
+    margin-left: 2px;
+    transform: translateY(-56%);
+  }
+  .math-sup .math-frac {
+    font-size: 1em;
+    margin: 0 1px;
+    top: 0;
+  }
+  .math-sup .math-frac > .num {
+    border-bottom-width: 1.2px;
+    padding: 0 2px 1px;
+  }
+  .math-sup .math-frac > .den {
+    padding: 1px 2px 0;
+  }
+
+  .math-paren {
+    display: inline-flex;
+    align-items: stretch;
+    vertical-align: middle;
+    margin: 0 1px;
+  }
+  .math-paren-svg {
+    width: 0.42em;
+    min-width: 7px;
+    height: auto;
+    align-self: stretch;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+  .math-paren-body {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 1px;
+  }
+
   .math-log-group {
     display: inline-flex;
     align-items: baseline;
-    vertical-align: baseline;
-    margin: 0 2px 0.28em 2px;
+    vertical-align: middle;
+    margin: 0 2px 0.26em 2px;
   }
   .math-log-word {
     font-family: "Times New Roman", Georgia, serif;
@@ -406,34 +466,14 @@
     align-items: center;
   }
 
-  /* 次方上標結構 */
-  .math-pow-group {
-    display: inline-flex;
-    align-items: baseline;
-    vertical-align: baseline;
-    margin: 0.15em 1px 0 1px;
-  }
-  .math-sup {
-    font-size: 0.66em;
-    line-height: 1;
-    position: relative;
-    top: -0.58em;
-    margin-left: 1px;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  /* 分數與根號 */
   .math-frac {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
     vertical-align: middle;
     margin: 0 3px;
-    font-size: 0.84em;
-    line-height: 1.05;
-    position: relative;
-    top: -0.06em;
+    font-size: 0.85em;
+    line-height: 1.06;
   }
   .math-frac > .num {
     border-bottom: 1.4px solid currentColor;
@@ -450,8 +490,8 @@
   .math-sqrt .rad-index {
     font-size: 0.58em;
     position: relative;
-    top: -0.55em;
-    margin-right: -2px;
+    top: -0.58em;
+    margin-right: -1px;
   }
   .math-sqrt .rad-sign {
     font-size: 1.06em;
@@ -463,7 +503,7 @@
   }
 
   /* =====================================================
-     填空輸入框（含對數底數專屬縮小下沉輸入框）與鍵盤
+     填空輸入框與專屬數學鍵盤
      ===================================================== */
   .slot-box {
     display: inline-flex;
@@ -483,7 +523,6 @@
     vertical-align: middle;
     transition: 0.15s;
   }
-  /* 對數底數填空框：明確落在 log 底下且尺寸與字體略小 */
   .slot-box.sub-slot {
     min-width: 34px;
     min-height: 27px;
@@ -495,17 +534,26 @@
     top: 13px;
     vertical-align: baseline;
   }
-  /* 指數次方填空框：明確落在右上角且略小 */
+  .pow-fill-expr {
+    display: inline-flex;
+    align-items: flex-start;
+    vertical-align: middle;
+    padding-top: 14px;
+  }
+  .pow-fill-base {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+  }
   .slot-box.sup-slot {
     min-width: 38px;
-    min-height: 30px;
+    min-height: 28px;
     padding: 1px 6px;
-    margin: 0 3px 0 2px;
+    margin: 0 2px 0 2px;
     border-radius: 8px;
-    font-size: 14px;
-    position: relative;
-    top: -12px;
-    vertical-align: baseline;
+    font-size: 13.5px;
+    transform: translateY(-55%);
   }
   .slot-box.active {
     border-style: solid;
@@ -574,15 +622,16 @@
   }
 
   /* =====================================================
-     Apple Pencil / 觸控筆手寫計算紙區域
+     白底點陣手寫計算紙區域（透明圖層合成・絕不變黑底）
      ===================================================== */
   .scratchpad-wrap {
-    background: #FFFEFA;
+    background-color: #FFFEFA;
     border: 1.5px solid #DCD2C2;
     border-radius: 14px;
     overflow: hidden;
     margin-top: 12px;
     box-shadow: inset 0 2px 6px rgba(51, 54, 71, 0.03);
+    touch-action: none;
   }
   .scratchpad-bar {
     display: flex;
@@ -593,6 +642,7 @@
     border-bottom: 1px solid #E2D9C8;
     gap: 8px;
     flex-wrap: wrap;
+    touch-action: manipulation;
   }
   .scratchpad-label {
     font-size: 12.5px;
@@ -633,18 +683,26 @@
     border-radius: 50%;
     display: inline-block;
   }
+  .scratchpad-stage {
+    position: relative;
+    width: 100%;
+    background-color: #FFFEFA;
+    background-image: radial-gradient(#D8CEBE 1.15px, transparent 1.15px);
+    background-size: 18px 18px;
+  }
   .scratchpad-canvas {
     display: block;
     width: 100%;
-    height: 215px;
-    touch-action: none;
+    height: 220px;
+    background: transparent !important;
+    touch-action: none !important;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
     cursor: crosshair;
-    background-color: #FFFEFA;
-    background-image: radial-gradient(#D8CEBE 1.1px, transparent 1.1px);
-    background-size: 18px 18px;
   }
   .scratchpad-canvas.tall {
-    height: 310px;
+    height: 320px;
   }
 
   /* 翻卡、連連看、記憶卡、守門員網格 */
@@ -920,7 +978,7 @@ function toggleSound() {
 }
 
 /* =========================================================
-   數學式渲染工具（嚴格確保 log 底數在底下且字體略小）
+   數學式渲染工具
    ========================================================= */
 function randInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -940,13 +998,27 @@ function shuffle(arr) {
 function mFrac(num, den) {
   return `<span class="math-frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
 }
+
+function mParen(innerHtml) {
+  return `<span class="math-paren"><svg class="math-paren-svg" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8.5,1.5 C2.2,8.5 2.2,31.5 8.5,38.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="math-paren-body">${innerHtml}</span><svg class="math-paren-svg" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5,1.5 C7.8,8.5 7.8,31.5 1.5,38.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>`;
+}
+
 function mSqrt(body, coef = "", index = "") {
   const idxHtml = index ? `<span class="rad-index">${index}</span>` : "";
   return `${coef}<span class="math-sqrt">${idxHtml}<span class="rad-sign">&radic;</span><span class="rad-body">${body}</span></span>`;
 }
-function mPow(base, exp) {
-  return `<span class="math math-pow-group"><span>${base}</span><span class="math-sup">${exp}</span></span>`;
+
+function mPow(baseHtml, expHtml) {
+  const expStr = String(expHtml);
+  const isFracExp = expStr.includes("math-frac");
+  const supCls = isFracExp ? "math-sup is-frac-exp" : "math-sup";
+  return `<span class="math math-pow-group"><span class="math-pow-base">${baseHtml}</span><span class="${supCls}">${expStr}</span></span>`;
 }
+
+function mPowSlot(baseHtml, slotId) {
+  return `<span class="pow-fill-expr"><span class="pow-fill-base">${baseHtml}</span>${makeSlot(slotId, "sup")}</span>`;
+}
+
 function mLog(baseHtml, argHtml) {
   return `<span class="math math-log-group"><span class="math-log-word">log</span><span class="math-log-base">${baseHtml}</span><span class="math-log-arg">${argHtml}</span></span>`;
 }
@@ -957,7 +1029,7 @@ function formatSlotValue(str, isSmall = false) {
     const neg = str.startsWith("-");
     const clean = neg ? str.slice(1) : str;
     const [n, d] = clean.split("/");
-    return `<span class="math">${neg ? "&minus;" : ""}${mFrac(n || "?", d || "?")}</span>`;
+    return `<span class="math" style="${isSmall ? 'font-size:0.92em;' : ''}">${neg ? "&minus;" : ""}${mFrac(n || "?", d || "?")}</span>`;
   }
   return `<span class="math">${str.replace("-", "&minus;")}</span>`;
 }
@@ -984,21 +1056,24 @@ function eqVal(slotKey, target) {
 }
 
 /* =========================================================
-   Apple Pencil / 觸控筆手寫計算紙元件
+   白底清晰・高速流暢手寫計算紙引擎
+   - 移除 WebKit 會產生純黑背景臭蟲的 desynchronized 參數，保持標準 alpha: true 透明圖層
+   - 底層為固定米白點陣紙 (.scratchpad-stage)，筆跡採用高對比濃墨黑 (#1E2230) 與赤陶紅 (#D95338)
+   - 保留 getCoalescedEvents() 240Hz 取樣與無縫二次貝茲曲線，快寫滑順不斷線
    ========================================================= */
 let currentScratchpadSaveHook = null;
 
-function renderScratchpadHTML(title = "✏️ 手寫計算紙（支援 Apple Pencil 或手指直接演算）") {
+function renderScratchpadHTML(title = "✏️ 手寫計算紙（支援 Apple Pencil 或手指高速流暢書寫）") {
   return `
     <div class="scratchpad-wrap">
       <div class="scratchpad-bar">
         <div class="scratchpad-label">${title}</div>
         <div class="scratchpad-tools">
           <button type="button" class="pad-tool-btn ${state.padTool === 'dark' ? 'active' : ''}" id="ptool-dark" onclick="setPadTool('dark')">
-            <span class="color-dot" style="background:#2F3545;"></span>黑筆
+            <span class="color-dot" style="background:#1E2230;"></span>黑筆
           </button>
           <button type="button" class="pad-tool-btn ${state.padTool === 'red' ? 'active' : ''}" id="ptool-red" onclick="setPadTool('red')">
-            <span class="color-dot" style="background:#D96B4F;"></span>紅筆
+            <span class="color-dot" style="background:#D95338;"></span>紅筆
           </button>
           <button type="button" class="pad-tool-btn ${state.padTool === 'eraser' ? 'active' : ''}" id="ptool-eraser" onclick="setPadTool('eraser')">
             🧽 橡皮擦
@@ -1010,7 +1085,9 @@ function renderScratchpadHTML(title = "✏️ 手寫計算紙（支援 Apple Pen
           <button type="button" class="pad-tool-btn" onclick="clearScratchpad()">🗑️ 清空計算紙</button>
         </div>
       </div>
-      <canvas id="scratchpad-canvas" class="scratchpad-canvas"></canvas>
+      <div class="scratchpad-stage">
+        <canvas id="scratchpad-canvas" class="scratchpad-canvas"></canvas>
+      </div>
     </div>
   `;
 }
@@ -1019,23 +1096,34 @@ function initScratchpad(initialDataUrl = null, onSaveHook = null) {
   currentScratchpadSaveHook = onSaveHook;
   const canvas = document.getElementById("scratchpad-canvas");
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
+
+  // 標準透明 2D Context（alpha: true），徹底避免 iOS Safari 觸碰變黑底的 WebKit 臭蟲！
+  const ctx = canvas.getContext("2d", { alpha: true });
+  const ws = document.getElementById("workspace");
+
+  let cachedRect = null;
+  function updateRect() {
+    cachedRect = canvas.getBoundingClientRect();
+  }
 
   function setupSize(restoreUrl) {
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return;
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.floor(rect.width * dpr);
-    canvas.height = Math.floor(rect.height * dpr);
+    updateRect();
+    if (!cachedRect || cachedRect.width === 0 || cachedRect.height === 0) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(cachedRect.width * dpr);
+    canvas.height = Math.floor(cachedRect.height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cachedRect.width, cachedRect.height);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
     if (restoreUrl) {
       const img = new Image();
       img.onload = () => {
+        ctx.save();
         ctx.globalCompositeOperation = "source-over";
-        ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        ctx.drawImage(img, 0, 0, cachedRect.width, cachedRect.height);
+        ctx.restore();
       };
       img.src = restoreUrl;
     }
@@ -1043,63 +1131,116 @@ function initScratchpad(initialDataUrl = null, onSaveHook = null) {
 
   setupSize(initialDataUrl);
 
-  let drawing = false;
+  // 攔截 iOS Safari 原生 Touch 捲動搶奪（防止快速揮筆被瀏覽器誤判為上下捲動而斷線）
+  const blockTouchScroll = (te) => {
+    if (state.penOnly && te.touches && te.touches[0] && te.touches[0].touchType !== "stylus") {
+      return;
+    }
+    if (te.cancelable) te.preventDefault();
+  };
+  canvas.addEventListener("touchstart", blockTouchScroll, { passive: false });
+  canvas.addEventListener("touchmove", blockTouchScroll, { passive: false });
+
+  let activePointerId = null;
   let lastPt = null;
+  let lastMid = null;
 
-  function getPos(e) {
-    const r = canvas.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
-  }
-
-  function applyBrush() {
+  function applyBrushStyle() {
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
     if (state.padTool === "eraser") {
       ctx.globalCompositeOperation = "destination-out";
-      ctx.lineWidth = 20;
+      ctx.strokeStyle = "rgba(0,0,0,1)";
+      ctx.lineWidth = 22;
     } else {
       ctx.globalCompositeOperation = "source-over";
-      ctx.strokeStyle = state.padTool === "red" ? "#D96B4F" : "#2F3545";
-      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = state.padTool === "red" ? "#D95338" : "#1E2230";
+      ctx.lineWidth = 2.6;
     }
+  }
+
+  function getPtFromEvent(ev) {
+    return {
+      x: ev.clientX - cachedRect.left,
+      y: ev.clientY - cachedRect.top
+    };
   }
 
   canvas.onpointerdown = (e) => {
     if (state.penOnly && e.pointerType !== "pen") return;
-    e.preventDefault();
-    canvas.setPointerCapture(e.pointerId);
-    drawing = true;
-    lastPt = getPos(e);
-    applyBrush();
+    if (activePointerId !== null) return;
+
+    if (e.cancelable) e.preventDefault();
+    updateRect();
+    activePointerId = e.pointerId;
+    if (ws) ws.classList.add("writing-lock");
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+
+    const pt = getPtFromEvent(e);
+    lastPt = pt;
+    lastMid = pt;
+
+    applyBrushStyle();
     ctx.beginPath();
-    ctx.moveTo(lastPt.x, lastPt.y);
-    ctx.lineTo(lastPt.x + 0.1, lastPt.y + 0.1);
+    ctx.moveTo(pt.x, pt.y);
+    ctx.lineTo(pt.x + 0.05, pt.y + 0.05);
     ctx.stroke();
   };
 
   canvas.onpointermove = (e) => {
-    if (!drawing) return;
-    if (state.penOnly && e.pointerType !== "pen") return;
-    e.preventDefault();
-    const pt = getPos(e);
-    const mid = { x: (lastPt.x + pt.x) / 2, y: (lastPt.y + pt.y) / 2 };
-    applyBrush();
+    if (e.pointerId !== activePointerId || !lastPt) return;
+    if (e.cancelable) e.preventDefault();
+
+    const events = (typeof e.getCoalescedEvents === "function") ? e.getCoalescedEvents() : [e];
+    const list = events.length > 0 ? events : [e];
+
+    applyBrushStyle();
     ctx.beginPath();
-    ctx.moveTo(lastPt.x, lastPt.y);
-    ctx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y);
+    ctx.moveTo(lastMid.x, lastMid.y);
+
+    for (let i = 0; i < list.length; i++) {
+      const pt = getPtFromEvent(list[i]);
+      const mid = {
+        x: (lastPt.x + pt.x) * 0.5,
+        y: (lastPt.y + pt.y) * 0.5
+      };
+      ctx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y);
+      lastPt = pt;
+      lastMid = mid;
+    }
     ctx.stroke();
-    lastPt = pt;
   };
 
-  const finishStroke = (e) => {
-    if (!drawing) return;
-    drawing = false;
+  const endStroke = (e) => {
+    if (e.pointerId !== activePointerId) return;
+    if (lastPt && lastMid) {
+      applyBrushStyle();
+      ctx.beginPath();
+      ctx.moveTo(lastMid.x, lastMid.y);
+      ctx.lineTo(lastPt.x, lastPt.y);
+      ctx.stroke();
+    }
+    try {
+      if (canvas.hasPointerCapture(e.pointerId)) {
+        canvas.releasePointerCapture(e.pointerId);
+      }
+    } catch (err) {}
+
+    activePointerId = null;
     lastPt = null;
+    lastMid = null;
+    if (ws) ws.classList.remove("writing-lock");
+
     if (currentScratchpadSaveHook) {
-      try { currentScratchpadSaveHook(canvas.toDataURL()); } catch (err) {}
+      clearTimeout(canvas._saveTimer);
+      canvas._saveTimer = setTimeout(() => {
+        try { currentScratchpadSaveHook(canvas.toDataURL()); } catch (err) {}
+      }, 180);
     }
   };
 
-  canvas.onpointerup = finishStroke;
-  canvas.onpointercancel = finishStroke;
+  canvas.onpointerup = endStroke;
+  canvas.onpointercancel = endStroke;
 }
 
 function setPadTool(tool) {
@@ -1132,7 +1273,10 @@ function clearScratchpad() {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   const rect = canvas.getBoundingClientRect();
+  ctx.save();
+  ctx.globalCompositeOperation = "source-over";
   ctx.clearRect(0, 0, rect.width, rect.height);
+  ctx.restore();
   if (currentScratchpadSaveHook) currentScratchpadSaveHook("");
 }
 
@@ -1140,7 +1284,6 @@ function clearScratchpad() {
    填空框與專屬數學鍵盤
    ========================================================= */
 function makeSlot(id, mode = "normal") {
-  // mode: 'normal' | 'sub' (對數底數格) | 'sup' (指數次方格)
   if (!(id in state.slots)) state.slots[id] = "";
   const isAct = state.activeSlotId === id ? "active" : "";
   const extraCls = mode === "sub" ? "sub-slot" : (mode === "sup" ? "sup-slot" : "");
@@ -1284,6 +1427,7 @@ function renderApp() {
   state.slots = {};
   currentScratchpadSaveHook = null;
   const ws = document.getElementById("workspace");
+  ws.classList.remove("writing-lock");
   ws.scrollTop = 0;
 
   switch (state.currentLevel) {
@@ -1315,7 +1459,7 @@ function renderL1ExpDefLearn(ws) {
       <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:12px;">
         <div style="background:var(--terracotta-light); padding:15px; border-radius:14px;">
           <div style="font-weight:800; color:var(--terracotta); margin-bottom:6px;">1. 正整數指數｜連乘幾次</div>
-          <div style="font-size:14.5px; line-height:1.6;">
+          <div style="font-size:14.5px; line-height:1.7;">
             ${mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>n</span>")} 表示 <span class="math math-italic">n</span> 個 <span class="math math-italic">a</span> 連乘。<br>
             例：酥皮對摺 3 次層數為 ${mPow("2", "3")} <span class="math">= 2 &times; 2 &times; 2 = 8</span>。
           </div>
@@ -1323,7 +1467,7 @@ function renderL1ExpDefLearn(ws) {
 
         <div style="background:var(--mustard-light); padding:15px; border-radius:14px;">
           <div style="font-weight:800; color:#8F6210; margin-bottom:6px;">2. 零指數｜任何非零數的 0 次方皆為 1</div>
-          <div style="font-size:14.5px; line-height:1.6;">
+          <div style="font-size:14.5px; line-height:1.7;">
             當 <span class="math"><span class="math-italic">a</span> &ne; 0</span> 時，規定 ${mPow("<span class='math-italic'>a</span>", "0")} <span class="math">= 1</span>。<br>
             例：尚未對摺（0 次）就是原本那 1 張派皮：${mPow("6", "0")} <span class="math">= 1</span>。
           </div>
@@ -1331,17 +1475,17 @@ function renderL1ExpDefLearn(ws) {
 
         <div style="background:var(--lavender-light); padding:15px; border-radius:14px;">
           <div style="font-weight:800; color:var(--lavender); margin-bottom:6px;">3. 負整數指數｜負號代表「倒數」（不是負數！）</div>
-          <div style="font-size:14.5px; line-height:1.6;">
+          <div style="font-size:14.5px; line-height:1.7;">
             當 <span class="math"><span class="math-italic">a</span> &ne; 0</span> 時，${mPow("<span class='math-italic'>a</span>", "&minus;<span class='math-italic'>n</span>")} <span class="math">= ${mFrac("1", mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>n</span>"))}</span>。<br>
-            例：${mPow("3", "&minus;2")} <span class="math">= ${mFrac("1", mPow("3", "2"))} = ${mFrac("1", "9")}</span>；反之 <span class="math">${mFrac("1", "2")} = ${mPow("2", "&minus;1")}</span>。
+            例：${mPow("3", "&minus;2")} <span class="math">= ${mFrac("1", mPow("3", "2"))} = ${mFrac("1", "9")}</span>；反之 <span class="math">${mFrac("1", "2")} =</span> ${mPow("2", "&minus;1")}。
           </div>
         </div>
 
         <div style="background:var(--sage-light); padding:15px; border-radius:14px;">
-          <div style="font-weight:800; color:var(--sage); margin-bottom:6px;">4. 分數指數｜分母開根號、分子取次方</div>
-          <div style="font-size:14.5px; line-height:1.6;">
-            當 <span class="math"><span class="math-italic">a</span> &gt; 0</span> 時，${mPow("<span class='math-italic'>a</span>", mFrac("1", "<span class='math-italic'>n</span>"))} <span class="math">= ${mSqrt("<span class='math-italic'>a</span>", "", "<span class='math-italic'>n</span>")}</span>，且 ${mPow("<span class='math-italic'>a</span>", mFrac("<span class='math-italic'>m</span>", "<span class='math-italic'>n</span>"))} <span class="math">= (${mSqrt("<span class='math-italic'>a</span>", "", "<span class='math-italic'>n</span>")})<span class="math-sup math-italic">m</span></span>。<br>
-            例：<span class="math">${mSqrt("5")} = ${mPow("5", mFrac("1", "2"))}</span>；而 ${mPow("8", mFrac("2", "3"))} <span class="math">= (${mSqrt("8", "", "3")})<span class="math-sup">2</span> = 2<span class="math-sup">2</span> = 4</span>。
+          <div style="font-weight:800; color:var(--sage); margin-bottom:8px;">4. 分數指數｜分母開根號、分子取次方</div>
+          <div style="font-size:14.5px; line-height:1.85;">
+            當 <span class="math"><span class="math-italic">a</span> &gt; 0</span> 時，${mPow("<span class='math-italic'>a</span>", mFrac("1", "<span class='math-italic'>n</span>"))} <span class="math">= ${mSqrt("<span class='math-italic'>a</span>", "", "<span class='math-italic'>n</span>")}</span>，且 ${mPow("<span class='math-italic'>a</span>", mFrac("<span class='math-italic'>m</span>", "<span class='math-italic'>n</span>"))} <span class="math">=</span> ${mPow(mParen(mSqrt("<span class='math-italic'>a</span>", "", "<span class='math-italic'>n</span>")), "<span class='math-italic'>m</span>")}。<br>
+            例：<span class="math">${mSqrt("5")} =</span> ${mPow("5", mFrac("1", "2"))}；而 ${mPow("8", mFrac("2", "3"))} <span class="math">=</span> ${mPow(mParen(mSqrt("8", "", "3")), "2")} <span class="math">=</span> ${mPow("2", "2")} <span class="math">= 4</span>。
           </div>
         </div>
       </div>
@@ -1357,21 +1501,17 @@ function renderL1ExpDefPlay(ws) {
   state.slots = {};
   state.activeSlotId = null;
 
-  // (1) 正整數指數
   const b1 = pick([2, 3, 4, 5]);
   const e1 = b1 <= 3 ? pick([3, 4]) : pick([2, 3]);
   const ans1 = Math.pow(b1, e1);
 
-  // (2) 零指數
   const b2 = pick([5, 7, 9, 12, 15]);
   const ans2 = 1;
 
-  // (3) 負整數指數
   const b3 = pick([2, 3, 4, 5]);
   const e3 = b3 >= 4 ? pick([1, 2]) : pick([2, 3]);
   const ans3 = 1 / Math.pow(b3, e3);
 
-  // (4) 分數指數求值（如 9^(1/2)=3, 27^(2/3)=9, 16^(3/4)=8, 8^(2/3)=4, 25^(3/2)=125 -> 選好算漂亮的）
   const fracPool = [
     { base: 9, m: 1, n: 2, ans: 3 },
     { base: 16, m: 1, n: 2, ans: 4 },
@@ -1392,33 +1532,33 @@ function renderL1ExpDefPlay(ws) {
       <div>
         <div class="card">
           <div class="row-between">
-            <h2 class="card-title">🎯 指數定義求值挑戰（下方附觸控筆手寫計算紙）</h2>
+            <h2 class="card-title">🎯 指數定義求值挑戰（下方附白底流暢手寫計算紙）</h2>
             <button class="btn btn-outline" style="min-height:36px;padding:5px 12px;font-size:13px;" onclick="renderL1ExpDefPlay(document.getElementById('workspace'))">🎲 重新隨機命題</button>
           </div>
 
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:8px;">
-            <div style="background:var(--bg-soft); padding:12px 14px; border-radius:12px; display:flex; align-items:center; justify-content:space-between;">
-              <span>(1)【正整數指數】 ${mPow(b1, e1)} <span class="math">=</span></span>
+            <div style="background:var(--bg-soft); padding:15px 14px; border-radius:12px; display:flex; align-items:center; justify-content:space-between;">
+              <span style="font-size:16.5px;">(1)【正整數指數】 ${mPow(b1, e1)} <span class="math">=</span></span>
               ${makeSlot("e1_q1")}
             </div>
 
-            <div style="background:var(--bg-soft); padding:12px 14px; border-radius:12px; display:flex; align-items:center; justify-content:space-between;">
-              <span>(2)【零指數】 ${mPow(b2, "0")} <span class="math">=</span></span>
+            <div style="background:var(--bg-soft); padding:15px 14px; border-radius:12px; display:flex; align-items:center; justify-content:space-between;">
+              <span style="font-size:16.5px;">(2)【零指數】 ${mPow(b2, "0")} <span class="math">=</span></span>
               ${makeSlot("e1_q2")}
             </div>
 
-            <div style="background:var(--bg-soft); padding:12px 14px; border-radius:12px; display:flex; align-items:center; justify-content:space-between;">
-              <span>(3)【負指數】 ${mPow(b3, `&minus;${e3}`)} <span class="math">=</span></span>
+            <div style="background:var(--bg-soft); padding:15px 14px; border-radius:12px; display:flex; align-items:center; justify-content:space-between;">
+              <span style="font-size:16.5px;">(3)【負指數】 ${mPow(b3, `&minus;${e3}`)} <span class="math">=</span></span>
               ${makeSlot("e1_q3")}
             </div>
 
-            <div style="background:var(--bg-soft); padding:12px 14px; border-radius:12px; display:flex; align-items:center; justify-content:space-between;">
-              <span>(4)【分數指數】 ${mPow(f4.base, mFrac(f4.m, f4.n))} <span class="math">=</span></span>
+            <div style="background:var(--bg-soft); padding:18px 14px 14px; border-radius:12px; display:flex; align-items:center; justify-content:space-between;">
+              <span style="font-size:17px;">(4)【分數指數】 ${mPow(f4.base, mFrac(f4.m, f4.n))} <span class="math">=</span></span>
               ${makeSlot("e1_q4")}
             </div>
           </div>
 
-          ${renderScratchpadHTML("✏️ 空白手寫計算區（可用觸控筆在下方展開連乘或根號化簡）")}
+          ${renderScratchpadHTML("✏️ 空白手寫計算區（米白點陣紙，支援觸控筆或手指高速流暢演算）")}
 
           <div class="feedback-box" id="l1-exp-fb"></div>
 
@@ -1477,7 +1617,7 @@ function checkL1ExpDef() {
 }
 
 /* =========================================================
-   第 2 關：指數律複習（同底相乘除、次方再次方、根號分數化簡）
+   第 2 關：指數律複習（分子與分母指數保證不同）
    ========================================================= */
 function renderL2ExpLawLearn(ws) {
   ws.innerHTML = `
@@ -1491,34 +1631,35 @@ function renderL2ExpLawLearn(ws) {
       </p>
 
       <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:12px;">
-        <div style="background:var(--bg-soft); padding:14px 16px; border-radius:14px;">
+        <div style="background:var(--bg-soft); padding:15px 16px; border-radius:14px;">
           <strong style="color:var(--terracotta);">法則 1｜同底數相乘 &rArr; 次方相加</strong>
-          <div style="font-size:15px; margin-top:6px; line-height:1.6;">
+          <div style="font-size:15px; margin-top:8px; line-height:1.85;">
             ${mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>m</span>")} <span class="math">&middot;</span> ${mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>n</span>")} <span class="math">=</span> ${mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>m</span> + <span class='math-italic'>n</span>")}<br>
-            <span style="font-size:13.5px; color:var(--ink-muted);">★ 對數必備：<span class="math">3${mSqrt("3")} = 3<span class="math-sup">1</span> &middot; 3<span class="math-sup">${mFrac("1","2")}</span> = 3<span class="math-sup">${mFrac("3","2")}</span></span></span>
+            <span style="font-size:13.8px; color:var(--ink-muted);">★ 對數必備：<span class="math">3${mSqrt("3")} =</span> ${mPow("3", "1")} <span class="math">&middot;</span> ${mPow("3", mFrac("1","2"))} <span class="math">=</span> ${mPow("3", mFrac("3","2"))}</span>
           </div>
         </div>
 
-        <div style="background:var(--bg-soft); padding:14px 16px; border-radius:14px;">
+        <div style="background:var(--bg-soft); padding:15px 16px; border-radius:14px;">
           <strong style="color:var(--terracotta);">法則 2｜同底數相除 &rArr; 次方相減</strong>
-          <div style="font-size:15px; margin-top:6px; line-height:1.6;">
+          <div style="font-size:15px; margin-top:8px; line-height:1.85;">
             <span class="math">${mFrac(mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>m</span>"), mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>n</span>"))} =</span> ${mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>m</span> &minus; <span class='math-italic'>n</span>")}<br>
-            <span style="font-size:13.5px; color:var(--ink-muted);">例：<span class="math">${mFrac(mPow("5", "6"), mPow("5", "2"))} = 5<span class="math-sup">6 &minus; 2</span> = 5<span class="math-sup">4</span></span></span>
+            <span style="font-size:13.8px; color:var(--ink-muted);">例：<span class="math">${mFrac(mPow("5", "6"), mPow("5", "2"))} =</span> ${mPow("5", "6 &minus; 2")} <span class="math">=</span> ${mPow("5", "4")}</span>
           </div>
         </div>
 
-        <div style="background:var(--bg-soft); padding:14px 16px; border-radius:14px;">
+        <div style="background:var(--bg-soft); padding:15px 16px; border-radius:14px;">
           <strong style="color:var(--terracotta);">法則 3｜次方再次方 &rArr; 次方相乘</strong>
-          <div style="font-size:15px; margin-top:6px; line-height:1.6;">
-            <span class="math">(${mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>m</span>")})<span class="math-sup math-italic">n</span> =</span> ${mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>m</span> &times; <span class='math-italic'>n</span>")}<br>
-            <span style="font-size:13.5px; color:var(--ink-muted);">★ 對數必備：<span class="math">(${mFrac("1","2")})<span class="math-sup">3</span> = (2<span class="math-sup">&minus;1</span>)<span class="math-sup">3</span> = 2<span class="math-sup">&minus;3</span></span></span>
+          <div style="font-size:15px; margin-top:8px; line-height:1.85;">
+            ${mPow(mParen(mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>m</span>")), "<span class='math-italic'>n</span>")} <span class="math">=</span> ${mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>m</span> &times; <span class='math-italic'>n</span>")}<br>
+            <span style="font-size:13.8px; color:var(--ink-muted);">★ 對數必備：${mPow(mParen(mFrac("1","2")), "3")} <span class="math">=</span> ${mPow(mParen(mPow("2", "&minus;1")), "3")} <span class="math">=</span> ${mPow("2", "&minus;3")}</span>
           </div>
         </div>
 
-        <div style="background:var(--bg-soft); padding:14px 16px; border-radius:14px;">
+        <div style="background:var(--bg-soft); padding:15px 16px; border-radius:14px;">
           <strong style="color:var(--terracotta);">法則 4｜積與商的次方 &rArr; 次方分配進去</strong>
-          <div style="font-size:15px; margin-top:6px; line-height:1.6;">
-            <span class="math">(<span class="math-italic">a</span><span class="math-italic">b</span>)<span class="math-sup math-italic">n</span> =</span> ${mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>n</span>")}${mPow("<span class='math-italic'>b</span>", "<span class='math-italic'>n</span>")}，且 <span class="math">(${mFrac("<span class='math-italic'>a</span>", "<span class='math-italic'>b</span>")})<span class="math-sup math-italic">n</span> = ${mFrac(mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>n</span>"), mPow("<span class='math-italic'>b</span>", "<span class='math-italic'>n</span>"))}</span>
+          <div style="font-size:15px; margin-top:8px; line-height:1.85;">
+            ${mPow(mParen("<span class='math'><span class='math-italic'>a</span><span class='math-italic'>b</span></span>"), "<span class='math-italic'>n</span>")} <span class="math">=</span> ${mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>n</span>")}${mPow("<span class='math-italic'>b</span>", "<span class='math-italic'>n</span>")}，且
+            ${mPow(mParen(mFrac("<span class='math-italic'>a</span>", "<span class='math-italic'>b</span>")), "<span class='math-italic'>n</span>")} <span class="math">= ${mFrac(mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>n</span>"), mPow("<span class='math-italic'>b</span>", "<span class='math-italic'>n</span>"))}</span>
           </div>
         </div>
       </div>
@@ -1534,33 +1675,33 @@ function renderL2ExpLawPlay(ws) {
   state.slots = {};
   state.activeSlotId = null;
 
-  // (1) 同底相乘：a^m * a^n = a^[m+n] (allow negative n sometimes)
   const b1 = pick([2, 3, 5, 7]);
   const m1 = randInt(3, 7);
   const n1 = pick([-2, 2, 3, 4]);
   const ans1 = m1 + n1;
 
-  // (2) 同底相除：a^m / a^n = a^[m-n]
+  // 同底數相除：保證分子指數 m2 與分母指數 n2 絕對不相同！
   const b2 = pick([2, 3, 5, 6]);
-  const m2 = randInt(2, 6);
-  const n2 = randInt(3, 7);
+  const m2 = randInt(2, 7);
+  let n2 = randInt(2, 8);
+  while (n2 === m2) {
+    n2 = randInt(2, 8);
+  }
   const ans2 = m2 - n2;
 
-  // (3) 次方再次方（含分數底數轉負指數）：( (1/b)^k ) = b^[-k] 或 (b^p)^q = b^[pq]
   const b3 = pick([2, 3, 5]);
-  const useFrac3 = Math.random() < 0.6;
+  const useFrac3 = Math.random() < 0.65;
   const p3 = randInt(2, 4);
   const q3 = randInt(2, 3);
-  const expr3 = useFrac3
-    ? `<span class="math">(${mFrac("1", b3)})<span class="math-sup">${p3}</span> = ${b3}</span>${makeSlot("e2_q3", "sup")}`
-    : `<span class="math">(${mPow(b3, p3)})<span class="math-sup">${q3}</span> = ${b3}</span>${makeSlot("e2_q3", "sup")}`;
+  const expr3Left = useFrac3
+    ? mPow(mParen(mFrac("1", b3)), p3)
+    : mPow(mParen(mPow(b3, p3)), q3);
   const ans3 = useFrac3 ? -p3 : (p3 * q3);
 
-  // (4) 對數銜接王牌題：b * sqrt(b) = b^[3/2] 或 sqrt(b) / b = b^[-1/2] -> 固定練 b^k * sqrt(b) = b^[(2k+1)/2]
   const b4 = pick([2, 3, 5, 6, 7]);
   const k4 = pick([1, 2]);
   const expr4Left = k4 === 1 ? `<span class="math">${b4}${mSqrt(b4)}</span>` : `<span class="math">${mPow(b4, 2)}${mSqrt(b4)}</span>`;
-  const ans4 = (2 * k4 + 1) / 2; // 3/2 or 5/2
+  const ans4 = (2 * k4 + 1) / 2;
 
   l2LawState = { b1, m1, n1, ans1, b2, m2, n2, ans2, useFrac3, ans3, b4, k4, ans4 };
 
@@ -1569,39 +1710,45 @@ function renderL2ExpLawPlay(ws) {
       <div>
         <div class="card">
           <div class="row-between">
-            <h2 class="card-title">🎯 指數律化簡挑戰（請填入右上角的次方數值）</h2>
+            <h2 class="card-title">🎯 指數律化簡挑戰（請填入底數右上角的次方格）</h2>
             <button class="btn btn-outline" style="min-height:36px;padding:5px 12px;font-size:13px;" onclick="renderL2ExpLawPlay(document.getElementById('workspace'))">🎲 重新隨機命題</button>
           </div>
 
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:8px;">
-            <div style="background:var(--bg-soft); padding:16px 14px 10px; border-radius:12px;">
-              <div style="font-size:12px; color:var(--ink-muted); margin-bottom:6px;">(1) 同底數相乘</div>
-              <div style="font-size:18px;">
-                ${mPow(b1, m1)} <span class="math">&times;</span> ${mPow(b1, String(n1).replace("-", "&minus;"))} <span class="math">= ${b1}</span>${makeSlot("e2_q1", "sup")}
+            <div style="background:var(--bg-soft); padding:14px; border-radius:12px;">
+              <div style="font-size:12px; color:var(--ink-muted); margin-bottom:4px;">(1) 同底數相乘</div>
+              <div style="font-size:18px; display:flex; align-items:center; gap:6px;">
+                <span>${mPow(b1, m1)} <span class="math">&times;</span> ${mPow(b1, String(n1).replace("-", "&minus;"))} <span class="math">=</span></span>
+                ${mPowSlot(b1, "e2_q1")}
               </div>
             </div>
 
-            <div style="background:var(--bg-soft); padding:16px 14px 10px; border-radius:12px;">
-              <div style="font-size:12px; color:var(--ink-muted); margin-bottom:6px;">(2) 同底數相除</div>
-              <div style="font-size:18px;">
-                <span class="math">${mFrac(mPow(b2, m2), mPow(b2, n2))} = ${b2}</span>${makeSlot("e2_q2", "sup")}
+            <div style="background:var(--bg-soft); padding:14px; border-radius:12px;">
+              <div style="font-size:12px; color:var(--ink-muted); margin-bottom:4px;">(2) 同底數相除</div>
+              <div style="font-size:18px; display:flex; align-items:center; gap:6px;">
+                <span><span class="math">${mFrac(mPow(b2, m2), mPow(b2, n2))} =</span></span>
+                ${mPowSlot(b2, "e2_q2")}
               </div>
             </div>
 
-            <div style="background:var(--bg-soft); padding:16px 14px 10px; border-radius:12px;">
-              <div style="font-size:12px; color:var(--ink-muted); margin-bottom:6px;">(3) 括號次方與倒數轉換</div>
-              <div style="font-size:18px;">${expr3}</div>
+            <div style="background:var(--bg-soft); padding:14px; border-radius:12px;">
+              <div style="font-size:12px; color:var(--ink-muted); margin-bottom:4px;">(3) 括號次方與倒數轉換</div>
+              <div style="font-size:18px; display:flex; align-items:center; gap:6px;">
+                <span>${expr3Left} <span class="math">=</span></span>
+                ${mPowSlot(b3, "e2_q3")}
+              </div>
             </div>
 
-            <div style="background:var(--bg-soft); padding:16px 14px 10px; border-radius:12px;">
-              <div style="font-size:12px; color:var(--ink-muted); margin-bottom:6px;">(4) 整數次方乘根號（分數次方）</div>
-              <div style="font-size:18px;">
-                ${expr4Left} <span class="math">= ${b4}</span>${makeSlot("e2_q4", "sup")}
+            <div style="background:var(--bg-soft); padding:14px; border-radius:12px;">
+              <div style="font-size:12px; color:var(--ink-muted); margin-bottom:4px;">(4) 整數次方乘根號（分數次方）</div>
+              <div style="font-size:18px; display:flex; align-items:center; gap:6px;">
+                <span>${expr4Left} <span class="math">=</span></span>
+                ${mPowSlot(b4, "e2_q4")}
               </div>
             </div>
           </div>
 
-          ${renderScratchpadHTML("✏️ 空白手寫計算區（可在下方寫出次方加減或通分過程）")}
+          ${renderScratchpadHTML("✏️ 空白手寫計算區（米白點陣紙，支援觸控筆或手指高速流暢演算）")}
 
           <div class="feedback-box" id="l2-law-fb"></div>
 
@@ -1628,7 +1775,7 @@ function checkL2ExpLaw() {
   if (keys.some(k => !state.slots[k])) {
     playTone("hint");
     fb.className = "feedback-box show hint";
-    fb.innerHTML = "💡 四題的次方格還有空白未填喔！請點選次方虛線格並輸入答案。";
+    fb.innerHTML = "💡 四題的次方格還有空白未填喔！請點選右上角次方虛線格並輸入答案。";
     return;
   }
 
@@ -2063,7 +2210,7 @@ function checkL4App() {
 }
 
 /* =========================================================
-   第 5 關：對數定義由來與寫法（明確下標底數框 ＋ 手寫計算紙）
+   第 5 關：對數定義由來與寫法（明確下標底數框 ＋ 白底流暢手寫計算紙）
    ========================================================= */
 function renderL5DefLearn(ws) {
   ws.innerHTML = `
@@ -2213,7 +2360,7 @@ function renderL5DefPlay(ws) {
             </div>
           </div>
 
-          ${renderScratchpadHTML("✏️ 空白手寫計算區（可練習手寫對數符號與指數對照箭頭）")}
+          ${renderScratchpadHTML("✏️ 空白手寫計算區（米白點陣紙，可流暢手寫對數符號與指數對照箭頭）")}
 
           <div class="feedback-box" id="l5-def-fb"></div>
 
@@ -2291,13 +2438,13 @@ function renderL6CondLearn(ws) {
         <div style="background:var(--mustard-light); border:1.5px solid var(--mustard); padding:14px; border-radius:14px; text-align:center;">
           <div style="font-size:12.5px;font-weight:700;color:#966812;">要件 2｜底數不等於 1</div>
           <div style="font-size:22px;font-weight:800;margin:5px 0;"><span class="math"><span class="math-italic">a</span> &ne; 1</span></div>
-          <div style="font-size:12.5px;color:var(--ink-muted);">因 <span class="math">1<span class="math-sup">5</span> = 1<span class="math-sup">8</span> = 1<span class="math-sup">0</span> = 1<span class="math-sup">&minus;2</span> = 1</span>，無法確定 ${mLog("1","1")} 的值！</div>
+          <div style="font-size:12.5px;color:var(--ink-muted);">因 ${mPow("1","5")} <span class="math">=</span> ${mPow("1","8")} <span class="math">=</span> ${mPow("1","0")} <span class="math">=</span> ${mPow("1","&minus;2")} <span class="math">= 1</span>，無法確定 ${mLog("1","1")} 的值！</div>
         </div>
 
         <div style="background:var(--sage-light); border:1.5px solid var(--sage); padding:14px; border-radius:14px; text-align:center;">
           <div style="font-size:12.5px;font-weight:700;color:var(--sage);">要件 3｜真數大於 0</div>
           <div style="font-size:22px;font-weight:800;margin:5px 0;"><span class="math"><span class="math-italic">b</span> &gt; 0</span></div>
-          <div style="font-size:12.5px;color:var(--ink-muted);">因 <span class="math"><span class="math-italic">b</span> = <span class="math-italic">a</span><span class="math-sup math-italic">x</span> &gt; 0</span>，真數必為正數（<strong>真數可以是 1 喔！</strong>）。</div>
+          <div style="font-size:12.5px;color:var(--ink-muted);">因 <span class="math"><span class="math-italic">b</span> =</span> ${mPow("<span class='math-italic'>a</span>", "<span class='math-italic'>x</span>")} <span class="math">&gt; 0</span>，真數必為正數（<strong>真數可以是 1 喔！</strong>）。</div>
         </div>
       </div>
 
@@ -2370,7 +2517,7 @@ function renderL6CondPlay(ws) {
         `).join("")}
       </div>
 
-      ${renderScratchpadHTML("✏️ 不等式手寫演算區（可列出 底數>0、底數≠1、真數>0 代入檢驗）")}
+      ${renderScratchpadHTML("✏️ 不等式手寫演算區（米白點陣紙，可列出 底數>0、底數≠1、真數>0 代入檢驗）")}
 
       <div class="feedback-box" id="l6-cond-fb"></div>
 
@@ -2428,7 +2575,7 @@ function checkL6Cond() {
 }
 
 /* =========================================================
-   第 7 關：對數求值工坊（翻牌記憶 ＋ 四大題型填空與手寫區）
+   第 7 關：對數求值工坊（翻牌記憶 ＋ 四大題型填空與白底流暢手寫區）
    ========================================================= */
 function renderL7EvalLearn(ws) {
   ws.innerHTML = `
@@ -2444,30 +2591,30 @@ function renderL7EvalLearn(ws) {
       <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:12px;">
         <div style="background:var(--bg-soft); padding:14px; border-radius:13px;">
           <strong style="color:var(--terracotta);">題型 1｜整數次方：求 ${mLog("3", "81")}</strong>
-          <div style="font-size:13.8px; margin-top:5px; line-height:1.6;">
-            令 ${mLog("3", "81")} <span class="math">= <span class="math-italic">x</span> &rArr; 3<span class="math-sup math-italic">x</span> = 81 = 3<span class="math-sup">4</span></span>，得 <span class="math"><span class="math-italic">x</span> = 4</span>。
+          <div style="font-size:14px; margin-top:6px; line-height:1.8;">
+            令 ${mLog("3", "81")} <span class="math">= <span class="math-italic">x</span> &rArr;</span> ${mPow("3", "<span class='math-italic'>x</span>")} <span class="math">= 81 =</span> ${mPow("3", "4")}，得 <span class="math"><span class="math-italic">x</span> = 4</span>。
           </div>
         </div>
 
         <div style="background:var(--bg-soft); padding:14px; border-radius:13px;">
           <strong style="color:var(--terracotta);">題型 2｜根號真數：求 ${mLog("5", mSqrt("5"))} 與 ${mLog("3", mSqrt("3", "3"))}</strong>
-          <div style="font-size:13.8px; margin-top:5px; line-height:1.6;">
-            • <span class="math">5<span class="math-sup math-italic">x</span> = ${mSqrt("5")} = 5<span class="math-sup">${mFrac("1","2")}</span> &rArr; <span class="math-italic">x</span> = ${mFrac("1","2")}</span><br>
-            • <span class="math">3<span class="math-sup math-italic">x</span> = 3${mSqrt("3")} = 3<span class="math-sup">1</span> &middot; 3<span class="math-sup">${mFrac("1","2")}</span> = 3<span class="math-sup">${mFrac("3","2")}</span> &rArr; <span class="math-italic">x</span> = ${mFrac("3","2")}</span>
+          <div style="font-size:14px; margin-top:8px; line-height:1.95;">
+            • ${mPow("5", "<span class='math-italic'>x</span>")} <span class="math">= ${mSqrt("5")} =</span> ${mPow("5", mFrac("1","2"))} <span class="math">&rArr; <span class="math-italic">x</span> = ${mFrac("1","2")}</span><br>
+            • ${mPow("3", "<span class='math-italic'>x</span>")} <span class="math">= 3${mSqrt("3")} =</span> ${mPow("3", "1")} <span class="math">&middot;</span> ${mPow("3", mFrac("1","2"))} <span class="math">=</span> ${mPow("3", mFrac("3","2"))} <span class="math">&rArr; <span class="math-italic">x</span> = ${mFrac("3","2")}</span>
           </div>
         </div>
 
         <div style="background:var(--bg-soft); padding:14px; border-radius:13px;">
           <strong style="color:var(--terracotta);">題型 3｜分數底數：求 ${mLog(mFrac("1","2"), "8")}</strong>
-          <div style="font-size:13.8px; margin-top:5px; line-height:1.6;">
-            令 ${mLog(mFrac("1","2"), "8")} <span class="math">= <span class="math-italic">x</span> &rArr; (${mFrac("1","2")})<span class="math-sup math-italic">x</span> = 8 &rArr; 2<span class="math-sup">&minus;<span class="math-italic">x</span></span> = 2<span class="math-sup">3</span></span>，得 <span class="math"><span class="math-italic">x</span> = &minus;3</span>。
+          <div style="font-size:14px; margin-top:8px; line-height:1.85;">
+            令 ${mLog(mFrac("1","2"), "8")} <span class="math">= <span class="math-italic">x</span> &rArr;</span> ${mPow(mParen(mFrac("1","2")), "<span class='math-italic'>x</span>")} <span class="math">= 8 &rArr;</span> ${mPow("2", "&minus;<span class='math-italic'>x</span>")} <span class="math">=</span> ${mPow("2", "3")}，得 <span class="math"><span class="math-italic">x</span> = &minus;3</span>。
           </div>
         </div>
 
         <div style="background:var(--bg-soft); padding:14px; border-radius:13px;">
           <strong style="color:var(--terracotta);">題型 4｜真數為 1：求 ${mLog("5", "1")} 或 ${mLog(mSqrt("6"), "1")}</strong>
-          <div style="font-size:13.8px; margin-top:5px; line-height:1.6;">
-            由零指數定義 <span class="math"><span class="math-italic">a</span><span class="math-sup">0</span> = 1</span>，只要底數合法且真數為 1，對數值必為 <span class="math">0</span>！
+          <div style="font-size:14px; margin-top:6px; line-height:1.8;">
+            由零指數定義 ${mPow("<span class='math-italic'>a</span>", "0")} <span class="math">= 1</span>，只要底數合法且真數為 1，對數值必為 <span class="math">0</span>！
           </div>
         </div>
       </div>
@@ -2547,7 +2694,7 @@ function renderL7EvalPlay(ws) {
 
     <div class="keypad-layout">
       <div class="card">
-        <h2 class="card-title">🎯 任務二：四大題型求值填空（附觸控筆手寫演算區）</h2>
+        <h2 class="card-title">🎯 任務二：四大題型求值填空（附白底流暢手寫演算區）</h2>
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:8px;">
           <div style="background:var(--bg-soft); padding:12px 14px; border-radius:12px; display:flex; align-items:center; justify-content:space-between;">
             <span style="font-size:17px;">(1) ${l7EvalState.q1.expr} <span class="math">=</span></span>
@@ -2567,7 +2714,7 @@ function renderL7EvalPlay(ws) {
           </div>
         </div>
 
-        ${renderScratchpadHTML("✏️ 對數求值手寫計算區（可在下方寫「令 log = x」轉成指數式演算）")}
+        ${renderScratchpadHTML("✏️ 對數求值手寫計算區（米白點陣紙，可在下方快速寫「令 log = x」轉成指數式演算）")}
 
         <div class="feedback-box" id="l7-eval-fb"></div>
 
@@ -2671,7 +2818,7 @@ function checkL7Eval() {
 }
 
 /* =========================================================
-   第 8 關：大師認證總測驗（8 大必考題型隨機命題，全對通關，附專屬手寫保留）
+   第 8 關：大師認證總測驗
    ========================================================= */
 let quizState = {
   attempt: 0,
@@ -2690,10 +2837,11 @@ function buildRandomizedQuiz() {
   if (mainSeed === prevSeed) mainSeed = (mainSeed + 1) % 4;
   state.lastSeedTag.quiz = mainSeed;
 
-  // 第 1 題：指數基本定義（填空＋手寫區）
+  // 第 1 題：指數基本定義
   const q1Pool = [
     { expr: `${mPow(pick([5, 7, 9]), "0")} <span class="math">+</span> ${mPow("2", "3")}`, ans: 9, hint: "別忘了非零底數的 0 次方等於 1（不是 0），再加上後面的正整數次方！" },
-    { expr: mPow(pick([2, 3, 5]), "&minus;2"), isDynamicNeg: true },
+    { isDynamicNeg: true },
+    { expr: mPow(mParen(mFrac("1", "2")), "3"), ans: 1 / 8, hint: "括號外的 3 次方會同時作用在分子與分母上，請以「分數 a/b」輸入結果！" },
     { expr: mPow("8", mFrac("2", "3")), ans: 4, hint: "分數指數分母 3 代表先開三次根號，算出後再平方！" },
     { expr: mPow("27", mFrac("2", "3")), ans: 9, hint: "先想誰的 3 次方是 27，算出三次方根後再取 2 次方！" },
     { expr: mPow("16", mFrac("3", "4")), ans: 8, hint: "先求 16 的四次方根，再取 3 次方！" }
@@ -2711,20 +2859,30 @@ function buildRandomizedQuiz() {
     q1Hint = q1Pick.hint;
   }
 
-  // 第 2 題：指數律化簡（填空＋手寫區）
+  // 第 2 題：指數律化簡（相除時分子分母指數亦確保不同）
   const b2 = pick([2, 3, 5, 7]);
   const m2 = randInt(3, 6);
-  const n2 = randInt(1, 2);
-  const q2UseRoot = Math.random() < 0.55;
-  const q2Stem = q2UseRoot
-    ? `運用指數律化簡：若 <span class="math">${b2}${mSqrt(b2)} = ${b2}<span class="math-sup math-italic">k</span></span>，求次方 <span class="math"><span class="math-italic">k</span> =</span>`
-    : `運用指數律化簡：若 <span class="math">${mFrac(mPow(b2, m2), mPow(b2, m2 + n2))} = ${b2}<span class="math-sup math-italic">k</span></span>，求次方 <span class="math"><span class="math-italic">k</span> =</span>`;
-  const q2Ans = q2UseRoot ? 1.5 : -n2;
-  const q2Hint = q2UseRoot
-    ? "將根號寫成 1/2 次方，與前面的 1 次方同底相乘（次方相加），以最簡假分數作答！"
-    : "同底數相除時，用分子的次方減去分母的次方，注意正負號！";
+  const diff2 = pick([-3, -2, -1, 2, 3]);
+  const denomExp2 = m2 - diff2;
+  const q2Mode = randInt(0, 2);
+  let q2Stem, q2Ans, q2Hint;
+  if (q2Mode === 0) {
+    q2Stem = `運用指數律化簡：若 <span class="math">${b2}${mSqrt(b2)} =</span> ${mPow(b2, "<span class='math-italic'>k</span>")}，求次方 <span class="math"><span class="math-italic">k</span> =</span>`;
+    q2Ans = 1.5;
+    q2Hint = "將根號寫成 1/2 次方，與前面的 1 次方同底相乘（次方相加），以最簡假分數作答！";
+  } else if (q2Mode === 1) {
+    const pExp = randInt(2, 4);
+    q2Stem = `運用指數律化簡：若 ${mPow(mParen(mFrac("1", b2)), pExp)} <span class="math">=</span> ${mPow(b2, "<span class='math-italic'>k</span>")}，求次方 <span class="math"><span class="math-italic">k</span> =</span>`;
+    q2Ans = -pExp;
+    q2Hint = "括號內的單位分數可改寫為底數的 -1 次方，再與括號外的次方相乘！";
+  } else {
+    const safeDenom = denomExp2 <= 1 ? (m2 + 2) : denomExp2;
+    q2Stem = `運用指數律化簡：若 <span class="math">${mFrac(mPow(b2, m2), mPow(b2, safeDenom))} =</span> ${mPow(b2, "<span class='math-italic'>k</span>")}，求次方 <span class="math"><span class="math-italic">k</span> =</span>`;
+    q2Ans = m2 - safeDenom;
+    q2Hint = "同底數相除時，用分子的次方減去分母的次方，注意正負號！";
+  }
 
-  // 第 3 題：對數起源與生活應用（單選）
+  // 第 3 題：對數起源與生活應用
   const q3Variants = [
     {
       stem: "下列關於指數與對數歷史發展的配對，何者正確？",
@@ -2761,7 +2919,7 @@ function buildRandomizedQuiz() {
   ];
   const q3Raw = q3Variants[mainSeed];
 
-  // 第 4 題：對數定義互化與符號寫法（單選）
+  // 第 4 題：對數定義互化與符號寫法
   const b4 = pick([2, 3, 5, 6]);
   const n4 = pick([2, 3]);
   const den4 = Math.pow(b4, n4);
@@ -2788,7 +2946,7 @@ function buildRandomizedQuiz() {
     q4Hint = "回想 a^x = b 改寫成 x = log_a b 時，誰應該放在 log 底下的小字底數位置？";
   }
 
-  // 第 5 題：對數有意義的條件（複選題）
+  // 第 5 題：對數有意義的條件（複選）
   const cItems = shuffle([
     { html: mLog(pick([3, 5, 7]), "1"), ok: true },
     { html: mLog(mSqrt(pick([2, 3, 5])), pick([2, 5, 7])), ok: true },
@@ -2797,7 +2955,7 @@ function buildRandomizedQuiz() {
     { html: pick([mLog(`&minus;${pick([2,3])}`, "5"), mLog("4", "(&minus;3)")]), ok: false }
   ]);
 
-  // 第 6 題：整數次方或真數 1 求值（填空＋手寫區）
+  // 第 6 題：整數次方或真數 1 求值
   const q6Zero = Math.random() < 0.4;
   let q6Expr, q6Ans, q6Hint;
   if (q6Zero) {
@@ -2812,7 +2970,7 @@ function buildRandomizedQuiz() {
     q6Hint = "在手寫區令此對數為 x，算算看真數是底數連乘了幾次？";
   }
 
-  // 第 7 題：根號真數求值（填空＋手寫區）
+  // 第 7 題：根號真數求值
   const b7 = pick([2, 3, 5, 6, 7]);
   const coef7 = Math.random() < 0.55;
   const q7Expr = coef7 ? mLog(b7, mSqrt(b7, b7)) : mLog(b7, mSqrt(b7));
@@ -2821,7 +2979,7 @@ function buildRandomizedQuiz() {
     ? "將真數寫成「1 次方 × 1/2 次方」，次方相加後以最簡假分數（a/b）輸入！"
     : "平方根號就是 1/2 次方，比較同底數次方即可求得最簡分數！";
 
-  // 第 8 題：分數底數求值（填空＋手寫區）
+  // 第 8 題：分數底數求值
   const b8 = pick([2, 3, 4]);
   const e8 = b8 === 4 ? 2 : pick([2, 3, 4]);
   const fracArg8 = Math.random() < 0.5;
@@ -2902,11 +3060,11 @@ function drawCurrentQuizView(ws) {
     `;
   } else if (q.type === "fill") {
     bodyHtml = `
-      <div style="font-size:19px; font-weight:700; display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:6px 0 4px;">
+      <div style="font-size:19px; font-weight:700; display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:12px 0 4px;">
         <span>${q.stem}</span>
         ${makeSlot(q.slotId)}
       </div>
-      ${renderScratchpadHTML(`✏️ 第 ${q.num} 題專屬手寫計算區（切換題號會自動保留筆跡）`)}
+      ${renderScratchpadHTML(`✏️ 第 ${q.num} 題專屬手寫計算區（米白點陣紙，切換題號自動保留筆跡）`)}
     `;
   }
 
@@ -2966,6 +3124,7 @@ function saveCurrentQuizPadBeforeLeave() {
   const curQ = quizState.questions[quizState.currentIdx];
   const canvas = document.getElementById("scratchpad-canvas");
   if (curQ && curQ.type === "fill" && canvas) {
+    clearTimeout(canvas._saveTimer);
     try { curQ.padData = canvas.toDataURL(); } catch (e) {}
   }
 }
