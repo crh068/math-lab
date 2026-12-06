@@ -1,0 +1,3194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>數列美學工坊 Studio Sequence｜4-1.1 數列與級數 ～ 4-1.2 等差數列</title>
+<style>
+  :root {
+    --bg-cream: #FAF6F0;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F3ECE1;
+    --ink-main: #2F3344;
+    --ink-muted: #6C7085;
+    --terracotta: #D96B4F;
+    --terracotta-light: #FBEAE5;
+    --sage: #52917A;
+    --sage-light: #E4F3EC;
+    --mustard: #DF9E32;
+    --mustard-light: #FDF3DF;
+    --lavender: #76689E;
+    --lavender-light: #EFEBF7;
+    --danger: #D1495B;
+    --danger-light: #FCEBEC;
+    --border: #E3DBD0;
+    --shadow-sm: 0 3px 10px rgba(47, 51, 68, 0.06);
+    --radius-lg: 16px;
+    --radius-md: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: "PingFang TC", "Noto Sans TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--ink-main);
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* 頂部關卡導覽列 */
+  .top-header {
+    height: 52px;
+    padding: 0 12px;
+    background: linear-gradient(90deg, #F3ECE0 0%, #EAE1D2 100%);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .brand-box {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .brand-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--terracotta), var(--mustard));
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .brand-sub {
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+
+  .level-pills {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 2px;
+    scrollbar-width: none;
+  }
+  .level-pills::-webkit-scrollbar { display: none; }
+
+  .lv-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px;
+    border-radius: 99px;
+    border: 1.5px solid transparent;
+    background: rgba(255,255,255,0.64);
+    color: var(--ink-main);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .lv-pill:active { transform: scale(0.97); }
+  .lv-pill.active {
+    background: var(--bg-card);
+    border-color: var(--terracotta);
+    color: var(--terracotta);
+    box-shadow: var(--shadow-sm);
+  }
+  .lv-pill.done .lv-num { background: var(--sage); color: #fff; }
+  .lv-pill.active .lv-num { background: var(--terracotta); color: #fff; }
+  .lv-pill.locked { opacity: 0.44; cursor: not-allowed; }
+  .lv-num {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    color: var(--ink-muted);
+    font-size: 10.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    border-radius: 99px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-main);
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .mini-btn:active { transform: scale(0.96); }
+
+  /* 左右雙欄主舞台（iPad 橫向單一畫面零捲動） */
+  .stage-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 46.5% 53.5%;
+    gap: 12px;
+    padding: 9px 13px 11px;
+    overflow: hidden;
+  }
+
+  /* 直向自適應：不強制橫向，直向轉為上下舒適排列 */
+  @media (orientation: portrait), (max-width: 820px) {
+    html, body, .app-shell {
+      height: auto;
+      min-height: 100dvh;
+      overflow-y: auto;
+    }
+    .top-header {
+      height: auto;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+    }
+    .stage-grid {
+      display: flex;
+      flex-direction: column;
+      overflow: visible;
+      height: auto;
+    }
+  }
+
+  .left-pane, .right-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  @media (orientation: portrait), (max-width: 820px) {
+    .left-pane, .right-pane { overflow: visible; }
+  }
+
+  .panel-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 11px 14px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .problem-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+    flex-shrink: 0;
+  }
+  .tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: var(--lavender-light);
+    color: var(--lavender);
+  }
+  .sub-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+  .sub-pill {
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--ink-muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .sub-pill.active { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+  .sub-pill.done { border-color: var(--sage); color: var(--sage); }
+  .sub-pill.active.done { background: var(--terracotta); color: #fff; }
+
+  .problem-stem {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.48;
+    color: var(--ink-main);
+    flex-shrink: 0;
+  }
+
+  /* 情境 SVG 示意圖或名詞翻卡展示區 */
+  .diagram-box {
+    margin-top: 7px;
+    background: #FCF9F4;
+    border: 1px solid #EAE2D3;
+    border-radius: 12px;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 156px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .diagram-box.tall-study {
+    height: 236px;
+    padding: 8px;
+  }
+  .diagram-box.mid-study {
+    height: 175px;
+    padding: 7px;
+  }
+  .diagram-box svg {
+    width: 100%;
+    height: 100%;
+    max-height: 146px;
+  }
+
+  /* 左下：蘇格拉底推演紀錄板 */
+  .deduction-board {
+    flex: 1;
+    min-height: 0;
+    margin-top: 7px;
+    background: var(--bg-soft);
+    border: 1px dashed #D3C8B6;
+    border-radius: 12px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .deduction-title {
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #635847;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .deduction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .deduction-item {
+    background: var(--bg-card);
+    border-left: 3.5px solid var(--sage);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 12.6px;
+    font-weight: 700;
+    color: #204F3E;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    animation: slideIn 0.22s ease;
+  }
+  .deduction-empty {
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding: 5px 3px;
+    line-height: 1.48;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-6px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* 雙面知識翻卡網格（第 1 關 6 張、第 4 關 4 張） */
+  .study-flip-grid-6 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 7px;
+    width: 100%;
+    height: 100%;
+  }
+  .study-flip-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    width: 100%;
+    height: 100%;
+  }
+  .s-flip-card {
+    perspective: 700px;
+    cursor: pointer;
+    height: 100%;
+    min-height: 98px;
+  }
+  .s-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  .s-flip-card.flipped .s-flip-inner { transform: rotateY(180deg); }
+  .s-front, .s-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 10px;
+    padding: 6px 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1.5px solid var(--border);
+  }
+  .s-front {
+    background: linear-gradient(145deg, #FFFFFF, #F4ECE0);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  .s-front-icon { font-size: 18px; margin-bottom: 2px; }
+  .s-front-title { font-size: 12.5px; font-weight: 800; color: var(--ink-main); line-height: 1.2; }
+  .s-front-hint { font-size: 9.5px; color: var(--terracotta); margin-top: 3px; font-weight: 700; }
+  .s-back {
+    background: #FFFDF9;
+    border-color: var(--terracotta);
+    transform: rotateY(180deg);
+    font-size: 11.2px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink-main);
+  }
+
+  /* 記憶翻牌配對網格（6 張 = 3 組） */
+  .mem-game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 9px;
+    flex: 1;
+    min-height: 210px;
+    margin-top: 6px;
+  }
+  .mem-tile {
+    perspective: 750px;
+    cursor: pointer;
+    min-height: 98px;
+  }
+  .mem-tile-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.38s ease;
+    transform-style: preserve-3d;
+  }
+  .mem-tile.flipped .mem-tile-inner,
+  .mem-tile.matched .mem-tile-inner { transform: rotateY(180deg); }
+  .mem-tile-front, .mem-tile-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 12px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 2px solid var(--border);
+  }
+  .mem-tile-front {
+    background: repeating-linear-gradient(45deg, #F1E8DA, #F1E8DA 10px, #E8DEC9 10px, #E8DEC9 20px);
+    color: var(--terracotta);
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .mem-tile-back {
+    background: var(--bg-card);
+    border-color: var(--terracotta);
+    transform: rotateY(180deg);
+    font-size: 12.8px;
+    font-weight: 700;
+    line-height: 1.38;
+    color: var(--ink-main);
+  }
+  .mem-tile.matched .mem-tile-back {
+    background: var(--sage-light);
+    border-color: var(--sage);
+    color: #1E523E;
+  }
+
+  /* 觸控連連看面板（支援精簡高度以便下方同時顯示手寫計算區！） */
+  .connect-wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: 165px 1fr 195px;
+    align-items: center;
+    gap: 6px;
+    padding: 2px;
+  }
+  .connect-wrap.tall-connect {
+    grid-template-columns: 132px 1fr 235px;
+    flex: 1;
+  }
+  .connect-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 2;
+  }
+  .c-node {
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: var(--bg-soft);
+    border: 1.8px solid var(--border);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 38px;
+    line-height: 1.25;
+    transition: 0.14s;
+  }
+  .tall-connect .c-node {
+    min-height: 48px;
+    padding: 9px 10px;
+  }
+  .c-node.selected { border-color: var(--terracotta); background: var(--terracotta-light); }
+  .c-node.paired { border-color: var(--lavender); background: var(--lavender-light); }
+  .c-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-muted); flex-shrink: 0; }
+  .c-node.selected .c-dot { background: var(--terracotta); }
+  .c-node.paired .c-dot { background: var(--lavender); }
+  .connect-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+  /* 右欄上方：作答卡 */
+  .answer-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 10px 13px;
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .answer-card.full-height {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .step-progress-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .step-badge {
+    font-size: 11.8px;
+    font-weight: 800;
+    color: var(--terracotta);
+    background: var(--terracotta-light);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+
+  .interact-split {
+    display: grid;
+    grid-template-columns: 1fr 204px;
+    gap: 10px;
+    align-items: center;
+  }
+  .interact-split.choice-mode { grid-template-columns: 1fr; }
+
+  .socratic-prompt {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.46;
+    margin-bottom: 7px;
+  }
+
+  .fill-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .slot-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 56px;
+    min-height: 36px;
+    padding: 2px 10px;
+    border-radius: 9px;
+    border: 2px dashed #B5AC9E;
+    background: #FFFDF9;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--terracotta);
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .slot-box.active {
+    border-style: solid;
+    border-color: var(--terracotta);
+    background: var(--terracotta-light);
+    box-shadow: 0 0 0 3px rgba(217, 107, 79, 0.18);
+  }
+
+  /* 精巧數字鍵盤 */
+  .compact-keypad {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .k-btn {
+    height: 33px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink-main);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .k-btn:active { transform: scale(0.93); background: var(--terracotta-light); }
+  .k-btn.fn { background: #EAE1D2; font-size: 11.5px; }
+  .k-btn.submit { background: var(--terracotta); color: #fff; border-color: var(--terracotta); font-size: 12.5px; }
+
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-top: 3px;
+  }
+  .choice-btn {
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1.8px solid var(--border);
+    background: var(--bg-soft);
+    text-align: left;
+    font-size: 13.2px;
+    font-weight: 700;
+    color: var(--ink-main);
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: 0.14s;
+  }
+  .choice-btn:active { transform: scale(0.98); }
+  .choice-btn.selected { border-color: var(--terracotta); background: var(--terracotta-light); }
+
+  .feedback-strip {
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.4px;
+    font-weight: 600;
+    line-height: 1.42;
+    display: none;
+  }
+  .feedback-strip.show { display: block; }
+  .feedback-strip.hint { background: var(--mustard-light); border: 1px solid var(--mustard); color: #6B4C10; }
+  .feedback-strip.success { background: var(--sage-light); border: 1px solid var(--sage); color: #1F523E; }
+  .feedback-strip.error { background: var(--danger-light); border: 1px solid var(--danger); color: #7D1F2C; }
+
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 13px;
+    border-radius: 9px;
+    border: none;
+    font-size: 12.8px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-action.primary { background: var(--terracotta); color: #fff; }
+  .btn-action.sage { background: var(--sage); color: #fff; }
+  .btn-action.outline { background: var(--bg-card); color: var(--ink-main); border: 1.5px solid var(--border); }
+
+  /* 右欄下方：白底點陣手寫計算紙 */
+  .scratchpad-card {
+    flex: 1;
+    min-height: 140px;
+    background: #FFFEFA;
+    border: 1.5px solid #DCD2C2;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    touch-action: none;
+    box-shadow: var(--shadow-sm);
+  }
+  .scratchpad-card.hidden-pad { display: none; }
+  .scratchpad-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 10px;
+    background: #F4EDE2;
+    border-bottom: 1px solid #E2D9C8;
+    flex-shrink: 0;
+    gap: 6px;
+    flex-wrap: wrap;
+    touch-action: manipulation;
+  }
+  .scratchpad-title { font-size: 11.8px; font-weight: 800; color: #5A5347; }
+  .pad-tools { display: flex; align-items: center; gap: 5px; }
+  .pad-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    border-radius: 7px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-main);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+  }
+  .pad-btn.active { border-color: var(--terracotta); background: var(--terracotta-light); color: var(--terracotta); }
+  .dot-ink { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .scratchpad-stage {
+    flex: 1;
+    min-height: 112px;
+    position: relative;
+    width: 100%;
+    background-color: #FFFEFA;
+    background-image: radial-gradient(#D7CDBD 1.15px, transparent 1.15px);
+    background-size: 18px 18px;
+  }
+  .scratchpad-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: transparent !important;
+    touch-action: none !important;
+    cursor: crosshair;
+  }
+
+  /* 精準數學排版 */
+  .math {
+    font-family: "Times New Roman", "Georgia", serif;
+    font-size: 1.14em;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.15;
+  }
+  .math-italic { font-style: italic; }
+  .math-sub-group { display: inline-flex; align-items: baseline; margin: 0 1px; }
+  .math-sub { font-size: 0.66em; position: relative; top: 0.32em; margin-left: 1px; font-weight: 700; }
+  .math-pow-group { display: inline-flex; align-items: flex-start; vertical-align: middle; margin: 0 2px; }
+  .math-pow-base { display: inline-flex; align-items: center; line-height: 1.06; }
+  .math-sup { font-size: 0.66em; line-height: 1; margin-left: 1.5px; transform: translateY(-38%); }
+  .math-frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; font-size: 0.84em; line-height: 1.05;
+  }
+  .math-frac > .num { border-bottom: 1.4px solid currentColor; padding: 0 3px 1px; }
+  .math-frac > .den { padding: 1px 3px 0; }
+  .math-paren { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 1px; }
+  .math-paren-svg { width: 0.4em; min-width: 6px; height: auto; align-self: stretch; flex-shrink: 0; }
+  .math-paren-body { display: inline-flex; align-items: center; padding: 1px; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- 頂部兩階段螺旋式 8 關導覽列 -->
+  <header class="top-header">
+    <div class="brand-box">
+      <div class="brand-badge">⟨aₙ⟩</div>
+      <div>
+        <div class="brand-title">數列美學工坊</div>
+        <div class="brand-sub">4-1.1 數列與級數 ➔ 4-1.2 等差數列</div>
+      </div>
+    </div>
+
+    <nav class="level-pills" id="level-pills"></nav>
+
+    <div class="header-actions">
+      <button class="mini-btn" onclick="rerollCurrentProblem()" title="更換隨機數據">🎲 隨機換題</button>
+      <button class="mini-btn" id="sound-btn" onclick="toggleSound()">🔊 音效</button>
+    </div>
+  </header>
+
+  <!-- 左右雙欄主舞台（iPad 橫向單頁零捲動、直向自適應） -->
+  <main class="stage-grid">
+    <!-- 左側：題目與動態連動圖卡區 ＋ 蘇格拉底推演紀錄板 -->
+    <section class="left-pane">
+      <div class="panel-card" style="flex:1;">
+        <div class="problem-header">
+          <span class="tag-chip" id="left-tag">載入中</span>
+          <div class="sub-pills" id="sub-pills"></div>
+        </div>
+
+        <div class="problem-stem" id="problem-stem"></div>
+
+        <!-- 動態連動 SVG 示意圖 / 階段名詞雙面翻卡 -->
+        <div class="diagram-box" id="diagram-box"></div>
+
+        <!-- 左下推演紀錄板 -->
+        <div class="deduction-board">
+          <div class="deduction-title">
+            <span id="deduction-header-text">📋 蘇格拉底推演紀錄（每完成一步自動記錄於此）</span>
+            <span id="deduction-count" style="color:var(--sage);">0 / 0</span>
+          </div>
+          <div class="deduction-list" id="deduction-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右側：互動配對／蘇格拉底作答區 ＋ 白底點陣手寫計算區 -->
+    <section class="right-pane">
+      <div class="answer-card" id="answer-card"></div>
+
+      <div class="scratchpad-card" id="scratchpad-card">
+        <div class="scratchpad-bar">
+          <span class="scratchpad-title" id="pad-title">✏️ 手寫計算區（支援觸控筆與手指流暢演算）</span>
+          <div class="pad-tools">
+            <button type="button" class="pad-btn active" id="ptool-dark" onclick="setPadTool('dark')">
+              <span class="dot-ink" style="background:#1E2230;"></span>黑筆
+            </button>
+            <button type="button" class="pad-btn" id="ptool-red" onclick="setPadTool('red')">
+              <span class="dot-ink" style="background:#D95338;"></span>紅筆
+            </button>
+            <button type="button" class="pad-btn" id="ptool-eraser" onclick="setPadTool('eraser')">🧽 橡皮擦</button>
+            <button type="button" class="pad-btn" id="ptool-penonly" onclick="togglePenOnly()">👆 筆/手皆可</button>
+            <button type="button" class="pad-btn" onclick="clearScratchpad()">🗑️ 清除</button>
+          </div>
+        </div>
+        <div class="scratchpad-stage">
+          <canvas id="scratchpad-canvas" class="scratchpad-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* =========================================================
+   兩階段螺旋式 8 關架構定義（無超前劇透、無難度斷層）
+   ========================================================= */
+const LEVELS = [
+  { id: 1, title: "數列級數翻卡", section: "4-1.1 詞彙" },
+  { id: 2, title: "生活數列與級數", section: "4-1.1 初探" },
+  { id: 3, title: "通項與圖形規律", section: "4-1.1 進階" },
+  { id: 4, title: "等差與公差配對", section: "4-1.2 詞彙" },
+  { id: 5, title: "公式誕生與求公差", section: "4-1.2 推導" },
+  { id: 6, title: "一般項正向求值", section: "4-1.2 順向" },
+  { id: 7, title: "逆向項數與檢驗", section: "4-1.2 逆向" },
+  { id: 8, title: "大師認證總測驗", section: "綜合評量" }
+];
+
+const state = {
+  currentLevel: 1,
+  unlockedLevel: 1,
+  completedLevels: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false },
+  soundOn: true,
+  padTool: "dark",
+  penOnly: false,
+  // 第 1 關（4-1.1 專屬翻卡 + 記憶翻牌 + 連連看）
+  l1SubIdx: 0,
+  l1Mem: null,
+  l1Conn: null,
+  // 第 4 關（4-1.2 等差翻卡 + 正負公差連連看附手寫區 + 雙業務員折線圖推演）
+  l4SubIdx: 0,
+  l4Conn: null,
+  l4ChartMission: null,
+  // 蘇格拉底推演共用狀態（第 2, 3, 5, 6, 7 關及第 4 關任務2）
+  subIndex: 0,
+  missions: [],
+  stepIndex: 0,
+  revealedLogs: [],
+  slots: { ans: "" },
+  selectedChoice: null,
+  // 第 8 關（綜合 7 題小測驗）
+  quizAttempt: 0,
+  quizIdx: 0,
+  quizQuestions: [],
+  quizLocked: false,
+  quizFeedbackHtml: ""
+};
+
+/* =========================================================
+   工具函式與精準數學排版
+   ========================================================= */
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function mSub(sym, sub) {
+  return `<span class="math math-sub-group"><span class="math-italic">${sym}</span><span class="math-sub">${sub}</span></span>`;
+}
+function mSeq(sym = "a") {
+  return `<span class="math">&langle;${mSub(sym, "<span class='math-italic'>n</span>")}&rangle;</span>`;
+}
+function mFrac(num, den) {
+  return `<span class="math-frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+}
+function mParen(innerHtml) {
+  return `<span class="math-paren"><svg class="math-paren-svg" viewBox="0 0 10 40" preserveAspectRatio="none"><path d="M8.5,1.5 C2.2,8.5 2.2,31.5 8.5,38.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="math-paren-body">${innerHtml}</span><svg class="math-paren-svg" viewBox="0 0 10 40" preserveAspectRatio="none"><path d="M1.5,1.5 C7.8,8.5 7.8,31.5 1.5,38.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>`;
+}
+function mPow(baseHtml, expHtml) {
+  return `<span class="math math-pow-group"><span class="math-pow-base">${baseHtml}</span><span class="math-sup">${expHtml}</span></span>`;
+}
+function toSubDigit(num) {
+  const map = { "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉" };
+  return String(num).split("").map(ch => map[ch] || ch).join("");
+}
+function fmtSigned(n) {
+  return String(n).replace("-", "&minus;");
+}
+
+function formatSlotValue(str) {
+  if (!str) return `<span style="color:#C2B8A8;font-size:12px;">點擊輸入</span>`;
+  if (str.includes("/")) {
+    const neg = str.startsWith("-");
+    const clean = neg ? str.slice(1) : str;
+    const [n, d] = clean.split("/");
+    return `<span class="math">${neg ? "&minus;" : ""}${mFrac(n || "?", d || "?")}</span>`;
+  }
+  return `<span class="math">${str.replace("-", "&minus;")}</span>`;
+}
+
+function parseMathInput(str) {
+  if (!str || typeof str !== "string") return { valid: false };
+  const s = str.trim();
+  if (!/^-?\d+(\/\d+)?$/.test(s)) return { valid: false };
+  if (s.includes("/")) {
+    const [nStr, dStr] = s.split("/");
+    const n = parseInt(nStr, 10), d = parseInt(dStr, 10);
+    if (d === 0) return { valid: false };
+    const gcd = (a, b) => (b === 0 ? Math.abs(a) : gcd(b, a % b));
+    const g = gcd(n, d);
+    return { valid: true, value: n / d, simplified: g === 1 && d !== 1 };
+  }
+  return { valid: true, value: parseInt(s, 10), simplified: true };
+}
+
+/* =========================================================
+   音效引擎
+   ========================================================= */
+let audioCtx = null;
+function playTone(type) {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    if (type === "tap") {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(540, now);
+      g.gain.setValueAtTime(0.04, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      o.start(now); o.stop(now + 0.06);
+    } else if (type === "step") {
+      [587.33, 783.99].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "triangle"; o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(f, now + i * 0.07);
+        g.gain.setValueAtTime(0.1, now + i * 0.07);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.18);
+        o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.18);
+      });
+    } else if (type === "success") {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "triangle"; o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(f, now + i * 0.08);
+        g.gain.setValueAtTime(0.11, now + i * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.24);
+        o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.24);
+      });
+    } else if (type === "hint") {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(310, now);
+      o.frequency.linearRampToValueAtTime(245, now + 0.18);
+      g.gain.setValueAtTime(0.09, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      o.start(now); o.stop(now + 0.2);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  document.getElementById("sound-btn").textContent = state.soundOn ? "🔊 音效" : "🔇 靜音";
+}
+
+/* =========================================================
+   第 1 關：4-1.1 專屬基礎名詞翻卡（6 張，絕不提前劇透 4-1.2）
+   ＋ 記憶翻牌配對 ＆ 數列級數實例連連看
+   ========================================================= */
+const CARDS_4_1_1 = [
+  {
+    id: "seq", icon: "🔢", title: "數列 ⟨aₙ⟩",
+    back: "將數字依先後順序排成一列（用逗號隔開），記作 ⟨aₙ⟩",
+    memTerm: `數列 ${mSeq("a")}`,
+    memDef: "將數字依序排成一列（如 10, 20, 30）"
+  },
+  {
+    id: "terms", icon: "🚩", title: "首項・末項・項數",
+    back: "第 1 個數 a₁ 稱首項；最後一項稱末項；總個數 n 稱項數",
+    memTerm: `首項 ${mSub("a",1)} 與末項`,
+    memDef: "排在最前面的第 1 項與有限數列的最後一項"
+  },
+  {
+    id: "fin_seq", icon: "🎯", title: "有限數列",
+    back: "項數為有限個、有明確末項的數列（如高鐵 7 站票價）",
+    memTerm: "有限數列",
+    memDef: "項數固定有限個，找得到最後一項（末項）"
+  },
+  {
+    id: "inf_seq", icon: "♾️", title: "無窮數列",
+    back: "項數有無限多個、後面以「⋯」無限延續（如 2, 4, 6, 8, ⋯）",
+    memTerm: "無窮數列",
+    memDef: "項數無限多個、沒有末項（結尾有 ⋯）"
+  },
+  {
+    id: "gen_term", icon: "⚙️", title: "一般項（通項）",
+    back: "代表數列第 n 項規則的式子 aₙ（例如 aₙ = 2n + 1）",
+    memTerm: `一般項 ${mSub("a","<span class='math-italic'>n</span>")}`,
+    memDef: "又稱通項，代入項數 n 可算出第 n 項數值"
+  },
+  {
+    id: "series", icon: "➕", title: "級數（有限 / 無窮）",
+    back: "將數列各項依序用「+」號連接起來：a₁ + a₂ + a₃ + ⋯",
+    memTerm: "級數",
+    memDef: "將數列的每一項依序用「+」號連接起來的式子"
+  }
+];
+
+function setupLevel1() {
+  state.l1SubIdx = 0;
+  // 任務 1：從 4-1.1 六張卡隨機抽 3 組（6 張牌）記憶翻牌
+  const chosen3 = shuffle(CARDS_4_1_1).slice(0, 3);
+  const rawTiles = [];
+  chosen3.forEach(c => {
+    rawTiles.push({ pid: c.id, html: `<span style="color:var(--terracotta);font-size:14px;">${c.memTerm}</span>`, logText: `${c.title}：${c.back}` });
+    rawTiles.push({ pid: c.id, html: `<span>${c.memDef}</span>`, logText: `${c.title}：${c.back}` });
+  });
+  state.l1Mem = {
+    deck: shuffle(rawTiles).map((t, i) => ({ ...t, uid: i, flipped: false, matched: false })),
+    open: [],
+    busy: false,
+    logs: [],
+    done: false
+  };
+
+  // 任務 2：4-1.1 四大類型實例連連看（有限數列 vs 無窮數列 vs 有限級數 vs 無窮級數）
+  const b = pick([3, 5, 10]);
+  const connItems = [
+    { key: "f_seq", left: "有限數列", right: `${b}, ${b*2}, ${b*3}, ${b*4}, ${b*5}`, log: `有限數列：逗號隔開且有末項（${b}, …, ${b*5}）` },
+    { key: "i_seq", left: "無窮數列", right: `${b}, ${b*2}, ${b*3}, ${b*4}, …`, log: `無窮數列：逗號隔開且無限延續（結尾有 …）` },
+    { key: "f_ser", left: "有限級數", right: `${b} + ${b*2} + ${b*3} + ${b*4} + ${b*5}`, log: `有限級數：以「+」號連接有限個項` },
+    { key: "i_ser", left: "無窮級數", right: `${b} + ${b*2} + ${b*3} + … + ${b}n + …`, log: `無窮級數：以「+」號連接無窮多個項` }
+  ];
+  state.l1Conn = {
+    leftItems: shuffle(connItems),
+    rightItems: shuffle(connItems),
+    selectedLeft: null,
+    pairs: {},
+    logs: [],
+    done: false
+  };
+}
+
+function renderLevel1() {
+  document.getElementById("scratchpad-card").classList.add("hidden-pad");
+  const ansCard = document.getElementById("answer-card");
+  ansCard.classList.add("full-height");
+
+  document.getElementById("left-tag").textContent = "第 1 關｜4-1.1 數列與級數詞彙翻卡";
+  document.getElementById("sub-pills").innerHTML = `
+    <button class="sub-pill ${state.l1SubIdx === 0 ? 'active' : ''} ${state.l1Mem.done ? 'done' : ''}" onclick="switchL1Sub(0)">任務 1：記憶翻牌${state.l1Mem.done ? ' ✓' : ''}</button>
+    <button class="sub-pill ${state.l1SubIdx === 1 ? 'active' : ''} ${state.l1Conn.done ? 'done' : ''}" onclick="switchL1Sub(1)">任務 2：實例連連看${state.l1Conn.done ? ' ✓' : ''}</button>
+  `;
+
+  document.getElementById("problem-stem").innerHTML = `
+    點擊下方 <strong>6 張基礎名詞卡</strong>翻面認識 4-1.1 核心詞彙，再完成右側兩項配對任務！
+    <button class="mini-btn" style="margin-left:6px;padding:2px 8px;font-size:11px;" onclick="flipAllStudyCards()">🔄 全翻面</button>
+  `;
+
+  const diag = document.getElementById("diagram-box");
+  diag.className = "diagram-box tall-study";
+  diag.innerHTML = `
+    <div class="study-flip-grid-6">
+      ${CARDS_4_1_1.map(c => `
+        <div class="s-flip-card" onclick="this.classList.toggle('flipped'); playTone('tap');">
+          <div class="s-flip-inner">
+            <div class="s-front">
+              <div class="s-front-icon">${c.icon}</div>
+              <div class="s-front-title">${c.title}</div>
+              <div class="s-front-hint">點擊翻面</div>
+            </div>
+            <div class="s-back">${c.back}</div>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  const dList = document.getElementById("deduction-list");
+  if (state.l1SubIdx === 0) {
+    const mem = state.l1Mem;
+    document.getElementById("deduction-header-text").textContent = "📋 已解鎖的 4-1.1 詞彙筆記";
+    document.getElementById("deduction-count").textContent = `${mem.logs.length} / 3 組配對`;
+    dList.innerHTML = mem.logs.length === 0
+      ? `<div class="deduction-empty">💡 翻開右側兩張牌，配對成功即自動記錄重點！</div>`
+      : mem.logs.map(t => `<div class="deduction-item"><span>✓</span><span>${t}</span></div>`).join("");
+
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="step-badge">🃏 任務 1：記憶翻牌配對（找出 3 組對應名詞與解釋）</span>
+        ${mem.done ? `<button class="btn-action primary" style="padding:4px 11px;font-size:12px;" onclick="switchL1Sub(1)">前往任務 2：連連看 →</button>` : ""}
+      </div>
+      <div class="mem-game-grid">
+        ${mem.deck.map((tile, idx) => `
+          <div class="mem-tile ${tile.flipped ? 'flipped' : ''} ${tile.matched ? 'matched' : ''}" id="l1-tile-${idx}" onclick="flipL1Tile(${idx})">
+            <div class="mem-tile-inner">
+              <div class="mem-tile-front">✦</div>
+              <div class="mem-tile-back">${tile.html}</div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+      ${mem.done ? `
+        <div class="feedback-strip show success" style="margin-top:8px; display:flex; align-items:center; justify-content:space-between;">
+          <span>🎉 記憶翻牌完成！接著完成「任務 2：實例連連看」即可解鎖第 2 關！</span>
+          <button class="btn-action primary" onclick="switchL1Sub(1)">前往任務 2 →</button>
+        </div>
+      ` : ""}
+    `;
+  } else {
+    const conn = state.l1Conn;
+    const pairedRight = new Set(Object.values(conn.pairs));
+    document.getElementById("deduction-header-text").textContent = "📋 數列 vs 級數・有限 vs 無窮辨析紀錄";
+    document.getElementById("deduction-count").textContent = conn.done ? "4 / 4 完成" : "連線中";
+    dList.innerHTML = conn.logs.length === 0
+      ? `<div class="deduction-empty">💡 觀察「逗號 ,」與「加號 +」，以及結尾是否有「…」，完成右側 4 條連線！</div>`
+      : conn.logs.map(t => `<div class="deduction-item"><span>✓</span><span>${t}</span></div>`).join("");
+
+    const bothDone = state.l1Mem.done && state.l1Conn.done;
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="step-badge">🔗 任務 2：實例觸控連連看（點左排名詞 → 點右排算式）</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-action primary" style="padding:5px 12px;font-size:12px;" onclick="checkL1Conn()">✓ 檢查連線</button>
+          ${bothDone ? `<button class="btn-action sage" style="padding:5px 12px;font-size:12px;" onclick="switchLevel(2)">前往第 2 關 →</button>` : ""}
+        </div>
+      </div>
+      <div class="connect-wrap tall-connect" id="conn-board">
+        <svg class="connect-svg" id="conn-svg"></svg>
+        <div class="connect-col">
+          ${conn.leftItems.map(it => `
+            <div class="c-node ${conn.selectedLeft === it.key ? 'selected' : ''} ${conn.pairs[it.key] ? 'paired' : ''}" id="c-L-${it.key}" onclick="clickConnLeft('l1', '${it.key}')">
+              <span>${it.left}</span>
+              <span class="c-dot"></span>
+            </div>
+          `).join("")}
+        </div>
+        <div></div>
+        <div class="connect-col">
+          ${conn.rightItems.map(it => `
+            <div class="c-node ${pairedRight.has(it.key) ? 'paired' : ''}" id="c-R-${it.key}" onclick="clickConnRight('l1', '${it.key}')">
+              <span class="c-dot"></span>
+              <span style="flex:1;">${it.right}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+      <div class="feedback-strip" id="conn-fb"></div>
+    `;
+    requestAnimationFrame(() => drawConnLines(conn.pairs));
+  }
+}
+
+function switchL1Sub(idx) {
+  playTone("tap");
+  state.l1SubIdx = idx;
+  renderStage();
+}
+
+function flipAllStudyCards() {
+  playTone("tap");
+  const cards = document.querySelectorAll(".s-flip-card");
+  const anyUnflipped = Array.from(cards).some(c => !c.classList.contains("flipped"));
+  cards.forEach(c => c.classList.toggle("flipped", anyUnflipped));
+}
+
+function flipL1Tile(idx) {
+  const mem = state.l1Mem;
+  if (mem.busy) return;
+  const tile = mem.deck[idx];
+  if (tile.matched || tile.flipped) return;
+
+  playTone("tap");
+  tile.flipped = true;
+  const el = document.getElementById(`l1-tile-${idx}`);
+  if (el) el.classList.add("flipped");
+  mem.open.push(idx);
+
+  if (mem.open.length === 2) {
+    mem.busy = true;
+    const [i1, i2] = mem.open;
+    const t1 = mem.deck[i1], t2 = mem.deck[i2];
+    if (t1.pid === t2.pid) {
+      t1.matched = t2.matched = true;
+      mem.logs.push(t1.logText);
+      mem.open = [];
+      mem.busy = false;
+      if (mem.logs.length === 3) {
+        mem.done = true;
+        checkLevel1Complete();
+      } else {
+        playTone("step");
+      }
+      renderStage();
+    } else {
+      setTimeout(() => {
+        t1.flipped = t2.flipped = false;
+        const e1 = document.getElementById(`l1-tile-${i1}`);
+        const e2 = document.getElementById(`l1-tile-${i2}`);
+        if (e1) e1.classList.remove("flipped");
+        if (e2) e2.classList.remove("flipped");
+        mem.open = [];
+        mem.busy = false;
+      }, 800);
+    }
+  }
+}
+
+function checkLevel1Complete() {
+  if (state.l1Mem.done && state.l1Conn.done) {
+    state.completedLevels[1] = true;
+    if (state.unlockedLevel < 2) state.unlockedLevel = 2;
+    playTone("success");
+  } else {
+    playTone("step");
+  }
+}
+
+function checkL1Conn() {
+  const conn = state.l1Conn;
+  const fb = document.getElementById("conn-fb");
+  if (Object.keys(conn.pairs).length < 4) {
+    playTone("hint");
+    fb.className = "feedback-strip show hint";
+    fb.innerHTML = "💡 請先將 4 組名詞與算式都完成連線喔！";
+    return;
+  }
+  const wrongs = Object.keys(conn.pairs).filter(k => conn.pairs[k] !== k);
+  if (wrongs.length === 0) {
+    conn.done = true;
+    conn.logs = conn.leftItems.map(it => it.log);
+    checkLevel1Complete();
+    renderStage();
+    const nfb = document.getElementById("conn-fb");
+    if (nfb) {
+      nfb.className = "feedback-strip show success";
+      nfb.innerHTML = state.l1Mem.done
+        ? "🎉 全部連線正確！已成功解鎖第 2 關「生活數列與級數」！"
+        : "🎉 連線全對！別忘了點選上方「任務 1：記憶翻牌」完成翻牌即可解鎖下一關！";
+    }
+  } else {
+    playTone("hint");
+    fb.className = "feedback-strip show hint";
+    fb.innerHTML = `💡 有 ${wrongs.length} 條配對需調整：先看中間是「逗號（數列）」還是「+ 號（級數）」，再看結尾有沒有「…（無窮）」！`;
+  }
+}
+
+/* =========================================================
+   第 4 關：4-1.2 專屬名詞翻卡（等差與公差）
+   ＋ 任務 1：正負公差連連看（下方附手寫計算紙！）
+   ＋ 任務 2：雙業務員折線圖蘇格拉底判別
+   ========================================================= */
+const CARDS_4_1_2 = [
+  {
+    icon: "🪜", title: "等差數列",
+    back: "任意相鄰兩項「後一項減前一項」的差皆相等的數列"
+  },
+  {
+    icon: "📏", title: "公差 d 的定義",
+    back: "d = a₂ − a₁ = a₃ − a₂ = ⋯ = aₙ − aₙ₋₁（務必後項減前項！）"
+  },
+  {
+    icon: "📈", title: "遞增數列 (d > 0)",
+    back: "當數字越來越大（如 20, 25, 30），後項減前項 d 為正數"
+  },
+  {
+    icon: "📉", title: "遞減與常數 (d ≤ 0)",
+    back: "數字越來越小（如 48, 44, 40）公差 d 為負數；全相等則 d = 0"
+  }
+];
+
+function setupLevel4() {
+  state.l4SubIdx = 0;
+  // 任務 1：4 組等差數列 ⇄ 公差 d 連連看（含正公差、負公差、0公差，確保 4 個 d 互不相同）
+  const dPos = pick([4, 6, 7]);
+  const dNeg1 = pick([-3, -5]);
+  const dNeg2 = pick([-8, -6]);
+  const s1 = randInt(5, 15), s2 = randInt(30, 50), s3 = randInt(12, 24), s4 = randInt(6, 18);
+
+  const connItems = [
+    {
+      key: "p_pos",
+      left: `${s1}, ${s1 + dPos}, ${s1 + 2*dPos}, ${s1 + 3*dPos}`,
+      right: `公差 d = ${dPos}（遞增）`,
+      log: `數列 ${s1}, ${s1 + dPos}, …：後項減前項 <span class="math"><span class="math-italic">d</span> = ${s1 + dPos} &minus; ${s1} = ${dPos}</span>`
+    },
+    {
+      key: "p_neg1",
+      left: `${s2}, ${s2 + dNeg1}, ${s2 + 2*dNeg1}, ${s2 + 3*dNeg1}`,
+      right: `公差 d = ${fmtSigned(dNeg1)}（遞減）`,
+      log: `數列 ${s2}, ${s2 + dNeg1}, …：後項減前項 <span class="math"><span class="math-italic">d</span> = ${s2 + dNeg1} &minus; ${s2} = ${fmtSigned(dNeg1)}</span>`
+    },
+    {
+      key: "p_neg2",
+      left: `${s3}, ${fmtSigned(s3 + dNeg2)}, ${fmtSigned(s3 + 2*dNeg2)}, ${fmtSigned(s3 + 3*dNeg2)}`,
+      right: `公差 d = ${fmtSigned(dNeg2)}（遞減）`,
+      log: `數列 ${s3}, ${fmtSigned(s3 + dNeg2)}, …：後項減前項 <span class="math"><span class="math-italic">d</span> = ${fmtSigned(dNeg2)}</span>`
+    },
+    {
+      key: "p_zero",
+      left: `${s4}, ${s4}, ${s4}, ${s4}`,
+      right: `公差 d = 0（常數數列）`,
+      log: `數列 ${s4}, ${s4}, ${s4}, ${s4}：後項減前項 <span class="math"><span class="math-italic">d</span> = 0</span>`
+    }
+  ];
+
+  state.l4Conn = {
+    leftItems: shuffle(connItems),
+    rightItems: shuffle(connItems),
+    selectedLeft: null,
+    pairs: {},
+    logs: [],
+    done: false
+  };
+
+  // 任務 2：雙業務員折線圖蘇格拉底推演（對應課本演示4）
+  const aStart = randInt(16, 26), aD = pick([4, 5, 6]);
+  const bStart = randInt(44, 56), bStep = pick([-3, -4, -5]);
+  const whoArith = pick(["A", "B"]);
+  let arrA, arrB;
+  if (whoArith === "A") {
+    arrA = Array.from({ length: 6 }, (_, i) => aStart + i * aD);
+    arrB = [bStart, bStart + bStep, bStart + 2*bStep, bStart + 2*bStep - 11, bStart + 3*bStep - 11, bStart + 4*bStep - 11];
+  } else {
+    arrA = [aStart, aStart + aD, aStart + 2*aD, aStart + 2*aD + 10, aStart + 3*aD + 10, aStart + 4*aD + 10];
+    arrB = Array.from({ length: 6 }, (_, i) => bStart + i * bStep);
+  }
+  const validD = whoArith === "A" ? aD : bStep;
+
+  state.l4ChartMission = {
+    tag: "4-1.2｜折線圖判別等差與公差",
+    stem: `左圖為業務員<strong>甲（藍圓）</strong>與<strong>乙（紅方）</strong>六個月接洽人數折線圖。請逐步檢驗誰形成等差數列並求出公差 <span class="math math-italic">d</span>：`,
+    renderSvg: (step) => svgAgentLineChart(arrA, arrB, step >= 2 ? whoArith : null, step >= 3 ? validD : null),
+    steps: [
+      {
+        prompt: "步驟 1：公差規定用「後項 − 前項」！請先算出「乙（紅方）」第 2 月減第 1 月的差：",
+        type: "fill", prefix: `乙的 (${arrB[1]} &minus; ${arrB[0]}) <span class="math">=</span>`,
+        ans: arrB[1] - arrB[0],
+        hint: `請計算第 2 月的 ${arrB[1]} 減去第 1 月的 ${arrB[0]}（減少時差為負數喔）！`,
+        logHtml: `乙前兩月差：<span class="math">${arrB[1]} &minus; ${arrB[0]} = ${fmtSigned(arrB[1] - arrB[0])}</span>`
+      },
+      {
+        prompt: "步驟 2：在下方手寫區檢查甲與乙「每兩個相鄰月份」的差是否全程固定不變，請問誰形成等差數列？",
+        type: "choice",
+        options: ["只有甲是等差數列", "只有乙是等差數列", "甲與乙都是等差數列", "兩人都不是等差數列"],
+        ans: whoArith === "A" ? "只有甲是等差數列" : "只有乙是等差數列",
+        hint: "仔細檢查第 3 月到第 4 月！其中有一人的變化量突然跳動了，全程差保持定值的才是等差數列！",
+        logHtml: `判別結論：<strong>${whoArith === "A" ? "甲" : "乙"}</strong>相鄰兩項後項減前項皆為定值，形成等差數列`
+      },
+      {
+        prompt: `步驟 3：請寫出「${whoArith === "A" ? "甲" : "乙"}」這個等差數列的公差 d（注意正負號）：`,
+        type: "fill", prefix: `公差 <span class="math"><span class="math-italic">d</span> =</span>`,
+        ans: validD,
+        hint: "用該業務員任意相鄰兩月的「後一月人數 − 前一月人數」即可得出公差 d！",
+        logHtml: `${whoArith === "A" ? "甲" : "乙"}的公差 <span class="math"><span class="math-italic">d</span> = ${fmtSigned(validD)}</span>`
+      }
+    ],
+    _savedStep: 0,
+    _savedLogs: [],
+    _done: false
+  };
+}
+
+function renderLevel4() {
+  document.getElementById("left-tag").textContent = "第 4 關｜4-1.2 等差數列與公差";
+  document.getElementById("sub-pills").innerHTML = `
+    <button class="sub-pill ${state.l4SubIdx === 0 ? 'active' : ''} ${state.l4Conn.done ? 'done' : ''}" onclick="switchL4Sub(0)">任務 1：公差連連看${state.l4Conn.done ? ' ✓' : ''}</button>
+    <button class="sub-pill ${state.l4SubIdx === 1 ? 'active' : ''} ${state.l4ChartMission._done ? 'done' : ''}" onclick="switchL4Sub(1)">任務 2：折線圖判別${state.l4ChartMission._done ? ' ✓' : ''}</button>
+  `;
+
+  // 第 4 關兩個任務右側下方「全程保留手寫計算區」，方便學生動手算後項減前項！
+  document.getElementById("scratchpad-card").classList.remove("hidden-pad");
+  const ansCard = document.getElementById("answer-card");
+  ansCard.classList.remove("full-height");
+  requestAnimationFrame(refreshScratchpadSize);
+
+  const diag = document.getElementById("diagram-box");
+
+  if (state.l4SubIdx === 0) {
+    diag.className = "diagram-box mid-study";
+    document.getElementById("problem-stem").innerHTML = `
+      正式進入 <strong>4-1.2 等差數列</strong>！先點開下方 4 張翻卡認識「公差 d = 後項 − 前項」，再於右側計算並連線：
+      <button class="mini-btn" style="margin-left:4px;padding:2px 8px;font-size:11px;" onclick="flipAllStudyCards()">🔄 全翻面</button>
+    `;
+    diag.innerHTML = `
+      <div class="study-flip-grid-4">
+        ${CARDS_4_1_2.map(c => `
+          <div class="s-flip-card" onclick="this.classList.toggle('flipped'); playTone('tap');">
+            <div class="s-flip-inner">
+              <div class="s-front">
+                <div class="s-front-icon">${c.icon}</div>
+                <div class="s-front-title">${c.title}</div>
+                <div class="s-front-hint">點擊翻面</div>
+              </div>
+              <div class="s-back">${c.back}</div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    const conn = state.l4Conn;
+    const pairedRight = new Set(Object.values(conn.pairs));
+    document.getElementById("deduction-header-text").textContent = "📋 正負公差計算筆記";
+    document.getElementById("deduction-count").textContent = conn.done ? "4 / 4 完成" : "連線中";
+    const dList = document.getElementById("deduction-list");
+    dList.innerHTML = conn.logs.length === 0
+      ? `<div class="deduction-empty">💡 可利用右下角「手寫計算區」算出各數列的 <strong>a₂ − a₁</strong>（小心負號！），再將左排數列連到右排公差！</div>`
+      : conn.logs.map(t => `<div class="deduction-item"><span>✓</span><span>${t}</span></div>`).join("");
+
+    document.getElementById("pad-title").textContent = "✏️ 手寫計算區（請在此動手計算各數列的「第 2 項 − 第 1 項」求公差 d）";
+
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="step-badge">🔗 任務 1：等差數列 ⇄ 公差 d 連連看</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-action primary" style="padding:4px 11px;font-size:12px;" onclick="checkL4Conn()">✓ 檢查連線</button>
+          ${conn.done ? `<button class="btn-action sage" style="padding:4px 11px;font-size:12px;" onclick="switchL4Sub(1)">前往任務 2 →</button>` : ""}
+        </div>
+      </div>
+      <div class="connect-wrap" id="conn-board">
+        <svg class="connect-svg" id="conn-svg"></svg>
+        <div class="connect-col">
+          ${conn.leftItems.map(it => `
+            <div class="c-node ${conn.selectedLeft === it.key ? 'selected' : ''} ${conn.pairs[it.key] ? 'paired' : ''}" id="c-L-${it.key}" onclick="clickConnLeft('l4', '${it.key}')">
+              <span>${it.left}</span>
+              <span class="c-dot"></span>
+            </div>
+          `).join("")}
+        </div>
+        <div></div>
+        <div class="connect-col">
+          ${conn.rightItems.map(it => `
+            <div class="c-node ${pairedRight.has(it.key) ? 'paired' : ''}" id="c-R-${it.key}" onclick="clickConnRight('l4', '${it.key}')">
+              <span class="c-dot"></span>
+              <span style="flex:1;">${it.right}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+      <div class="feedback-strip" id="conn-fb"></div>
+    `;
+    requestAnimationFrame(() => drawConnLines(conn.pairs));
+  } else {
+    // 任務 2：折線圖蘇格拉底推演
+    state.missions = [state.l4ChartMission];
+    state.subIndex = 0;
+    state.stepIndex = state.l4ChartMission._savedStep || 0;
+    state.revealedLogs = [...(state.l4ChartMission._savedLogs || [])];
+    renderSocraticStage(true);
+  }
+}
+
+function switchL4Sub(idx) {
+  playTone("tap");
+  state.l4SubIdx = idx;
+  state.slots = { ans: "" };
+  state.selectedChoice = null;
+  clearScratchpad();
+  renderStage();
+}
+
+function clickConnLeft(lvTag, key) {
+  playTone("tap");
+  const conn = lvTag === "l1" ? state.l1Conn : state.l4Conn;
+  if (conn.pairs[key]) delete conn.pairs[key];
+  conn.selectedLeft = (conn.selectedLeft === key) ? null : key;
+  renderStage();
+}
+
+function clickConnRight(lvTag, rKey) {
+  playTone("tap");
+  const conn = lvTag === "l1" ? state.l1Conn : state.l4Conn;
+  Object.keys(conn.pairs).forEach(lk => {
+    if (conn.pairs[lk] === rKey) delete conn.pairs[lk];
+  });
+  if (conn.selectedLeft) {
+    conn.pairs[conn.selectedLeft] = rKey;
+    conn.selectedLeft = null;
+  }
+  renderStage();
+}
+
+function drawConnLines(pairs) {
+  const svg = document.getElementById("conn-svg");
+  const board = document.getElementById("conn-board");
+  if (!svg || !board) return;
+  const bRect = board.getBoundingClientRect();
+  let paths = "";
+  Object.entries(pairs).forEach(([lk, rk]) => {
+    const lDot = document.querySelector(`#c-L-${lk} .c-dot`);
+    const rDot = document.querySelector(`#c-R-${rk} .c-dot`);
+    if (!lDot || !rDot) return;
+    const lr = lDot.getBoundingClientRect(), rr = rDot.getBoundingClientRect();
+    const x1 = lr.left + lr.width / 2 - bRect.left;
+    const y1 = lr.top + lr.height / 2 - bRect.top;
+    const x2 = rr.left + rr.width / 2 - bRect.left;
+    const y2 = rr.top + rr.height / 2 - bRect.top;
+    const cx = (x1 + x2) / 2;
+    paths += `<path d="M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}" stroke="#76689E" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  });
+  svg.innerHTML = paths;
+}
+window.addEventListener("resize", () => {
+  if (state.currentLevel === 1 && state.l1SubIdx === 1) drawConnLines(state.l1Conn.pairs);
+  if (state.currentLevel === 4 && state.l4SubIdx === 0) drawConnLines(state.l4Conn.pairs);
+});
+
+function checkL4Conn() {
+  const conn = state.l4Conn;
+  const fb = document.getElementById("conn-fb");
+  if (Object.keys(conn.pairs).length < 4) {
+    playTone("hint");
+    fb.className = "feedback-strip show hint";
+    fb.innerHTML = "💡 還有數列未完成連線喔！請先在下方手寫區算出公差並連滿 4 條線。";
+    return;
+  }
+  const wrongs = Object.keys(conn.pairs).filter(k => conn.pairs[k] !== k);
+  if (wrongs.length === 0) {
+    conn.done = true;
+    conn.logs = conn.leftItems.map(it => it.log);
+    if (conn.done && state.l4ChartMission._done) {
+      state.completedLevels[4] = true;
+      if (state.unlockedLevel < 5) state.unlockedLevel = 5;
+      playTone("success");
+    } else {
+      playTone("step");
+    }
+    renderStage();
+    const nfb = document.getElementById("conn-fb");
+    if (nfb) {
+      nfb.className = "feedback-strip show success";
+      nfb.innerHTML = "🎉 正負公差全部配對正確！請繼續點選「前往任務 2：折線圖判別」！";
+    }
+  } else {
+    playTone("hint");
+    fb.className = "feedback-strip show hint";
+    fb.innerHTML = `💡 有 ${wrongs.length} 條連線需調整：記得一定要用「第 2 項 減 第 1 項」，數字變小時公差是負數喔！`;
+  }
+}
+
+/* =========================================================
+   動態連動 SVG 示意圖生成器（依學生已完成的 step 即時揭曉圖上數據！）
+   ========================================================= */
+// 高鐵票價路線圖（step >= 1 標示總站數，step >= 2 高亮末項，step >= 3 高亮指定站）
+function svgTrainRoute(stations, prices, cabinName, askK, step = 0) {
+  const w = 520, h = 142;
+  const startX = 44, endX = w - 44;
+  const stepX = (endX - startX) / (stations.length - 1);
+  let nodes = "";
+  stations.forEach((st, idx) => {
+    const cx = startX + idx * stepX;
+    const isFirst = idx === 0;
+    const isLast = idx === stations.length - 1;
+    const isAsk = (idx === askK - 1) && step >= 3;
+    const color = isAsk ? "#76689E" : (isFirst ? "#D96B4F" : (isLast && step >= 2 ? "#52917A" : "#353849"));
+    const bg = isAsk ? "#EFEBF7" : (isFirst ? "#FBEAE5" : (isLast && step >= 2 ? "#E4F3EC" : "#F3ECE1"));
+    nodes += `
+      <circle cx="${cx}" cy="74" r="${isAsk ? 10.5 : 8.5}" fill="#FFF" stroke="${color}" stroke-width="3.2"/>
+      <text x="${cx}" y="102" text-anchor="middle" font-size="11.8" font-weight="700" fill="#2F3344">${st}</text>
+      <rect x="${cx - 23}" y="34" width="46" height="22" rx="6" fill="${bg}"/>
+      <text x="${cx}" y="49" text-anchor="middle" font-size="11.2" font-weight="800" fill="${color}">$${prices[idx]}</text>
+    `;
+  });
+  const countTag = step >= 1 ? `（共 n = ${stations.length} 項 ✓）` : "（項數 n = ?）";
+  return `
+    <svg viewBox="0 0 ${w} ${h}">
+      <text x="14" y="20" font-size="12" font-weight="800" fill="#6C7085">🚄 高鐵${cabinName}票價有限數列 ${countTag}</text>
+      <line x1="${startX}" y1="74" x2="${endX}" y2="74" stroke="#D96B4F" stroke-width="3.8" stroke-linecap="round"/>
+      ${nodes}
+      <text x="${startX}" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D96B4F">首項 a₁=${prices[0]}</text>
+      <text x="${endX}" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="${step >= 2 ? '#52917A' : '#9A9488'}">末項 a${toSubDigit(stations.length)}=${step >= 2 ? prices[stations.length - 1] + ' ✓' : '?'}</text>
+    </svg>
+  `;
+}
+
+// 階梯存錢柱狀圖（step 連動顯示前 3 週與前 4 週累計和）
+function svgPiggySeries(nums, step = 0) {
+  const w = 520, h = 142;
+  const bars = nums.map((v, i) => {
+    const x = 36 + i * 68;
+    const bh = 22 + i * 13, y = 104 - bh;
+    const highlight = (step >= 2 && i < 3) || (step >= 3 && i < 4);
+    const plus = i < nums.length - 1 ? `<text x="${x + 50}" y="82" text-anchor="middle" font-size="17" font-weight="800" fill="#D96B4F">+</text>` : "";
+    return `
+      <rect x="${x}" y="${y}" width="36" height="${bh}" rx="6" fill="${highlight ? '#FBEAE5' : '#E4F3EC'}" stroke="${highlight ? '#D96B4F' : '#52917A'}" stroke-width="2"/>
+      <text x="${x + 18}" y="${y - 5}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2F3344">$${v}</text>
+      <text x="${x + 18}" y="122" text-anchor="middle" font-size="10.8" font-weight="700" fill="#6C7085">第${i + 1}週</text>
+      ${plus}
+    `;
+  }).join("");
+  const s3 = nums[0] + nums[1] + nums[2];
+  const s4 = s3 + nums[3];
+  const badgeTxt = step >= 3 ? `前4週和 = $${s4} ✓` : (step >= 2 ? `前3週和 = $${s3} ✓` : (step >= 1 ? `有限級數 ✓` : `觀察「+」號連接`));
+  return `
+    <svg viewBox="0 0 ${w} ${h}">
+      <text x="14" y="20" font-size="12" font-weight="800" fill="#6C7085">🐷 階梯式存錢級數（${badgeTxt}）</text>
+      ${bars}
+    </svg>
+  `;
+}
+
+// 通項製造機（隨 step 即時顯示最新算出的輸出值）
+function svgFormulaMachine(formulaText, inLabel, outLabel, unlocked = false) {
+  return `
+    <svg viewBox="0 0 520 140">
+      <text x="14" y="20" font-size="12" font-weight="800" fill="#6C7085">⚙️ 一般項（通項）製造機：代入項數 n 產出對應項</text>
+      <rect x="30" y="48" width="112" height="58" rx="12" fill="#EFEBF7" stroke="#76689E" stroke-width="2.2"/>
+      <text x="86" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#76689E">代入項數</text>
+      <text x="86" y="94" text-anchor="middle" font-size="14.5" font-weight="800" fill="#2F3344">${inLabel}</text>
+      <line x1="146" y1="77" x2="186" y2="77" stroke="#D96B4F" stroke-width="3"/>
+      <polygon points="182,71 194,77 182,83" fill="#D96B4F"/>
+      <rect x="198" y="38" width="142" height="78" rx="14" fill="#FBEAE5" stroke="#D96B4F" stroke-width="2.5"/>
+      <text x="269" y="63" text-anchor="middle" font-size="11.5" font-weight="800" fill="#D96B4F">一般項（通項）</text>
+      <text x="269" y="91" text-anchor="middle" font-size="15.5" font-weight="800" fill="#2F3344">${formulaText}</text>
+      <line x1="344" y1="77" x2="384" y2="77" stroke="#52917A" stroke-width="3"/>
+      <polygon points="380,71 392,77 380,83" fill="#52917A"/>
+      <rect x="396" y="48" width="104" height="58" rx="12" fill="${unlocked ? '#E4F3EC' : '#F3ECE1'}" stroke="#52917A" stroke-width="2.2"/>
+      <text x="448" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#52917A">產出結果</text>
+      <text x="448" y="95" text-anchor="middle" font-size="14.5" font-weight="800" fill="#204F3E">${outLabel}</text>
+    </svg>
+  `;
+}
+
+// 火柴棒與汽水瓶規律圖（隨 step 動態揭曉首項、每次增加量與目標項）
+function svgMatchsticks(shape = "square", step = 0, targetN = 6, ansVal = 19) {
+  const w = 520, h = 140;
+  const drawMatch = (x1, y1, x2, y2) => `
+    <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#C87D4B" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="${x2}" cy="${y2}" r="3.2" fill="#D1495B"/>
+  `;
+  const a1 = shape === "square" ? 4 : 3;
+  const df = shape === "square" ? 3 : 2;
+  let shapesSvg = "";
+  if (shape === "square") {
+    const drawSq = (ox, oy, cnt, s = 36) => {
+      let out = drawMatch(ox, oy + s, ox, oy);
+      for (let i = 0; i < cnt; i++) {
+        const x = ox + i * s;
+        out += drawMatch(x, oy, x + s, oy) + drawMatch(x, oy + s, x + s, oy + s) + drawMatch(x + s, oy, x + s, oy + s);
+      }
+      return out;
+    };
+    shapesSvg = `
+      ${drawSq(32, 46, 1)} <text x="50" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2F3344">a₁=${step >= 1 ? a1 + '✓' : '?'}</text>
+      ${drawSq(132, 46, 2)} <text x="168" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2F3344">a₂=${step >= 2 ? (a1+df) : '?'}</text>
+      ${drawSq(268, 46, 3)} <text x="322" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2F3344">a₃=${step >= 2 ? (a1+2*df) : '?'}</text>
+    `;
+  } else {
+    const drawTri = (ox, oy, cnt, s = 38) => {
+      let out = drawMatch(ox, oy + 34, ox + s/2, oy) + drawMatch(ox + s/2, oy, ox + s, oy + 34) + drawMatch(ox, oy + 34, ox + s, oy + 34);
+      for (let i = 1; i < cnt; i++) {
+        const prevTopX = ox + (i - 1) * (s/2) + s/2;
+        if (i % 2 === 1) out += drawMatch(prevTopX, oy, prevTopX + s, oy) + drawMatch(ox + s + (i - 1)*(s/2), oy + 34, prevTopX + s, oy);
+        else {
+          const bL = ox + (i / 2) * s;
+          out += drawMatch(bL, oy + 34, bL + s, oy + 34) + drawMatch(bL + s/2, oy, bL + s, oy + 34);
+        }
+      }
+      return out;
+    };
+    shapesSvg = `
+      ${drawTri(34, 48, 1)} <text x="53" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2F3344">a₁=${step >= 1 ? a1 + '✓' : '?'}</text>
+      ${drawTri(142, 48, 2)} <text x="170" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2F3344">a₂=${step >= 2 ? (a1+df) : '?'}</text>
+      ${drawTri(276, 48, 3)} <text x="314" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2F3344">a₃=${step >= 2 ? (a1+2*df) : '?'}</text>
+    `;
+  }
+  const incLabel = step >= 2 ? `每次固定 +${df} 根 ✓` : "觀察每次增加幾根";
+  return `
+    <svg viewBox="0 0 ${w} ${h}">
+      <text x="14" y="20" font-size="12" font-weight="800" fill="#6C7085">🔥 火柴棒相連規律（${incLabel}）</text>
+      ${shapesSvg}
+      <rect x="406" y="46" width="96" height="54" rx="9" fill="${step >= 3 ? '#E4F3EC' : '#FDF3DF'}" stroke="${step >= 3 ? '#52917A' : '#DF9E32'}" stroke-width="2"/>
+      <text x="454" y="69" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2F3344">第 ${targetN} 個圖</text>
+      <text x="454" y="90" text-anchor="middle" font-size="13.5" font-weight="800" fill="#204F3E">${step >= 3 ? ansVal + ' 根 ✓' : '? 根'}</text>
+    </svg>
+  `;
+}
+
+function svgSodaPyramid(a1, diff, step = 0, targetN = 10) {
+  const w = 520, h = 140;
+  let bottles = "";
+  for (let r = 0; r < 4; r++) {
+    const count = a1 + r * diff;
+    const bw = 13, bh = 20, gap = 17;
+    const startX = 185 - ((count - 1) * gap) / 2;
+    const y = 26 + r * 27;
+    for (let c = 0; c < count; c++) {
+      const bx = startX + c * gap - bw / 2;
+      bottles += `<rect x="${bx + 3.5}" y="${y - 4}" width="6" height="4" rx="1" fill="#333647"/><rect x="${bx}" y="${y}" width="${bw}" height="${bh}" rx="3.5" fill="#E05347" stroke="#B83B30" stroke-width="1"/>`;
+    }
+    bottles += `<text x="330" y="${y + 15}" font-size="11.5" font-weight="800" fill="#2F3344">第${r + 1}層：${count} 瓶${r > 0 && step >= 2 ? ' (+' + diff + ')' : ''}</text>`;
+  }
+  const ans = a1 + (targetN - 1) * diff;
+  return `
+    <svg viewBox="0 0 ${w} ${h}">
+      <text x="14" y="18" font-size="12" font-weight="800" fill="#6C7085">🥤 賣場汽水瓶規律堆疊示意圖</text>
+      ${bottles}
+      <rect x="424" y="44" width="84" height="58" rx="9" fill="${step >= 3 ? '#E4F3EC' : '#EFEBF7'}" stroke="${step >= 3 ? '#52917A' : '#76689E'}" stroke-width="2"/>
+      <text x="466" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2F3344">第 ${targetN} 層</text>
+      <text x="466" y="90" text-anchor="middle" font-size="13.5" font-weight="800" fill="#204F3E">${step >= 3 ? ans + ' 瓶 ✓' : '? 瓶'}</text>
+    </svg>
+  `;
+}
+
+// 雙業務員折線圖
+function svgAgentLineChart(arrA, arrB, winner = null, solvedD = null) {
+  const w = 520, h = 140;
+  const all = [...arrA, ...arrB];
+  const minV = Math.min(...all) - 4, maxV = Math.max(...all) + 6;
+  const xAt = (i) => 54 + i * 74;
+  const yAt = (v) => 112 - ((v - minV) / (maxV - minV)) * 74;
+  const ptsA = arrA.map((v, i) => `${xAt(i)},${yAt(v)}`).join(" ");
+  const ptsB = arrB.map((v, i) => `${xAt(i)},${yAt(v)}`).join(" ");
+  let labels = "";
+  for (let i = 0; i < 6; i++) {
+    const x = xAt(i), ya = yAt(arrA[i]), yb = yAt(arrB[i]);
+    const offsetA = ya <= yb ? -8 : 14, offsetB = yb < ya ? -8 : 14;
+    labels += `
+      <text x="${x}" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#6C7085">${i + 1}月</text>
+      <circle cx="${x}" cy="${ya}" r="4.2" fill="#3D78B2"/>
+      <text x="${x}" y="${ya + offsetA}" text-anchor="middle" font-size="11" font-weight="800" fill="#2B5B8A">${arrA[i]}</text>
+      <rect x="${x - 4}" y="${yb - 4}" width="8" height="8" fill="#D1495B"/>
+      <text x="${x}" y="${yb + offsetB}" text-anchor="middle" font-size="11" font-weight="800" fill="#A62B3B">${arrB[i]}</text>
+    `;
+  }
+  const statusTxt = solvedD !== null
+    ? `${winner === 'A' ? '甲' : '乙'}為等差，d = ${solvedD} ✓`
+    : (winner ? `${winner === 'A' ? '甲' : '乙'}為等差數列 ✓` : "甲(藍圓) 與 乙(紅方) 接洽人數");
+  return `
+    <svg viewBox="0 0 ${w} ${h}">
+      <text x="14" y="18" font-size="12" font-weight="800" fill="#6C7085">📈 六個月接洽人數折線圖（${statusTxt}）</text>
+      <line x1="36" y1="114" x2="492" y2="114" stroke="#CFC6B6" stroke-width="1.5"/>
+      <polyline points="${ptsA}" fill="none" stroke="#3D78B2" stroke-width="2.6"/>
+      <polyline points="${ptsB}" fill="none" stroke="#D1495B" stroke-width="2.6" stroke-dasharray="4 2"/>
+      ${labels}
+    </svg>
+  `;
+}
+
+// 第 5 關任務 1：一般項公式誕生階梯推導圖（動態連動！）
+function svgFormulaBirth(kMid, kBig, step = 0) {
+  const w = 520, h = 140;
+  return `
+    <svg viewBox="0 0 ${w} ${h}">
+      <text x="14" y="20" font-size="12" font-weight="800" fill="#6C7085">🧭 觀察項數與公差個數的關係：為什麼是 (n − 1) 個 d？</text>
+      <rect x="24" y="54" width="76" height="46" rx="8" fill="#FBEAE5" stroke="#D96B4F" stroke-width="2"/>
+      <text x="62" y="75" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2F3344">a₂</text>
+      <text x="62" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#D96B4F">a₁ + 1d</text>
+
+      <rect x="114" y="54" width="76" height="46" rx="8" fill="#FBEAE5" stroke="#D96B4F" stroke-width="2"/>
+      <text x="152" y="75" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2F3344">a₃</text>
+      <text x="152" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#D96B4F">a₁ + 2d</text>
+
+      <rect x="204" y="50" width="90" height="54" rx="8" fill="${step >= 1 ? '#E4F3EC' : '#FDF3DF'}" stroke="${step >= 1 ? '#52917A' : '#DF9E32'}" stroke-width="2"/>
+      <text x="249" y="73" text-anchor="middle" font-size="13" font-weight="800" fill="#2F3344">a${toSubDigit(kMid)}</text>
+      <text x="249" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#204F3E">a₁ + ${step >= 1 ? (kMid - 1) + 'd ✓' : '? d'}</text>
+
+      <rect x="308" y="50" width="90" height="54" rx="8" fill="${step >= 2 ? '#E4F3EC' : '#FDF3DF'}" stroke="${step >= 2 ? '#52917A' : '#DF9E32'}" stroke-width="2"/>
+      <text x="353" y="73" text-anchor="middle" font-size="13" font-weight="800" fill="#2F3344">a${toSubDigit(kBig)}</text>
+      <text x="353" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#204F3E">a₁ + ${step >= 2 ? (kBig - 1) + 'd ✓' : '? d'}</text>
+
+      <rect x="412" y="44" width="94" height="66" rx="10" fill="${step >= 3 ? '#E4F3EC' : '#EFEBF7'}" stroke="${step >= 3 ? '#52917A' : '#76689E'}" stroke-width="2.4"/>
+      <text x="459" y="69" text-anchor="middle" font-size="13" font-weight="800" fill="#76689E">一般項 aₙ</text>
+      <text x="459" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#204F3E">${step >= 3 ? 'a₁+(n−1)d ✓' : 'a₁ + (?)d'}</text>
+    </svg>
+  `;
+}
+
+// 數線跳躍與已知兩項反求公差圖（動態連動！）
+function svgNumberLineTwoTerms(mIdx, mVal, nIdx, nVal, step = 0, solvedD = null) {
+  const w = 520, h = 140;
+  const gapCnt = nIdx - mIdx;
+  const arcLabel = step >= 3 && solvedD !== null
+    ? `每格 d = ${solvedD} ✓`
+    : (step >= 1 ? `跨越 +${gapCnt}d ✓` : `跨越 (? ) 個 d`);
+  const diffLabel = step >= 2 ? `總差距 = ${nVal - mVal} ✓` : "觀察兩項數值差距";
+  return `
+    <svg viewBox="0 0 ${w} ${h}">
+      <text x="14" y="20" font-size="12" font-weight="800" fill="#6C7085">📏 數線兩項關係反求公差（${diffLabel}）</text>
+      <line x1="40" y1="86" x2="480" y2="86" stroke="#333647" stroke-width="2.5"/>
+      <polygon points="476,81 488,86 476,91" fill="#333647"/>
+
+      <circle cx="130" cy="86" r="7" fill="#D96B4F"/>
+      <text x="130" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="#2F3344">a${toSubDigit(mIdx)} = ${mVal}</text>
+
+      <circle cx="390" cy="86" r="7" fill="#52917A"/>
+      <text x="390" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="#2F3344">a${toSubDigit(nIdx)} = ${nVal}</text>
+
+      <path d="M 138 78 Q 260 26 382 78" fill="none" stroke="#76689E" stroke-width="2.6"/>
+      <polygon points="379,71 384,80 374,78" fill="#76689E"/>
+      <rect x="200" y="32" width="120" height="24" rx="7" fill="#EFEBF7"/>
+      <text x="260" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#76689E">${arcLabel}</text>
+    </svg>
+  `;
+}
+
+// 第 6 關：等差正向求值（階梯圖 & 家事服裝百褶裙遞減設計圖）
+function svgForwardEval(a1, d, kTarget, ansVal, mode = "stairs", step = 0) {
+  const w = 520, h = 140;
+  if (mode === "pleats") {
+    // 家事服裝設計情境：漸層百褶裙／刺繡珠飾每排遞減
+    return `
+      <svg viewBox="0 0 ${w} ${h}">
+        <text x="14" y="20" font-size="12" font-weight="800" fill="#6C7085">👗 服裝工藝設計：禮服亮片由下往上每排固定遞減（負公差 d &lt; 0）</text>
+        <polygon points="95,38 205,38 235,116 65,116" fill="#FBEAE5" stroke="#D96B4F" stroke-width="2.2"/>
+        <line x1="88" y1="58" x2="212" y2="58" stroke="#D96B4F" stroke-dasharray="3 2"/>
+        <line x1="80" y1="78" x2="220" y2="78" stroke="#D96B4F" stroke-dasharray="3 2"/>
+        <line x1="72" y1="98" x2="228" y2="98" stroke="#D96B4F" stroke-dasharray="3 2"/>
+        <text x="252" y="112" font-size="12" font-weight="800" fill="#2F3344">第1排 a₁ = ${a1} 顆</text>
+        <text x="252" y="92" font-size="12" font-weight="800" fill="#2F3344">第2排 a₂ = ${a1 + d} 顆</text>
+        <text x="252" y="72" font-size="12" font-weight="800" fill="#6C7085">公差 d = ${step >= 1 ? d + ' ✓' : '?'}</text>
+
+        <rect x="386" y="44" width="114" height="62" rx="10" fill="${step >= 3 ? '#E4F3EC' : '#FDF3DF'}" stroke="${step >= 3 ? '#52917A' : '#DF9E32'}" stroke-width="2"/>
+        <text x="443" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#2F3344">求第 ${kTarget} 排 a${toSubDigit(kTarget)}</text>
+        <text x="443" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#204F3E">${step >= 3 ? ansVal + ' 顆 ✓' : '? 顆'}</text>
+      </svg>
+    `;
+  }
+  return `
+    <svg viewBox="0 0 ${w} ${h}">
+      <text x="14" y="20" font-size="12" font-weight="800" fill="#6C7085">🪜 等差數列一般項求值：aₙ = a₁ + (n − 1)d</text>
+      <rect x="34" y="78" width="74" height="32" rx="6" fill="#FBEAE5" stroke="#D96B4F" stroke-width="2"/>
+      <text x="71" y="99" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2F3344">a₁ = ${a1}</text>
+      <rect x="132" y="62" width="74" height="48" rx="6" fill="#FDF3DF" stroke="#DF9E32" stroke-width="2"/>
+      <text x="169" y="91" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2F3344">a₂ = ${a1 + d}</text>
+      <rect x="230" y="46" width="88" height="64" rx="6" fill="#EFEBF7" stroke="#76689E" stroke-width="2"/>
+      <text x="274" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#76689E">累積公差</text>
+      <text x="274" y="95" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2F3344">${step >= 2 ? '+' + ((kTarget-1)*d) + ' ✓' : `(${kTarget}−1)×${d}`}</text>
+      <text x="348" y="84" text-anchor="middle" font-size="20" font-weight="800" fill="#6C7085">➔</text>
+      <rect x="378" y="36" width="116" height="74" rx="9" fill="${step >= 3 ? '#E4F3EC' : '#FCF9F4'}" stroke="#52917A" stroke-width="2.2"/>
+      <text x="436" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#52917A">第 ${kTarget} 項 a${toSubDigit(kTarget)}</text>
+      <text x="436" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#204F3E">${step >= 3 ? ansVal + ' ✓' : '?'}</text>
+    </svg>
+  `;
+}
+
+// 第 7 關：遊艇逆向求天數 ＆ 資格檢驗門禁圖
+function svgYachtOrGate(a1, d, targetVal, mode = "yacht", step = 0, finalInfo = "") {
+  const w = 520, h = 140;
+  if (mode === "yacht") {
+    return `
+      <svg viewBox="0 0 ${w} ${h}">
+        <text x="14" y="20" font-size="12" font-weight="800" fill="#6C7085">⛵ 航海里程逆向求天數（每日增加 ${d} 浬）</text>
+        <path d="M 24 96 Q 90 86 156 96 T 288 96 T 420 96 T 500 96" fill="none" stroke="#5CA4C9" stroke-width="3"/>
+        <polygon points="56,88 92,88 84,98 62,98" fill="#D96B4F"/>
+        <polygon points="74,56 74,85 92,85" fill="#FDF3DF" stroke="#DF9E32" stroke-width="1.5"/>
+        <text x="74" y="118" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2F3344">第1天 ${a1}浬</text>
+        <circle cx="195" cy="92" r="5" fill="#3D78B2"/>
+        <text x="195" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B5B8A">${step >= 1 ? '總需增 ' + (targetVal - a1) + '浬✓' : '+' + d + '浬/天'}</text>
+        <text x="195" y="118" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2F3344">第2天 ${a1 + d}浬</text>
+        <text x="325" y="94" text-anchor="middle" font-size="18" font-weight="800" fill="#6C7085">⋯⋯</text>
+        <rect x="386" y="48" width="112" height="44" rx="8" fill="${step >= 3 ? '#E4F3EC' : '#EFEBF7'}" stroke="${step >= 3 ? '#52917A' : '#76689E'}" stroke-width="2"/>
+        <text x="442" y="74" text-anchor="middle" font-size="12.5" font-weight="800" fill="#204F3E">目標 ${targetVal} 浬</text>
+        <text x="442" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#52917A">${step >= 3 ? finalInfo + ' ✓' : '第 n 天 = ?'}</text>
+      </svg>
+    `;
+  } else {
+    return `
+      <svg viewBox="0 0 ${w} ${h}">
+        <text x="14" y="20" font-size="12" font-weight="800" fill="#6C7085">🔍 數列成員資格檢驗器：項數 n 必須是正整數！</text>
+        <rect x="28" y="48" width="124" height="62" rx="10" fill="#FBEAE5" stroke="#D96B4F" stroke-width="2"/>
+        <text x="90" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#D96B4F">等差數列設定</text>
+        <text x="90" y="94" text-anchor="middle" font-size="13" font-weight="800" fill="#2F3344">a₁=${a1}, d=${d}</text>
+
+        <line x1="156" y1="79" x2="196" y2="79" stroke="#76689E" stroke-width="2.5"/>
+        <rect x="200" y="48" width="138" height="62" rx="10" fill="#EFEBF7" stroke="#76689E" stroke-width="2"/>
+        <text x="269" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#76689E">檢驗差距 ÷ d</text>
+        <text x="269" y="94" text-anchor="middle" font-size="13" font-weight="800" fill="#2F3344">${step >= 1 ? `(${targetVal - a1}) ÷ ${d}` : `(${targetVal} − a₁) ÷ d`}</text>
+
+        <line x1="342" y1="79" x2="382" y2="79" stroke="#52917A" stroke-width="2.5"/>
+        <rect x="386" y="48" width="110" height="62" rx="10" fill="${step >= 3 ? '#E4F3EC' : '#FDF3DF'}" stroke="${step >= 3 ? '#52917A' : '#DF9E32'}" stroke-width="2"/>
+        <text x="441" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#2F3344">檢驗數字 ${targetVal}</text>
+        <text x="441" y="94" text-anchor="middle" font-size="12.5" font-weight="800" fill="#204F3E">${step >= 3 ? finalInfo : '是否為項？'}</text>
+      </svg>
+    `;
+  }
+}
+
+/* =========================================================
+   第 2, 3, 5, 6, 7 關：蘇格拉底式螺旋推演題庫產生器
+   ========================================================= */
+function generateMissionsForLevel(lv) {
+  if (lv === 2) {
+    // 4-1.1 生活數列與級數求和
+    const allStations = [
+      { name: "板橋", std: 40, biz: 260 },
+      { name: "桃園", std: 160, biz: 440 },
+      { name: "新竹", std: 290, biz: 640 },
+      { name: "苗栗", std: 430, biz: 790 },
+      { name: "台中", std: 700, biz: 1250 },
+      { name: "嘉義", std: 1080, biz: 1820 },
+      { name: "台南", std: 1350, biz: 2230 },
+      { name: "左營", std: 1490, biz: 2440 }
+    ];
+    const useBiz = Math.random() < 0.5;
+    const startIdx = randInt(0, 1), len = randInt(5, 7);
+    const slice = allStations.slice(startIdx, startIdx + len);
+    const stNames = slice.map(s => s.name);
+    const prices = slice.map(s => useBiz ? s.biz : s.std);
+    const askK = randInt(2, len - 1);
+
+    const wBase = pick([10, 15, 20, 50]), wCount = randInt(5, 6);
+    const wArr = Array.from({ length: wCount }, (_, i) => wBase * (i + 1));
+    const sum3 = wArr[0] + wArr[1] + wArr[2];
+
+    return [
+      {
+        tag: "4-1.1｜高鐵票價有限數列",
+        stem: `台北出發搭乘高鐵（${useBiz ? "商務車廂" : "標準車廂"}）依序前往 ${stNames.join("、")} 的票價為：<strong>${prices.join(", ")}</strong>（元）。請逐步推演並觀察左圖變化：`,
+        renderSvg: (step) => svgTrainRoute(stNames, prices, useBiz ? "商務車廂" : "標準車廂", askK, step),
+        steps: [
+          {
+            prompt: "步驟 1：數一數，這個有限數列共有幾個數字（即「項數 n」）？",
+            type: "fill", prefix: `項數 <span class="math"><span class="math-italic">n</span> =</span>`,
+            ans: len,
+            hint: "數一數路線圖上總共列出了幾個車站的票價！",
+            logHtml: `項數 <span class="math"><span class="math-italic">n</span> = ${len}</span>（共 ${len} 項，為有限數列）`
+          },
+          {
+            prompt: `步驟 2：排在最後一個位置的第 ${len} 項稱為「末項 ${mSub("a", len)}」，請問末項是多少元？`,
+            type: "fill", prefix: `末項 ${mSub("a", len)} <span class="math">=</span>`,
+            ans: prices[len - 1],
+            hint: "觀察最右邊最後一站的票價數字！",
+            logHtml: `首項 ${mSub("a", 1)} <span class="math">= ${prices[0]}</span> 元，末項 ${mSub("a", len)} <span class="math">= ${prices[len - 1]}</span> 元`
+          },
+          {
+            prompt: `步驟 3：對照順序，請問第 ${askK} 項 ${mSub("a", askK)}（前往${stNames[askK - 1]}站）是多少元？`,
+            type: "fill", prefix: `${mSub("a", askK)} <span class="math">=</span>`,
+            ans: prices[askK - 1],
+            hint: `從左邊第 1 站開始往右數到第 ${askK} 個數字！`,
+            logHtml: `第 ${askK} 項 ${mSub("a", askK)} <span class="math">= ${prices[askK - 1]}</span> 元`
+          }
+        ]
+      },
+      {
+        tag: "4-1.1｜階梯存錢與有限級數",
+        stem: `執行「階梯式存錢法」，前 ${wCount} 週每週存入金額為 <strong>${wArr.join(", ")}</strong>（元），將各項用「<strong>+</strong>」號連接成 <strong>${wArr.join(" + ")}</strong>：`,
+        renderSvg: (step) => svgPiggySeries(wArr, step),
+        steps: [
+          {
+            prompt: `步驟 1：將此有限數列各項用「+」號連接起來的算式 ${wArr.join(" + ")}，稱為什麼？`,
+            type: "choice",
+            options: ["有限級數", "無窮級數", "無窮數列", "一般項"],
+            ans: "有限級數",
+            hint: "用「+」號連接稱為級數，且只有固定幾週，屬於有限級數喔！",
+            logHtml: `算式 <span class="math">${wArr.join(" + ")}</span> 稱為<strong>有限級數</strong>`
+          },
+          {
+            prompt: "步驟 2：在下方手寫區算算看，前 3 週加起來的帳戶累計存款是多少元？",
+            type: "fill", prefix: `${mSub("a",1)} <span class="math">+</span> ${mSub("a",2)} <span class="math">+</span> ${mSub("a",3)} <span class="math">=</span>`,
+            ans: sum3,
+            hint: `將前三個數字 ${wArr[0]} + ${wArr[1]} + ${wArr[2]} 相加！`,
+            logHtml: `前 3 項總和 <span class="math">= ${wArr[0]} + ${wArr[1]} + ${wArr[2]} = ${sum3}</span> 元`
+          },
+          {
+            prompt: `步驟 3：再把第 4 週的 ${wArr[3]} 元加進去，前 4 週累計存款共多少元？`,
+            type: "fill", prefix: `前 4 項總和 <span class="math">=</span>`,
+            ans: sum3 + wArr[3],
+            hint: `用剛才算出的 ${sum3} 加上第 4 週的 ${wArr[3]} 即可！`,
+            logHtml: `前 4 項總和 <span class="math">= ${sum3} + ${wArr[3]} = ${sum3 + wArr[3]}</span> 元`
+          }
+        ]
+      }
+    ];
+  }
+
+  if (lv === 3) {
+    // 4-1.1 通項製造機（一次式 & 分數次方）＋ 圖形規律（自然鋪墊等差！）
+    const coef = pick([2, 3, 4, 5]), add = pick([-3, -1, 1, 2, 4]);
+    const signStr = add > 0 ? `+ ${add}` : `&minus; ${Math.abs(add)}`;
+    const plainF = `aₙ = ${coef}n ${add > 0 ? '+ ' + add : '- ' + Math.abs(add)}`;
+    const kT = randInt(6, 9);
+    const fracPair = pick([[1, 2], [2, 3], [3, 2], [1, 3]]);
+    const fp = fracPair[0], fq = fracPair[1], fExp = pick([3, 4]);
+
+    const useMatch = Math.random() < 0.55;
+    if (useMatch) {
+      const isSq = Math.random() < 0.55;
+      const sName = isSq ? "正方形" : "三角形";
+      const mA1 = isSq ? 4 : 3, mDf = isSq ? 3 : 2, tN = randInt(6, 9);
+      const mAns = mA1 + (tN - 1) * mDf;
+      return [
+        buildMachineMission(coef, add, signStr, plainF, kT, fp, fq, fExp),
+        {
+          tag: "4-1.1｜火柴棒規律（等差暖身）",
+          stem: `如左圖，用火柴棒橫向連接排出「相連${sName}」。設排 <span class="math math-italic">n</span> 個需 ${mSub("a","<span class='math-italic'>n</span>")} 根火柴棒，請推演排 <strong>${tN} 個</strong>共需幾根？`,
+          renderSvg: (step) => svgMatchsticks(isSq ? "square" : "triangle", step, tN, mAns),
+          steps: [
+            {
+              prompt: `步驟 1：數一數左圖第 1 個圖形，排 1 個${sName}需要幾根火柴棒（首項 ${mSub("a",1)}）？`,
+              type: "fill", prefix: `${mSub("a", 1)} <span class="math">=</span>`,
+              ans: mA1,
+              hint: `直接數左圖最左邊 1 個${sName}有幾根火柴棒！`,
+              logHtml: `1 個${sName}需首項 ${mSub("a", 1)} <span class="math">= ${mA1}</span> 根`
+            },
+            {
+              prompt: `步驟 2：每往右多連 1 個${sName}（共用一條邊），火柴棒數量每次「固定多幾根」？`,
+              type: "fill", prefix: `每次固定多 <span class="math">=</span>`,
+              ans: mDf,
+              hint: `算算看 2 個圖形的總根數減去 1 個圖形的根數！`,
+              logHtml: `發現規律：每多 1 個圖形，火柴棒固定 <span class="math">+ ${mDf}</span> 根`
+            },
+            {
+              prompt: `步驟 3：從第 1 個推到第 ${tN} 個共多連了 (${tN} − 1) 次，請在手寫區算出 ${mSub("a", tN)} 總根數：`,
+              type: "fill", prefix: `${mSub("a", tN)} <span class="math">=</span>`,
+              ans: mAns,
+              hint: `計算：首項 ${mA1} + (${tN} − 1) × ${mDf}！`,
+              logHtml: `排 ${tN} 個共需 ${mSub("a", tN)} <span class="math">= ${mA1} + ${tN - 1} &times; ${mDf} = ${mAns}</span> 根`
+            }
+          ]
+        }
+      ];
+    } else {
+      const pA1 = pick([1, 2, 3]), pDf = pick([2, 3]), pT = randInt(8, 12);
+      return [
+        buildMachineMission(coef, add, signStr, plainF, kT, fp, fq, fExp),
+        {
+          tag: "4-1.1｜汽水瓶塔規律（等差暖身）",
+          stem: `賣場汽水瓶由上而下規律排列如左圖，各層瓶數依序為 <strong>${pA1}, ${pA1 + pDf}, ${pA1 + 2*pDf}, ${pA1 + 3*pDf}, …</strong>，求第 <strong>${pT} 層</strong>有幾瓶？`,
+          renderSvg: (step) => svgSodaPyramid(pA1, pDf, step, pT),
+          steps: [
+            {
+              prompt: `步驟 1：最頂端第 1 層的首項 ${mSub("a",1)} 為幾瓶？`,
+              type: "fill", prefix: `${mSub("a", 1)} <span class="math">=</span>`,
+              ans: pA1,
+              hint: "直接看最上面第 1 層的瓶數！",
+              logHtml: `第 1 層首項 ${mSub("a", 1)} <span class="math">= ${pA1}</span> 瓶`
+            },
+            {
+              prompt: "步驟 2：每往下一層，汽水瓶固定比上一層增加幾瓶？",
+              type: "fill", prefix: `每層增加 <span class="math">=</span>`,
+              ans: pDf,
+              hint: "用第 2 層瓶數減去第 1 層瓶數！",
+              logHtml: `每往下一層固定 <span class="math">+ ${pDf}</span> 瓶`
+            },
+            {
+              prompt: `步驟 3：從第 1 層往下到第 ${pT} 層共增加了 (${pT} − 1) 次，請算出第 ${pT} 層瓶數 ${mSub("a", pT)}：`,
+              type: "fill", prefix: `${mSub("a", pT)} <span class="math">=</span>`,
+              ans: pA1 + (pT - 1) * pDf,
+              hint: `計算：${pA1} + (${pT} − 1) × ${pDf}！`,
+              logHtml: `第 ${pT} 層有 ${mSub("a", pT)} <span class="math">= ${pA1} + ${pT - 1} &times; ${pDf} = ${pA1 + (pT - 1) * pDf}</span> 瓶`
+            }
+          ]
+        }
+      ];
+    }
+  }
+
+  if (lv === 5) {
+    // 第 5 關：親手推導等差一般項公式 a_n = a_1 + (n-1)d ＋ 數線兩項關係反求公差 d
+    const kMid = randInt(5, 7), kBig = randInt(10, 15);
+
+    const mIdx = pick([1, 2, 3]);
+    const gap = pick([4, 5, 6]);
+    const nIdx = mIdx + gap;
+    const realD = pick([-4, -3, -2, 3, 4, 5]);
+    const mVal = realD < 0 ? randInt(12, 28) : randInt(-6, 8);
+    const nVal = mVal + gap * realD;
+
+    return [
+      {
+        tag: "4-1.2｜親手推導等差一般項公式",
+        stem: `設等差數列 ${mSeq("a")} 首項為 ${mSub("a",1)}、公差為 <span class="math math-italic">d</span>。已知 ${mSub("a",2)} <span class="math">=</span> ${mSub("a",1)} <span class="math">+ 1<span class="math-italic">d</span></span>、${mSub("a",3)} <span class="math">=</span> ${mSub("a",1)} <span class="math">+ 2<span class="math-italic">d</span></span>，請自己推導出一般項公式：`,
+        renderSvg: (step) => svgFormulaBirth(kMid, kBig, step),
+        steps: [
+          {
+            prompt: `步驟 1：觀察規律（第 2 項加 1 個 d、第 3 項加 2 個 d），那麼第 ${kMid} 項 ${mSub("a", kMid)} 要從首項 ${mSub("a",1)} 加上幾個公差 d？`,
+            type: "fill", prefix: `${mSub("a", kMid)} <span class="math">=</span> ${mSub("a",1)} <span class="math">+</span>`,
+            suffix: `<span class="math"><span class="math-italic">d</span></span>`,
+            ans: kMid - 1,
+            hint: `從第 1 項跳到第 ${kMid} 項，中間有 (${kMid} − 1) 個間隔喔！`,
+            logHtml: `第 ${kMid} 項：${mSub("a", kMid)} <span class="math">=</span> ${mSub("a",1)} <span class="math">+ (${kMid} &minus; 1)<span class="math-italic">d</span> =</span> ${mSub("a",1)} <span class="math">+ ${kMid - 1}<span class="math-italic">d</span></span>`
+          },
+          {
+            prompt: `步驟 2：同理，第 ${kBig} 項 ${mSub("a", kBig)} 需要從首項 ${mSub("a",1)} 加上幾個公差 d？`,
+            type: "fill", prefix: `${mSub("a", kBig)} <span class="math">=</span> ${mSub("a",1)} <span class="math">+</span>`,
+            suffix: `<span class="math"><span class="math-italic">d</span></span>`,
+            ans: kBig - 1,
+            hint: `項數是 ${kBig}，公差個數永遠比項數少 1！`,
+            logHtml: `第 ${kBig} 項：${mSub("a", kBig)} <span class="math">=</span> ${mSub("a",1)} <span class="math">+ ${kBig - 1}<span class="math-italic">d</span></span>`
+          },
+          {
+            prompt: `步驟 3：歸納出黃金公式！求第 n 項 ${mSub("a","<span class='math-italic'>n</span>")} 的等差數列一般項公式應為下列何者？`,
+            type: "choice",
+            options: [
+              `aₙ = a₁ + (n − 1)d`,
+              `aₙ = a₁ + n × d`,
+              `aₙ = a₁ + (n + 1)d`,
+              `aₙ = d + (n − 1)a₁`
+            ],
+            ans: `aₙ = a₁ + (n − 1)d`,
+            hint: "對照前兩步：第 n 項所加的公差 d 個數是 (n − 1) 個！",
+            logHtml: `成功推導一般項公式：<strong>${mSub("a","<span class='math-italic'>n</span>")} <span class="math">=</span> ${mSub("a",1)} <span class="math">+ (<span class="math-italic">n</span> &minus; 1)<span class="math-italic">d</span></span></strong>`
+          }
+        ]
+      },
+      {
+        tag: "4-1.2｜數線間隔與已知兩項求公差",
+        stem: `已知等差數列 ${mSeq("a")} 中，第 ${mIdx} 項 ${mSub("a", mIdx)} <span class="math">= ${fmtSigned(mVal)}</span>，第 ${nIdx} 項 ${mSub("a", nIdx)} <span class="math">= ${fmtSigned(nVal)}</span>，請透過數線間隔反求公差 <span class="math math-italic">d</span>：`,
+        renderSvg: (step) => svgNumberLineTwoTerms(mIdx, mVal, nIdx, nVal, step, realD),
+        steps: [
+          {
+            prompt: `步驟 1：在數線上從 ${mSub("a", mIdx)} 走到 ${mSub("a", nIdx)}，中間一共跨越了幾個公差 d？`,
+            type: "fill", prefix: `${mSub("a", nIdx)} <span class="math">=</span> ${mSub("a", mIdx)} <span class="math">+</span>`,
+            suffix: `<span class="math"><span class="math-italic">d</span></span>`,
+            ans: gap,
+            hint: `利用兩項關係 aₙ = aₘ + (n − m)d，計算項數差 ${nIdx} − ${mIdx}！`,
+            logHtml: `項數間隔：${mSub("a", nIdx)} 比 ${mSub("a", mIdx)} 多了 <span class="math">(${nIdx} &minus; ${mIdx}) = ${gap}</span> 個公差 <span class="math math-italic">d</span>`
+          },
+          {
+            prompt: `步驟 2：計算這兩項的數值總差距 ${mSub("a", nIdx)} − ${mSub("a", mIdx)} 為多少？（注意正負號，可在手寫區計算）`,
+            type: "fill", prefix: `${mSub("a", nIdx)} &minus; ${mSub("a", mIdx)} <span class="math">=</span>`,
+            ans: nVal - mVal,
+            hint: `計算 (${nVal}) − (${mVal})，若後面的項比較小，差會是負數喔！`,
+            logHtml: `數值差距：<span class="math">${fmtSigned(nVal)} &minus; (${fmtSigned(mVal)}) = ${fmtSigned(nVal - mVal)}</span>`
+          },
+          {
+            prompt: `步驟 3：既然 ${gap}d = ${fmtSigned(nVal - mVal)}，請除以 ${gap} 求出公差 d：`,
+            type: "fill", prefix: `公差 <span class="math"><span class="math-italic">d</span> =</span>`,
+            ans: realD,
+            hint: `將總差距 ${nVal - mVal} 除以間隔數 ${gap} 即可得到公差 d！`,
+            logHtml: `求得公差 <span class="math"><span class="math-italic">d</span> = ${fmtSigned(nVal - mVal)} &divide; ${gap} = ${fmtSigned(realD)}</span>`
+          }
+        ]
+      }
+    ];
+  }
+
+  if (lv === 6) {
+    // 第 6 關：等差一般項正向求值（任務 1：含負首項正向求值；任務 2：家事服裝設計負公差遞減求值）
+    const a1 = pick([-7, -5, -3, -2, 3]);
+    const d1 = pick([3, 4, 5, 6]);
+    const k1 = randInt(10, 14);
+    const ans1 = a1 + (k1 - 1) * d1;
+
+    const pA1 = randInt(42, 64);
+    const pD = pick([-3, -4, -5]);
+    const pK = randInt(8, 11);
+    const pAns = pA1 + (pK - 1) * pD;
+
+    return [
+      {
+        tag: "4-1.2｜等差一般項正向求值（正公差）",
+        stem: `已知等差數列 ${mSeq("a")} 的首項 ${mSub("a",1)} <span class="math">= ${fmtSigned(a1)}</span>，公差 <span class="math"><span class="math-italic">d</span> = ${d1}</span>，試求第 <strong>${k1} 項</strong> ${mSub("a", k1)} 的值：`,
+        renderSvg: (step) => svgForwardEval(a1, d1, k1, ans1, "stairs", step),
+        steps: [
+          {
+            prompt: `步驟 1：求第 ${k1} 項，需要先從首項加上幾個公差 d？`,
+            type: "fill", prefix: `<span class="math"><span class="math-italic">n</span> &minus; 1 =</span>`,
+            ans: k1 - 1,
+            hint: `套用 aₙ = a₁ + (n − 1)d，計算 ${k1} − 1！`,
+            logHtml: `需加上 <span class="math">${k1} &minus; 1 = ${k1 - 1}</span> 個公差`
+          },
+          {
+            prompt: `步驟 2：計算這 ${k1 - 1} 個公差的總增加量 (${k1 - 1} × ${d1})：`,
+            type: "fill", prefix: `${k1 - 1} &times; ${d1} <span class="math">=</span>`,
+            ans: (k1 - 1) * d1,
+            hint: `在手寫區計算 ${k1 - 1} × ${d1}！`,
+            logHtml: `公差累積量 <span class="math">= ${k1 - 1} &times; ${d1} = ${(k1 - 1) * d1}</span>`
+          },
+          {
+            prompt: `步驟 3：加上首項 ${mSub("a",1)} = ${fmtSigned(a1)}，求出第 ${k1} 項 ${mSub("a", k1)}：`,
+            type: "fill", prefix: `${mSub("a", k1)} <span class="math">=</span>`,
+            ans: ans1,
+            hint: `計算 (${a1}) + ${(k1 - 1) * d1}，留意首項正負號！`,
+            logHtml: `第 ${k1} 項 ${mSub("a", k1)} <span class="math">= ${fmtSigned(a1)} + ${(k1 - 1) * d1} = ${ans1}</span>`
+          }
+        ]
+      },
+      {
+        tag: "4-1.2｜服裝工藝設計（負公差遞減求值）",
+        stem: `禮服裙擺縫製亮片，最底層第 1 排縫 <strong>${pA1} 顆</strong>，第 2 排縫 <strong>${pA1 + pD} 顆</strong>，每往上一排固定少 <strong>${Math.abs(pD)} 顆</strong>，請問第 <strong>${pK} 排</strong>需縫幾顆？`,
+        renderSvg: (step) => svgForwardEval(pA1, pD, pK, pAns, "pleats", step),
+        steps: [
+          {
+            prompt: `步驟 1：因為每往上一排減少 ${Math.abs(pD)} 顆，請問此等差數列的公差 d 應記為多少？`,
+            type: "fill", prefix: `公差 <span class="math"><span class="math-italic">d</span> =</span>`,
+            ans: pD,
+            hint: `後項減前項：${pA1 + pD} − ${pA1}，遞減數列的公差記得加上負號喔！`,
+            logHtml: `遞減公差 <span class="math"><span class="math-italic">d</span> = ${pA1 + pD} &minus; ${pA1} = ${fmtSigned(pD)}</span>`
+          },
+          {
+            prompt: `步驟 2：從第 1 排到第 ${pK} 排，共累積了 (${pK} − 1) × (${fmtSigned(pD)}) 顆的變化量，請算出此變化量：`,
+            type: "fill", prefix: `(${pK} &minus; 1) &times; (${fmtSigned(pD)}) <span class="math">=</span>`,
+            ans: (pK - 1) * pD,
+            hint: `正數 (${pK - 1}) 乘以負數 (${pD}) 結果為負數喔！`,
+            logHtml: `總減少變化量 <span class="math">= ${pK - 1} &times; (${fmtSigned(pD)}) = ${fmtSigned((pK - 1) * pD)}</span> 顆`
+          },
+          {
+            prompt: `步驟 3：由首項 ${pA1} 加上變化量 ${fmtSigned((pK - 1) * pD)}，求出第 ${pK} 排亮片數 ${mSub("a", pK)}：`,
+            type: "fill", prefix: `${mSub("a", pK)} <span class="math">=</span>`,
+            suffix: `顆`,
+            ans: pAns,
+            hint: `在手寫區計算 ${pA1} − ${Math.abs((pK - 1) * pD)}！`,
+            logHtml: `第 ${pK} 排需縫 ${mSub("a", pK)} <span class="math">= ${pA1} + (${fmtSigned((pK - 1) * pD)}) = ${pAns}</span> 顆`
+          }
+        ]
+      }
+    ];
+  }
+
+  if (lv === 7) {
+    // 第 7 關：逆向求項數（航海情境）＋ 檢驗某數是否為數列的項（含整除與不整除隨機體驗！）
+    const yA1 = pick([80, 100, 110, 120]), yD = pick([12, 15, 20]);
+    const yDays = randInt(11, 16), yMax = yA1 + (yDays - 1) * yD;
+
+    const cA1 = pick([-4, -2, 2, 5]), cD = pick([3, 4, 5]);
+    const cK = randInt(12, 17);
+    const isMember = Math.random() < 0.55; // 隨機出「是數列的項」或「不是數列的項（有餘數）」！
+    const remOffset = isMember ? 0 : randInt(1, cD - 1);
+    const checkVal = cA1 + (cK - 1) * cD + remOffset;
+
+    const memberSteps = isMember
+      ? [
+          {
+            prompt: `步驟 1：假設 ${checkVal} 是第 n 項，由 ${checkVal} = ${fmtSigned(cA1)} + (n − 1)×${cD}，先算出與首項的總差距 (${checkVal} − (${fmtSigned(cA1)}))：`,
+            type: "fill", prefix: `總差距 <span class="math">=</span>`,
+            ans: checkVal - cA1,
+            hint: `計算 ${checkVal} − (${cA1})（若首項是負數，減負數等於加正數喔）！`,
+            logHtml: `與首項差距 <span class="math">= ${checkVal} &minus; (${fmtSigned(cA1)}) = ${checkVal - cA1}</span>`
+          },
+          {
+            prompt: `步驟 2：檢驗總差距 ${checkVal - cA1} 除以公差 ${cD} 是否能「整除」？`,
+            type: "choice",
+            options: [`可以整除（商為 ${cK - 1}）`, `無法整除（有餘數）`],
+            ans: `可以整除（商為 ${cK - 1}）`,
+            hint: `在手寫區算算看 ${checkVal - cA1} ÷ ${cD} 有沒有餘數！`,
+            logHtml: `<span class="math">${checkVal - cA1} &divide; ${cD} = ${cK - 1}</span>（整除，故 <span class="math"><span class="math-italic">n</span> &minus; 1 = ${cK - 1}</span>）`
+          },
+          {
+            prompt: `步驟 3：因為整除，n − 1 = ${cK - 1}，請求出 ${checkVal} 是此數列的「第幾項」？`,
+            type: "fill", prefix: `第 <span class="math"><span class="math-italic">n</span> =</span>`,
+            suffix: `項`,
+            ans: cK,
+            hint: `記得把 ${cK - 1} 加上 1 才是項數 n 喔！`,
+            logHtml: `解得 <span class="math"><span class="math-italic">n</span> = ${cK}</span>（正整數），故 <strong>${checkVal} 是第 ${cK} 項</strong>！`
+          }
+        ]
+      : [
+          {
+            prompt: `步驟 1：假設 ${checkVal} 是第 n 項，先算出它與首項的總差距 (${checkVal} − (${fmtSigned(cA1)}))：`,
+            type: "fill", prefix: `總差距 <span class="math">=</span>`,
+            ans: checkVal - cA1,
+            hint: `計算 ${checkVal} − (${cA1})！`,
+            logHtml: `與首項差距 <span class="math">= ${checkVal} &minus; (${fmtSigned(cA1)}) = ${checkVal - cA1}</span>`
+          },
+          {
+            prompt: `步驟 2：在手寫區將總差距 ${checkVal - cA1} 除以公差 ${cD}，請問是否能整除？`,
+            type: "choice",
+            options: [`無法整除（餘數為 ${remOffset}）`, `可以整除（餘數為 0）`],
+            ans: `無法整除（餘數為 ${remOffset}）`,
+            hint: `動手除除看：${checkVal - cA1} ÷ ${cD}，是不是還剩下餘數？`,
+            logHtml: `<span class="math">${checkVal - cA1} &divide; ${cD} = ${cK - 1}</span> 餘 <span class="math">${remOffset}</span>（無法整除）`
+          },
+          {
+            prompt: `步驟 3：因為項數 n 必須是正整數，解出來的 n 不是整數時，請問 ${checkVal} 是不是此等差數列的一項？`,
+            type: "choice",
+            options: [`不是此數列的項（落在第 ${cK} 項與第 ${cK + 1} 項之間）`, `是此數列的第 ${cK} 項`],
+            ans: `不是此數列的項（落在第 ${cK} 項與第 ${cK + 1} 項之間）`,
+            hint: "數列的項數只能是第 1 項、第 2 項…等正整數，沒有「第幾點幾項」喔！",
+            logHtml: `因 <span class="math math-italic">n</span> 非正整數，故 <strong>${checkVal} 不是此等差數列的項</strong>！`
+          }
+        ];
+
+    return [
+      {
+        tag: "4-1.2｜航海里程逆向求天數",
+        stem: `魯夫駕遊艇遠航，最大航程為每天 <strong>${yMax} 浬</strong>。他第 1 天航行 <strong>${yA1} 浬</strong>，之後每天固定增加 <strong>${yD} 浬</strong>，請問第幾天可達最大航程？`,
+        renderSvg: (step) => svgYachtOrGate(yA1, yD, yMax, "yacht", step, `第 ${yDays} 天`),
+        steps: [
+          {
+            prompt: `步驟 1：從第 1 天的 ${yA1} 浬到目標 ${yMax} 浬，總共需要增加幾浬？`,
+            type: "fill", prefix: `總增加航程 <span class="math">=</span>`,
+            suffix: `浬`,
+            ans: yMax - yA1,
+            hint: `計算 ${yMax} − ${yA1}！`,
+            logHtml: `需增加總航程 <span class="math">= ${yMax} &minus; ${yA1} = ${yMax - yA1}</span> 浬`
+          },
+          {
+            prompt: `步驟 2：每天固定增加 ${yD} 浬，總增加量代表經過了幾個增加日 (n − 1)？`,
+            type: "fill", prefix: `<span class="math"><span class="math-italic">n</span> &minus; 1 =</span>`,
+            ans: yDays - 1,
+            hint: `計算 ${yMax - yA1} ÷ ${yD}！`,
+            logHtml: `增加次數 <span class="math"><span class="math-italic">n</span> &minus; 1 = ${yMax - yA1} &divide; ${yD} = ${yDays - 1}</span>`
+          },
+          {
+            prompt: "步驟 3：加上第 1 天本身，請問魯夫在「第幾天」達到最大航程？",
+            type: "fill", prefix: `第 <span class="math"><span class="math-italic">n</span> =</span>`,
+            suffix: `天`,
+            ans: yDays,
+            hint: `n − 1 = ${yDays - 1}，別忘了加 1 才是天數 n！`,
+            logHtml: `魯夫於<strong>第 ${yDays} 天</strong>可達最大航程 ${yMax} 浬`
+          }
+        ]
+      },
+      {
+        tag: "4-1.2｜檢驗某數是否為數列的項",
+        stem: `已知等差數列 ${mSeq("a")} 首項為 <strong>${fmtSigned(cA1)}</strong>，公差為 <strong>${cD}</strong>。請逐步檢驗數字「<strong>${checkVal}</strong>」是不是此等差數列的一項？（可按隨機換題體驗整除與不整除兩種情況）`,
+        renderSvg: (step) => svgYachtOrGate(cA1, cD, checkVal, "gate", step, isMember ? `是第 ${cK} 項 ✓` : "不是數列的項 ✓"),
+        steps: memberSteps
+      }
+    ];
+  }
+  return [];
+}
+
+function buildMachineMission(coef, add, signStr, plainF, kT, fp, fq, fExp) {
+  return {
+    tag: "4-1.1｜一次式與次方通項代入",
+    stem: `設 ${mSub("a","<span class='math-italic'>n</span>")} <span class="math">= ${coef}<span class="math-italic">n</span> ${signStr}</span>，且另一數列 ${mSub("b","<span class='math-italic'>n</span>")} <span class="math">=</span> ${mPow(mParen(mFrac(fp, fq)), "<span class='math-italic'>n</span>")}，請依序代入求值（分數用「a/b」鍵輸入）：`,
+    renderSvg: (step) => {
+      if (step === 0) return svgFormulaMachine(plainF, "n = 1", "a₁ = ?", false);
+      if (step === 1) return svgFormulaMachine(plainF, `n = ${kT}`, `a₁=${coef+add} ✓`, false);
+      if (step === 2) return svgFormulaMachine(`bₙ = (${fp}/${fq})ⁿ`, `n = ${fExp}`, `b${toSubDigit(fExp)} = ?`, false);
+      return svgFormulaMachine(`bₙ = (${fp}/${fq})ⁿ`, `n = ${fExp}`, `${Math.pow(fp,fExp)}/${Math.pow(fq,fExp)} ✓`, true);
+    },
+    steps: [
+      {
+        prompt: `步驟 1：將 n = 1 代入 ${mSub("a","<span class='math-italic'>n</span>")} = ${coef}n ${signStr}，求首項 ${mSub("a",1)}：`,
+        type: "fill", prefix: `${mSub("a", 1)} <span class="math">=</span>`,
+        ans: coef + add,
+        hint: `計算 ${coef} × 1 ${add > 0 ? '+ ' + add : '− ' + Math.abs(add)}！`,
+        logHtml: `首項 ${mSub("a", 1)} <span class="math">= ${coef} &times; 1 ${signStr} = ${coef + add}</span>`
+      },
+      {
+        prompt: `步驟 2：將 n = ${kT} 代入 ${mSub("a","<span class='math-italic'>n</span>")}，求出第 ${kT} 項 ${mSub("a", kT)}：`,
+        type: "fill", prefix: `${mSub("a", kT)} <span class="math">=</span>`,
+        ans: coef * kT + add,
+        hint: `在手寫區計算 ${coef} × ${kT} ${add > 0 ? '+ ' + add : '− ' + Math.abs(add)}！`,
+        logHtml: `第 ${kT} 項 ${mSub("a", kT)} <span class="math">= ${coef} &times; ${kT} ${signStr} = ${coef * kT + add}</span>`
+      },
+      {
+        prompt: `步驟 3：切換至分數次方通項！將 n = ${fExp} 代入 ${mSub("b","<span class='math-italic'>n</span>")} = (${fp}/${fq})ⁿ，求 ${mSub("b", fExp)}：`,
+        type: "fill", prefix: `${mSub("b", fExp)} <span class="math">=</span>`,
+        ans: Math.pow(fp, fExp) / Math.pow(fq, fExp),
+        hint: `分子算 ${fp} 的 ${fExp} 次方，分母算 ${fq} 的 ${fExp} 次方，再按「a/b」輸入分數！`,
+        logHtml: `第 ${fExp} 項 ${mSub("b", fExp)} <span class="math">= ${mFrac(Math.pow(fp, fExp), Math.pow(fq, fExp))}</span>`
+      }
+    ]
+  };
+}
+
+/* =========================================================
+   第 8 關：大師認證 7 題綜合小測驗（100% 對應前 7 關所學題型）
+   ========================================================= */
+function buildLevel8Quiz() {
+  state.quizAttempt += 1;
+  state.quizIdx = 0;
+  state.quizLocked = false;
+  state.quizFeedbackHtml = "";
+
+  // Q1（對應 L1~L2）：有限級數辨識與前幾項求和（計算選擇題）
+  const b1 = pick([10, 15, 20]), arr1 = Array.from({ length: 5 }, (_, i) => b1 * (i + 1));
+  const sum5 = arr1.reduce((a, b) => a + b, 0);
+  const q1 = {
+    num: 1, tag: "題型 1｜級數意義與求和（選擇）", type: "choice",
+    stem: `將階梯存錢前 5 週金額用「+」號連接成 <strong>${arr1.join(" + ")}</strong>，下列名詞判別與總和計算何者正確？`,
+    svg: svgPiggySeries(arr1, 0),
+    options: shuffle([
+      `稱為有限級數，5 項總和為 ${sum5}`,
+      `稱為無窮級數，5 項總和為 ${sum5}`,
+      `稱為有限數列，5 項總和為 ${sum5 - b1}`,
+      `稱為有限級數，5 項總和為 ${sum5 + b1}`
+    ]),
+    ans: `稱為有限級數，5 項總和為 ${sum5}`,
+    hint: "用「+」號連接有限個項稱為「有限級數」，並在右下手寫區將 5 個數字相加核對！",
+    padData: ""
+  };
+
+  // Q2（對應 L3）：通項代入計算（計算選擇題）
+  const c2 = pick([3, 4, 5]), d2 = pick([-2, 1, 3]);
+  const nA = 2, nB = 6;
+  const val2 = (c2 * nA + d2) + (c2 * nB + d2);
+  const sgn2 = d2 > 0 ? `+ ${d2}` : `&minus; ${Math.abs(d2)}`;
+  const q2 = {
+    num: 2, tag: "題型 2｜一般項代入運算（計算選擇）", type: "choice",
+    stem: `設數列 ${mSeq("a")} 的一般項為 ${mSub("a","<span class='math-italic'>n</span>")} <span class="math">= ${c2}<span class="math-italic">n</span> ${sgn2}</span>，請在手寫區算出 ${mSub("a", nA)} <span class="math">+</span> ${mSub("a", nB)} 的值：`,
+    svg: svgFormulaMachine(`aₙ = ${c2}n ${d2 > 0 ? '+ ' + d2 : '- ' + Math.abs(d2)}`, `n = ${nA}, ${nB}`, "a₂ + a₆ = ?", false),
+    options: shuffle([`${val2}`, `${val2 - d2}`, `${val2 + 2}`, `${c2 * (nA + nB)}`]),
+    ans: `${val2}`,
+    hint: `分別將 n = ${nA} 與 n = ${nB} 代入一般項算出兩個數（常數項兩邊都要算到），再相加！`,
+    padData: ""
+  };
+
+  // Q3（對應 L3）：火柴棒圖形規律（填充題）
+  const isSq3 = Math.random() < 0.5, gN = randInt(7, 10);
+  const q3Ans = isSq3 ? (4 + (gN - 1) * 3) : (3 + (gN - 1) * 2);
+  const q3 = {
+    num: 3, tag: "題型 3｜圖形規律推演（填充）", type: "fill",
+    stem: `依左圖方式用火柴棒橫向連接排出「相連${isSq3 ? "正方形" : "三角形"}」，排 <strong>${gN} 個</strong>共需幾根火柴棒？`,
+    svg: svgMatchsticks(isSq3 ? "square" : "triangle", 0, gN, q3Ans),
+    prefix: `共需`, suffix: `根`, ans: q3Ans, userStr: "",
+    hint: `先數 1 個圖形幾根，再看每多 1 個固定增加幾根，計算「首項 + (${gN} − 1) × 每次增加根數」！`,
+    padData: ""
+  };
+
+  // Q4（對應 L4）：折線圖判別等差與負公差（計算選擇題）
+  const a4S = randInt(18, 25), a4D = pick([4, 5]);
+  const b4S = randInt(46, 54), b4D = pick([-4, -5, -6]);
+  const arrA4 = [a4S, a4S + a4D, a4S + 2*a4D, a4S + 2*a4D + 9, a4S + 3*a4D + 9, a4S + 4*a4D + 9];
+  const arrB4 = Array.from({ length: 6 }, (_, i) => b4S + i * b4D);
+  const q4 = {
+    num: 4, tag: "題型 4｜折線圖判別與負公差（選擇）", type: "choice",
+    stem: `觀察左圖甲（藍圓）與乙（紅方）六個月接洽人數折線圖，誰形成等差數列？其公差 <span class="math math-italic">d</span> 為何？`,
+    svg: svgAgentLineChart(arrA4, arrB4, null, null),
+    options: shuffle([
+      `乙是等差數列，公差 d = ${b4D}`,
+      `乙是等差數列，公差 d = ${Math.abs(b4D)}`,
+      `甲是等差數列，公差 d = ${a4D}`,
+      `甲與乙都是等差數列`
+    ]),
+    ans: `乙是等差數列，公差 d = ${b4D}`,
+    hint: "檢查甲在第 3 到第 4 月是否跳動了？並記得遞減等差數列的公差（後項減前項）必為負數！",
+    padData: ""
+  };
+
+  // Q5（對應 L5）：已知兩項反求公差（填充題）
+  const q5M = pick([1, 2]), q5Gap = pick([4, 5, 6]), q5N = q5M + q5Gap;
+  const q5D = pick([-4, -3, -2, 3, 4]);
+  const q5Vm = randInt(12, 26), q5Vn = q5Vm + q5Gap * q5D;
+  const q5 = {
+    num: 5, tag: "題型 5｜已知兩項反求公差（填充）", type: "fill",
+    stem: `等差數列 ${mSeq("a")} 中，已知第 ${q5M} 項 ${mSub("a", q5M)} <span class="math">= ${q5Vm}</span>，第 ${q5N} 項 ${mSub("a", q5N)} <span class="math">= ${fmtSigned(q5Vn)}</span>，求公差 <span class="math math-italic">d</span>：`,
+    svg: svgNumberLineTwoTerms(q5M, q5Vm, q5N, q5Vn, 0, q5D),
+    prefix: `公差 <span class="math"><span class="math-italic">d</span> =</span>`, suffix: ``,
+    ans: q5D, userStr: "",
+    hint: `由 aₙ = aₘ + (n − m)d，計算 (${q5Vn} − ${q5Vm}) ÷ (${q5N} − ${q5M})，注意正負號！`,
+    padData: ""
+  };
+
+  // Q6（對應 L6）：等差一般項正向求值（隨機出負首項或負公差，填充題）
+  const useDec6 = Math.random() < 0.5;
+  const q6A1 = useDec6 ? randInt(40, 55) : pick([-6, -4, -2]);
+  const q6D = useDec6 ? pick([-3, -4, -5]) : pick([3, 4, 5]);
+  const q6K = randInt(9, 13);
+  const q6Ans = q6A1 + (q6K - 1) * q6D;
+  const q6 = {
+    num: 6, tag: "題型 6｜等差一般項求指定項（填充）", type: "fill",
+    stem: `已知等差數列 ${mSeq("a")} 首項為 <strong>${fmtSigned(q6A1)}</strong>，公差為 <strong>${fmtSigned(q6D)}</strong>，試求第 <strong>${q6K} 項</strong>的值：`,
+    svg: svgForwardEval(q6A1, q6D, q6K, q6Ans, useDec6 ? "pleats" : "stairs", 0),
+    prefix: `${mSub("a", q6K)} <span class="math">=</span>`, suffix: ``,
+    ans: q6Ans, userStr: "",
+    hint: `套用公式 aₙ = a₁ + (n − 1)d，計算 (${q6A1}) + (${q6K} − 1) × (${q6D})！`,
+    padData: ""
+  };
+
+  // Q7（對應 L7）：航海逆向求項數或成員檢驗（填充題）
+  const q7A1 = pick([85, 100, 115]), q7D = pick([15, 20, 25]), q7Days = randInt(10, 15);
+  const q7Max = q7A1 + (q7Days - 1) * q7D;
+  const q7 = {
+    num: 7, tag: "題型 7｜情境逆向反求項數（填充）", type: "fill",
+    stem: `遊艇特訓最大航程為每天 <strong>${q7Max} 浬</strong>。若第 1 天航行 <strong>${q7A1} 浬</strong>，每天固定增加 <strong>${q7D} 浬</strong>，第幾天可達最大航程？`,
+    svg: svgYachtOrGate(q7A1, q7D, q7Max, "yacht", 0, ""),
+    prefix: `第`, suffix: `天`,
+    ans: q7Days, userStr: "",
+    hint: `列式 ${q7Max} = ${q7A1} + (n − 1) × ${q7D}，先減首項再除以 ${q7D}，最後別忘了「+ 1」！`,
+    padData: ""
+  };
+
+  state.quizQuestions = [q1, q2, q3, q4, q5, q6, q7];
+}
+
+/* =========================================================
+   導覽與主舞台渲染邏輯
+   ========================================================= */
+function renderTopNav() {
+  const nav = document.getElementById("level-pills");
+  nav.innerHTML = LEVELS.map(lv => {
+    const locked = lv.id > state.unlockedLevel;
+    const active = lv.id === state.currentLevel;
+    const done = state.completedLevels[lv.id];
+    const cls = ["lv-pill", active ? "active" : "", locked ? "locked" : "", done ? "done" : ""].join(" ");
+    const badge = locked ? "🔒" : (done ? "✓" : lv.id);
+    return `
+      <button class="${cls}" onclick="switchLevel(${lv.id})">
+        <span class="lv-num">${badge}</span>
+        <span>${lv.title}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function switchLevel(lvId) {
+  if (lvId > state.unlockedLevel) {
+    playTone("hint");
+    return;
+  }
+  playTone("tap");
+  state.currentLevel = lvId;
+  if (lvId === 1) setupLevel1();
+  else if (lvId === 4) setupLevel4();
+  else if ([2, 3, 5, 6, 7].includes(lvId)) {
+    state.missions = generateMissionsForLevel(lvId);
+    state.subIndex = 0;
+    resetMissionStepState();
+  } else if (lvId === 8) {
+    buildLevel8Quiz();
+  }
+  clearScratchpad();
+  renderStage();
+}
+
+function rerollCurrentProblem() {
+  playTone("tap");
+  const lv = state.currentLevel;
+  if (lv === 1) {
+    const k = state.l1SubIdx;
+    setupLevel1();
+    state.l1SubIdx = k;
+  } else if (lv === 4) {
+    const k = state.l4SubIdx;
+    setupLevel4();
+    state.l4SubIdx = k;
+  } else if ([2, 3, 5, 6, 7].includes(lv)) {
+    const curSub = state.subIndex;
+    state.missions = generateMissionsForLevel(lv);
+    state.subIndex = Math.min(curSub, state.missions.length - 1);
+    resetMissionStepState();
+  } else if (lv === 8) {
+    buildLevel8Quiz();
+  }
+  clearScratchpad();
+  renderStage();
+}
+
+function resetMissionStepState() {
+  state.stepIndex = 0;
+  state.revealedLogs = [];
+  state.slots = { ans: "" };
+  state.selectedChoice = null;
+}
+
+function switchSubMission(idx) {
+  playTone("tap");
+  state.subIndex = idx;
+  const m = state.missions[idx];
+  if (!m._savedLogs) {
+    resetMissionStepState();
+  } else {
+    state.stepIndex = m._savedStep;
+    state.revealedLogs = [...m._savedLogs];
+    state.slots = { ans: "" };
+    state.selectedChoice = null;
+  }
+  clearScratchpad();
+  renderStage();
+}
+
+function renderStage() {
+  renderTopNav();
+  const lv = state.currentLevel;
+  if (lv === 1) renderLevel1();
+  else if (lv === 4) renderLevel4();
+  else if ([2, 3, 5, 6, 7].includes(lv)) renderSocraticStage(false);
+  else if (lv === 8) renderQuizStage(true);
+}
+
+function renderCompactKeypad() {
+  return `
+    <div class="compact-keypad">
+      <button class="k-btn" onclick="pressKey('7')">7</button>
+      <button class="k-btn" onclick="pressKey('8')">8</button>
+      <button class="k-btn" onclick="pressKey('9')">9</button>
+      <button class="k-btn fn" onclick="pressKey('BACK')">⌫</button>
+      <button class="k-btn" onclick="pressKey('4')">4</button>
+      <button class="k-btn" onclick="pressKey('5')">5</button>
+      <button class="k-btn" onclick="pressKey('6')">6</button>
+      <button class="k-btn fn" onclick="pressKey('-')">負 &minus;</button>
+      <button class="k-btn" onclick="pressKey('1')">1</button>
+      <button class="k-btn" onclick="pressKey('2')">2</button>
+      <button class="k-btn" onclick="pressKey('3')">3</button>
+      <button class="k-btn fn" onclick="pressKey('/')">a/b</button>
+      <button class="k-btn fn" onclick="pressKey('CLR')">清除</button>
+      <button class="k-btn" onclick="pressKey('0')">0</button>
+      <button class="k-btn submit" style="grid-column: span 2;" onclick="submitCurrentAction()">✓ 確認送出</button>
+    </div>
+  `;
+}
+
+function renderSocraticStage(isFromL4 = false) {
+  document.getElementById("scratchpad-card").classList.remove("hidden-pad");
+  document.getElementById("answer-card").classList.remove("full-height");
+  const diag = document.getElementById("diagram-box");
+  diag.className = "diagram-box";
+  requestAnimationFrame(refreshScratchpadSize);
+
+  const m = state.missions[state.subIndex];
+  if (!isFromL4) {
+    document.getElementById("left-tag").textContent = `第 ${state.currentLevel} 關｜${m.tag}`;
+    const subPills = document.getElementById("sub-pills");
+    subPills.innerHTML = state.missions.map((item, idx) => {
+      const cls = ["sub-pill", idx === state.subIndex ? "active" : "", item._done ? "done" : ""].join(" ");
+      return `<button class="${cls}" onclick="switchSubMission(${idx})">任務 ${idx + 1}${item._done ? ' ✓' : ''}</button>`;
+    }).join("");
+  }
+
+  document.getElementById("problem-stem").innerHTML = m.stem;
+  // 動態呼叫 renderSvg(state.stepIndex)，讓左側示意圖隨答對步驟即時標示數據！
+  diag.innerHTML = typeof m.renderSvg === "function" ? m.renderSvg(state.stepIndex) : (m.svg || "");
+
+  const totalSteps = m.steps.length;
+  document.getElementById("deduction-header-text").textContent = "📋 蘇格拉底推演紀錄（每算對一步自動更新左圖與紀錄）";
+  document.getElementById("deduction-count").textContent = `${state.revealedLogs.length} / ${totalSteps} 步完成`;
+  const dList = document.getElementById("deduction-list");
+  if (state.revealedLogs.length === 0) {
+    dList.innerHTML = `<div class="deduction-empty">💡 請在右側逐步計算，每答對一步，上方示意圖與此處都會即時解鎖推演成果！</div>`;
+  } else {
+    dList.innerHTML = state.revealedLogs.map((html, i) => `
+      <div class="deduction-item"><span>✓ 步${i + 1}｜</span><span>${html}</span></div>
+    `).join("");
+    dList.parentElement.scrollTop = dList.parentElement.scrollHeight;
+  }
+
+  const ansCard = document.getElementById("answer-card");
+  document.getElementById("pad-title").textContent = "✏️ 手寫計算區（支援觸控筆與手指流暢演算・可隨時清除）";
+
+  if (state.stepIndex >= totalSteps) {
+    let allDone = false;
+    let hasNextSub = false;
+    if (isFromL4) {
+      allDone = state.l4Conn.done && state.l4ChartMission._done;
+    } else {
+      allDone = state.missions.every(item => item._done);
+      hasNextSub = state.subIndex < state.missions.length - 1;
+    }
+
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="step-badge" style="background:var(--sage-light);color:var(--sage);">🎉 本題蘇格拉底推演完成！</span>
+      </div>
+      <div style="font-size:14px; font-weight:700; color:#204F3E; margin:5px 0 9px;">
+        ${isFromL4 && !state.l4Conn.done
+          ? "折線圖判別已完成！請點選上方「任務 1：公差連連看」完成連線即可解鎖下一關！"
+          : "太棒了！你已親手推演出完整步驟，左圖與紀錄板已全部解鎖。"}
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${isFromL4 && !state.l4Conn.done ? `<button class="btn-action primary" onclick="switchL4Sub(0)">← 返回任務 1 連連看</button>` : ""}
+        ${hasNextSub ? `<button class="btn-action primary" onclick="switchSubMission(${state.subIndex + 1})">前往下一個任務 →</button>` : ""}
+        ${allDone ? `<button class="btn-action sage" onclick="switchLevel(${state.currentLevel + 1})">🏆 解鎖前往第 ${state.currentLevel + 1} 關 →</button>` : ""}
+        <button class="btn-action outline" onclick="rerollCurrentProblem()">🎲 換隨機數字再練一次</button>
+      </div>
+    `;
+    return;
+  }
+
+  const curStep = m.steps[state.stepIndex];
+  if (curStep.type === "fill") {
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="step-badge">蘇格拉底引導｜第 ${state.stepIndex + 1} / ${totalSteps} 步</span>
+        <span style="font-size:11.2px; color:var(--ink-muted);">算對後自動更新左圖與紀錄</span>
+      </div>
+      <div class="interact-split">
+        <div>
+          <div class="socratic-prompt">${curStep.prompt}</div>
+          <div class="fill-row">
+            <span>${curStep.prefix || ""}</span>
+            <span class="slot-box active" id="slot-ans">${formatSlotValue(state.slots.ans)}</span>
+            <span>${curStep.suffix || ""}</span>
+          </div>
+          <div class="feedback-strip" id="step-feedback"></div>
+        </div>
+        ${renderCompactKeypad()}
+      </div>
+    `;
+  } else {
+    if (!curStep._shuffledOpts) curStep._shuffledOpts = shuffle(curStep.options);
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="step-badge">蘇格拉底引導｜第 ${state.stepIndex + 1} / ${totalSteps} 步</span>
+        <span style="font-size:11.2px; color:var(--ink-muted);">下方手寫區可輔助驗算</span>
+      </div>
+      <div class="interact-split choice-mode">
+        <div>
+          <div class="socratic-prompt">${curStep.prompt}</div>
+          <div class="choice-grid">
+            ${curStep._shuffledOpts.map((opt, idx) => `
+              <button class="choice-btn ${state.selectedChoice === opt ? 'selected' : ''}" onclick="pickStepChoice(${idx})">
+                <span style="width:21px;height:21px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">${String.fromCharCode(65 + idx)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:7px; gap:8px;">
+            <div class="feedback-strip" id="step-feedback" style="margin-top:0; flex:1;"></div>
+            <button class="btn-action primary" onclick="submitCurrentAction()">✓ 確認選擇</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function pickStepChoice(idx) {
+  playTone("tap");
+  if (state.currentLevel === 8) {
+    if (state.quizLocked) return;
+    saveQuizPad();
+    const q = state.quizQuestions[state.quizIdx];
+    q.userChoice = q.options[idx];
+    renderQuizStage(false);
+  } else {
+    const curStep = state.missions[state.subIndex].steps[state.stepIndex];
+    state.selectedChoice = curStep._shuffledOpts[idx];
+    renderStage();
+  }
+}
+
+function pressKey(k) {
+  playTone("tap");
+  if (state.currentLevel === 8) {
+    if (state.quizLocked) return;
+    const q = state.quizQuestions[state.quizIdx];
+    if (q.type !== "fill") return;
+    q.userStr = applyKeyEdit(q.userStr || "", k);
+    const el = document.getElementById("slot-quiz");
+    if (el) el.innerHTML = formatSlotValue(q.userStr);
+    const pill = document.getElementById(`qz-pill-${state.quizIdx}`);
+    if (pill) pill.classList.toggle("done", Boolean(q.userStr));
+  } else {
+    let cur = state.slots.ans || "";
+    cur = applyKeyEdit(cur, k);
+    state.slots.ans = cur;
+    const el = document.getElementById("slot-ans");
+    if (el) el.innerHTML = formatSlotValue(cur);
+  }
+}
+
+function applyKeyEdit(cur, k) {
+  if (k === "CLR") return "";
+  if (k === "BACK") return cur.slice(0, -1);
+  if (k === "-") return cur.startsWith("-") ? cur.slice(1) : "-" + cur;
+  if (k === "/") {
+    if (!cur.includes("/") && /\d/.test(cur)) return cur + "/";
+    return cur;
+  }
+  if (cur.length < 7) return cur + k;
+  return cur;
+}
+
+function submitCurrentAction() {
+  if (state.currentLevel === 8) {
+    if (state.quizIdx < state.quizQuestions.length - 1) jumpQuiz(state.quizIdx + 1);
+    return;
+  }
+
+  const m = state.missions[state.subIndex];
+  const curStep = m.steps[state.stepIndex];
+  const fb = document.getElementById("step-feedback");
+
+  if (curStep.type === "fill") {
+    if (!state.slots.ans) {
+      playTone("hint");
+      fb.className = "feedback-strip show hint";
+      fb.innerHTML = "💡 請先使用右側數字鍵盤輸入計算結果喔！";
+      return;
+    }
+    const p = parseMathInput(state.slots.ans);
+    if (!p.valid || Math.abs(p.value - curStep.ans) > 1e-9) {
+      playTone("hint");
+      fb.className = "feedback-strip show hint";
+      fb.innerHTML = `💡 提示：${curStep.hint}`;
+      return;
+    }
+    if (!p.simplified) {
+      playTone("hint");
+      fb.className = "feedback-strip show hint";
+      fb.innerHTML = "💡 數值正確，但請約分化簡為最簡分數或整數喔！";
+      return;
+    }
+  } else {
+    if (!state.selectedChoice) {
+      playTone("hint");
+      fb.className = "feedback-strip show hint";
+      fb.innerHTML = "💡 請先點選一個答案再確認送出！";
+      return;
+    }
+    if (state.selectedChoice !== curStep.ans) {
+      playTone("hint");
+      fb.className = "feedback-strip show hint";
+      fb.innerHTML = `💡 提示：${curStep.hint}`;
+      return;
+    }
+  }
+
+  state.revealedLogs.push(curStep.logHtml);
+  state.stepIndex += 1;
+  state.slots.ans = "";
+  state.selectedChoice = null;
+  m._savedLogs = [...state.revealedLogs];
+  m._savedStep = state.stepIndex;
+
+  if (state.stepIndex >= m.steps.length) {
+    m._done = true;
+    const isL4 = state.currentLevel === 4;
+    const levelDone = isL4 ? (state.l4Conn.done && state.l4ChartMission._done) : state.missions.every(it => it._done);
+    if (levelDone) {
+      state.completedLevels[state.currentLevel] = true;
+      if (state.unlockedLevel < state.currentLevel + 1) {
+        state.unlockedLevel = state.currentLevel + 1;
+      }
+      playTone("success");
+    } else {
+      playTone("step");
+    }
+  } else {
+    playTone("step");
+  }
+  renderStage();
+}
+
+/* =========================================================
+   第 8 關：大師認證總測驗渲染與批改
+   ========================================================= */
+function isQuizAnswered(q) {
+  return q.type === "fill" ? Boolean(q.userStr) : Boolean(q.userChoice);
+}
+
+function saveQuizPad() {
+  const curQ = state.quizQuestions[state.quizIdx];
+  const canvas = document.getElementById("scratchpad-canvas");
+  if (curQ && canvas) {
+    try { curQ.padData = canvas.toDataURL(); } catch (e) {}
+  }
+}
+
+function jumpQuiz(idx) {
+  saveQuizPad();
+  playTone("tap");
+  state.quizIdx = idx;
+  renderQuizStage(true);
+}
+
+function renderQuizStage(restorePad = true) {
+  document.getElementById("scratchpad-card").classList.remove("hidden-pad");
+  document.getElementById("answer-card").classList.remove("full-height");
+  const diag = document.getElementById("diagram-box");
+  diag.className = "diagram-box";
+  requestAnimationFrame(refreshScratchpadSize);
+
+  const totalQ = state.quizQuestions.length;
+  const q = state.quizQuestions[state.quizIdx];
+  document.getElementById("left-tag").textContent = `第 ${state.quizAttempt} 次隨機測驗｜${q.tag}`;
+
+  const subPills = document.getElementById("sub-pills");
+  subPills.innerHTML = state.quizQuestions.map((item, i) => {
+    const cls = ["sub-pill", i === state.quizIdx ? "active" : "", isQuizAnswered(item) ? "done" : ""].join(" ");
+    return `<button class="${cls}" id="qz-pill-${i}" onclick="jumpQuiz(${i})">Q${item.num}</button>`;
+  }).join("");
+
+  document.getElementById("problem-stem").innerHTML = q.stem;
+  diag.innerHTML = q.svg;
+
+  const answeredCnt = state.quizQuestions.filter(isQuizAnswered).length;
+  document.getElementById("deduction-header-text").textContent = "📋 大師認證測驗進度與提示";
+  document.getElementById("deduction-count").textContent = `已作答 ${answeredCnt} / ${totalQ} 題`;
+  const dList = document.getElementById("deduction-list");
+  if (!state.quizFeedbackHtml) {
+    dList.innerHTML = `
+      <div class="deduction-empty">
+        🎯 <strong>通關標準：</strong>共 ${totalQ} 題核心題型（完全對應前 7 關所學），選擇題與填充題皆可在右下手寫區演算。須 <strong>${totalQ} 題全對</strong>才算過關，未全對將給予提示並重新隨機命題！
+      </div>
+    `;
+  } else {
+    dList.innerHTML = state.quizFeedbackHtml;
+  }
+
+  document.getElementById("pad-title").textContent = `✏️ Q${q.num} 專屬手寫計算區（切換題號自動保留筆跡）`;
+
+  const ansCard = document.getElementById("answer-card");
+  const navBtns = `
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button class="mini-btn" onclick="jumpQuiz(${Math.max(0, state.quizIdx - 1)})" ${state.quizIdx === 0 ? 'disabled style="opacity:0.4"' : ''}>← 上題</button>
+      <button class="mini-btn" onclick="jumpQuiz(${Math.min(totalQ - 1, state.quizIdx + 1)})" ${state.quizIdx === totalQ - 1 ? 'disabled style="opacity:0.4"' : ''}>下題 →</button>
+      ${state.quizLocked
+        ? `<button class="btn-action primary" onclick="retryNewQuiz()">🔄 重新隨機抽題再測驗</button>`
+        : `<button class="btn-action sage" onclick="submitFullQuiz()">🏆 交卷批改</button>`
+      }
+    </div>
+  `;
+
+  if (q.type === "fill") {
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="step-badge">第 ${q.num} / ${totalQ} 題（填充計算）</span>
+        ${navBtns}
+      </div>
+      <div class="interact-split">
+        <div>
+          <div class="socratic-prompt">請在下方手寫區列式計算，並將結果輸入格中：</div>
+          <div class="fill-row">
+            <span>${q.prefix || ""}</span>
+            <span class="slot-box active" id="slot-quiz">${formatSlotValue(q.userStr)}</span>
+            <span>${q.suffix || ""}</span>
+          </div>
+          <div class="feedback-strip" id="quiz-warn"></div>
+        </div>
+        ${renderCompactKeypad()}
+      </div>
+    `;
+  } else {
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="step-badge">第 ${q.num} / ${totalQ} 題（計算選擇）</span>
+        ${navBtns}
+      </div>
+      <div class="interact-split choice-mode">
+        <div>
+          <div class="choice-grid">
+            ${q.options.map((opt, idx) => `
+              <button class="choice-btn ${q.userChoice === opt ? 'selected' : ''}" onclick="pickStepChoice(${idx})" ${state.quizLocked ? 'disabled' : ''}>
+                <span style="width:21px;height:21px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">${String.fromCharCode(65 + idx)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="feedback-strip" id="quiz-warn"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (restorePad) {
+    requestAnimationFrame(() => loadCanvasData(q.padData || ""));
+  }
+}
+
+function retryNewQuiz() {
+  playTone("tap");
+  buildLevel8Quiz();
+  clearScratchpad();
+  renderQuizStage(true);
+}
+
+function checkQuizItem(q) {
+  if (q.type === "choice") return q.userChoice === q.ans;
+  const p = parseMathInput(q.userStr);
+  return p.valid && p.simplified && Math.abs(p.value - q.ans) < 1e-9;
+}
+
+function submitFullQuiz() {
+  saveQuizPad();
+  const totalQ = state.quizQuestions.length;
+  const unans = state.quizQuestions.filter(q => !isQuizAnswered(q));
+  if (unans.length > 0) {
+    playTone("hint");
+    const warn = document.getElementById("quiz-warn");
+    if (warn) {
+      warn.className = "feedback-strip show hint";
+      warn.innerHTML = `💡 還有 Q${unans.map(q => q.num).join("、Q")} 尚未作答喔！請完成全部 ${totalQ} 題再交卷。`;
+    }
+    return;
+  }
+
+  const wrongs = state.quizQuestions.filter(q => !checkQuizItem(q));
+  if (wrongs.length === 0) {
+    state.completedLevels[8] = true;
+    playTone("success");
+    state.quizFeedbackHtml = `
+      <div class="deduction-item" style="border-left-color:var(--sage); flex-direction:column; align-items:flex-start; gap:4px;">
+        <div style="font-size:14.2px;">🎓 <strong>恭喜 ${totalQ} / ${totalQ} 滿分通過【數列美學工坊・大師認證】！</strong></div>
+        <div style="font-size:12.2px; color:#2F3344; font-weight:600;">從 4-1.1 數列級數意義到 4-1.2 等差數列順逆向應用皆已融會貫通！上方所有關卡皆可隨時回溯練習。</div>
+      </div>
+    `;
+    renderStage();
+  } else {
+    playTone("hint");
+    state.quizLocked = true;
+    state.quizFeedbackHtml = `
+      <div style="font-size:12.5px; font-weight:800; color:var(--danger); margin-bottom:4px;">
+        📋 本次答對 ${totalQ - wrongs.length} / ${totalQ} 題（須全對才算通關，請閱讀提示後重新隨機抽題）：
+      </div>
+      ${wrongs.map(w => `
+        <div class="deduction-item" style="border-left-color:var(--mustard); color:#6B4C10; font-size:12px;">
+          <span>💡 <strong>Q${w.num} 提示：</strong>${w.hint}</span>
+        </div>
+      `).join("")}
+    `;
+    renderQuizStage(false);
+  }
+}
+
+/* =========================================================
+   白底清晰・高速流暢手寫計算紙引擎（240Hz 取樣・絕不變黑底・零斷線）
+   ========================================================= */
+let padCtx = null;
+let padCanvas = null;
+let padRect = null;
+
+function refreshScratchpadSize() {
+  if (!padCanvas || !padCtx) return;
+  const newRect = padCanvas.getBoundingClientRect();
+  if (!newRect || newRect.width === 0 || newRect.height === 0) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const targetW = Math.floor(newRect.width * dpr);
+  const targetH = Math.floor(newRect.height * dpr);
+  if (Math.abs(padCanvas.width - targetW) > 2 || Math.abs(padCanvas.height - targetH) > 2) {
+    const prevUrl = padCanvas.width > 0 ? padCanvas.toDataURL() : "";
+    padRect = newRect;
+    padCanvas.width = targetW;
+    padCanvas.height = targetH;
+    padCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    padCtx.lineCap = "round";
+    padCtx.lineJoin = "round";
+    if (prevUrl) loadCanvasData(prevUrl);
+  } else {
+    padRect = newRect;
+  }
+}
+
+function initScratchpadEngine() {
+  padCanvas = document.getElementById("scratchpad-canvas");
+  if (!padCanvas) return;
+  padCtx = padCanvas.getContext("2d", { alpha: true });
+
+  refreshScratchpadSize();
+  window.addEventListener("resize", refreshScratchpadSize);
+
+  const blockTouch = (te) => {
+    if (state.penOnly && te.touches && te.touches[0] && te.touches[0].touchType !== "stylus") return;
+    if (te.cancelable) te.preventDefault();
+  };
+  padCanvas.addEventListener("touchstart", blockTouch, { passive: false });
+  padCanvas.addEventListener("touchmove", blockTouch, { passive: false });
+
+  let activeId = null;
+  let lastPt = null;
+  let lastMid = null;
+
+  function applyStyle() {
+    padCtx.lineCap = "round";
+    padCtx.lineJoin = "round";
+    if (state.padTool === "eraser") {
+      padCtx.globalCompositeOperation = "destination-out";
+      padCtx.strokeStyle = "rgba(0,0,0,1)";
+      padCtx.lineWidth = 22;
+    } else {
+      padCtx.globalCompositeOperation = "source-over";
+      padCtx.strokeStyle = state.padTool === "red" ? "#D95338" : "#1E2230";
+      padCtx.lineWidth = 2.5;
+    }
+  }
+
+  function ptOf(ev) {
+    return { x: ev.clientX - padRect.left, y: ev.clientY - padRect.top };
+  }
+
+  padCanvas.onpointerdown = (e) => {
+    if (state.penOnly && e.pointerType !== "pen") return;
+    if (activeId !== null) return;
+    if (e.cancelable) e.preventDefault();
+    refreshScratchpadSize();
+    activeId = e.pointerId;
+    try { padCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+
+    const pt = ptOf(e);
+    lastPt = pt;
+    lastMid = pt;
+    applyStyle();
+    padCtx.beginPath();
+    padCtx.moveTo(pt.x, pt.y);
+    padCtx.lineTo(pt.x + 0.05, pt.y + 0.05);
+    padCtx.stroke();
+  };
+
+  padCanvas.onpointermove = (e) => {
+    if (e.pointerId !== activeId || !lastPt) return;
+    if (e.cancelable) e.preventDefault();
+
+    const list = (typeof e.getCoalescedEvents === "function" && e.getCoalescedEvents().length > 0)
+      ? e.getCoalescedEvents()
+      : [e];
+
+    applyStyle();
+    padCtx.beginPath();
+    padCtx.moveTo(lastMid.x, lastMid.y);
+
+    for (let i = 0; i < list.length; i++) {
+      const pt = ptOf(list[i]);
+      const mid = { x: (lastPt.x + pt.x) * 0.5, y: (lastPt.y + pt.y) * 0.5 };
+      padCtx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y);
+      lastPt = pt;
+      lastMid = mid;
+    }
+    padCtx.stroke();
+  };
+
+  const endStroke = (e) => {
+    if (e.pointerId !== activeId) return;
+    if (lastPt && lastMid) {
+      applyStyle();
+      padCtx.beginPath();
+      padCtx.moveTo(lastMid.x, lastMid.y);
+      padCtx.lineTo(lastPt.x, lastPt.y);
+      padCtx.stroke();
+    }
+    try {
+      if (padCanvas.hasPointerCapture(e.pointerId)) padCanvas.releasePointerCapture(e.pointerId);
+    } catch (err) {}
+    activeId = null;
+    lastPt = null;
+    lastMid = null;
+  };
+
+  padCanvas.onpointerup = endStroke;
+  padCanvas.onpointercancel = endStroke;
+}
+
+function loadCanvasData(dataUrl) {
+  if (!padCanvas || !padCtx) return;
+  refreshScratchpadSize();
+  const r = padCanvas.getBoundingClientRect();
+  padCtx.save();
+  padCtx.globalCompositeOperation = "source-over";
+  padCtx.clearRect(0, 0, r.width, r.height);
+  padCtx.restore();
+  if (!dataUrl) return;
+  const img = new Image();
+  img.onload = () => {
+    padCtx.save();
+    padCtx.globalCompositeOperation = "source-over";
+    padCtx.drawImage(img, 0, 0, r.width, r.height);
+    padCtx.restore();
+  };
+  img.src = dataUrl;
+}
+
+function setPadTool(tool) {
+  state.padTool = tool;
+  ["dark", "red", "eraser"].forEach(t => {
+    const btn = document.getElementById("ptool-" + t);
+    if (btn) btn.classList.toggle("active", t === tool);
+  });
+}
+
+function togglePenOnly() {
+  state.penOnly = !state.penOnly;
+  const btn = document.getElementById("ptool-penonly");
+  if (btn) {
+    btn.classList.toggle("active", state.penOnly);
+    btn.textContent = state.penOnly ? "🖊️ 僅觸控筆" : "👆 筆/手皆可";
+  }
+}
+
+function clearScratchpad() {
+  if (!padCanvas || !padCtx) return;
+  const r = padCanvas.getBoundingClientRect();
+  padCtx.save();
+  padCtx.globalCompositeOperation = "source-over";
+  padCtx.clearRect(0, 0, r.width, r.height);
+  padCtx.restore();
+  if (state.currentLevel === 8 && state.quizQuestions[state.quizIdx]) {
+    state.quizQuestions[state.quizIdx].padData = "";
+  }
+}
+
+// 啟動學具
+initScratchpadEngine();
+switchLevel(1);
+</script>
+</body>
+</html>
