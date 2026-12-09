@@ -1,0 +1,2799 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>對數性質美學工坊 Studio Log｜2-2.2 對數的性質（蘇格拉底 × WSQ）</title>
+<style>
+  :root {
+    --bg-cream: #FAF6F0;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F3ECE1;
+    --ink-main: #2F3344;
+    --ink-muted: #6C7085;
+    --terracotta: #D96B4F;
+    --terracotta-light: #FBEAE5;
+    --sage: #52917A;
+    --sage-light: #E4F3EC;
+    --mustard: #DF9E32;
+    --mustard-light: #FDF3DF;
+    --lavender: #76689E;
+    --lavender-light: #EFEBF7;
+    --danger: #D1495B;
+    --danger-light: #FCEBEC;
+    --border: #E3DBD0;
+    --shadow-sm: 0 3px 10px rgba(47, 51, 68, 0.06);
+    --radius-lg: 16px;
+    --radius-md: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  input, textarea {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: "PingFang TC", "Noto Sans TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--ink-main);
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* 頂部關卡導覽列 */
+  .top-header {
+    height: 52px;
+    padding: 0 12px;
+    background: linear-gradient(90deg, #F3ECE0 0%, #EAE1D2 100%);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .brand-box {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--terracotta), var(--mustard));
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .brand-sub {
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+
+  .level-pills {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 2px;
+    scrollbar-width: none;
+  }
+  .level-pills::-webkit-scrollbar { display: none; }
+
+  .lv-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px;
+    border-radius: 99px;
+    border: 1.5px solid transparent;
+    background: rgba(255,255,255,0.64);
+    color: var(--ink-main);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .lv-pill:active { transform: scale(0.97); }
+  .lv-pill.active {
+    background: var(--bg-card);
+    border-color: var(--terracotta);
+    color: var(--terracotta);
+    box-shadow: var(--shadow-sm);
+  }
+  .lv-pill.done .lv-num { background: var(--sage); color: #fff; }
+  .lv-pill.active .lv-num { background: var(--terracotta); color: #fff; }
+  .lv-pill.locked { opacity: 0.44; cursor: not-allowed; }
+  .lv-num {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    color: var(--ink-muted);
+    font-size: 10.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    border-radius: 99px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-main);
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .mini-btn:active { transform: scale(0.96); }
+
+  /* 左右雙欄主舞台（iPad 橫向單頁零捲動） */
+  .stage-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 46.5% 53.5%;
+    gap: 12px;
+    padding: 9px 13px 11px;
+    overflow: hidden;
+  }
+
+  /* 直向自適應：不強制橫向 */
+  @media (orientation: portrait), (max-width: 820px) {
+    html, body, .app-shell {
+      height: auto;
+      min-height: 100dvh;
+      overflow-y: auto;
+    }
+    .top-header {
+      height: auto;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+    }
+    .stage-grid {
+      display: flex;
+      flex-direction: column;
+      overflow: visible;
+      height: auto;
+    }
+  }
+
+  .left-pane, .right-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  @media (orientation: portrait), (max-width: 820px) {
+    .left-pane, .right-pane { overflow: visible; }
+  }
+
+  .panel-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 11px 14px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .problem-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: var(--lavender-light);
+    color: var(--lavender);
+  }
+  .wsq-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+  .sub-pill {
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--ink-muted);
+    font-size: 11.2px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .sub-pill.active { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+  .sub-pill.done { border-color: var(--sage); color: var(--sage); background: var(--sage-light); }
+  .sub-pill.active.done { background: var(--terracotta); color: #fff; }
+
+  .problem-stem {
+    font-size: 13.8px;
+    font-weight: 700;
+    line-height: 1.62;
+    color: var(--ink-main);
+    flex-shrink: 0;
+  }
+
+  /* 標準數學視覺圖解區 */
+  .diagram-box {
+    margin-top: 7px;
+    background: #FCF9F4;
+    border: 1px solid #EAE2D3;
+    border-radius: 12px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 156px;
+    flex-shrink: 0;
+  }
+  .diag-caption {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    margin-bottom: 5px;
+    flex-shrink: 0;
+  }
+  .diag-grid {
+    display: grid;
+    gap: 7px;
+    flex: 1;
+    align-items: stretch;
+  }
+  .diag-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .diag-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .diag-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 560px) {
+    .diag-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .diag-card {
+    border-radius: 10px;
+    padding: 6px 6px 5px;
+    border: 1.8px solid var(--border);
+    background: var(--bg-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    transition: 0.2s;
+  }
+  .diag-card.theme-terra { background: var(--terracotta-light); border-color: var(--terracotta); }
+  .diag-card.theme-mustard { background: var(--mustard-light); border-color: var(--mustard); }
+  .diag-card.theme-lav { background: var(--lavender-light); border-color: var(--lavender); }
+  .diag-card.theme-soft { background: #FAF7F0; border-color: #DCD3C4; }
+  .diag-card.unlocked {
+    background: var(--sage-light) !important;
+    border-color: var(--sage) !important;
+  }
+  .dc-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--ink-main);
+    line-height: 1.2;
+  }
+  .diag-card.theme-terra .dc-title { color: #B5492E; }
+  .diag-card.theme-mustard .dc-title { color: #8A5D0B; }
+  .diag-card.theme-lav .dc-title { color: #5C4E85; }
+  .diag-card.unlocked .dc-title { color: #1E5742; }
+
+  .dc-formula {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    min-height: 46px;
+    padding: 2px 0;
+  }
+  .dc-note {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    line-height: 1.2;
+  }
+
+  /* 左下：蘇格拉底推演與 WSQ 摘要紀錄板 */
+  .deduction-board {
+    flex: 1;
+    min-height: 0;
+    margin-top: 7px;
+    background: var(--bg-soft);
+    border: 1px dashed #D3C8B6;
+    border-radius: 12px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .deduction-title {
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #635847;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .deduction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .deduction-item {
+    background: var(--bg-card);
+    border-left: 3.5px solid var(--sage);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 12.6px;
+    font-weight: 700;
+    color: #204F3E;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    animation: slideIn 0.22s ease;
+    flex-wrap: wrap;
+    line-height: 1.55;
+  }
+  .deduction-item.wsq-note {
+    border-left-color: var(--lavender);
+    color: #3F3463;
+    background: #F9F7FD;
+  }
+  .deduction-empty {
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding: 5px 3px;
+    line-height: 1.48;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-6px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* 右欄上方：作答與 WSQ 互動卡 */
+  .answer-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 10px 13px;
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step-progress-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .step-badge {
+    font-size: 11.8px;
+    font-weight: 800;
+    color: var(--terracotta);
+    background: var(--terracotta-light);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .step-badge.wsq-s { background: var(--lavender-light); color: var(--lavender); }
+  .step-badge.wsq-q { background: var(--mustard-light); color: #8A5D0B; }
+
+  .interact-split {
+    display: grid;
+    grid-template-columns: 1fr 204px;
+    gap: 10px;
+    align-items: center;
+  }
+  .interact-split.choice-mode { grid-template-columns: 1fr; }
+
+  .socratic-prompt {
+    font-size: 13.8px;
+    font-weight: 700;
+    line-height: 1.65;
+    margin-bottom: 6px;
+  }
+
+  .fill-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .slot-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 56px;
+    min-height: 38px;
+    padding: 2px 10px;
+    border-radius: 9px;
+    border: 2px dashed #B5AC9E;
+    background: #FFFDF9;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--terracotta);
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .slot-box.active {
+    border-style: solid;
+    border-color: var(--terracotta);
+    background: var(--terracotta-light);
+    box-shadow: 0 0 0 3px rgba(217, 107, 79, 0.18);
+  }
+
+  /* 精巧數字鍵盤 */
+  .compact-keypad {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .k-btn {
+    height: 35px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink-main);
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .k-btn:active { transform: scale(0.93); background: var(--terracotta-light); }
+  .k-btn.fn { background: #EAE1D2; font-size: 11.5px; }
+  .k-btn.submit { background: var(--terracotta); color: #fff; border-color: var(--terracotta); font-size: 12.5px; }
+
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-top: 3px;
+  }
+  .choice-btn {
+    padding: 7px 10px;
+    border-radius: 9px;
+    border: 1.8px solid var(--border);
+    background: var(--bg-soft);
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-main);
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    line-height: 1.55;
+    transition: 0.14s;
+  }
+  .choice-btn:active { transform: scale(0.98); }
+  .choice-btn.selected { border-color: var(--terracotta); background: var(--terracotta-light); }
+
+  /* WSQ 反思提問列 */
+  .wsq-reflect-box {
+    margin-top: 6px;
+    padding: 6px 10px;
+    background: #F9F6F0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .wsq-input {
+    flex: 1;
+    min-width: 160px;
+    padding: 5px 9px;
+    border-radius: 7px;
+    border: 1px solid #D3C8B6;
+    font-size: 12.5px;
+    font-family: inherit;
+    background: #FFF;
+    color: var(--ink-main);
+  }
+
+  .feedback-strip {
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.4px;
+    font-weight: 600;
+    line-height: 1.55;
+    display: none;
+  }
+  .feedback-strip.show { display: block; }
+  .feedback-strip.hint { background: var(--mustard-light); border: 1px solid var(--mustard); color: #6B4C10; }
+  .feedback-strip.success { background: var(--sage-light); border: 1px solid var(--sage); color: #1F523E; }
+  .feedback-strip.error { background: var(--danger-light); border: 1px solid var(--danger); color: #7D1F2C; }
+
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 13px;
+    border-radius: 9px;
+    border: none;
+    font-size: 12.8px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-action.primary { background: var(--terracotta); color: #fff; }
+  .btn-action.sage { background: var(--sage); color: #fff; }
+  .btn-action.lavender { background: var(--lavender); color: #fff; }
+  .btn-action.outline { background: var(--bg-card); color: var(--ink-main); border: 1.5px solid var(--border); }
+
+  /* 右欄下方：白底點陣手寫計算紙 */
+  .scratchpad-card {
+    flex: 1;
+    min-height: 136px;
+    background: #FFFEFA;
+    border: 1.5px solid #DCD2C2;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    touch-action: none;
+    box-shadow: var(--shadow-sm);
+  }
+  .scratchpad-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 10px;
+    background: #F4EDE2;
+    border-bottom: 1px solid #E2D9C8;
+    flex-shrink: 0;
+    gap: 6px;
+    flex-wrap: wrap;
+    touch-action: manipulation;
+  }
+  .scratchpad-title { font-size: 11.8px; font-weight: 800; color: #5A5347; }
+  .pad-tools { display: flex; align-items: center; gap: 5px; }
+  .pad-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    border-radius: 7px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-main);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+  }
+  .pad-btn.active { border-color: var(--terracotta); background: var(--terracotta-light); color: var(--terracotta); }
+  .dot-ink { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .scratchpad-stage {
+    flex: 1;
+    min-height: 110px;
+    position: relative;
+    width: 100%;
+    background-color: #FFFEFA;
+    background-image: radial-gradient(#D7CDBD 1.15px, transparent 1.15px);
+    background-size: 18px 18px;
+  }
+  .scratchpad-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: transparent !important;
+    touch-action: none !important;
+    cursor: crosshair;
+  }
+
+  /* =========================================================
+     標準教科書等級數學排版系統
+     1. 直式上下分子分母分數 (.math-frac)
+     2. 標準右上角指數上標 (.math-pow-group / .math-sup)
+     3. 一筆畫無縫向量根式符號且上緣橫線完整覆蓋內容 (.math-sqrt)
+     4. 對數底數明確落在 log 右下偏低且略小 (.math-log-base)
+     ========================================================= */
+  .math {
+    font-family: "Times New Roman", "Georgia", serif;
+    font-size: 1.14em;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+  }
+  .math-italic { font-style: italic; }
+
+  /* 1. 直式上下分子分母分數 */
+  .math-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-size: 0.86em;
+    line-height: 1.08;
+  }
+  .math-frac > .num {
+    border-bottom: 1.45px solid currentColor;
+    padding: 0 3.5px 1.5px;
+    width: 100%;
+    text-align: center;
+  }
+  .math-frac > .den {
+    padding: 1.5px 3.5px 0;
+    width: 100%;
+    text-align: center;
+  }
+  .k-btn .math-frac {
+    font-size: 0.78em;
+    line-height: 1;
+    margin: 0 2px;
+  }
+  .k-btn .math-frac > .num { padding: 0 2px 1px; border-bottom-width: 1.2px; }
+  .k-btn .math-frac > .den { padding: 1px 2px 0; }
+
+  /* 2. 標準指數上標排版 */
+  .math-pow-group {
+    display: inline-flex;
+    align-items: flex-start;
+    vertical-align: baseline;
+    margin: 0.16em 1.5px 0 1.5px;
+  }
+  .math-pow-group.has-frac-exp {
+    margin-top: 0.48em;
+  }
+  .math-pow-group.has-log-exp {
+    margin-top: 0.28em;
+  }
+  .math-pow-group.tall-base {
+    vertical-align: middle;
+  }
+  .math-pow-base {
+    display: inline-block;
+    line-height: 1.06;
+  }
+  .math-sup {
+    font-size: 0.68em;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 1.5px;
+    transform: translateY(-38%);
+  }
+  .math-sup.is-frac-exp {
+    font-size: 0.58em;
+    margin-left: 2px;
+    transform: translateY(-56%);
+  }
+  .math-sup.is-log-exp {
+    font-size: 0.66em;
+    margin-left: 2px;
+    transform: translateY(-44%);
+  }
+  .math-sup .math-frac {
+    font-size: 1em;
+    margin: 0 1px;
+  }
+  .math-sup .math-frac > .num { border-bottom-width: 1.2px; padding: 0 2px 1px; }
+  .math-sup .math-frac > .den { padding: 1px 2px 0; }
+
+  /* 3. 一筆畫無縫根式符號：左勾角在頂點 y=0 與上緣橫線完美無縫接合且完整覆蓋內容 */
+  .math-sqrt {
+    display: inline-flex;
+    align-items: baseline;
+    vertical-align: middle;
+    margin: 4px 3px 2px 2px;
+  }
+  .math-sqrt .rad-index {
+    font-size: 0.6em;
+    font-weight: 700;
+    line-height: 1;
+    align-self: flex-start;
+    margin-right: -0.3em;
+    transform: translateY(-0.2em);
+    z-index: 1;
+  }
+  .math-sqrt .rad-inner {
+    display: inline-flex;
+    align-items: stretch;
+    position: relative;
+  }
+  .math-sqrt .rad-hook {
+    width: 0.62em;
+    min-width: 9.5px;
+    height: auto;
+    align-self: stretch;
+    flex-shrink: 0;
+    overflow: visible;
+    display: block;
+  }
+  .math-sqrt .rad-body {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18em 0.28em 0.06em 0.12em;
+    line-height: 1.12;
+  }
+  .math-sqrt .rad-body::before {
+    content: "";
+    position: absolute;
+    left: -0.6px;
+    right: 0;
+    top: -0.825px;
+    height: 1.65px;
+    background: currentColor;
+    border-radius: 0 1px 1px 0;
+  }
+  .math-sqrt .rad-body .math-pow-group {
+    margin-top: 0.28em;
+  }
+
+  /* 自適應高括號 */
+  .math-paren {
+    display: inline-flex;
+    align-items: stretch;
+    vertical-align: middle;
+    margin: 0 1px;
+  }
+  .math-paren-svg {
+    width: 0.42em;
+    min-width: 7px;
+    height: auto;
+    align-self: stretch;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+  .math-paren-body {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px;
+  }
+
+  /* 4. 對數結構：底數明確落在 log 右下偏低且略小 */
+  .math-log-group {
+    display: inline-flex;
+    align-items: baseline;
+    vertical-align: baseline;
+    margin: 0 2px 0.24em 2px;
+  }
+  .math-log-group.common-log {
+    margin-bottom: 0;
+  }
+  .math-log-word {
+    font-family: "Times New Roman", Georgia, serif;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .math-log-base {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 0.62em;
+    font-weight: 700;
+    line-height: 1;
+    position: relative;
+    top: 0.56em;
+    margin-left: 1px;
+    margin-right: 4px;
+    color: #554438;
+    display: inline-flex;
+    align-items: center;
+  }
+  .math-log-arg {
+    font-family: "Times New Roman", Georgia, serif;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+  }
+  .common-log .math-log-arg {
+    margin-left: 3px;
+  }
+
+  /* WSQ 筆記預覽彈窗 */
+  .modal-mask {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(47, 51, 68, 0.6);
+    z-index: 9000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-box {
+    background: var(--bg-card);
+    border-radius: 18px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 84dvh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 12px 18px;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 800;
+  }
+  .modal-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- 頂部 8 關導覽列 -->
+  <header class="top-header">
+    <div class="brand-box">
+      <div class="brand-badge">log</div>
+      <div>
+        <div class="brand-title">對數性質工坊</div>
+        <div class="brand-sub">先備複習 ➔ 2-2.2 蘇格拉底 × WSQ</div>
+      </div>
+    </div>
+
+    <nav class="level-pills" id="level-pills"></nav>
+
+    <div class="header-actions">
+      <button class="mini-btn" onclick="openWsqModal()" title="查看我的 WSQ 學習摘要與提問">📝 WSQ 筆記</button>
+      <button class="mini-btn" onclick="rerollCurrentLevel()" title="重新隨機命題">🎲 隨機換題</button>
+      <button class="mini-btn" id="sound-btn" onclick="toggleSound()">🔊 音效</button>
+    </div>
+  </header>
+
+  <!-- 左右雙欄主舞台（iPad 橫向單頁零捲動、直向自適應） -->
+  <main class="stage-grid">
+    <!-- 左側：題目與標準數學式視覺圖解 ＋ 蘇格拉底推演／WSQ 紀錄板 -->
+    <section class="left-pane">
+      <div class="panel-card" style="flex:1;">
+        <div class="problem-header">
+          <span class="tag-chip" id="left-tag">載入中</span>
+          <div class="wsq-pills" id="sub-pills"></div>
+        </div>
+
+        <div class="problem-stem" id="problem-stem"></div>
+
+        <!-- 標準數學式視覺圖解區 -->
+        <div class="diagram-box" id="diagram-box"></div>
+
+        <!-- 左下紀錄板：每算對一步才列出該步結果 -->
+        <div class="deduction-board">
+          <div class="deduction-title">
+            <span id="deduction-header-text">📋 蘇格拉底推演紀錄（算對一步才解鎖列出）</span>
+            <span id="deduction-count" style="color:var(--sage);">0 / 0</span>
+          </div>
+          <div class="deduction-list" id="deduction-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右側：蘇格拉底／WSQ 作答區 ＋ 白底點陣手寫計算紙 -->
+    <section class="right-pane">
+      <div class="answer-card" id="answer-card"></div>
+
+      <div class="scratchpad-card" id="scratchpad-card">
+        <div class="scratchpad-bar">
+          <span class="scratchpad-title" id="pad-title">✏️ 手寫計算區（支援觸控筆與手指流暢演算・可清除）</span>
+          <div class="pad-tools">
+            <button type="button" class="pad-btn active" id="ptool-dark" onclick="setPadTool('dark')">
+              <span class="dot-ink" style="background:#1E2230;"></span>黑筆
+            </button>
+            <button type="button" class="pad-btn" id="ptool-red" onclick="setPadTool('red')">
+              <span class="dot-ink" style="background:#D95338;"></span>紅筆
+            </button>
+            <button type="button" class="pad-btn" id="ptool-eraser" onclick="setPadTool('eraser')">🧽 橡皮擦</button>
+            <button type="button" class="pad-btn" id="ptool-penonly" onclick="togglePenOnly()">👆 筆/手皆可</button>
+            <button type="button" class="pad-btn" onclick="clearScratchpad()">🗑️ 清除</button>
+          </div>
+        </div>
+        <div class="scratchpad-stage">
+          <canvas id="scratchpad-canvas" class="scratchpad-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- WSQ 個人學習筆記預覽視窗 -->
+<div class="modal-mask" id="wsq-modal" onclick="if(event.target===this)closeWsqModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>📝 我的 2-2.2 對數性質 WSQ 學習歷程筆記</span>
+      <button class="mini-btn" onclick="closeWsqModal()">✕ 關閉</button>
+    </div>
+    <div class="modal-body" id="wsq-modal-body"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   關卡架構定義
+   ========================================================= */
+const LEVELS = [
+  { id: 1, title: "複習1：指數定義", mode: "prereq" },
+  { id: 2, title: "複習2：指數律", mode: "prereq" },
+  { id: 3, title: "複習3：對數定義", mode: "prereq" },
+  { id: 4, title: "常用對數與性質1~2", mode: "wsq" },
+  { id: 5, title: "對數加減(性質3)", mode: "wsq" },
+  { id: 6, title: "次方搬家(性質4~5)", mode: "wsq" },
+  { id: 7, title: "換底與連鎖(性質6~7)", mode: "wsq" },
+  { id: 8, title: "大師認證總測驗", mode: "quiz" }
+];
+
+const state = {
+  currentLevel: 1,
+  unlockedLevel: 1,
+  completedLevels: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false },
+  soundOn: true,
+  padTool: "dark",
+  penOnly: false,
+  phaseIdx: 0,
+  phases: [],
+  stepIdx: 0,
+  revealedLogs: [],
+  slotVal: "",
+  selectedChoice: null,
+  wsqJournal: {},
+  quizAttempt: 0,
+  quizIdx: 0,
+  quizQuestions: [],
+  quizLocked: false,
+  quizFeedbackHtml: ""
+};
+
+/* =========================================================
+   標準數學排版核心函式
+   ========================================================= */
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function fmtSigned(n) { return String(n).replace("-", "&minus;"); }
+function mVar(v) { return `<span class="math-italic">${v}</span>`; }
+
+// 1. 直式上下分子分母分數
+function mFrac(num, den) {
+  return `<span class="math-frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+}
+
+// 2. 自適應伸縮高括號
+function mParen(innerHtml) {
+  return `<span class="math-paren"><svg class="math-paren-svg" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8.5,1.5 C2.2,8.5 2.2,31.5 8.5,38.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="math-paren-body">${innerHtml}</span><svg class="math-paren-svg" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5,1.5 C7.8,8.5 7.8,31.5 1.5,38.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>`;
+}
+
+// 3. 一筆畫無縫根式符號（上緣橫線完整覆蓋內容）
+function mSqrt(body, coef = "", index = "") {
+  const idxHtml = index ? `<span class="rad-index">${index}</span>` : "";
+  const hookSvg = `<svg class="rad-hook" viewBox="0 0 16 26" preserveAspectRatio="none" aria-hidden="true"><path d="M 1,15.5 L 4.2,13.2 L 9.2,24.8 L 15.8,0 L 17.2,0" fill="none" stroke="currentColor" stroke-width="1.65" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `<span class="math">${coef}<span class="math-sqrt">${idxHtml}<span class="rad-inner">${hookSvg}<span class="rad-body">${body}</span></span></span></span>`;
+}
+
+// 4. 標準指數上標
+function mPow(baseHtml, expHtml) {
+  const bStr = String(baseHtml);
+  const expStr = String(expHtml);
+  const isFrac = expStr.includes("math-frac");
+  const isLog = expStr.includes("math-log-group");
+  const hasTallBase = bStr.includes("math-paren") || bStr.includes("math-frac");
+  const supCls = isFrac ? "math-sup is-frac-exp" : (isLog ? "math-sup is-log-exp" : "math-sup");
+  const grpCls = [
+    "math",
+    "math-pow-group",
+    isFrac ? "has-frac-exp" : (isLog ? "has-log-exp" : ""),
+    hasTallBase ? "tall-base" : ""
+  ].filter(Boolean).join(" ");
+  return `<span class="${grpCls}"><span class="math-pow-base">${bStr}</span><span class="${supCls}">${expStr}</span></span>`;
+}
+
+// 5. 標準對數排版
+function mLog(baseHtml, argHtml) {
+  if (baseHtml === "" || baseHtml === null) {
+    return `<span class="math math-log-group common-log"><span class="math-log-word">log</span><span class="math-log-arg">${argHtml}</span></span>`;
+  }
+  return `<span class="math math-log-group"><span class="math-log-word">log</span><span class="math-log-base">${baseHtml}</span><span class="math-log-arg">${argHtml}</span></span>`;
+}
+
+function formatSlotValue(str) {
+  if (!str) return `<span style="color:#C2B8A8;font-size:12px;">點擊輸入</span>`;
+  if (str.includes("/")) {
+    const neg = str.startsWith("-");
+    const clean = neg ? str.slice(1) : str;
+    const [n, d] = clean.split("/");
+    return `<span class="math">${neg ? "&minus;" : ""}${mFrac(n || "?", d || "?")}</span>`;
+  }
+  return `<span class="math">${str.replace("-", "&minus;")}</span>`;
+}
+
+function parseMathInput(str) {
+  if (!str || typeof str !== "string") return { valid: false };
+  const s = str.trim();
+  if (!/^-?\d+(\/\d+)?$/.test(s)) return { valid: false };
+  if (s.includes("/")) {
+    const [nStr, dStr] = s.split("/");
+    const n = parseInt(nStr, 10), d = parseInt(dStr, 10);
+    if (d === 0) return { valid: false };
+    const gcd = (a, b) => (b === 0 ? Math.abs(a) : gcd(b, a % b));
+    const g = gcd(n, d);
+    return { valid: true, value: n / d, simplified: g === 1 && d !== 1 };
+  }
+  return { valid: true, value: parseInt(s, 10), simplified: true };
+}
+
+/* =========================================================
+   音效引擎（Web Audio API）
+   ========================================================= */
+let audioCtx = null;
+function playTone(type) {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    if (type === "tap") {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(540, now);
+      g.gain.setValueAtTime(0.04, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      o.start(now); o.stop(now + 0.06);
+    } else if (type === "step") {
+      [587.33, 783.99].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "triangle"; o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(f, now + i * 0.07);
+        g.gain.setValueAtTime(0.1, now + i * 0.07);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.18);
+        o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.18);
+      });
+    } else if (type === "success") {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "triangle"; o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(f, now + i * 0.08);
+        g.gain.setValueAtTime(0.11, now + i * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.24);
+        o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.24);
+      });
+    } else if (type === "hint") {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(310, now);
+      o.frequency.linearRampToValueAtTime(245, now + 0.18);
+      g.gain.setValueAtTime(0.09, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      o.start(now); o.stop(now + 0.2);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  document.getElementById("sound-btn").textContent = state.soundOn ? "🔊 音效" : "🔇 靜音";
+}
+
+/* =========================================================
+   標準數學式視覺圖解卡生成器
+   ========================================================= */
+function diagExpDef(step = 0) {
+  return `
+    <div class="diag-caption">🥐 先備基石(一)：四種指數基本定義（設 <span class="math">${mVar("a")} &gt; 0</span>）</div>
+    <div class="diag-grid cols-4">
+      <div class="diag-card theme-terra ${step >= 1 ? 'unlocked' : ''}">
+        <div class="dc-title">正整數指數</div>
+        <div class="dc-formula">${mPow(mVar("a"), mVar("n"))} <span class="math">= ${mVar("a")}&middot;${mVar("a")}&hellip;${mVar("a")}</span></div>
+        <div class="dc-note">連乘 <span class="math">${mVar("n")}</span> 次</div>
+      </div>
+      <div class="diag-card theme-mustard ${step >= 1 ? 'unlocked' : ''}">
+        <div class="dc-title">零指數</div>
+        <div class="dc-formula">${mPow(mVar("a"), 0)} <span class="math">= 1</span></div>
+        <div class="dc-note">非零數 0 次方為 1</div>
+      </div>
+      <div class="diag-card theme-lav ${step >= 2 ? 'unlocked' : ''}">
+        <div class="dc-title">負整數指數</div>
+        <div class="dc-formula">${mPow(mVar("a"), `&minus;${mVar("n")}`)} <span class="math">= ${mFrac(1, mPow(mVar("a"), mVar("n")))}</span></div>
+        <div class="dc-note">負號代表倒數</div>
+      </div>
+      <div class="diag-card theme-soft ${step >= 3 ? 'unlocked' : ''}">
+        <div class="dc-title">分數指數</div>
+        <div class="dc-formula">${mPow(mVar("a"), mFrac(mVar("m"), mVar("n")))} <span class="math">=</span> ${mSqrt(mPow(mVar("a"), mVar("m")), "", mVar("n"))}</div>
+        <div class="dc-note">分母開根號・分子次方</div>
+      </div>
+    </div>
+  `;
+}
+
+function diagExpLaw(step = 0) {
+  return `
+    <div class="diag-caption">🎨 先備基石(二)：對數性質推導必備的三大指數律</div>
+    <div class="diag-grid cols-3">
+      <div class="diag-card theme-terra ${step >= 1 ? 'unlocked' : ''}">
+        <div class="dc-title">同底相乘 ⇒ 次方相加</div>
+        <div class="dc-formula">${mPow(mVar("a"), mVar("x"))} <span class="math">&middot;</span> ${mPow(mVar("a"), mVar("y"))} <span class="math">=</span> ${mPow(mVar("a"), `${mVar("x")}+${mVar("y")}`)}</div>
+        <div class="dc-note">預備推導對數相加</div>
+      </div>
+      <div class="diag-card theme-mustard ${step >= 2 ? 'unlocked' : ''}">
+        <div class="dc-title">同底相除 ⇒ 次方相減</div>
+        <div class="dc-formula"><span class="math">${mFrac(mPow(mVar("a"), mVar("x")), mPow(mVar("a"), mVar("y")))} =</span> ${mPow(mVar("a"), `${mVar("x")}&minus;${mVar("y")}`)}</div>
+        <div class="dc-note">預備推導對數相減</div>
+      </div>
+      <div class="diag-card theme-lav ${step >= 3 ? 'unlocked' : ''}">
+        <div class="dc-title">次方再次方 ⇒ 相乘</div>
+        <div class="dc-formula">${mPow(mParen(mPow(mVar("a"), mVar("x"))), mVar("s"))} <span class="math">=</span> ${mPow(mVar("a"), `${mVar("s")}${mVar("x")}`)}</div>
+        <div class="dc-note">預備推導次方搬家</div>
+      </div>
+    </div>
+  `;
+}
+
+function diagLogDef(step = 0) {
+  return `
+    <div class="diag-caption">🔑 先備基石(三)：對數定義互化與有意義三要件</div>
+    <div class="diag-grid cols-3">
+      <div class="diag-card theme-mustard ${step >= 1 ? 'unlocked' : ''}">
+        <div class="dc-title">指數與對數互化</div>
+        <div class="dc-formula">${mPow(mVar("a"), mVar("x"))} <span class="math">= ${mVar("b")} &hArr; ${mVar("x")} =</span> ${mLog(mVar("a"), mVar("b"))}</div>
+        <div class="dc-note">底數 <span class="math">${mVar("a")}</span> 在底下・真數 <span class="math">${mVar("b")}</span></div>
+      </div>
+      <div class="diag-card theme-terra ${step >= 2 ? 'unlocked' : ''}">
+        <div class="dc-title">求值核心心法</div>
+        <div class="dc-formula">令 ${mLog(mVar("a"), mVar("b"))} <span class="math">= ${mVar("x")} &rArr;</span> ${mPow(mVar("a"), mVar("x"))} <span class="math">= ${mVar("b")}</span></div>
+        <div class="dc-note">轉回同底指數比次方</div>
+      </div>
+      <div class="diag-card theme-lav ${step >= 3 ? 'unlocked' : ''}">
+        <div class="dc-title">有意義三要件</div>
+        <div class="dc-formula"><span class="math">${mVar("a")} &gt; 0, ${mVar("a")} &ne; 1, ${mVar("b")} &gt; 0</span></div>
+        <div class="dc-note">底真皆正且底不為 1</div>
+      </div>
+    </div>
+  `;
+}
+
+function diagProp12(unlockedCount = 0) {
+  return `
+    <div class="diag-caption">🌟 2-2.2 常用對數與基本消去性質（答對一步自動解鎖公式卡）</div>
+    <div class="diag-grid cols-4">
+      <div class="diag-card theme-lav ${unlockedCount >= 2 ? 'unlocked' : ''}">
+        <div class="dc-title">常用對數（十進位）</div>
+        <div class="dc-formula">${mLog(10, mVar("x"))} <span class="math">=</span> ${mLog("", mVar("x"))}</div>
+        <div class="dc-note">底數 10 省略不寫</div>
+      </div>
+      <div class="diag-card theme-soft ${unlockedCount >= 2 ? 'unlocked' : ''}">
+        <div class="dc-title">性質 1：0 與 1</div>
+        <div class="dc-formula">${mLog(mVar("a"), 1)}<span class="math">=${unlockedCount >= 1 ? '0' : '?'}</span>，${mLog(mVar("a"), mVar("a"))}<span class="math">=${unlockedCount >= 2 ? '1' : '?'}</span></div>
+        <div class="dc-note">真數 1 得 0・底真同得 1</div>
+      </div>
+      <div class="diag-card theme-terra ${unlockedCount >= 3 ? 'unlocked' : ''}">
+        <div class="dc-title">性質 2(1)：對數消底</div>
+        <div class="dc-formula">${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))} <span class="math">= ${unlockedCount >= 3 ? mVar("r") + ' ✓' : '?'}</span></div>
+        <div class="dc-note">底真同底直接留下次方</div>
+      </div>
+      <div class="diag-card theme-mustard ${unlockedCount >= 4 ? 'unlocked' : ''}">
+        <div class="dc-title">性質 2(2)：指數還原</div>
+        <div class="dc-formula">${mPow(mVar("a"), mLog(mVar("a"), mVar("M")))} <span class="math">= ${unlockedCount >= 4 ? mVar("M") + ' ✓' : '?'}</span></div>
+        <div class="dc-note">指數與對數互逆抵消</div>
+      </div>
+    </div>
+  `;
+}
+
+function diagProp3(unlockedCount = 0) {
+  return `
+    <div class="diag-caption">🔗 性質 3：設 ${mLog(mVar("a"), mVar("M"))} <span class="math">= ${mVar("x")}</span>、${mLog(mVar("a"), mVar("N"))} <span class="math">= ${mVar("y")}</span>（即 ${mPow(mVar("a"), mVar("x"))} <span class="math">= ${mVar("M")}</span>, ${mPow(mVar("a"), mVar("y"))} <span class="math">= ${mVar("N")}</span>）</div>
+    <div class="diag-grid cols-2">
+      <div class="diag-card theme-terra ${unlockedCount >= 2 ? 'unlocked' : ''}">
+        <div class="dc-title">同底對數相加 ⇒ 真數相乘</div>
+        <div class="dc-formula">${mLog(mVar("a"), mVar("M"))} <span class="math">+</span> ${mLog(mVar("a"), mVar("N"))} <span class="math">=</span> ${unlockedCount >= 2 ? mLog(mVar("a"), `(${mVar("M")}${mVar("N")})`) + ' ✓' : mLog(mVar("a"), '(?)')}</div>
+        <div class="dc-note">原理：<span class="math">${mVar("M")}&middot;${mVar("N")} =</span> ${mPow(mVar("a"), mVar("x"))}<span class="math">&middot;</span>${mPow(mVar("a"), mVar("y"))} <span class="math">=</span> ${mPow(mVar("a"), `${mVar("x")}+${mVar("y")}`)}</div>
+      </div>
+      <div class="diag-card theme-mustard ${unlockedCount >= 3 ? 'unlocked' : ''}">
+        <div class="dc-title">同底對數相減 ⇒ 真數相除</div>
+        <div class="dc-formula">${mLog(mVar("a"), mVar("M"))} <span class="math">&minus;</span> ${mLog(mVar("a"), mVar("N"))} <span class="math">=</span> ${unlockedCount >= 3 ? mLog(mVar("a"), mFrac(mVar("M"), mVar("N"))) + ' ✓' : mLog(mVar("a"), '(?)')}</div>
+        <div class="dc-note">原理：<span class="math">${mFrac(mVar("M"), mVar("N"))} = ${mFrac(mPow(mVar("a"), mVar("x")), mPow(mVar("a"), mVar("y")))} =</span> ${mPow(mVar("a"), `${mVar("x")}&minus;${mVar("y")}`)}</div>
+      </div>
+    </div>
+  `;
+}
+
+function diagProp45(unlockedCount = 0) {
+  return `
+    <div class="diag-caption">🚀 性質 4 &amp; 5：真數與底數的「次方往前搬家法則」</div>
+    <div class="diag-grid cols-2">
+      <div class="diag-card theme-lav ${unlockedCount >= 1 ? 'unlocked' : ''}">
+        <div class="dc-title">性質 4：真數次方往前搬</div>
+        <div class="dc-formula">${mLog(mVar("a"), mPow(mVar("M"), mVar("s")))} <span class="math">= ${unlockedCount >= 1 ? mVar("s") : '(?)'} &middot;</span> ${mLog(mVar("a"), mVar("M"))}</div>
+        <div class="dc-note">例：${mLog("", mPow(5, 3))} <span class="math">= 3</span>${mLog("", 5)}</div>
+      </div>
+      <div class="diag-card theme-terra ${unlockedCount >= 2 ? 'unlocked' : ''}">
+        <div class="dc-title">性質 5：真數次方分子・底數次方分母</div>
+        <div class="dc-formula">${mLog(mPow(mVar("a"), mVar("r")), mPow(mVar("M"), mVar("s")))} <span class="math">= ${unlockedCount >= 2 ? mFrac(mVar("s"), mVar("r")) : mFrac('?', '?')}</span> ${mLog(mVar("a"), mVar("M"))}</div>
+        <div class="dc-note">例：${mLog(mPow(5, 3), mPow(7, 2))} <span class="math">= ${mFrac(2, 3)}</span>${mLog(5, 7)}</div>
+      </div>
+    </div>
+  `;
+}
+
+function diagProp67(unlockedCount = 0) {
+  return `
+    <div class="diag-caption">🔄 性質 6 換底公式 &amp; 性質 7 連鎖律（分式交叉約分對消）</div>
+    <div class="diag-grid cols-2">
+      <div class="diag-card theme-mustard ${unlockedCount >= 1 ? 'unlocked' : ''}">
+        <div class="dc-title">性質 6：換底公式（底數放分母）</div>
+        <div class="dc-formula">${mLog(mVar("a"), mVar("M"))} <span class="math">= ${mFrac(mLog(mVar("b"), mVar("M")), mLog(mVar("b"), mVar("a")))} = ${unlockedCount >= 1 ? mFrac(mLog("", mVar("M")), mLog("", mVar("a"))) : mFrac('?', '?')}</span></div>
+        <div class="dc-note">可換成以 10 為底的常用對數處理</div>
+      </div>
+      <div class="diag-card theme-lav ${unlockedCount >= 3 ? 'unlocked' : ''}">
+        <div class="dc-title">性質 7：連鎖律（首底留底・尾真留真）</div>
+        <div class="dc-formula">${mLog(mVar("a"), mVar("b"))} <span class="math">&times;</span> ${mLog(mVar("b"), mVar("c"))} <span class="math">&times;</span> ${mLog(mVar("c"), mVar("d"))} <span class="math">=</span> ${unlockedCount >= 3 ? mLog(mVar("a"), mVar("d")) + ' ✓' : '?'}</div>
+        <div class="dc-note">換底後中間的 <span class="math">${mVar("b")}, ${mVar("c")}</span> 分子分母約分消去</div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   嚴謹審校關卡題庫產生器（杜絕任何底數、次方、真數角色重疊或退化特例）
+   ========================================================= */
+function generatePhasesForLevel(lv) {
+  // ---------- 第 1 關：先備複習(一) 指數基本定義 ----------
+  if (lv === 1) {
+    // 嚴選底數與次方不相等且避開 2^2 的組合
+    const posPair = pick([[2, 3], [2, 4], [3, 4], [4, 3], [5, 2]]);
+    const b1 = posPair[0], e1 = posPair[1];
+    const zBase = pick([6, 7, 9, 12]);
+
+    const negPair = pick([[2, 3], [3, 2], [4, 3], [5, 2]]);
+    const negB = negPair[0], negE = negPair[1];
+
+    const fItem = pick([
+      { b: 8, m: 2, n: 3, ans: 4 },
+      { b: 27, m: 2, n: 3, ans: 9 },
+      { b: 16, m: 3, n: 4, ans: 8 },
+      { b: 9, m: 3, n: 2, ans: 27 },
+      { b: 25, m: 1, n: 2, ans: 5 }
+    ]);
+
+    return [
+      {
+        pillName: "先備任務：四種指數求值",
+        tag: "先備複習 1｜指數基本定義",
+        stem: `推導對數性質前，請先透過蘇格拉底逐步演練喚醒「正整數、零、負數與分數指數」四個關鍵定義：`,
+        renderDiag: (s) => diagExpDef(s),
+        steps: [
+          {
+            prompt: `步驟 1【正整數與零指數】：非零數的 0 次方必為 1！請在手寫區計算 ${mPow(b1, e1)} <span class="math">+</span> ${mPow(zBase, 0)} 的值：`,
+            type: "fill", prefix: `${mPow(b1, e1)} <span class="math">+</span> ${mPow(zBase, 0)} <span class="math">=</span>`,
+            ans: Math.pow(b1, e1) + 1,
+            hint: `先算 ${b1} 連乘 ${e1} 次，再加上 ${mPow(zBase, 0)} <span class="math">= 1</span>（注意不是加 0 喔）！`,
+            logHtml: `正整數與零指數：${mPow(b1, e1)} <span class="math">+</span> ${mPow(zBase, 0)} <span class="math">= ${Math.pow(b1, e1)} + 1 = ${Math.pow(b1, e1) + 1}</span>`
+          },
+          {
+            prompt: `步驟 2【負整數指數】：次方負號代表「倒數」，請按右側分數鍵 ${mFrac(mVar("a"), mVar("b"))} 輸入 ${mPow(negB, `&minus;${negE}`)} 的最簡分數值：`,
+            type: "fill", prefix: `${mPow(negB, `&minus;${negE}`)} <span class="math">=</span>`,
+            ans: 1 / Math.pow(negB, negE),
+            hint: `負指數不會變成負數！它代表分子為 1、分母為 ${mPow(negB, negE)} 的正分數，算出分母後以分數鍵輸入！`,
+            logHtml: `負整數指數：${mPow(negB, `&minus;${negE}`)} <span class="math">= ${mFrac(1, mPow(negB, negE))} = ${mFrac(1, Math.pow(negB, negE))}</span>`
+          },
+          {
+            prompt: `步驟 3【分數指數】：分母開根號、分子取次方！請計算 ${mPow(fItem.b, mFrac(fItem.m, fItem.n))} 的值：`,
+            type: "fill", prefix: `${mPow(fItem.b, mFrac(fItem.m, fItem.n))} <span class="math">=</span>`,
+            ans: fItem.ans,
+            hint: `先求根式 ${mSqrt(fItem.b, "", fItem.n === 2 ? "" : fItem.n)}（想誰連乘 ${fItem.n} 次等於 ${fItem.b}），算出後再取 ${fItem.m} 次方！`,
+            logHtml: `分數指數：${mPow(fItem.b, mFrac(fItem.m, fItem.n))} <span class="math">=</span> ${mPow(mParen(mSqrt(fItem.b, "", fItem.n === 2 ? "" : fItem.n)), fItem.m)} <span class="math">= ${fItem.ans}</span>`
+          }
+        ]
+      }
+    ];
+  }
+
+  // ---------- 第 2 關：先備複習(二) 指數律（杜絕 2+2=2×2 與分子分母同次方） ----------
+  if (lv === 2) {
+    const b1 = pick([2, 3, 5, 7]);
+    let m1 = randInt(3, 6), n1 = pick([-2, 2, 4, 5]);
+    while (n1 === m1 || m1 + n1 === b1) n1 = pick([-2, 2, 3, 4, 5]);
+
+    const b2 = pick([2, 3, 5, 6]);
+    const m2 = randInt(2, 7);
+    let n2 = randInt(2, 8);
+    while (n2 === m2 || m2 - n2 === b2) n2 = randInt(2, 8);
+
+    // 次方再次方：嚴格排除 (b^2)^2（避免 2+2 與 2×2 同為 4），且確保底數、內外次方三數完全不同
+    const powLawTuple = pick([
+      { b: 5, p: 2, q: 3 },
+      { b: 5, p: 3, q: 2 },
+      { b: 2, p: 3, q: 4 },
+      { b: 2, p: 4, q: 3 },
+      { b: 7, p: 2, q: 3 },
+      { b: 3, p: 2, q: 4 }
+    ]);
+
+    return [
+      {
+        pillName: "先備任務：三大指數律",
+        tag: "先備複習 2｜指數律化簡",
+        stem: `2-2.2 對數的加減與次方性質全都是由「指數律」推導而來！請完成下列三個次方化簡：`,
+        renderDiag: (s) => diagExpLaw(s),
+        steps: [
+          {
+            prompt: `步驟 1【同底數相乘】：若 ${mPow(b1, m1)} <span class="math">&times;</span> ${mPow(b1, fmtSigned(n1))} <span class="math">=</span> ${mPow(b1, mVar("k"))}，求次方 <span class="math">${mVar("k")}</span>：`,
+            type: "fill", prefix: `次方 <span class="math">${mVar("k")} =</span>`,
+            ans: m1 + n1,
+            hint: `同底數相乘，兩個次方要「相加」：計算 <span class="math">${m1} + (${fmtSigned(n1)})</span>！`,
+            logHtml: `同底相乘次方相加：${mPow(b1, m1)} <span class="math">&times;</span> ${mPow(b1, fmtSigned(n1))} <span class="math">=</span> ${mPow(b1, fmtSigned(m1 + n1))}`
+          },
+          {
+            prompt: `步驟 2【同底數相除】：若 <span class="math">${mFrac(mPow(b2, m2), mPow(b2, n2))} =</span> ${mPow(b2, mVar("k"))}，求次方 <span class="math">${mVar("k")}</span>：`,
+            type: "fill", prefix: `次方 <span class="math">${mVar("k")} =</span>`,
+            ans: m2 - n2,
+            hint: `同底數相除，用「分子次方 ${m2} 減去 分母次方 ${n2}」，若分子次方較小記得帶負號！`,
+            logHtml: `同底相除次方相減：<span class="math">${mFrac(mPow(b2, m2), mPow(b2, n2))} =</span> ${mPow(b2, fmtSigned(m2 - n2))}`
+          },
+          {
+            prompt: `步驟 3【次方再次方】：若 ${mPow(mParen(mPow(powLawTuple.b, powLawTuple.p)), powLawTuple.q)} <span class="math">=</span> ${mPow(powLawTuple.b, mVar("k"))}，求次方 <span class="math">${mVar("k")}</span>：`,
+            type: "fill", prefix: `次方 <span class="math">${mVar("k")} =</span>`,
+            ans: powLawTuple.p * powLawTuple.q,
+            hint: `括號內外都有次方時，兩個次方要「相乘」：<span class="math">${powLawTuple.p} &times; ${powLawTuple.q}</span>（注意不是相加喔）！`,
+            logHtml: `次方再次方相乘：${mPow(mParen(mPow(powLawTuple.b, powLawTuple.p)), powLawTuple.q)} <span class="math">=</span> ${mPow(powLawTuple.b, powLawTuple.p * powLawTuple.q)}`
+          }
+        ]
+      }
+    ];
+  }
+
+  // ---------- 第 3 關：先備複習(三) 對數定義（確保底數與求出的對數值不重疊） ----------
+  if (lv === 3) {
+    const defPair1 = pick([[2, 3], [2, 4], [3, 4], [4, 3], [5, 2], [5, 3]]);
+    const b1 = defPair1[0], e1 = defPair1[1], arg1 = Math.pow(b1, e1);
+
+    const useFrac2 = Math.random() < 0.55;
+    let expr2, ans2, b2, e2;
+    if (useFrac2) {
+      const fp = pick([[2, 3], [2, 4], [3, 2], [3, 4], [5, 2]]);
+      b2 = fp[0]; e2 = fp[1];
+      expr2 = mLog(mFrac(1, b2), Math.pow(b2, e2));
+      ans2 = -e2;
+    } else {
+      // 平方根分母為 2，故底數避開 2，選 3, 5, 7 避免底數與 1/2 的分母混淆
+      b2 = pick([3, 5, 7]);
+      expr2 = mLog(b2, mSqrt(b2));
+      ans2 = 0.5;
+    }
+
+    const kCond = randInt(1, 3);
+    const mCond = kCond + 3;
+    const optAns3 = `<span class="math">${mVar("x")} = ${kCond + 2}</span>`;
+
+    return [
+      {
+        pillName: "先備任務：對數定義與條件",
+        tag: "先備複習 3｜2-2.1 對數的定義",
+        stem: `最後一站先備複習！熟記「${mPow(mVar("a"), mVar("x"))} <span class="math">= ${mVar("b")} &hArr; ${mVar("x")} =</span> ${mLog(mVar("a"), mVar("b"))}」與有意義三條件，就能輕鬆推導對數性質：`,
+        renderDiag: (s) => diagLogDef(s),
+        steps: [
+          {
+            prompt: `步驟 1【定義互化與求值】：根據對數定義，${mLog(b1, arg1)} 代表「${b1} 的幾次方會等於 ${arg1}」？`,
+            type: "fill", prefix: `${mLog(b1, arg1)} <span class="math">=</span>`,
+            ans: e1,
+            hint: `在手寫區算算看 ${b1} 連乘幾次會變成 ${arg1}！`,
+            logHtml: `由 ${mPow(b1, e1)} <span class="math">= ${arg1}</span>，依對數定義得 ${mLog(b1, arg1)} <span class="math">= ${e1}</span>`
+          },
+          {
+            prompt: `步驟 2【進階定義求值】：令 ${expr2} <span class="math">= ${mVar("x")}</span> 轉回指數式，求出 <span class="math">${mVar("x")}</span> 的值：`,
+            type: "fill", prefix: `${expr2} <span class="math">=</span>`,
+            ans: ans2,
+            hint: useFrac2
+              ? `底數 <span class="math">${mFrac(1, b2)}</span> 可改寫為 ${mPow(b2, "&minus;1")}，真數是 ${mPow(b2, e2)}，比較次方要注意正負號喔！`
+              : `平方根式 ${mSqrt(b2)} 可改寫為 ${mPow(b2, mFrac(1, 2))}，請用右側分數鍵輸入最簡分數！`,
+            logHtml: `轉回指數比對次方得：${expr2} <span class="math">= ${useFrac2 ? fmtSigned(ans2) : mFrac(1, 2)}</span>`
+          },
+          {
+            prompt: `步驟 3【有意義三條件】：若 ${mLog(`(${mVar("x")}&minus;${kCond})`, `(${mCond}&minus;${mVar("x")})`)} 有意義，整數 <span class="math">${mVar("x")}</span> 應為下列何者？`,
+            type: "choice",
+            options: [
+              optAns3,
+              `<span class="math">${mVar("x")} = ${kCond}</span>`,
+              `<span class="math">${mVar("x")} = ${kCond + 1}</span>`,
+              `<span class="math">${mVar("x")} = ${mCond}</span>`
+            ],
+            ans: optAns3,
+            hint: `代入檢查：底數必須大於 0 且「不等於 1」，真數必須大於 0，找出唯一符合三要件的整數！`,
+            logHtml: `有意義條件檢驗：當 ${optAns3} 時，底數 <span class="math">= 2 &gt; 0 (&ne;1)</span> 且真數 <span class="math">= 1 &gt; 0</span> ✓`
+          }
+        ]
+      }
+    ];
+  }
+
+  // ---------- 第 4 關：2-2.2 常用對數與性質 1、2（徹底杜絕 log_5 5^5 = 5 與 7^(log_7 7) = 7！） ----------
+  if (lv === 4) {
+    const rBase1 = pick([3, 5, 7, 9]);
+
+    // 性質 2(1)：嚴格確保底數 rBase2 與次方 rExp2 絕對不相等（rBase2 !== rExp2）！
+    const rBase2 = pick([2, 3, 5, 6]);
+    const validExps2 = [4, 5, 6, 7, 8, 9].filter(v => v !== rBase2);
+    const rExp2 = pick(validExps2);
+
+    // 性質 2(2)：嚴格確保底數 rBase3 與真數 rArg3 互質且不相等（杜絕 7^(log_7 7)=7 與可整除次方）！
+    const rBase3 = pick([2, 3, 5]);
+    const rArg3 = pick([7, 11, 13]);
+
+    // Q 綜合挑戰：確保各數互不重複且 qM 非 qB 的次方
+    const qExp = pick([2, 3, 4]);
+    const qB = qExp === 3 ? 5 : 3;
+    const qM = pick([7, 11, 13]);
+    const zB = pick([6, 8]);
+
+    const sAns4 = `底數為 10；且 ${mLog(mVar("a"), 1)} <span class="math">= 0</span>、${mLog(mVar("a"), mVar("a"))} <span class="math">= 1</span>、${mPow(mVar("a"), mLog(mVar("a"), mVar("M")))} <span class="math">= ${mVar("M")}</span>`;
+
+    return [
+      {
+        wsqType: "W",
+        pillName: "W 觀察推演",
+        tag: "2-2.2 W｜常用對數與性質 1~2 推導",
+        stem: `十進位中，將<strong>以 10 為底的對數稱為「常用對數」</strong>，底數 10 通常省略不寫，即 ${mLog(10, mVar("x"))} <span class="math">=</span> ${mLog("", mVar("x"))}。請依序推導基本性質 1 與 2：`,
+        renderDiag: (s) => diagProp12(s),
+        steps: [
+          {
+            prompt: `步驟 1【推導性質 1(1)】：因為任何合法底數的 0 次方皆為 1（如 ${mPow(rBase1, 0)} <span class="math">= 1</span>），請問 ${mLog(rBase1, 1)} 的值是多少？`,
+            type: "fill", prefix: `${mLog(rBase1, 1)} <span class="math">=</span>`,
+            ans: 0,
+            hint: `由對數定義想：${rBase1} 的幾次方會等於 1？`,
+            logHtml: `性質 1(1) 真數為 1：${mLog(mVar("a"), 1)} <span class="math">= 0</span>（例：${mLog(rBase1, 1)} <span class="math">= 0</span>，常用對數 ${mLog("", 1)} <span class="math">= 0</span>）`
+          },
+          {
+            prompt: `步驟 2【推導性質 1(2) 與常用對數】：因為 ${mPow(mVar("a"), 1)} <span class="math">= ${mVar("a")}</span>，底數與真數相同時對數值為 1。請問省略底數的常用對數 ${mLog("", 10)}（即 ${mLog(10, 10)}）等於多少？`,
+            type: "fill", prefix: `${mLog("", 10)} <span class="math">=</span>`,
+            ans: 1,
+            hint: `常用對數 ${mLog("", 10)} 的底數是 10，10 的幾次方等於 10 呢？`,
+            logHtml: `性質 1(2) 底真相同：${mLog(mVar("a"), mVar("a"))} <span class="math">= 1</span>（故常用對數 ${mLog("", 10)} <span class="math">=</span> ${mLog(10, 10)} <span class="math">= 1</span>）`
+          },
+          {
+            prompt: `步驟 3【推導性質 2(1)】：由對數定義知 ${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))} 代表「<span class="math">${mVar("a")}</span> 的幾次方會等於 ${mPow(mVar("a"), mVar("r"))}」，據此求 ${mLog(rBase2, mPow(rBase2, rExp2))} 的值：`,
+            type: "fill", prefix: `${mLog(rBase2, mPow(rBase2, rExp2))} <span class="math">=</span>`,
+            ans: rExp2,
+            hint: `看清楚是誰的幾次方喔！問「${rBase2} 的幾次方等於 ${mPow(rBase2, rExp2)}」，消去底數 ${rBase2} 後留下的是右上角的次方！`,
+            logHtml: `性質 2(1) 對數消底：${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))} <span class="math">= ${mVar("r")}</span>（例：${mLog(rBase2, mPow(rBase2, rExp2))} <span class="math">= ${rExp2}</span>）`
+          },
+          {
+            prompt: `步驟 4【推導性質 2(2)】：設 ${mLog(rBase3, rArg3)} <span class="math">= ${mVar("x")}</span>，依定義知 ${mPow(rBase3, mVar("x"))} <span class="math">= ${rArg3}</span>。把次方上的 <span class="math">${mVar("x")}</span> 換回原本對數，請問 ${mPow(rBase3, mLog(rBase3, rArg3))} 等於多少？`,
+            type: "fill", prefix: `${mPow(rBase3, mLog(rBase3, rArg3))} <span class="math">=</span>`,
+            ans: rArg3,
+            hint: `既然 ${mPow(rBase3, mVar("x"))} <span class="math">= ${rArg3}</span>，將次方 <span class="math">${mVar("x")}</span> 寫回 ${mLog(rBase3, rArg3)}，指數底數與對數底數同為 ${rBase3} 互逆抵消，還原出真數！`,
+            logHtml: `性質 2(2) 指數對數互逆還原：${mPow(mVar("a"), mLog(mVar("a"), mVar("M")))} <span class="math">= ${mVar("M")}</span>（例：${mPow(rBase3, mLog(rBase3, rArg3))} <span class="math">= ${rArg3}</span>）`
+          }
+        ]
+      },
+      {
+        wsqType: "S",
+        pillName: "S 重點摘要",
+        tag: "2-2.2 S｜Summarize 歸納常用對數與性質 1~2",
+        stem: `請將剛才親手推演的結論整理成你的<strong>結構化摘要筆記</strong>：`,
+        renderDiag: () => diagProp12(4),
+        steps: [
+          {
+            prompt: `【S 摘要歸納】看到省略底數的對數符號 ${mLog("", 5)} 或 ${mLog("", "0.3")} 時，代表底數為多少？且下列哪組恆等式完全正確？`,
+            type: "choice",
+            options: [
+              sAns4,
+              `底數為 1；且 ${mLog(mVar("a"), 1)} <span class="math">= 1</span>、${mLog(mVar("a"), mVar("a"))} <span class="math">= 0</span>`,
+              `底數為 2；且 ${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))} <span class="math">= ${mVar("a")}</span>`,
+              `底數為 10；且 ${mLog("", 10)} <span class="math">= 10</span>`
+            ],
+            ans: sAns4,
+            hint: `常用對數源自十進位，省略底數代表底數為 10；且 ${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))} 消去底數後留下的是次方 <span class="math">${mVar("r")}</span> 喔！`,
+            logHtml: `【S 摘要】常用對數 ${mLog("", mVar("x"))} <span class="math">=</span> ${mLog(10, mVar("x"))}；恆等式 ${mLog(mVar("a"), 1)}<span class="math">=0</span>、${mLog(mVar("a"), mVar("a"))}<span class="math">=1</span>、${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))}<span class="math">=${mVar("r")}</span>、${mPow(mVar("a"), mLog(mVar("a"), mVar("M")))}<span class="math">=${mVar("M")}</span>`,
+            isWsqSummary: true
+          }
+        ]
+      },
+      {
+        wsqType: "Q",
+        pillName: "Q 反思提問",
+        tag: "2-2.2 Q｜Question 綜合反思與提問",
+        stem: `運用剛歸納的摘要解開下方綜合題，並可在提問欄寫下你的學習反思或疑問：`,
+        renderDiag: () => diagProp12(4),
+        steps: [
+          {
+            prompt: `【Q 綜合應用】請在手寫區計算：${mLog("", Math.pow(10, qExp))} <span class="math">+</span> ${mPow(qB, mLog(qB, qM))} <span class="math">+</span> ${mLog(zB, 1)} 的值為多少？`,
+            type: "fill",
+            prefix: `原式 <span class="math">=</span>`,
+            ans: qExp + qM,
+            hint: `拆成三項看：${Math.pow(10, qExp)} 是 ${mPow(10, qExp)}，故第 1 項為 ${qExp}；第 2 項底數同為 ${qB} 還原得真數 ${qM}；第 3 項真數為 1 得 0！`,
+            logHtml: `【Q 挑戰通過】${mLog("", Math.pow(10, qExp))} <span class="math">+</span> ${mPow(qB, mLog(qB, qM))} <span class="math">+</span> ${mLog(zB, 1)} <span class="math">= ${qExp} + ${qM} + 0 = ${qExp + qM}</span>`,
+            hasQuestionInput: true,
+            qPlaceholder: "選填提問：例如「若指數底數與對數底數不同，還能直接抵消還原嗎？」"
+          }
+        ]
+      }
+    ];
+  }
+
+  // ---------- 第 5 關：2-2.2 對數加減性質 3（確保 M ≠ N、各角色數字不重疊、單項不可獨立求整數） ----------
+  if (lv === 5) {
+    // 步驟 1 數字驗證：嚴選 M ≠ N、e1 ≠ e2、e1+e2 ≠ baseA 且 M+N ≠ M*N 的純淨組合
+    const expDemo = pick([
+      { base: 2, e1: 2, e2: 3, M: 4, N: 8 },   // log_2 4 + log_2 8 = 2 + 3 = 5 = log_2 32
+      { base: 2, e1: 1, e2: 3, M: 2, N: 8 },   // log_2 2 + log_2 8 = 1 + 3 = 4 = log_2 16
+      { base: 3, e1: 1, e2: 3, M: 3, N: 27 }   // log_3 3 + log_3 27 = 1 + 3 = 4 = log_3 81
+    ]);
+
+    // 步驟 3 相減驗證：嚴選互質且非 10 次方的真數對
+    const divDemo = pick([
+      { M: 8, N: 5 },
+      { M: 7, N: 3 },
+      { M: 9, N: 4 },
+      { M: 11, N: 6 }
+    ]);
+
+    const w2Ans = `${mLog(mVar("a"), `(${mVar("M")} &times; ${mVar("N")})`)}`;
+    const sAns5 = `${mLog(mVar("a"), mVar("M"))} <span class="math">+</span> ${mLog(mVar("a"), mVar("N"))} <span class="math">=</span> ${mLog(mVar("a"), `(${mVar("M")}${mVar("N")})`)}（同底對數相加 = 真數相乘）`;
+
+    // Q 合併求值：每一題皆為單項無理數、合併後整數次方，且底數、兩真數、答案完全不重疊
+    const combo = pick([
+      { expr: `${mLog("", 2)} <span class="math">+</span> ${mLog("", 5)}`, ans: 1, detail: `${mLog("", 2)} <span class="math">+</span> ${mLog("", 5)} <span class="math">=</span> ${mLog("", 10)} <span class="math">= 1</span>` },
+      { expr: `${mLog("", 4)} <span class="math">+</span> ${mLog("", 25)}`, ans: 2, detail: `${mLog("", 4)} <span class="math">+</span> ${mLog("", 25)} <span class="math">=</span> ${mLog("", 100)} <span class="math">= 2</span>` },
+      { expr: `${mLog(6, 4)} <span class="math">+</span> ${mLog(6, 9)}`, ans: 2, detail: `${mLog(6, 4)} <span class="math">+</span> ${mLog(6, 9)} <span class="math">=</span> ${mLog(6, 36)} <span class="math">= 2</span>` },
+      { expr: `${mLog(2, 48)} <span class="math">&minus;</span> ${mLog(2, 3)}`, ans: 4, detail: `${mLog(2, 48)} <span class="math">&minus;</span> ${mLog(2, 3)} <span class="math">=</span> ${mLog(2, 16)} <span class="math">= 4</span>` },
+      { expr: `${mLog(5, 75)} <span class="math">&minus;</span> ${mLog(5, 3)}`, ans: 2, detail: `${mLog(5, 75)} <span class="math">&minus;</span> ${mLog(5, 3)} <span class="math">=</span> ${mLog(5, 25)} <span class="math">= 2</span>` }
+    ]);
+
+    return [
+      {
+        wsqType: "W",
+        pillName: "W 觀察推演",
+        tag: "2-2.2 W｜對數加減性質 3 推導",
+        stem: `當兩個<strong>同底數</strong>的對數相加或相減時，真數會怎麼變化？我們先用具體數字實驗，再用指數律嚴謹證明：`,
+        renderDiag: (s) => diagProp3(s),
+        steps: [
+          {
+            prompt: `步驟 1【數字實驗】：已知 ${mLog(expDemo.base, expDemo.M)} <span class="math">= ${expDemo.e1}</span> 且 ${mLog(expDemo.base, expDemo.N)} <span class="math">= ${expDemo.e2}</span>，相加得 ${expDemo.e1 + expDemo.e2}。請問 ${expDemo.e1 + expDemo.e2} 等於以 ${expDemo.base} 為底、真數為多少的對數？`,
+            type: "fill", prefix: `${mLog(expDemo.base, expDemo.M)} <span class="math">+</span> ${mLog(expDemo.base, expDemo.N)} <span class="math">= <span class="math-log-group"><span class="math-log-word">log</span><span class="math-log-base">${expDemo.base}</span></span></span>`,
+            ans: expDemo.M * expDemo.N,
+            hint: `計算 ${mPow(expDemo.base, expDemo.e1 + expDemo.e2)}，你會發現它剛好就是兩個真數 <span class="math">${expDemo.M} &times; ${expDemo.N}</span> 相乘（而不是相加）！`,
+            logHtml: `數字驗證：${mLog(expDemo.base, expDemo.M)} <span class="math">+</span> ${mLog(expDemo.base, expDemo.N)} <span class="math">=</span> ${mLog(expDemo.base, `(${expDemo.M}&times;${expDemo.N})`)} <span class="math">=</span> ${mLog(expDemo.base, expDemo.M * expDemo.N)}`
+          },
+          {
+            prompt: `步驟 2【符號證明】：設 ${mLog(mVar("a"), mVar("M"))} <span class="math">= ${mVar("x")}</span>、${mLog(mVar("a"), mVar("N"))} <span class="math">= ${mVar("y")}</span>（即 ${mPow(mVar("a"), mVar("x"))} <span class="math">= ${mVar("M")}</span>, ${mPow(mVar("a"), mVar("y"))} <span class="math">= ${mVar("N")}</span>）。由指數律 <span class="math">${mVar("M")}&times;${mVar("N")} =</span> ${mPow(mVar("a"), mVar("x"))}<span class="math">&times;</span>${mPow(mVar("a"), mVar("y"))} <span class="math">=</span> ${mPow(mVar("a"), `${mVar("x")}+${mVar("y")}`)}，轉回對數可得 <span class="math">${mVar("x")} + ${mVar("y")}</span> 等於何者？`,
+            type: "choice",
+            options: [
+              w2Ans,
+              `${mLog(mVar("a"), `(${mVar("M")} + ${mVar("N")})`)}`,
+              `${mLog(mVar("a"), mVar("M"))} <span class="math">&times;</span> ${mLog(mVar("a"), mVar("N"))}`,
+              `${mLog(`2${mVar("a")}`, `(${mVar("M")}${mVar("N")})`)}`
+            ],
+            ans: w2Ans,
+            hint: `因為 ${mPow(mVar("a"), `${mVar("x")}+${mVar("y")}`)} <span class="math">= ${mVar("M")}&times;${mVar("N")}</span>，依對數定義次方 <span class="math">${mVar("x")}+${mVar("y")}</span> 就是以 <span class="math">${mVar("a")}</span> 為底、<span class="math">(${mVar("M")}&times;${mVar("N")})</span> 的對數！`,
+            logHtml: `性質 3(1) 證明完成：${mLog(mVar("a"), mVar("M"))} <span class="math">+</span> ${mLog(mVar("a"), mVar("N"))} <span class="math">=</span> ${mLog(mVar("a"), `(${mVar("M")}${mVar("N")})`)}`
+          },
+          {
+            prompt: `步驟 3【相減推演】：同理，由指數相除 <span class="math">${mFrac(mVar("M"), mVar("N"))} = ${mFrac(mPow(mVar("a"), mVar("x")), mPow(mVar("a"), mVar("y")))} =</span> ${mPow(mVar("a"), `${mVar("x")}&minus;${mVar("y")}`)}，若計算常用對數 ${mLog("", divDemo.M)} <span class="math">&minus;</span> ${mLog("", divDemo.N)} <span class="math">=</span> ${mLog("", mVar("k"))}，請問真數 <span class="math">${mVar("k")}</span> 為何？（請按分數鍵 ${mFrac(mVar("a"), mVar("b"))} 輸入）`,
+            type: "fill", prefix: `真數 <span class="math">${mVar("k")} =</span>`,
+            ans: divDemo.M / divDemo.N,
+            hint: `同底對數相減，等於真數「相除」（前真數 ${divDemo.M} 當分子、後真數 ${divDemo.N} 當分母），請用右側分數鍵輸入！`,
+            logHtml: `性質 3(2) 證明完成：${mLog(mVar("a"), mVar("M"))} <span class="math">&minus;</span> ${mLog(mVar("a"), mVar("N"))} <span class="math">=</span> ${mLog(mVar("a"), mFrac(mVar("M"), mVar("N")))}（例：${mLog("", divDemo.M)} <span class="math">&minus;</span> ${mLog("", divDemo.N)} <span class="math">=</span> ${mLog("", mFrac(divDemo.M, divDemo.N))}）`
+          }
+        ]
+      },
+      {
+        wsqType: "S",
+        pillName: "S 重點摘要",
+        tag: "2-2.2 S｜Summarize 口訣與常見迷思辨析",
+        stem: `對數加減性質是初學者最容易混淆的地方！請完成摘要辨析，避開常見陷阱：`,
+        renderDiag: () => diagProp3(3),
+        steps: [
+          {
+            prompt: "【S 迷思破除】下列關於同底對數運算的等式，哪一個才是「唯一正確」的性質？",
+            type: "choice",
+            options: [
+              sAns5,
+              `${mLog(mVar("a"), `(${mVar("M")}+${mVar("N")})`)} <span class="math">=</span> ${mLog(mVar("a"), mVar("M"))} <span class="math">+</span> ${mLog(mVar("a"), mVar("N"))}（真數相加拆開）`,
+              `${mLog(mVar("a"), mVar("M"))} <span class="math">&times;</span> ${mLog(mVar("a"), mVar("N"))} <span class="math">=</span> ${mLog(mVar("a"), `(${mVar("M")}+${mVar("N")})`)}`,
+              `${mLog(mVar("a"), mVar("M"))} <span class="math">&minus;</span> ${mLog(mVar("a"), mVar("N"))} <span class="math">=</span> ${mLog(mVar("a"), `(${mVar("M")}&minus;${mVar("N")})`)}`
+            ],
+            ans: sAns5,
+            hint: `口訣：『同底對數相加（減），真數相乘（除）』！真數內部做加減法 ${mLog(mVar("a"), `(${mVar("M")}+${mVar("N")})`)} 是不能拆開的喔！`,
+            logHtml: `【S 摘要】口訣：<strong>同底對數相加(減)，真數相乘(除)</strong>；切記 ${mLog("", `(${mVar("M")}+${mVar("N")})`)} <span class="math">&ne;</span> ${mLog("", mVar("M"))} <span class="math">+</span> ${mLog("", mVar("N"))}！`,
+            isWsqSummary: true
+          }
+        ]
+      },
+      {
+        wsqType: "Q",
+        pillName: "Q 反思提問",
+        tag: "2-2.2 Q｜Question 湊整次方實戰與提問",
+        stem: `單獨算不出整數的對數，透過性質 3 合併真數後往往能直接求出漂亮整數：`,
+        renderDiag: () => diagProp3(3),
+        steps: [
+          {
+            prompt: `【Q 合併求值】請利用性質 3 將真數合併後求值：${combo.expr} 等於多少？`,
+            type: "fill", prefix: `${combo.expr} <span class="math">=</span>`,
+            ans: combo.ans,
+            hint: "相加就把兩真數相乘、相減就把兩真數相除，再觀察合併後的新真數是底數（未寫底數即 10）的幾次方！",
+            logHtml: `【Q 挑戰通過】${combo.detail}`,
+            hasQuestionInput: true,
+            qPlaceholder: "選填提問：例如「如果兩個對數的底數不同，可以直接將真數相乘嗎？」"
+          }
+        ]
+      }
+    ];
+  }
+
+  // ---------- 第 6 關：2-2.2 次方搬家性質 4、5（嚴選 a, M, r, s 四數大於 1 且完全不重疊！） ----------
+  if (lv === 6) {
+    // 步驟 1：真數與次方絕對不重疊
+    const p4BaseM = pick([6, 7]);
+    const sExp1 = pick([-4, -3, -2, 3, 4, 5]);
+
+    // 步驟 2：性質 5 嚴選 (a, r, M, s) 四個大於 1 的正整數完全不重疊、r 與 s 互質且 M 非 a 的次方
+    const p5Tuple = pick([
+      { a: 5, r: 3, M: 7, s: 2 },   // {5, 3, 7, 2} 全異
+      { a: 5, r: 2, M: 7, s: 3 },   // {5, 2, 7, 3} 全異
+      { a: 6, r: 4, M: 11, s: 3 },  // {6, 4, 11, 3} 全異
+      { a: 7, r: 3, M: 5, s: 4 },   // {7, 3, 5, 4} 全異
+      { a: 6, r: 3, M: 7, s: 2 }    // {6, 3, 7, 2} 全異
+    ]);
+
+    // 步驟 3：根式求值嚴格確保底數與根指數不同（杜絕 log_3 ³√3 = 1/3）
+    const rootTuple = pick([
+      { b: 3, idx: 5 },
+      { b: 5, idx: 3 },
+      { b: 7, idx: 4 },
+      { b: 2, idx: 5 }
+    ]);
+
+    const sAns6 = `真數次方當分子、底數次方當分母 <span class="math">&rArr; ${mFrac(mVar("s"), mVar("r"))}</span> ${mLog(mVar("a"), mVar("M"))}`;
+
+    // Q 秒殺求值：連背後隱藏的質數底 pBase 與次方 r, s 也完全不重疊！
+    const evalCase = pick([
+      { b: 8, arg: 16, pBase: 2, r: 3, s: 4, ans: 4 / 3, desc: `${mLog(8, 16)} <span class="math">=</span> ${mLog(mPow(2,3), mPow(2,4))} <span class="math">= ${mFrac(4,3)}</span> ${mLog(2,2)} <span class="math">= ${mFrac(4,3)}</span>` },
+      { b: 16, arg: 8, pBase: 2, r: 4, s: 3, ans: 3 / 4, desc: `${mLog(16, 8)} <span class="math">=</span> ${mLog(mPow(2,4), mPow(2,3))} <span class="math">= ${mFrac(3,4)}</span> ${mLog(2,2)} <span class="math">= ${mFrac(3,4)}</span>` },
+      { b: 25, arg: 125, pBase: 5, r: 2, s: 3, ans: 3 / 2, desc: `${mLog(25, 125)} <span class="math">=</span> ${mLog(mPow(5,2), mPow(5,3))} <span class="math">= ${mFrac(3,2)}</span> ${mLog(5,5)} <span class="math">= ${mFrac(3,2)}</span>` },
+      { b: 125, arg: 25, pBase: 5, r: 3, s: 2, ans: 2 / 3, desc: `${mLog(125, 25)} <span class="math">=</span> ${mLog(mPow(5,3), mPow(5,2))} <span class="math">= ${mFrac(2,3)}</span> ${mLog(5,5)} <span class="math">= ${mFrac(2,3)}</span>` },
+      { b: 8, arg: 32, pBase: 2, r: 3, s: 5, ans: 5 / 3, desc: `${mLog(8, 32)} <span class="math">=</span> ${mLog(mPow(2,3), mPow(2,5))} <span class="math">= ${mFrac(5,3)}</span> ${mLog(2,2)} <span class="math">= ${mFrac(5,3)}</span>` }
+    ]);
+
+    return [
+      {
+        wsqType: "W",
+        pillName: "W 觀察推演",
+        tag: "2-2.2 W｜次方搬家性質 4 & 5 推導",
+        stem: `由性質 3 可知 ${mLog("", mPow(5, 3))} <span class="math">=</span> ${mLog("", "(5&times;5&times;5)")} <span class="math">=</span> ${mLog("", 5)} <span class="math">+</span> ${mLog("", 5)} <span class="math">+</span> ${mLog("", 5)} <span class="math">= 3</span>${mLog("", 5)}！真數的次方可以直接搬到對數最前面當係數：`,
+        renderDiag: (s) => diagProp45(s),
+        steps: [
+          {
+            prompt: `步驟 1【性質 4 真數次方提前】：不管次方是正數或負數都能往前搬！若 ${mLog("", mPow(p4BaseM, fmtSigned(sExp1)))} <span class="math">= ${mVar("k")} &middot;</span> ${mLog("", p4BaseM)}，請問係數 <span class="math">${mVar("k")}</span> 為多少？`,
+            type: "fill", prefix: `係數 <span class="math">${mVar("k")} =</span>`,
+            ans: sExp1,
+            hint: `把真數 ${p4BaseM} 右上角的次方直接搬到 log 最前面當係數（注意若有負號也要一起搬喔）！`,
+            logHtml: `性質 4：${mLog(mVar("a"), mPow(mVar("M"), mVar("s")))} <span class="math">= ${mVar("s")}</span> ${mLog(mVar("a"), mVar("M"))}（例：${mLog("", mPow(p4BaseM, fmtSigned(sExp1)))} <span class="math">= ${fmtSigned(sExp1)}</span>${mLog("", p4BaseM)}）`
+          },
+          {
+            prompt: `步驟 2【性質 5 底數也有次方】：設 ${mLog(mVar("a"), mVar("M"))} <span class="math">= ${mVar("x")}</span>（即 ${mPow(mVar("a"), mVar("x"))} <span class="math">= ${mVar("M")}</span>）。則 ${mPow(mVar("M"), mVar("s"))} <span class="math">=</span> ${mPow(mParen(mPow(mVar("a"), mVar("x"))), mVar("s"))} <span class="math">=</span> ${mPow(mParen(mPow(mVar("a"), mVar("r"))), mFrac(`${mVar("s")}${mVar("x")}`, mVar("r")))}。若 ${mLog(mPow(p5Tuple.a, p5Tuple.r), mPow(p5Tuple.M, p5Tuple.s))} <span class="math">= ${mVar("k")} &middot;</span> ${mLog(p5Tuple.a, p5Tuple.M)}，請問分數係數 <span class="math">${mVar("k")}</span> 為何？`,
+            type: "fill", prefix: `分數係數 <span class="math">${mVar("k")} =</span>`,
+            ans: p5Tuple.s / p5Tuple.r,
+            hint: `真數的次方 ${p5Tuple.s} 搬出去當「分子」，底數的次方 ${p5Tuple.r} 搬出去當「分母」，請按右側分數鍵 ${mFrac(mVar("a"), mVar("b"))} 輸入！`,
+            logHtml: `性質 5：${mLog(mPow(mVar("a"), mVar("r")), mPow(mVar("M"), mVar("s")))} <span class="math">= ${mFrac(mVar("s"), mVar("r"))}</span> ${mLog(mVar("a"), mVar("M"))}（例：${mLog(mPow(p5Tuple.a, p5Tuple.r), mPow(p5Tuple.M, p5Tuple.s))} <span class="math">= ${mFrac(p5Tuple.s, p5Tuple.r)}</span>${mLog(p5Tuple.a, p5Tuple.M)}）`
+          },
+          {
+            prompt: `步驟 3【根式換分數指數搬家】：求 ${mLog(rootTuple.b, mSqrt(rootTuple.b, "", rootTuple.idx))} 時，因根式 ${mSqrt(rootTuple.b, "", rootTuple.idx)} <span class="math">=</span> ${mPow(rootTuple.b, mFrac(1, rootTuple.idx))}，搬出次方並搭配 ${mLog(rootTuple.b, rootTuple.b)} <span class="math">= 1</span>，結果為多少？`,
+            type: "fill", prefix: `${mLog(rootTuple.b, mSqrt(rootTuple.b, "", rootTuple.idx))} <span class="math">=</span>`,
+            ans: 1 / rootTuple.idx,
+            hint: `把真數右上角的分數次方 <span class="math">${mFrac(1, rootTuple.idx)}</span> 搬到對數前面，再乘上 ${mLog(rootTuple.b, rootTuple.b)} <span class="math">= 1</span>，以分數鍵輸入即可！`,
+            logHtml: `根式結合性質 4：${mLog(rootTuple.b, mSqrt(rootTuple.b, "", rootTuple.idx))} <span class="math">=</span> ${mLog(rootTuple.b, mPow(rootTuple.b, mFrac(1, rootTuple.idx)))} <span class="math">= ${mFrac(1, rootTuple.idx)}</span>`
+          }
+        ]
+      },
+      {
+        wsqType: "S",
+        pillName: "S 重點摘要",
+        tag: "2-2.2 S｜Summarize 次方搬家位置記憶法",
+        stem: `當底數與真數同時帶有次方 ${mLog(mPow(mVar("a"), mVar("r")), mPow(mVar("M"), mVar("s")))} 時，如何一眼記住誰在分子、誰在分母？`,
+        renderDiag: () => diagProp45(3),
+        steps: [
+          {
+            prompt: `【S 位置直覺摘要】觀察書寫高低位置：真數 ${mPow(mVar("M"), mVar("s"))} 位置較高、底數 ${mPow(mVar("a"), mVar("r"))} 位置較低，搬到對數前面形成分數係數時，正確規則為何？`,
+            type: "choice",
+            options: [
+              sAns6,
+              `底數次方當分子、真數次方當分母 <span class="math">&rArr; ${mFrac(mVar("r"), mVar("s"))}</span> ${mLog(mVar("a"), mVar("M"))}`,
+              `兩個次方直接相乘 <span class="math">&rArr; (${mVar("r")} &times; ${mVar("s")})</span> ${mLog(mVar("a"), mVar("M"))}`,
+              `兩個次方直接相減 <span class="math">&rArr; (${mVar("s")} &minus; ${mVar("r")})</span> ${mLog(mVar("a"), mVar("M"))}`
+            ],
+            ans: sAns6,
+            hint: "順著高低位置記最直覺：位在上方的真數次方當分子、位在下方的底數次方當分母！",
+            logHtml: `【S 摘要】視覺記憶口訣：<strong>上方的真數次方當分子、下方的底數次方當分母</strong> <span class="math">&rArr; ${mFrac(mVar("s"), mVar("r"))}</span> ${mLog(mVar("a"), mVar("M"))}`,
+            isWsqSummary: true
+          }
+        ]
+      },
+      {
+        wsqType: "Q",
+        pillName: "Q 反思提問",
+        tag: "2-2.2 Q｜Question 化同底數秒殺求值",
+        stem: `現在把 ${mLog(evalCase.b, evalCase.arg)} 的底數與真數都換成 ${evalCase.pBase} 的次方，用性質 5 就能秒殺求值！`,
+        renderDiag: () => diagProp45(3),
+        steps: [
+          {
+            prompt: `【Q 秒殺挑戰】將 ${evalCase.b} 與 ${evalCase.arg} 都改寫為 ${evalCase.pBase} 的次方，利用性質 5 求出 ${mLog(evalCase.b, evalCase.arg)} 的最簡分數值：`,
+            type: "fill", prefix: `${mLog(evalCase.b, evalCase.arg)} <span class="math">=</span>`,
+            ans: evalCase.ans,
+            hint: `在手寫區寫出 ${evalCase.b} <span class="math">=</span> ${mPow(evalCase.pBase, evalCase.r)}、${evalCase.arg} <span class="math">=</span> ${mPow(evalCase.pBase, evalCase.s)}，再套用「真數次方當分子、底數次方當分母」！`,
+            logHtml: `【Q 挑戰通過】${evalCase.desc}`,
+            hasQuestionInput: true,
+            qPlaceholder: "選填提問：例如「若底數為分數，改寫為負整數次方後也能套用性質 5 嗎？」"
+          }
+        ]
+      }
+    ];
+  }
+
+  // ---------- 第 7 關：2-2.2 換底公式與連鎖律性質 6、7（嚴選互質無理數鏈，杜絕任何首尾重疊！） ----------
+  if (lv === 7) {
+    const hbA = pick([3, 5, 7]), hbM = pick([12, 17, 19]);
+    const recPair = pick([[2, 5], [3, 7], [5, 8]]);
+
+    // 步驟 3 連鎖律：嚴選每一項單獨皆為無理數、四個底真全異且 chBase ≠ chPow 的純淨組合
+    const chainTuple = pick([
+      { a: 2, b: 5, c: 7, d: 8, ans: 3 },     // log_2 5 * log_5 7 * log_7 8 = log_2 8 = 3
+      { a: 2, b: 3, c: 5, d: 16, ans: 4 },    // log_2 3 * log_3 5 * log_5 16 = log_2 16 = 4
+      { a: 3, b: 5, c: 7, d: 9, ans: 2 },     // log_3 5 * log_5 7 * log_7 9 = log_3 9 = 2
+      { a: 3, b: 2, c: 5, d: 81, ans: 4 },    // log_3 2 * log_2 5 * log_5 81 = log_3 81 = 4
+      { a: 5, b: 3, c: 7, d: 25, ans: 2 },    // log_5 3 * log_3 7 * log_7 25 = log_5 25 = 2
+      { a: 5, b: 2, c: 7, d: 125, ans: 3 }    // log_5 2 * log_2 7 * log_7 125 = log_5 125 = 3
+    ]);
+
+    // Q 綜合大挑戰：嚴選兩底數 {a, b} 與兩次方 {s, r} 四數完全不重疊！
+    const qCombo = pick([
+      { a: 3, b: 5, s: 2, r: 4, bPow: 25, aPow: 81, ans: 8 },   // {3, 5, 2, 4} 全異：log_3 25 * log_5 81 = 8
+      { a: 2, b: 5, s: 3, r: 4, bPow: 125, aPow: 16, ans: 12 }, // {2, 5, 3, 4} 全異：log_2 125 * log_5 16 = 12
+      { a: 5, b: 7, s: 2, r: 3, bPow: 49, aPow: 125, ans: 6 },  // {5, 7, 2, 3} 全異：log_5 49 * log_7 125 = 6
+      { a: 3, b: 7, s: 2, r: 4, bPow: 49, aPow: 81, ans: 8 }    // {3, 7, 2, 4} 全異：log_3 49 * log_7 81 = 8
+    ]);
+
+    const w1Ans = `<span class="math">${mFrac(mLog("", hbM), mLog("", hbA))}</span>（原真數在分子、原底數在分母）`;
+    const sAns7 = `用換底公式換成常用對數 <span class="math">${mFrac(mLog("", "真"), mLog("", "底"))}</span>，再進行分子分母交叉約分（連鎖律）`;
+
+    return [
+      {
+        wsqType: "W",
+        pillName: "W 觀察推演",
+        tag: "2-2.2 W｜換底公式與連鎖律推導",
+        stem: `工程計算機上通常只有常用對數 <span class="math">log</span> 鍵，那該如何計算 ${mLog(hbA, hbM)}？我們可利用性質 4 推導出<strong>「換底公式」</strong>與<strong>「連鎖律」</strong>：`,
+        renderDiag: (s) => diagProp67(s),
+        steps: [
+          {
+            prompt: `步驟 1【推導換底公式】：設 <span class="math">${mVar("x")} =</span> ${mLog(hbA, hbM)}，則 ${mPow(hbA, mVar("x"))} <span class="math">= ${hbM}</span>。兩邊同取常用對數得 ${mLog("", mPow(hbA, mVar("x")))} <span class="math">=</span> ${mLog("", hbM)} <span class="math">&rArr; ${mVar("x")} &middot;</span> ${mLog("", hbA)} <span class="math">=</span> ${mLog("", hbM)}。移項後 <span class="math">${mVar("x")}</span> 等於哪個分式？`,
+            type: "choice",
+            options: [
+              w1Ans,
+              `<span class="math">${mFrac(mLog("", hbA), mLog("", hbM))}</span>（原底數在分子、原真數在分母）`,
+              `${mLog("", `(${hbM} &minus; ${hbA})`)}`,
+              `${mLog("", mFrac(hbM, hbA))}`
+            ],
+            ans: w1Ans,
+            hint: `將等式兩邊同除以 ${mLog("", hbA)}，原真數的對數在分子、原底數的對數在分母！`,
+            logHtml: `性質 6 換底公式：${mLog(mVar("a"), mVar("M"))} <span class="math">= ${mFrac(mLog(mVar("b"), mVar("M")), mLog(mVar("b"), mVar("a")))} = ${mFrac(mLog("", mVar("M")), mLog("", mVar("a")))}</span>`
+          },
+          {
+            prompt: `步驟 2【換底倒數相乘】：利用換底公式將 ${mLog(recPair[0], recPair[1])} <span class="math">&times;</span> ${mLog(recPair[1], recPair[0])} 換成常用對數：<span class="math">${mFrac(mLog("", recPair[1]), mLog("", recPair[0]))} &times; ${mFrac(mLog("", recPair[0]), mLog("", recPair[1]))}</span>，交叉約分後結果是多少？`,
+            type: "fill", prefix: `${mLog(recPair[0], recPair[1])} <span class="math">&times;</span> ${mLog(recPair[1], recPair[0])} <span class="math">=</span>`,
+            ans: 1,
+            hint: `分子與分母的 ${mLog("", recPair[1])} 對消、${mLog("", recPair[0])} 也對消，全部約分完等於 1！`,
+            logHtml: `倒數關係：${mLog(mVar("a"), mVar("b"))} <span class="math">&times;</span> ${mLog(mVar("b"), mVar("a"))} <span class="math">= 1</span>（例：${mLog(recPair[0], recPair[1])} <span class="math">&times;</span> ${mLog(recPair[1], recPair[0])} <span class="math">= 1</span>）`
+          },
+          {
+            prompt: `步驟 3【連鎖律性質 7】：將 ${mLog(chainTuple.a, chainTuple.b)} <span class="math">&times;</span> ${mLog(chainTuple.b, chainTuple.c)} <span class="math">&times;</span> ${mLog(chainTuple.c, chainTuple.d)} 換成常用對數相乘，中間的 ${mLog("", chainTuple.b)} 與 ${mLog("", chainTuple.c)} 約分消去後只剩 ${mLog(chainTuple.a, chainTuple.d)}，請算出它的值：`,
+            type: "fill", prefix: `連鎖相乘結果 <span class="math">=</span>`,
+            ans: chainTuple.ans,
+            hint: `首尾相連剩下 ${mLog(chainTuple.a, chainTuple.d)}，算算看 ${chainTuple.d} 是底數 ${chainTuple.a} 的幾次方！`,
+            logHtml: `性質 7 連鎖律：${mLog(chainTuple.a, chainTuple.b)} <span class="math">&times;</span> ${mLog(chainTuple.b, chainTuple.c)} <span class="math">&times;</span> ${mLog(chainTuple.c, chainTuple.d)} <span class="math">=</span> ${mLog(chainTuple.a, chainTuple.d)} <span class="math">= ${chainTuple.ans}</span>`
+          }
+        ]
+      },
+      {
+        wsqType: "S",
+        pillName: "S 重點摘要",
+        tag: "2-2.2 S｜Summarize 換底公式與連鎖律要訣",
+        stem: `整理換底公式與連鎖律的使用時機與記憶口訣：`,
+        renderDiag: () => diagProp67(3),
+        steps: [
+          {
+            prompt: "【S 摘要歸納】當遇到「不同底數的對數相乘」時，最適合使用哪條性質化簡？",
+            type: "choice",
+            options: [
+              sAns7,
+              "直接把不同底數乘在一起、真數加在一起",
+              "直接套用性質 3 把真數相乘",
+              "不同底數的對數永遠無法相乘化簡"
+            ],
+            ans: sAns7,
+            hint: "性質 3 只能用在「同底對數相加減」；遇到「不同底數對數相乘」，換底公式與連鎖律就是最佳工具！",
+            logHtml: `【S 摘要】不同底數對數相乘 &rArr; <strong>換成常用對數 <span class="math">${mFrac(mLog("", "真"), mLog("", "底"))}</span> 交叉約分（連鎖律）</strong>`,
+            isWsqSummary: true
+          }
+        ]
+      },
+      {
+        wsqType: "Q",
+        pillName: "Q 反思提問",
+        tag: "2-2.2 Q｜Question 換底與次方綜合挑戰",
+        stem: `結合第 6 關「次方搬家」與本關「換底約分」，挑戰進階綜合題：`,
+        renderDiag: () => diagProp67(3),
+        steps: [
+          {
+            prompt: `【Q 綜合大挑戰】試在手寫區計算 ${mLog(qCombo.a, qCombo.bPow)} <span class="math">&times;</span> ${mLog(qCombo.b, qCombo.aPow)} 的值！（提示：先將 ${qCombo.bPow} 改寫為 ${mPow(qCombo.b, qCombo.s)}、${qCombo.aPow} 改寫為 ${mPow(qCombo.a, qCombo.r)} 把次方搬到前面，再用換底約分！）`,
+            type: "fill", prefix: `${mLog(qCombo.a, qCombo.bPow)} <span class="math">&times;</span> ${mLog(qCombo.b, qCombo.aPow)} <span class="math">=</span>`,
+            ans: qCombo.ans,
+            hint: `由性質 4 知 ${mLog(qCombo.a, mPow(qCombo.b, qCombo.s))} <span class="math">= ${qCombo.s}</span>${mLog(qCombo.a, qCombo.b)}，且 ${mLog(qCombo.b, mPow(qCombo.a, qCombo.r))} <span class="math">= ${qCombo.r}</span>${mLog(qCombo.b, qCombo.a)}；後面兩對數互為倒數相乘得 1！`,
+            logHtml: `【Q 挑戰通過】${mLog(qCombo.a, qCombo.bPow)} <span class="math">&times;</span> ${mLog(qCombo.b, qCombo.aPow)} <span class="math">= ${qCombo.s}</span>${mLog(qCombo.a, qCombo.b)} <span class="math">&times; ${qCombo.r}</span>${mLog(qCombo.b, qCombo.a)} <span class="math">= ${qCombo.ans} &times; 1 = ${qCombo.ans}</span>`,
+            hasQuestionInput: true,
+            qPlaceholder: "選填提問：寫下你對換底公式或連鎖律的心得與疑問..."
+          }
+        ]
+      }
+    ];
+  }
+
+  return [];
+}
+
+/* =========================================================
+   第 8 關：大師認證總測驗（6 大核心題型嚴謹命題，須全對通關）
+   ========================================================= */
+function buildLevel8Quiz() {
+  state.quizAttempt += 1;
+  state.quizIdx = 0;
+  state.quizLocked = false;
+  state.quizFeedbackHtml = "";
+
+  // Q1：常用對數與基本性質 1、2（確保 zB, p10, b1, m1 全異且 m1 非 b1 次方）
+  const p10 = pick([2, 3, 4]);
+  const b1 = p10 === 3 ? 5 : 3;
+  const m1 = pick([7, 11, 13]);
+  const zB = pick([6, 8, 9]);
+  const q1 = {
+    num: 1, tag: "題型 1｜常用對數與消去還原性質（填充）", type: "fill",
+    stem: `試求下列各式合併計算的值： ${mLog(zB, 1)} <span class="math">+</span> ${mLog("", Math.pow(10, p10))} <span class="math">+</span> ${mPow(b1, mLog(b1, m1))}`,
+    diagHtml: diagProp12(4),
+    prefix: `原式 <span class="math">=</span>`, suffix: ``,
+    ans: p10 + m1, userStr: "",
+    hint: `分三項計算：${mLog(mVar("a"), 1)} <span class="math">= 0</span>；常用對數 ${mLog("", mPow(10, mVar("n")))} <span class="math">= ${mVar("n")}</span>；指數還原性質 ${mPow(mVar("a"), mLog(mVar("a"), mVar("M")))} <span class="math">= ${mVar("M")}</span>，將三數相加即可！`,
+    padData: ""
+  };
+
+  // Q2：性質 3 同底對數相加（單項皆不可獨立化為整數，且各數字互不重疊）
+  const q2Pick = pick([
+    { expr: `${mLog("", 5)} <span class="math">+</span> ${mLog("", 20)}`, ans: 2 },
+    { expr: `${mLog("", 25)} <span class="math">+</span> ${mLog("", 40)}`, ans: 3 },
+    { expr: `${mLog(6, 4)} <span class="math">+</span> ${mLog(6, 9)}`, ans: 2 },
+    { expr: `${mLog(12, 3)} <span class="math">+</span> ${mLog(12, 4)}`, ans: 1 },
+    { expr: `${mLog(6, 9)} <span class="math">+</span> ${mLog(6, 24)}`, ans: 3 }
+  ]);
+  const q2 = {
+    num: 2, tag: "題型 2｜同底對數相加（真數相乘）", type: "fill",
+    stem: `運用對數性質 3 將同底對數合併求值： ${q2Pick.expr}`,
+    diagHtml: diagProp3(3),
+    prefix: `原式 <span class="math">=</span>`, suffix: ``,
+    ans: q2Pick.ans, userStr: "",
+    hint: `同底對數相加 &rArr; 將兩真數「相乘」合併為 ${mLog(mVar("a"), `(${mVar("M")}${mVar("N")})`)}，再看新真數是底數（省略底數即 10）的幾次方！`,
+    padData: ""
+  };
+
+  // Q3：性質 3 同底對數相減（單項皆不可獨立化為整數，且底數、兩真數、答案互不重疊）
+  const q3Pick = pick([
+    { expr: `${mLog(2, 48)} <span class="math">&minus;</span> ${mLog(2, 3)}`, ans: 4 },
+    { expr: `${mLog(3, 54)} <span class="math">&minus;</span> ${mLog(3, 6)}`, ans: 2 },
+    { expr: `${mLog(5, 75)} <span class="math">&minus;</span> ${mLog(5, 3)}`, ans: 2 },
+    { expr: `${mLog("", 300)} <span class="math">&minus;</span> ${mLog("", 3)}`, ans: 2 },
+    { expr: `${mLog(2, 5)} <span class="math">&minus;</span> ${mLog(2, 40)}`, ans: -3 }
+  ]);
+  const q3 = {
+    num: 3, tag: "題型 3｜同底對數相減（真數相除）", type: "fill",
+    stem: `運用對數性質 3 將同底對數合併求值： ${q3Pick.expr}`,
+    diagHtml: diagProp3(3),
+    prefix: `原式 <span class="math">=</span>`, suffix: ``,
+    ans: q3Pick.ans, userStr: "",
+    hint: `同底對數相減 &rArr; 將真數相除合併為 ${mLog(mVar("a"), mFrac(mVar("M"), mVar("N")))}，再算出它是底數的幾次方（若為倒數分數請留意負次方）！`,
+    padData: ""
+  };
+
+  // Q4：性質 4 & 5 底數與真數次方搬家求值（隱藏質數底與兩次方三者皆不重疊）
+  const q4Pick = pick([
+    { b: 8, m: 16, ans: 4 / 3 },
+    { b: 16, m: 8, ans: 3 / 4 },
+    { b: 8, m: 32, ans: 5 / 3 },
+    { b: 25, m: 125, ans: 3 / 2 },
+    { b: 125, m: 25, ans: 2 / 3 },
+    { b: 9, m: 243, ans: 5 / 2 }
+  ]);
+  const q4 = {
+    num: 4, tag: "題型 4｜底數與真數次方性質 5（填充）", type: "fill",
+    stem: `將底數與真數化為相同質數的次方，利用性質 5 求 ${mLog(q4Pick.b, q4Pick.m)} 的最簡分數值：`,
+    diagHtml: diagProp45(3),
+    prefix: `${mLog(q4Pick.b, q4Pick.m)} <span class="math">=</span>`, suffix: ``,
+    ans: q4Pick.ans, userStr: "",
+    hint: `把底數寫成 ${mPow(mVar("a"), mVar("r"))}、真數寫成 ${mPow(mVar("a"), mVar("s"))}，套用性質 5（真數次方當分子、底數次方當分母），按分數鍵 ${mFrac(mVar("a"), mVar("b"))} 輸入！`,
+    padData: ""
+  };
+
+  // Q5：性質 6 換底公式與觀念辨析（cA 選 5 或 7，避免與誘答項次方 2, 3 重疊）
+  const cA = pick([5, 7]), cM = pick([11, 13, 19]);
+  const q5AnsOpt = `${mLog(cA, cM)} <span class="math">= ${mFrac(mLog("", cM), mLog("", cA))}</span>`;
+  const q5 = {
+    num: 5, tag: "題型 5｜換底公式與對數性質辨析（選擇）", type: "choice",
+    stem: `下列關於對數性質與換底公式的變形，哪一個等式是<strong>完全正確</strong>的？`,
+    diagHtml: diagProp67(1),
+    options: shuffle([
+      q5AnsOpt,
+      `${mLog(cA, cM)} <span class="math">= ${mFrac(mLog("", cA), mLog("", cM))}</span>`,
+      `${mLog(cA, `(${cM} + 2)`)} <span class="math">=</span> ${mLog(cA, cM)} <span class="math">+</span> ${mLog(cA, 2)}`,
+      `${mLog(mPow(cA, 2), mPow(cM, 3))} <span class="math">= ${mFrac(2, 3)}</span> ${mLog(cA, cM)}`
+    ]),
+    ans: q5AnsOpt,
+    hint: "檢查換底公式：原真數在分子、原底數在分母！並注意真數相加不可拆開，且性質 5 應為真數次方除以底數次方喔！",
+    padData: ""
+  };
+
+  // Q6：性質 7 連鎖律與根式次方綜合計算（嚴選無理數鏈且底數與根指數／次方完全不重疊）
+  const q6Case = pick([
+    { a: 2, b: 3, c: 5, endHtml: mSqrt(2, "", 3), ans: 1 / 3 },
+    { a: 5, b: 2, c: 7, endHtml: mSqrt(5, "", 3), ans: 1 / 3 },
+    { a: 3, b: 2, c: 7, endHtml: mSqrt(3, "", 4), ans: 1 / 4 },
+    { a: 2, b: 3, c: 7, endHtml: "8", ans: 3 },
+    { a: 3, b: 5, c: 7, endHtml: "9", ans: 2 },
+    { a: 5, b: 2, c: 7, endHtml: "125", ans: 3 }
+  ]);
+  const q6 = {
+    num: 6, tag: "題型 6｜連鎖律相乘化簡（填充）", type: "fill",
+    stem: `利用換底公式或連鎖律（性質 7），在手寫區計算： ${mLog(q6Case.a, q6Case.b)} <span class="math">&times;</span> ${mLog(q6Case.b, q6Case.c)} <span class="math">&times;</span> ${mLog(q6Case.c, q6Case.endHtml)}`,
+    diagHtml: diagProp67(3),
+    prefix: `乘積 <span class="math">=</span>`, suffix: ``,
+    ans: q6Case.ans, userStr: "",
+    hint: `換成常用對數後，中間項分子分母交叉約分消去，首尾相連只剩 ${mLog(q6Case.a, q6Case.endHtml)}，再將真數寫成 ${q6Case.a} 的次方即可求得結果！`,
+    padData: ""
+  };
+
+  state.quizQuestions = [q1, q2, q3, q4, q5, q6];
+}
+
+/* =========================================================
+   導覽列與主舞台渲染控制
+   ========================================================= */
+function renderTopNav() {
+  const nav = document.getElementById("level-pills");
+  nav.innerHTML = LEVELS.map(lv => {
+    const locked = lv.id > state.unlockedLevel;
+    const active = lv.id === state.currentLevel;
+    const done = state.completedLevels[lv.id];
+    const cls = ["lv-pill", active ? "active" : "", locked ? "locked" : "", done ? "done" : ""].join(" ");
+    const badge = locked ? "🔒" : (done ? "✓" : lv.id);
+    return `
+      <button class="${cls}" onclick="switchLevel(${lv.id})">
+        <span class="lv-num">${badge}</span>
+        <span>${lv.title}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function switchLevel(lvId) {
+  if (lvId > state.unlockedLevel) {
+    playTone("hint");
+    return;
+  }
+  playTone("tap");
+  state.currentLevel = lvId;
+  if (lvId < 8) {
+    state.phases = generatePhasesForLevel(lvId);
+    state.phaseIdx = 0;
+    resetStepState();
+  } else {
+    buildLevel8Quiz();
+  }
+  clearScratchpad();
+  renderStage();
+}
+
+function rerollCurrentLevel() {
+  playTone("tap");
+  if (state.currentLevel < 8) {
+    state.phases = generatePhasesForLevel(state.currentLevel);
+    state.phaseIdx = 0;
+    resetStepState();
+  } else {
+    buildLevel8Quiz();
+  }
+  clearScratchpad();
+  renderStage();
+}
+
+function resetStepState() {
+  state.stepIdx = 0;
+  state.revealedLogs = [];
+  state.slotVal = "";
+  state.selectedChoice = null;
+}
+
+function switchPhase(idx) {
+  const targetP = state.phases[idx];
+  if (idx > 0 && !state.phases[idx - 1]._done) {
+    playTone("hint");
+    return;
+  }
+  playTone("tap");
+  state.phaseIdx = idx;
+  state.stepIdx = targetP._savedStep || 0;
+  state.revealedLogs = [...(targetP._savedLogs || [])];
+  state.slotVal = "";
+  state.selectedChoice = null;
+  clearScratchpad();
+  renderStage();
+}
+
+function renderStage() {
+  renderTopNav();
+  requestAnimationFrame(refreshScratchpadSize);
+  if (state.currentLevel < 8) {
+    renderGuidedWsqStage();
+  } else {
+    renderQuizStage(true);
+  }
+}
+
+function renderCompactKeypad() {
+  return `
+    <div class="compact-keypad">
+      <button class="k-btn" onclick="pressKey('7')">7</button>
+      <button class="k-btn" onclick="pressKey('8')">8</button>
+      <button class="k-btn" onclick="pressKey('9')">9</button>
+      <button class="k-btn fn" onclick="pressKey('BACK')">⌫</button>
+      <button class="k-btn" onclick="pressKey('4')">4</button>
+      <button class="k-btn" onclick="pressKey('5')">5</button>
+      <button class="k-btn" onclick="pressKey('6')">6</button>
+      <button class="k-btn fn" onclick="pressKey('-')">負 &minus;</button>
+      <button class="k-btn" onclick="pressKey('1')">1</button>
+      <button class="k-btn" onclick="pressKey('2')">2</button>
+      <button class="k-btn" onclick="pressKey('3')">3</button>
+      <button class="k-btn fn" onclick="pressKey('/')" title="輸入直式分數">${mFrac(mVar("a"), mVar("b"))}</button>
+      <button class="k-btn fn" onclick="pressKey('CLR')">清除</button>
+      <button class="k-btn" onclick="pressKey('0')">0</button>
+      <button class="k-btn submit" style="grid-column: span 2;" onclick="submitStepAction()">✓ 確認送出</button>
+    </div>
+  `;
+}
+
+function renderGuidedWsqStage() {
+  const p = state.phases[state.phaseIdx];
+  document.getElementById("left-tag").textContent = `第 ${state.currentLevel} 關｜${p.tag}`;
+
+  const subPills = document.getElementById("sub-pills");
+  if (state.phases.length > 1) {
+    subPills.innerHTML = state.phases.map((ph, idx) => {
+      const locked = idx > 0 && !state.phases[idx - 1]._done;
+      const cls = ["sub-pill", idx === state.phaseIdx ? "active" : "", ph._done ? "done" : ""].join(" ");
+      return `<button class="${cls}" style="${locked ? 'opacity:0.45;cursor:not-allowed;' : ''}" onclick="switchPhase(${idx})">${ph.pillName}${ph._done ? ' ✓' : ''}</button>`;
+    }).join("");
+  } else {
+    subPills.innerHTML = `<span class="sub-pill active">${p.pillName}${p._done ? ' ✓' : ''}</span>`;
+  }
+
+  document.getElementById("problem-stem").innerHTML = p.stem;
+  document.getElementById("diagram-box").innerHTML = p.renderDiag(state.stepIdx);
+
+  let allLogs = [];
+  state.phases.forEach((ph, idx) => {
+    const logs = idx === state.phaseIdx ? state.revealedLogs : (ph._savedLogs || []);
+    logs.forEach(item => allLogs.push(item));
+  });
+
+  const totalSteps = p.steps.length;
+  document.getElementById("deduction-header-text").textContent = state.currentLevel >= 4
+    ? "📋 蘇格拉底推演 & WSQ 學習紀錄（每完成一步即時收錄）"
+    : "📋 蘇格拉底推演紀錄（每算對一步自動列於此處）";
+  document.getElementById("deduction-count").textContent = `本階段 ${Math.min(state.stepIdx, totalSteps)} / ${totalSteps}`;
+
+  const dList = document.getElementById("deduction-list");
+  if (allLogs.length === 0) {
+    dList.innerHTML = `<div class="deduction-empty">💡 請在右側親手完成每一步計算，答對後系統才會把推演結果記錄在這裡喔！</div>`;
+  } else {
+    dList.innerHTML = allLogs.map(entry => {
+      const isWsq = entry.includes("【S 摘要】") || entry.includes("【Q ");
+      return `<div class="deduction-item ${isWsq ? 'wsq-note' : ''}"><span>✓</span><span>${entry}</span></div>`;
+    }).join("");
+    dList.parentElement.scrollTop = dList.parentElement.scrollHeight;
+  }
+
+  document.getElementById("pad-title").textContent = "✏️ 手寫計算區（支援 Apple Pencil 與手指流暢演算・可隨時清除）";
+  const ansCard = document.getElementById("answer-card");
+
+  if (state.stepIdx >= totalSteps) {
+    const hasNextPhase = state.phaseIdx < state.phases.length - 1;
+    const allPhasesDone = state.phases.every(ph => ph._done);
+    const nextPhaseName = hasNextPhase ? state.phases[state.phaseIdx + 1].pillName : "";
+
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="step-badge" style="background:var(--sage-light);color:var(--sage);">🎉 ${p.pillName} 完成！</span>
+      </div>
+      <div style="font-size:13.8px; font-weight:700; color:#204F3E; margin:4px 0 9px;">
+        ${hasNextPhase
+          ? `太棒了！推演步驟已記錄於左側，請繼續進入下一階段「${nextPhaseName}」！`
+          : `恭喜完成本關所有學習挑戰！已成功解鎖第 ${state.currentLevel + 1} 關！`}
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${hasNextPhase ? `<button class="btn-action lavender" onclick="switchPhase(${state.phaseIdx + 1})">進入 ${nextPhaseName} →</button>` : ""}
+        ${allPhasesDone ? `<button class="btn-action sage" onclick="switchLevel(${state.currentLevel + 1})">🏆 前往第 ${state.currentLevel + 1} 關 →</button>` : ""}
+        <button class="btn-action outline" onclick="rerollCurrentLevel()">🎲 換隨機數據再練一次</button>
+      </div>
+    `;
+    return;
+  }
+
+  const curStep = p.steps[state.stepIdx];
+  const badgeCls = p.wsqType === "S" ? "step-badge wsq-s" : (p.wsqType === "Q" ? "step-badge wsq-q" : "step-badge");
+  const badgeLabel = p.wsqType
+    ? `WSQ [${p.wsqType}]｜步驟 ${state.stepIdx + 1} / ${totalSteps}`
+    : `蘇格拉底引導｜步驟 ${state.stepIdx + 1} / ${totalSteps}`;
+
+  const qInputHtml = curStep.hasQuestionInput ? `
+    <div class="wsq-reflect-box">
+      <span style="font-size:11.8px;font-weight:800;color:#635847;">💬 WSQ 提問筆記：</span>
+      <input type="text" id="wsq-q-input" class="wsq-input" placeholder="${curStep.qPlaceholder || '寫下你的學習心得或疑問（選填）...'}" value="${state.wsqJournal['L' + state.currentLevel + '_Q'] || ''}">
+    </div>
+  ` : "";
+
+  if (curStep.type === "fill") {
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="${badgeCls}">${badgeLabel}</span>
+        <span style="font-size:11.2px; color:var(--ink-muted);">算對後自動列入左側紀錄板</span>
+      </div>
+      <div class="interact-split">
+        <div>
+          <div class="socratic-prompt">${curStep.prompt}</div>
+          <div class="fill-row">
+            <span>${curStep.prefix || ""}</span>
+            <span class="slot-box active" id="slot-ans">${formatSlotValue(state.slotVal)}</span>
+            <span>${curStep.suffix || ""}</span>
+          </div>
+          ${qInputHtml}
+          <div class="feedback-strip" id="step-feedback"></div>
+        </div>
+        ${renderCompactKeypad()}
+      </div>
+    `;
+  } else {
+    if (!curStep._shuffledOpts) curStep._shuffledOpts = shuffle(curStep.options);
+    const plainLengths = curStep._shuffledOpts.map(t => t.replace(/<[^>]*>/g, "").length);
+    const singleCol = plainLengths.some(len => len > 18);
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="${badgeCls}">${badgeLabel}</span>
+        <span style="font-size:11.2px; color:var(--ink-muted);">下方附手寫區可輔助推演</span>
+      </div>
+      <div class="interact-split choice-mode">
+        <div>
+          <div class="socratic-prompt">${curStep.prompt}</div>
+          <div class="choice-grid" style="${singleCol ? 'grid-template-columns: 1fr;' : ''}">
+            ${curStep._shuffledOpts.map((opt, idx) => `
+              <button class="choice-btn ${state.selectedChoice === opt ? 'selected' : ''}" onclick="pickChoice(${idx})">
+                <span style="width:21px;height:21px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">${String.fromCharCode(65 + idx)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join("")}
+          </div>
+          ${qInputHtml}
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:7px; gap:8px;">
+            <div class="feedback-strip" id="step-feedback" style="margin-top:0; flex:1;"></div>
+            <button class="btn-action primary" onclick="submitStepAction()">✓ 確認送出</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function pickChoice(idx) {
+  playTone("tap");
+  if (state.currentLevel === 8) {
+    if (state.quizLocked) return;
+    saveQuizPad();
+    const q = state.quizQuestions[state.quizIdx];
+    q.userChoice = q.options[idx];
+    renderQuizStage(false);
+  } else {
+    const curStep = state.phases[state.phaseIdx].steps[state.stepIdx];
+    state.selectedChoice = curStep._shuffledOpts[idx];
+    renderGuidedWsqStage();
+  }
+}
+
+function pressKey(k) {
+  playTone("tap");
+  if (state.currentLevel === 8) {
+    if (state.quizLocked) return;
+    const q = state.quizQuestions[state.quizIdx];
+    if (q.type !== "fill") return;
+    q.userStr = applyKeyEdit(q.userStr || "", k);
+    const el = document.getElementById("slot-quiz");
+    if (el) el.innerHTML = formatSlotValue(q.userStr);
+    const pill = document.getElementById(`qz-pill-${state.quizIdx}`);
+    if (pill) pill.classList.toggle("done", Boolean(q.userStr));
+  } else {
+    const qInp = document.getElementById("wsq-q-input");
+    if (qInp) state.wsqJournal["L" + state.currentLevel + "_Q"] = qInp.value;
+
+    state.slotVal = applyKeyEdit(state.slotVal || "", k);
+    const el = document.getElementById("slot-ans");
+    if (el) el.innerHTML = formatSlotValue(state.slotVal);
+  }
+}
+
+function applyKeyEdit(cur, k) {
+  if (k === "CLR") return "";
+  if (k === "BACK") return cur.slice(0, -1);
+  if (k === "-") return cur.startsWith("-") ? cur.slice(1) : "-" + cur;
+  if (k === "/") {
+    if (!cur.includes("/") && /\d/.test(cur)) return cur + "/";
+    return cur;
+  }
+  if (cur.length < 7) return cur + k;
+  return cur;
+}
+
+function submitStepAction() {
+  if (state.currentLevel === 8) {
+    if (state.quizIdx < state.quizQuestions.length - 1) jumpQuiz(state.quizIdx + 1);
+    return;
+  }
+
+  const p = state.phases[state.phaseIdx];
+  const curStep = p.steps[state.stepIdx];
+  const fb = document.getElementById("step-feedback");
+
+  const qInp = document.getElementById("wsq-q-input");
+  const userNote = qInp ? qInp.value.trim() : "";
+  if (qInp) state.wsqJournal["L" + state.currentLevel + "_Q"] = userNote;
+
+  if (curStep.type === "fill") {
+    if (!state.slotVal) {
+      playTone("hint");
+      fb.className = "feedback-strip show hint";
+      fb.innerHTML = "💡 請先使用右側數字鍵盤輸入你的計算結果喔！";
+      return;
+    }
+    const parsed = parseMathInput(state.slotVal);
+    if (!parsed.valid || Math.abs(parsed.value - curStep.ans) > 1e-9) {
+      playTone("hint");
+      fb.className = "feedback-strip show hint";
+      fb.innerHTML = `💡 思考提示：${curStep.hint}`;
+      return;
+    }
+    if (!parsed.simplified) {
+      playTone("hint");
+      fb.className = "feedback-strip show hint";
+      fb.innerHTML = "💡 數值方向正確，但請約分化簡為最簡分數或整數喔！";
+      return;
+    }
+  } else {
+    if (!state.selectedChoice) {
+      playTone("hint");
+      fb.className = "feedback-strip show hint";
+      fb.innerHTML = "💡 請先點選一個選項再確認送出！";
+      return;
+    }
+    if (state.selectedChoice !== curStep.ans) {
+      playTone("hint");
+      fb.className = "feedback-strip show hint";
+      fb.innerHTML = `💡 思考提示：${curStep.hint}`;
+      return;
+    }
+  }
+
+  state.revealedLogs.push(curStep.logHtml);
+  if (curStep.isWsqSummary) {
+    state.wsqJournal["L" + state.currentLevel + "_S"] = curStep.logHtml;
+  }
+  if (curStep.hasQuestionInput && userNote) {
+    state.revealedLogs.push(`【Q 我的提問筆記】${userNote.replace(/</g, "&lt;")}`);
+  }
+
+  state.stepIdx += 1;
+  state.slotVal = "";
+  state.selectedChoice = null;
+  p._savedLogs = [...state.revealedLogs];
+  p._savedStep = state.stepIdx;
+
+  if (state.stepIdx >= p.steps.length) {
+    p._done = true;
+    const allDone = state.phases.every(ph => ph._done);
+    if (allDone) {
+      state.completedLevels[state.currentLevel] = true;
+      if (state.unlockedLevel < state.currentLevel + 1) {
+        state.unlockedLevel = state.currentLevel + 1;
+      }
+      playTone("success");
+    } else {
+      playTone("step");
+    }
+  } else {
+    playTone("step");
+  }
+  renderStage();
+}
+
+/* =========================================================
+   WSQ 學習歷程筆記彈窗
+   ========================================================= */
+function openWsqModal() {
+  playTone("tap");
+  const body = document.getElementById("wsq-modal-body");
+  const wsqLevels = [
+    { lv: 4, name: "常用對數與基本性質 1、2" },
+    { lv: 5, name: "對數加減性質 3（真數乘除）" },
+    { lv: 6, name: "次方搬家性質 4、5" },
+    { lv: 7, name: "換底公式與連鎖律性質 6、7" }
+  ];
+
+  body.innerHTML = wsqLevels.map(item => {
+    const sNote = state.wsqJournal[`L${item.lv}_S`];
+    const qNote = state.wsqJournal[`L${item.lv}_Q`];
+    const done = state.completedLevels[item.lv];
+    return `
+      <div style="background:var(--bg-soft); border-radius:12px; padding:12px 14px; margin-bottom:10px; border:1px solid var(--border);">
+        <div style="font-weight:800; color:var(--terracotta); margin-bottom:5px;">
+          第 ${item.lv} 關｜${item.name} ${done ? '<span style="color:var(--sage);">✓ 已完成</span>' : '<span style="color:var(--ink-muted);">（尚未完成）</span>'}
+        </div>
+        <div style="font-size:13px; margin-bottom:4px;">
+          <strong>📌 S 規律摘要：</strong>${sNote ? sNote : '<span style="color:var(--ink-muted);">完成本關 S 階段後自動收錄</span>'}
+        </div>
+        <div style="font-size:13px;">
+          <strong>💬 Q 我的提問／反思：</strong>${qNote ? qNote.replace(/</g, "&lt;") : '<span style="color:var(--ink-muted);">（未填寫自訂提問）</span>'}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("wsq-modal").classList.add("show");
+}
+
+function closeWsqModal() {
+  document.getElementById("wsq-modal").classList.remove("show");
+}
+
+/* =========================================================
+   第 8 關：大師認證總測驗渲染與批改
+   ========================================================= */
+function isQuizAnswered(q) {
+  return q.type === "fill" ? Boolean(q.userStr) : Boolean(q.userChoice);
+}
+
+function saveQuizPad() {
+  const curQ = state.quizQuestions[state.quizIdx];
+  const canvas = document.getElementById("scratchpad-canvas");
+  if (curQ && canvas) {
+    try { curQ.padData = canvas.toDataURL(); } catch (e) {}
+  }
+}
+
+function jumpQuiz(idx) {
+  saveQuizPad();
+  playTone("tap");
+  state.quizIdx = idx;
+  renderQuizStage(true);
+}
+
+function renderQuizStage(restorePad = true) {
+  const totalQ = state.quizQuestions.length;
+  const q = state.quizQuestions[state.quizIdx];
+  document.getElementById("left-tag").textContent = `第 ${state.quizAttempt} 次隨機測驗｜${q.tag}`;
+
+  const subPills = document.getElementById("sub-pills");
+  subPills.innerHTML = state.quizQuestions.map((item, i) => {
+    const cls = ["sub-pill", i === state.quizIdx ? "active" : "", isQuizAnswered(item) ? "done" : ""].join(" ");
+    return `<button class="${cls}" id="qz-pill-${i}" onclick="jumpQuiz(${i})">Q${item.num}</button>`;
+  }).join("");
+
+  document.getElementById("problem-stem").innerHTML = q.stem;
+  document.getElementById("diagram-box").innerHTML = q.diagHtml;
+
+  const answeredCnt = state.quizQuestions.filter(isQuizAnswered).length;
+  document.getElementById("deduction-header-text").textContent = "📋 大師認證測驗狀態與思考提示";
+  document.getElementById("deduction-count").textContent = `已作答 ${answeredCnt} / ${totalQ} 題`;
+  const dList = document.getElementById("deduction-list");
+  if (!state.quizFeedbackHtml) {
+    dList.innerHTML = `
+      <div class="deduction-empty">
+        🎯 <strong>通關規則：</strong>涵蓋 2-2.2 對數的性質 6 大必考題型，選擇與填充題皆可於右下手寫區演算（切換題號自動保留筆跡）。須 <strong>6 題全對</strong>才算過關，未全對將給予思考提示並重新隨機命題！
+      </div>
+    `;
+  } else {
+    dList.innerHTML = state.quizFeedbackHtml;
+  }
+
+  document.getElementById("pad-title").textContent = `✏️ Q${q.num} 專屬手寫計算區（切換題號自動保留手寫筆跡）`;
+
+  const ansCard = document.getElementById("answer-card");
+  const navBtns = `
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button class="mini-btn" onclick="jumpQuiz(${Math.max(0, state.quizIdx - 1)})" ${state.quizIdx === 0 ? 'disabled style="opacity:0.4"' : ''}>← 上題</button>
+      <button class="mini-btn" onclick="jumpQuiz(${Math.min(totalQ - 1, state.quizIdx + 1)})" ${state.quizIdx === totalQ - 1 ? 'disabled style="opacity:0.4"' : ''}>下題 →</button>
+      ${state.quizLocked
+        ? `<button class="btn-action primary" onclick="retryNewQuiz()">🔄 重新隨機抽題再測驗</button>`
+        : `<button class="btn-action sage" onclick="submitFullQuiz()">🏆 交卷批改</button>`
+      }
+    </div>
+  `;
+
+  if (q.type === "fill") {
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="step-badge">第 ${q.num} / ${totalQ} 題（填充計算）</span>
+        ${navBtns}
+      </div>
+      <div class="interact-split">
+        <div>
+          <div class="socratic-prompt">請在下方手寫區化簡演算，並輸入最簡答案：</div>
+          <div class="fill-row">
+            <span>${q.prefix || ""}</span>
+            <span class="slot-box active" id="slot-quiz">${formatSlotValue(q.userStr)}</span>
+            <span>${q.suffix || ""}</span>
+          </div>
+          <div class="feedback-strip" id="quiz-warn"></div>
+        </div>
+        ${renderCompactKeypad()}
+      </div>
+    `;
+  } else {
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="step-badge">第 ${q.num} / ${totalQ} 題（性質辨析選擇）</span>
+        ${navBtns}
+      </div>
+      <div class="interact-split choice-mode">
+        <div>
+          <div class="choice-grid">
+            ${q.options.map((opt, idx) => `
+              <button class="choice-btn ${q.userChoice === opt ? 'selected' : ''}" onclick="pickChoice(${idx})" ${state.quizLocked ? 'disabled' : ''}>
+                <span style="width:21px;height:21px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">${String.fromCharCode(65 + idx)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="feedback-strip" id="quiz-warn"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (restorePad) {
+    requestAnimationFrame(() => loadCanvasData(q.padData || ""));
+  }
+}
+
+function retryNewQuiz() {
+  playTone("tap");
+  buildLevel8Quiz();
+  clearScratchpad();
+  renderQuizStage(true);
+}
+
+function checkQuizItem(q) {
+  if (q.type === "choice") return q.userChoice === q.ans;
+  const p = parseMathInput(q.userStr);
+  return p.valid && p.simplified && Math.abs(p.value - q.ans) < 1e-9;
+}
+
+function submitFullQuiz() {
+  saveQuizPad();
+  const totalQ = state.quizQuestions.length;
+  const unans = state.quizQuestions.filter(q => !isQuizAnswered(q));
+  if (unans.length > 0) {
+    playTone("hint");
+    const warn = document.getElementById("quiz-warn");
+    if (warn) {
+      warn.className = "feedback-strip show hint";
+      warn.innerHTML = `💡 還有 Q${unans.map(q => q.num).join("、Q")} 尚未作答喔！請完成全部 ${totalQ} 題再交卷。`;
+    }
+    return;
+  }
+
+  const wrongs = state.quizQuestions.filter(q => !checkQuizItem(q));
+  if (wrongs.length === 0) {
+    state.completedLevels[8] = true;
+    playTone("success");
+    state.quizFeedbackHtml = `
+      <div class="deduction-item" style="border-left-color:var(--sage); flex-direction:column; align-items:flex-start; gap:4px;">
+        <div style="font-size:14.2px;">🎓 <strong>恭喜 ${totalQ} / ${totalQ} 滿分榮獲【2-2.2 對數性質大師認證】！</strong></div>
+        <div style="font-size:12.2px; color:#2F3344; font-weight:600;">從指數與對數先備定義到 7 大對數運算性質皆已完全融會貫通！可點選右上角「📝 WSQ 筆記」回顧學習摘要，或隨時回溯任一關卡練習。</div>
+      </div>
+    `;
+    renderStage();
+  } else {
+    playTone("hint");
+    state.quizLocked = true;
+    state.quizFeedbackHtml = `
+      <div style="font-size:12.5px; font-weight:800; color:var(--danger); margin-bottom:4px;">
+        📋 本次答對 ${totalQ - wrongs.length} / ${totalQ} 題（須全對才算通關，請閱讀提示後重新隨機抽題）：
+      </div>
+      ${wrongs.map(w => `
+        <div class="deduction-item" style="border-left-color:var(--mustard); color:#6B4C10; font-size:12px;">
+          <span>💡 <strong>Q${w.num} 提示：</strong>${w.hint}</span>
+        </div>
+      `).join("")}
+    `;
+    renderQuizStage(false);
+  }
+}
+
+/* =========================================================
+   白底清晰・高速流暢手寫計算紙引擎（240Hz 取樣・絕不變黑底・零斷線）
+   ========================================================= */
+let padCtx = null;
+let padCanvas = null;
+let padRect = null;
+
+function refreshScratchpadSize() {
+  if (!padCanvas || !padCtx) return;
+  const newRect = padCanvas.getBoundingClientRect();
+  if (!newRect || newRect.width === 0 || newRect.height === 0) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const targetW = Math.floor(newRect.width * dpr);
+  const targetH = Math.floor(newRect.height * dpr);
+  if (Math.abs(padCanvas.width - targetW) > 2 || Math.abs(padCanvas.height - targetH) > 2) {
+    const prevUrl = padCanvas.width > 0 ? padCanvas.toDataURL() : "";
+    padRect = newRect;
+    padCanvas.width = targetW;
+    padCanvas.height = targetH;
+    padCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    padCtx.lineCap = "round";
+    padCtx.lineJoin = "round";
+    if (prevUrl) loadCanvasData(prevUrl);
+  } else {
+    padRect = newRect;
+  }
+}
+
+function initScratchpadEngine() {
+  padCanvas = document.getElementById("scratchpad-canvas");
+  if (!padCanvas) return;
+  padCtx = padCanvas.getContext("2d", { alpha: true });
+
+  refreshScratchpadSize();
+  window.addEventListener("resize", refreshScratchpadSize);
+
+  const blockTouch = (te) => {
+    if (state.penOnly && te.touches && te.touches[0] && te.touches[0].touchType !== "stylus") return;
+    if (te.cancelable) te.preventDefault();
+  };
+  padCanvas.addEventListener("touchstart", blockTouch, { passive: false });
+  padCanvas.addEventListener("touchmove", blockTouch, { passive: false });
+
+  let activeId = null;
+  let lastPt = null;
+  let lastMid = null;
+
+  function applyStyle() {
+    padCtx.lineCap = "round";
+    padCtx.lineJoin = "round";
+    if (state.padTool === "eraser") {
+      padCtx.globalCompositeOperation = "destination-out";
+      padCtx.strokeStyle = "rgba(0,0,0,1)";
+      padCtx.lineWidth = 22;
+    } else {
+      padCtx.globalCompositeOperation = "source-over";
+      padCtx.strokeStyle = state.padTool === "red" ? "#D95338" : "#1E2230";
+      padCtx.lineWidth = 2.5;
+    }
+  }
+
+  function ptOf(ev) {
+    return { x: ev.clientX - padRect.left, y: ev.clientY - padRect.top };
+  }
+
+  padCanvas.onpointerdown = (e) => {
+    if (state.penOnly && e.pointerType !== "pen") return;
+    if (activeId !== null) return;
+    if (e.cancelable) e.preventDefault();
+    refreshScratchpadSize();
+    activeId = e.pointerId;
+    try { padCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+
+    const pt = ptOf(e);
+    lastPt = pt;
+    lastMid = pt;
+    applyStyle();
+    padCtx.beginPath();
+    padCtx.moveTo(pt.x, pt.y);
+    padCtx.lineTo(pt.x + 0.05, pt.y + 0.05);
+    padCtx.stroke();
+  };
+
+  padCanvas.onpointermove = (e) => {
+    if (e.pointerId !== activeId || !lastPt) return;
+    if (e.cancelable) e.preventDefault();
+
+    const list = (typeof e.getCoalescedEvents === "function" && e.getCoalescedEvents().length > 0)
+      ? e.getCoalescedEvents()
+      : [e];
+
+    applyStyle();
+    padCtx.beginPath();
+    padCtx.moveTo(lastMid.x, lastMid.y);
+
+    for (let i = 0; i < list.length; i++) {
+      const pt = ptOf(list[i]);
+      const mid = { x: (lastPt.x + pt.x) * 0.5, y: (lastPt.y + pt.y) * 0.5 };
+      padCtx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y);
+      lastPt = pt;
+      lastMid = mid;
+    }
+    padCtx.stroke();
+  };
+
+  const endStroke = (e) => {
+    if (e.pointerId !== activeId) return;
+    if (lastPt && lastMid) {
+      applyStyle();
+      padCtx.beginPath();
+      padCtx.moveTo(lastMid.x, lastMid.y);
+      padCtx.lineTo(lastPt.x, lastPt.y);
+      padCtx.stroke();
+    }
+    try {
+      if (padCanvas.hasPointerCapture(e.pointerId)) padCanvas.releasePointerCapture(e.pointerId);
+    } catch (err) {}
+    activeId = null;
+    lastPt = null;
+    lastMid = null;
+  };
+
+  padCanvas.onpointerup = endStroke;
+  padCanvas.onpointercancel = endStroke;
+}
+
+function loadCanvasData(dataUrl) {
+  if (!padCanvas || !padCtx) return;
+  refreshScratchpadSize();
+  const r = padCanvas.getBoundingClientRect();
+  padCtx.save();
+  padCtx.globalCompositeOperation = "source-over";
+  padCtx.clearRect(0, 0, r.width, r.height);
+  padCtx.restore();
+  if (!dataUrl) return;
+  const img = new Image();
+  img.onload = () => {
+    padCtx.save();
+    padCtx.globalCompositeOperation = "source-over";
+    padCtx.drawImage(img, 0, 0, r.width, r.height);
+    padCtx.restore();
+  };
+  img.src = dataUrl;
+}
+
+function setPadTool(tool) {
+  state.padTool = tool;
+  ["dark", "red", "eraser"].forEach(t => {
+    const btn = document.getElementById("ptool-" + t);
+    if (btn) btn.classList.toggle("active", t === tool);
+  });
+}
+
+function togglePenOnly() {
+  state.penOnly = !state.penOnly;
+  const btn = document.getElementById("ptool-penonly");
+  if (btn) {
+    btn.classList.toggle("active", state.penOnly);
+    btn.textContent = state.penOnly ? "🖊️ 僅觸控筆" : "👆 筆/手皆可";
+  }
+}
+
+function clearScratchpad() {
+  if (!padCanvas || !padCtx) return;
+  const r = padCanvas.getBoundingClientRect();
+  padCtx.save();
+  padCtx.globalCompositeOperation = "source-over";
+  padCtx.clearRect(0, 0, r.width, r.height);
+  padCtx.restore();
+  if (state.currentLevel === 8 && state.quizQuestions[state.quizIdx]) {
+    state.quizQuestions[state.quizIdx].padData = "";
+  }
+}
+
+// 啟動學具
+initScratchpadEngine();
+switchLevel(1);
+</script>
+</body>
+</html>
