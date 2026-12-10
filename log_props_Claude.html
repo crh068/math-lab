@@ -186,18 +186,23 @@ function cS5(t){t=t||P([1,2]);
  if(t==1){const a=P([2,3]),x=a==2?R(1,3):R(1,2),s=P([2,3,-1,-2]);return FQ('性質4',`${L(a,E(a**x,fm(s)))} = ？`,[x*s,1],H5)}
  const a=P([2,3]),r=R(2,3);let t2;do{t2=R(3,5)}while(t2%r==0);return FQ('性質5',`${L(a**r,E(a,t2))} = ？（以分數作答）`,[t2,r],H5)}
 /* 性質 6、7 */
-function wS6(){let k,m;do{k=R(2,3);m=R(3,5)}while(m%k==0);const a=2**k,M=2**m,[p,q,c,d]=SH([2,3,5,7]);return SOC('性質6、7',[
- ST(`令 ${L(a,M)} = x，則 ${E(a,'x')} = ${M}。兩邊取以 2 為底的對數：${L(2,E(a,'x'))} = ${L(2,M)}。左邊可化為？`,`x ${L(2,a)}`,[`${a} ${L(2,'x')}`,`x + ${L(2,a)}`,`(${L(2,a)})<sup>x</sup>`],`回想性質 4：真數是某數的 x 次方時，可以怎麼化簡？`,`${L(2,E(a,'x'))} = x ${L(2,a)}`),
- ST(`${L(2,a)} = ${k}，${L(2,M)} = ${m}，代入得 ${k}x = ${m}，x = ？`,FR(m,k),[FR(k,m),String(m*k),String(m-k)],`等式兩邊同除以 x 的係數。`,`${L(a,M)} = ${FR(m,k)} = ${FR(L(2,M),L(2,a))}`),
- ST(`${L(a,M)} = ${FR(L(2,M),L(2,a))}。換成任意底數 b，換底公式 ${L('a','M')} = ？`,FR(L('b','M'),L('b','a')),[FR(L('b','a'),L('b','M')),`${L('b','M')} × ${L('b','a')}`,`${L('b','M')} − ${L('b','a')}`],`對照上面的結果：分子、分母的真數各是原式的哪一個數？`,`${L('a','M')} = ${FR(L('b','M'),L('b','a'))}（換底公式）`),
+function wS6(){const [p,q,c,d]=SH([2,3,5,7]);return SOC('性質6、7',[
+ ST(`令 ${L(p,q)} = x，則 ${E(p,'x')} = ${q}。兩邊取常用對數：${LG(E(p,'x'))} = ${LG(q)}。左邊可化為？`,`x ${LG(p)}`,[`${p} ${LG('x')}`,`x + ${LG(p)}`,`(${LG(p)})<sup>x</sup>`],`回想性質 4：真數是某數的 x 次方時，可以怎麼化簡？`,`${LG(E(p,'x'))} = x ${LG(p)}`),
+ ST(`x ${LG(p)} = ${LG(q)}，x = ？`,FR(LG(q),LG(p)),[FR(LG(p),LG(q)),`${LG(q)} − ${LG(p)}`,`${LG(q)} × ${LG(p)}`],`等式兩邊同除以 x 的係數。`,`${L(p,q)} = ${FR(LG(q),LG(p))}`),
+ ST(`${L(p,q)} = ${FR(LG(q),LG(p))}。換成任意底數 b，換底公式 ${L('a','M')} = ？`,FR(L('b','M'),L('b','a')),[FR(L('b','a'),L('b','M')),`${L('b','M')} × ${L('b','a')}`,`${L('b','M')} − ${L('b','a')}`],`對照上面的結果：分子、分母的真數各是原式的哪一個數？`,`${L('a','M')} = ${FR(L('b','M'),L('b','a'))}（換底公式）`),
  ST(`${L(p,q)} × ${L(q,c)} × ${L(c,d)}：每一項換成常用對數後約分，剩下？`,FR(LG(d),LG(p)),[FR(LG(p),LG(d)),`${LG(q)} × ${LG(c)}`,'1'],`每一項都變成 ${FR('log 真數','log 底數')}；全部寫出來，找出分子與分母相同的因式。`,`約分後得 ${FR(LG(d),LG(p))}`),
  ST(`所以 ${L(p,q)} × ${L(q,c)} × ${L(c,d)} = ？`,L(p,d),[L(d,p),`${L(p,q)} + ${L(c,d)}`,'1'],`看約分後剩下的分子與分母，各對應哪個真數與底數。`,`${L(p,q)} × ${L(q,c)} × ${L(c,d)} = ${L(p,d)}（連鎖律）`)])}
 function sS6(){const T=(u,v)=>`${L('a','M')} = ${u}；${L('a','b')} × ${L('b','c')} × ${L('c','d')} = ${v}`;return CH('S','摘要：性質6、7',SUMP,T(FR(L('b','M'),L('b','a')),L('a','d')),[T(FR(L('b','a'),L('b','M')),L('a','d')),T(FR(L('b','M'),L('b','a')),L('d','a')),T(`${L('b','M')} − ${L('b','a')}`,`${L('a','b')} + ${L('b','c')} + ${L('c','d')}`)],["換底式可用 a = 4、M = 8、b = 2 檢驗；連鎖律則觀察約分後剩下什麼。"],K6)}
 function eS6(){const [a,b,p]=SH([2,3,5,7]);return ERR('辨誤：換底公式',`${L(a,p)} = ${FR(L(b,a),L(b,p))}`,'不正確，分子與分母顛倒了',[`不正確，應為 ${L(b,p)} − ${L(b,a)}`,`不正確，應為 ${L(b,p)} × ${L(b,a)}`],["取 a = 4、真數 8、b = 2 代入，分別算出等號兩邊的值再比較。"])}
 function cS6(t){t=t||P([1,2,3]);
- if(t==1){const u=P([2,3]);let k,m;do{k=R(2,3);m=R(3,5)}while(m%k==0);return FQ('換底公式',`${L(u**k,u**m)} = ？（以分數作答）`,[m,k],H6)}
- if(t==2){const a=P([2,3]),k=R(2,4),[b,c]=SH([5,6,7]);return FQ('連鎖律',`${L(a,b)} × ${L(b,c)} × ${L(c,a**k)} = ？`,[k,1],H6)}
- const a=P([2,3]),k=R(2,3),b=P([5,6,7]);return FQ('連鎖律',`${L(a,b)} × ${L(b,a**k)} = ？`,[k,1],H6)}
+ if(t==1){const [p,q,b0]=SH([2,3,5,7,10]);const Lb=x=>b0==10?LG(x):L(b0,x);return CH('Q','換底公式',`將 ${L(p,q)} 改寫成以 ${b0==10?'10（常用對數）':b0} 為底的對數比，下列何者正確？`,FR(Lb(q),Lb(p)),[FR(Lb(p),Lb(q)),`${Lb(q)} − ${Lb(p)}`,`${Lb(q)} × ${Lb(p)}`],["換底公式中，真數的對數與底數的對數，各放分子還是分母？新底數必須一致。"])}
+ if(t==2){const lin=(x,y)=>[x?`${x>1?x:''}a`:'',y?`${y>1?y:''}b`:''].filter(Boolean).join(' + ');let i,j,k,l,D,M,o;
+  do{k=R(0,2);l=R(0,2);i=R(0,3);j=R(0,2);D=2**k*3**l;M=2**i*3**j;o=D>1&&M>1?[FR(lin(i,j),lin(k,l)),FR(lin(k,l),lin(i,j)),FR(lin(j,i),lin(l,k)),`${lin(i,j)} − ${lin(k,l)}`]:[]}
+  while(D<2||M<2||M==D||(l==0&&j==0)||(k==0&&i==0)||new Set(o).size<4);
+  return CH('Q','換底公式',`已知 log 2 = a，log 3 = b，則 ${L(D,M)} = ？`,o[0],o.slice(1),["先換成常用對數，再把真數與底數分解成 2 與 3 的乘積，用性質 3、4 展開。"])}
+ const a=P([2,3]),k=R(2,4),[b,c]=SH([5,6,7]),Hc=["相鄰兩項中，前一項的真數等於後一項的底數，可用連鎖律合併。"];
+ if(Math.random()<.5)return FQ('連鎖律',`${L(a,b)} × ${L(b,c)} × ${L(c,a**k)} = ？`,[k,1],Hc);
+ return FQ('連鎖律',`${L(a,b)} × ${L(b,a**k)} = ？`,[k,1],Hc)}
 const WS='<p><b>W 觀看</b>：回答引導問題，自己推導。<br><b>S 摘要</b>：整理出性質。<br><b>Q 提問</b>：辨誤、應用，並寫下疑問。</p>';
 const COND='<p>設 a、b、M、N &gt; 0，a ≠ 1、b ≠ 1，r ≠ 0，s 為實數。</p>';
 const PEN2='<p>填空題的空白區可用觸控筆或手指手寫計算。</p>';
@@ -213,12 +218,15 @@ const G=[Gold[0],Gold[1],
 ()=>[wS3(),sS3(),eS3(),cS3(P([1,2])),cS3(3),NOTE()],
 ()=>[wS4(),sS4(),eS4(),cS4(1),cS4(2),cS4(3),NOTE()],
 ()=>[wS5(),sS5(),eS5(),cS5(1),cS5(2),NOTE()],
-()=>[wS6(),sS6(),eS6(),cS6(1),cS6(2),NOTE()],
+()=>[wS6(),sS6(),eS6(),cS6(1),cS6(2),cS6(3),NOTE()],
 ()=>[cS3(),cS4(),cS4(3),cS5(),cS6(),P([eS3,eS4,eS5,eS6])(),P([sS3,sS4,sS5,sS6])()]];
 /* ---------- 引擎 ---------- */
 let S={un:0,pass:new Set(),cur:0,qi:0,qs:[],tries:0,res:[],quiz:false,ok:false,cards:[]};
 function nav(){$('#nav').innerHTML=NAMES.map((n,i)=>`<button class="nv ${i==S.cur?'on':''} ${S.pass.has(i)?'ok':''}" ${i>S.un?'disabled':''} onclick="openStage(${i})"><b>${S.pass.has(i)?'✓':i>S.un?'🔒':i+1}</b>${n}</button>`).join('');$('#hs').textContent=`已通過 ${S.pass.size}/${NAMES.length}`}
-function openStage(i){S.cur=i;S.quiz=i==NAMES.length-1;S.qs=G[i]();S.qi=0;S.res=[];S.cards=[];show()}
+const BADX=/(?:^|\D)(\d+)<sup>\1<\/sup>/;
+const TXT=q=>[q.p,...(q.o||[]),...[].concat(q.h||[]),...((q.steps||[]).flatMap(s=>[s.p,...s.o,s.e,s.h]))].join(' ');
+function genStage(i){let qs,t=0;do{qs=G[i]();t++}while(t<500&&qs.some(q=>BADX.test(TXT(q))));return qs}
+function openStage(i){S.cur=i;S.quiz=i==NAMES.length-1;S.qs=genStage(i);S.qi=0;S.res=[];S.cards=[];show()}
 function info(){$('#info').innerHTML=INFO[S.cur]+(S.cards.length?'<p><b>已整理的性質</b></p>'+S.cards.join(''):'');fixAll()}
 function show(){nav();info();if(S.qi>=S.qs.length)return fin();
  const q=S.qs[S.qi];S.tries=0;S.ok=false;
