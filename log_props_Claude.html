@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>2-2.1 對數的意義｜互動學具</title>
+<title>2-2.2 對數的性質｜WSQ 闖關學具</title>
 <style>
 :root{color-scheme:light only;--bg:#EAF1F3;--ink:#15323B;--pn:#fff;--ac:#E8A317;--ac2:#FFF3D1;--ok:#2E8B6A;--okb:#DDF3EA;--er:#C8453B;--erb:#FBE3E0;--ln:#C9D8DC;--tl:#1F5A6B}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
@@ -44,12 +44,16 @@ sub,sup{line-height:0}sub{font-size:.7em}sup{font-size:.7em}
 .rt{position:relative;display:inline-block;padding-left:.75em;white-space:nowrap;line-height:1.1;vertical-align:baseline}.rb{position:relative;display:inline-block;line-height:1.1;border-top:.075em solid currentColor;padding:0 .1em 0 .05em}.rs{position:absolute;left:-.75em;top:-.075em;width:.75em;height:calc(100% + .075em);overflow:visible}.rt .ix{position:absolute;left:0;top:-.15em;font-size:.55em;line-height:1;vertical-align:baseline}
 sup.se{display:inline-block;vertical-align:.9em;font-size:.72em;line-height:1.05;margin-left:.1em;white-space:nowrap}sup.se .fr{font-size:.8em;line-height:1.05;vertical-align:middle;margin:0}
 .cw{flex:1;min-width:0}.fw{display:flex;gap:1rem;height:100%;min-height:12rem}.pd{flex:1;min-height:7rem;position:relative;border:2px dashed var(--ln);border-radius:.6rem;background:repeating-linear-gradient(0deg,transparent 0 1.4rem,#EEF4F5 1.4rem calc(1.4rem + 1px))}.pd canvas{background:#fff;-webkit-user-select:none;user-select:none;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.pt{position:absolute;top:.3rem;right:.3rem;display:flex;gap:.3rem;z-index:1}.pt button{font:inherit;font-size:.75rem;padding:.3rem .5rem;border:1px solid var(--ln);background:#fff;border-radius:.4rem;color:var(--ink)}.pt button.on{background:var(--ac2);border-color:var(--ac)}.ph{position:absolute;left:.6rem;bottom:.3rem;font-size:.7rem;color:#7d9aa2;pointer-events:none}
+.wb{display:inline-block;font-size:.7rem;font-weight:700;color:#fff;border-radius:.4rem;padding:.1rem .5rem;margin-right:.5rem;vertical-align:middle;background:#1F5A6B}.wb.S{background:#B47A00}.wb.Q{background:#8A3B7A}
+.dl{font-size:.78rem;line-height:1.7;color:#245;background:#F1F7F8;border-radius:.5rem;padding:.3rem .6rem;margin-bottom:.5rem;max-height:34%;overflow:auto}.dl:empty{display:none}.pr2{font-size:1.1rem;line-height:1.8;margin-bottom:.5rem}
+textarea{-webkit-user-select:text;user-select:text;width:100%;height:60%;font:inherit;font-size:1rem;border:2px solid var(--ln);border-radius:.6rem;padding:.6rem;resize:none}
+.kc{font-size:.88rem;white-space:nowrap;padding:.4rem .2rem}
 .res{text-align:center;padding-top:1.5rem}.res ul{text-align:left;display:inline-block;font-size:.9rem;line-height:1.8}
 @media (orientation:portrait){html{font-size:clamp(14px,1.9vh,20px)}#nav{width:7.5rem}.fw{flex-direction:column}.pd{min-height:9rem}.nv{font-size:.72rem;flex-direction:column;gap:.2rem;text-align:center;justify-content:center}#main{flex-direction:column}#info{width:100%;max-height:30%}.opts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>2-2.1 對數的意義｜闖關學具<span id="hs"></span></header>
+<header>2-2.2 對數的性質｜WSQ 闖關學具<span id="hs"></span></header>
 <div id="wrap"><div id="nav"></div><div id="main"><div id="info"></div><div id="play"></div></div></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -62,8 +66,8 @@ const pe=s=>/fr|−/.test(s)?`(${s})`:s;
 const L=(a,b)=>`log<sub>${a}</sub> ${b}`;
 const pw=(b,k)=>k>=0?[b.n**k,b.d**k]:[b.d**-k,b.n**-k];
 const SQ=(x,n)=>`<span class="rt">${n?`<sup class="ix">${n}</sup>`:''}<span class="rb"><svg class="rs" viewBox="0 0 7.5 11.75" preserveAspectRatio="none"><path d="M0.4 6.2L1.5 5.5L3.6 11.3L7.5 0.375L7.9 0.375" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="butt"/></svg>${x}</span></span>`;
-const NAMES=['指數的定義','指數律','對數的起源','生活中的對數','定義的由來','有意義與符號','對數求值','小測驗'];
-const INFO=[
+const NAMES=['指數的定義','指數律','對數的定義','性質1、2','性質3 加減','性質4、5 次方','性質6、7 換底','綜合小測驗'];
+const INFOold=[
 `<h3>指數的定義</h3><div class="bx">正整數指數：a<sup>n</sup> = a×a×…×a（n 個 a）</div><div class="bx">零指數：a<sup>0</sup> = 1（a ≠ 0）</div><div class="bx">負指數：a<sup>−n</sup> = ${FR(1,'a<sup>n</sup>')}（a ≠ 0）</div><div class="bx">分數指數：a<sup>${FR('m','n')}</sup> = (${SQ('a','n')})<sup>m</sup>（a &gt; 0）</div><p>填空題的空白區可用觸控筆或手指手寫計算。</p>`,
 `<h3>指數律</h3><p>a、b &gt; 0，m、n 為實數：</p><div class="bx">① a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></div><div class="bx">② a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup></div><div class="bx">③ (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></div><div class="bx">④ (ab)<sup>n</sup> = a<sup>n</sup>b<sup>n</sup></div><div class="bx">⑤ (${FR('a','b')})<sup>n</sup> = ${FR('a<sup>n</sup>','b<sup>n</sup>')}</div><p>填空題的空白區可用觸控筆或手指手寫計算。</p>`,
 `<h3>對數的起源</h3><p>先翻閱卡片，閱讀四位人物與對數的關係，再完成配對。</p>`,
@@ -71,7 +75,7 @@ const INFO=[
 `<h3>定義的由來</h3><p>2<sup>3</sup> = 8，所以 2<sup>x</sup> = 8 的解是 3，記作 log<sub>2</sub> 8 = 3。</p><p>2<sup>x</sup> = 10 的解無法立即求出，記作 log<sub>2</sub> 10 = x。</p><div class="bx">a<sup>x</sup> = b ⇔ log<sub>a</sub> b = x</div><p>例：5<sup>2</sup> = 25 ⇔ log<sub>5</sub> 25 = 2</p>`,
 `<h3>名詞與有意義的條件</h3><p>log<sub>a</sub> b：a 稱為<b>底數</b>，b 稱為<b>真數</b>。</p><p>log<sub>a</sub> b 有意義需同時滿足：</p><div class="bx">a &gt; 0　a ≠ 1　b &gt; 0</div><p>原因：a &gt; 0 且 a ≠ 1 時 b = a<sup>x</sup> &gt; 0；若 a = 1，1<sup>5</sup> = 1<sup>8</sup> = 1，無法確定 log<sub>1</sub> 1 的值。</p>`,
 `<h3>對數求值</h3><p>填空題的空白區可用觸控筆或手指手寫計算。</p><p>令 log<sub>a</sub> b = x，改寫成 a<sup>x</sup> = b，再求 x。</p><p>例：log<sub>3</sub> 81 = x ⇒ 3<sup>x</sup> = 81 ⇒ x = 4</p><p>答案可輸入整數或分數（如 3/2），負號用「−」。</p>`,
-`<h3>小測驗</h3><p>填空題的空白區可用觸控筆或手指手寫計算。</p><p>共 6 個題型，逐題確認。答錯會給提示（不含答案），可重複作答，提示逐步加深，直到答對。</p><p>答錯過的題型，答對後仍須以新數據的同類型題目重測，第一次就答對才算通過。</p><p>6 個題型都通過即通關，不需要整份重做。</p>`];
+`<h3>小測驗</h3><p>填空題的空白區可用觸控筆或手指手寫計算。</p><p>共 6 題，每題只能作答一次，作答後立即顯示對錯，但不提供提示與答案。</p><p>全部答對才通過；未全對則重新測驗，題目重新產生。</p>`];
 const HC=["指數式 a<sup>x</sup> = b 與對數式 log<sub>a</sub> b = x 互為改寫，請對照 a、x、b 各自擺放的位置。","把選項逐一改寫回另一種形式，檢查是否與題目的式子相同。"];
 /* ---------- 題目產生 ---------- */
 function perms(x,mk){const ps=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];const ch=[ps[0],...SH(ps.slice(1)).slice(0,3)];const o=SH(ch);return{o:o.map(p=>mk(p.map(i=>x[i]))),a:o.indexOf(ch[0])}}
@@ -117,8 +121,7 @@ const AP=[['地震','測量地震強度'],['聲音','聲音的分貝'],['酸鹼'
 const AM=[['地震','強度'],['聲音','分貝'],['酸鹼','酸鹼值'],['星星','亮度']];
 const DIS=['長方形面積','圓周長','三角形內角和','直線斜率','平均數'];
 function qApp(){const o=SH([...AP.map(x=>x[1]),...SH(DIS).slice(0,2)]);return{t:'multi',tag:'生活應用',p:'依教材所述，哪些是對數的應用？（複選）',o,a:o.map((x,i)=>AP.some(y=>y[1]==x)?i:-1).filter(i=>i>=0),h:["回到上一題的卡片，只選教材列出的項目，逐項核對。"]}}
-const QG=[()=>qConv(Math.random()<.5),()=>qName(),()=>qMean(),()=>qVal(P([1,2])),()=>qVal(P([3,4])),()=>qVal(P([2,4,5]))];
-const G=[
+const Gold=[
 ()=>[qPos(),qZero(),qNegE(),qFE()],
 ()=>[qLaw(1),qLaw(2),qLaw(3),qLawC(),qLaw(4)],
 ()=>[{t:'flip',p:'翻開全部卡片閱讀（點一下翻面）',c:OC},{t:'match',tag:'起源',p:'配對：人物與其貢獻',pairs:OM,h:MH}],
@@ -126,25 +129,119 @@ const G=[
 ()=>[qConv(false),qConv(true),qFill(),qConv(false)],
 ()=>[qName('底數'),qName('真數'),qSym(),qMean(),qMean()],
 ()=>[qVal(1),qVal(2),qVal(3),qVal(4),qVal(5)],
-()=>QG.map(f=>{const q=f();q.re=f;return q})];
+()=>[qConv(Math.random()<.5),qName(),qMean(),qVal(P([1,2])),qVal(P([3,4])),qVal(P([2,4,5]))]];
+
+const LP=(a,x)=>`log<sub>${a}</sub> (${x})`,LG=x=>`log ${x}`;
+const ND=(c,n)=>[...new Set([c+1,c-1,c*2,c+2,c-2,c+3,c*3].filter(x=>x!=c))].sort(()=>Math.random()-.5).slice(0,n||3).map(fm);
+const ST=(p,c,w,h,e)=>{const o=SH([c,...w]);return{p,o,a:o.indexOf(c),h,e}};
+const FQ=(tag,p,a,h)=>({t:'fill',ph:'Q',tag,p,a,h});
+const CH=(ph,tag,p,c,w,h,rv)=>{const o=SH([c,...w]);return{t:'choice',ph,tag,p,o,a:o.indexOf(c),h,rv}};
+const SOC=(tag,steps)=>({t:'soc',ph:'W',tag,p:'依序回答引導問題，自己推導出性質。',steps});
+const NOTE=()=>({t:'note',ph:'Q',tag:'提問',p:'寫下一個你還想問老師或同學的問題（可留白）。'});
+const ERR=(tag,stmt,good,bad,h)=>CH('Q',tag,`某生寫：${stmt}。下列何者正確？`,good,['正確',...bad],h);
+const SUMP='整理你推導出的結果，哪一組是正確的？';
+const K3=`<div class="bx kc">① ${L('a',1)} = 0，${L('a','a')} = 1<br>② ${L('a',E('a','r'))} = r<br>${E('a',L('a','M'))} = M</div>`;
+const K4=`<div class="bx kc">③ ${L('a','M')} + ${L('a','N')} = ${LP('a','MN')}<br>${L('a','M')} − ${L('a','N')} = ${LP('a',FR('M','N'))}</div>`;
+const K5=`<div class="bx kc">④ ${L('a',E('M','s'))} = s ${L('a','M')}<br>⑤ ${L(E('a','r'),E('M','s'))} = ${FR('s','r')} ${L('a','M')}</div>`;
+const K6=`<div class="bx kc">⑥ ${L('a','M')} = ${FR(L('b','M'),L('b','a'))}<br>⑦ ${L('a','b')} × ${L('b','c')} × ${L('c','d')} = ${L('a','d')}</div>`;
+const H3=["逐項化簡，每一項都可用性質 1 或性質 2；沒寫底數的 log，底數為 10。"],H4=["先把各項合併成單一個對數，再判斷真數是底數的幾次方。"],H5=["先判斷真數、底數各是哪個數的幾次方，再化簡。"],H6=["可先換成同一個底數，或把相乘的對數合併，再化簡。"];
+/* 性質 1、2 */
+function wS3(){const a=P([2,3,5]),r=R(2,5),m=P([7,11,13]);return SOC('性質1、2',[
+ ST(`${E(a,0)} = 1，依定義 ${E('a','x')} = b ⇔ ${L('a','b')} = x，${L(a,1)} = ？`,'0',ND(0),`令 ${L(a,1)} = x，改寫成指數式 ${E(a,'x')} = 1，想想零指數。`,`${L(a,1)} = 0`),
+ ST(`${E(a,1)} = ${a}，所以 ${L(a,a)} = ？`,'1',ND(1),`令 ${L(a,a)} = x，改寫成指數式 ${E(a,'x')} = ${a}。`,`${L(a,a)} = 1`),
+ ST(`令 ${L(a,E(a,r))} = x，則 ${E(a,'x')} = ${E(a,r)}，所以 x = ？`,fm(r),ND(r),`等號兩邊的底數相同，想想指數之間的關係。`,`${L(a,E(a,r))} = ${r}`),
+ ST(`令 ${L(a,m)} = x，則 ${E(a,'x')} = ${m}。因此 ${E(a,L(a,m))} = ${E(a,'x')} = ？`,String(m),['x',String(a),'1'],`${E(a,'x')} 在上一個式子中等於多少？`,`${E(a,L(a,m))} = ${m}`),
+ ST(`以 10 為底的對數稱為常用對數，${L(10,'x')} 簡寫為 log x。log 10 = ？`,'1',ND(1),`底數是 10，真數也是 10，回想前面的結果。`,`log 10 = 1`)])}
+function sS3(){const T=(x,y,z)=>`${L('a',1)} = ${x}，${L('a','a')} = ${y}，${L('a',E('a','r'))} = ${z}`;return CH('S','摘要：性質1、2',SUMP,T(0,1,'r'),[T(1,0,'r'),T(0,1,'a'),T('a',1,'r')],["任取 a = 2，用指數式逐式檢驗每個選項。"],K3)}
+function eS3(){let a,r;do{a=R(2,5);r=R(2,5)}while(a==r);return ERR('辨誤：性質2',`${L(a,E(a,r))} = ${E(a,r)}`,`不正確，應為 ${r}`,[`不正確，應為 ${a}`,`不正確，應為 1`],["令等號左邊的值為 x，改寫成指數式，看 x 應該是多少。"])}
+function cS3(t){const a=R(2,5),b=R(2,9),r=R(2,6),M=R(5,20);t=t||P([1,2,3]);
+ if(t==1)return FQ('性質1、2',`${L(a,E(a,r))} + ${L(b,1)} = ？`,[r,1],H3);
+ if(t==2)return FQ('性質1、2',`${E(a,L(a,M))} − ${L(b,b)} = ？`,[M-1,1],H3);
+ return FQ('常用對數',`${LG(E(10,r))} + ${LG(1)} + ${E(a,L(a,M))} = ？`,[r+M,1],H3)}
+/* 性質 3 */
+function wS4(){const a=P([2,3]),x=R(2,4),y=R(1,x-1),M=a**x,N=a**y;return SOC('性質3',[
+ ST(`${L(a,M)} + ${L(a,N)} = ？`,fm(x+y),ND(x+y),`先分別求出兩個對數（${M} 與 ${N} 各是 ${a} 的幾次方），再相加。`,`${L(a,M)} + ${L(a,N)} = ${x} + ${y} = ${x+y}`),
+ ST(`${M} × ${N} = ${M*N}，${L(a,M*N)} = ？`,fm(x+y),ND(x+y),`${M*N} 是 ${a} 的幾次方？可用指數律：同底數相乘。`,`所以 ${L(a,M)} + ${L(a,N)} = ${L(a,M*N)}`),
+ ST(`比較前兩題：同底對數相加時，真數要如何運算？`,'相乘',['相加','相除','相減'],`看看被相加的真數 ${M}、${N}，與結果的真數 ${M*N} 之間的關係。`,`同底對數相加 ⇒ 真數相乘`),
+ ST(`${L(a,M)} − ${L(a,N)} = ？`,fm(x-y),ND(x-y),`同樣先分別求出兩個對數，再相減。`,`${L(a,M)} − ${L(a,N)} = ${x} − ${y} = ${x-y}`),
+ ST(`${M} ÷ ${N} = ${M/N}，${L(a,M/N)} = ？`,fm(x-y),ND(x-y),`${M/N} 是 ${a} 的幾次方？可用指數律：同底數相除。`,`所以 ${L(a,M)} − ${L(a,N)} = ${L(a,M/N)}`),
+ ST(`同底對數相減時，真數要如何運算？`,'相除',['相加','相乘','相減'],`比較被相減的真數 ${M}、${N}，與結果的真數 ${M/N}。`,`同底對數相減 ⇒ 真數相除`)])}
+function sS4(){const T=(u,v)=>`${L('a','M')} + ${L('a','N')} = ${u}；${L('a','M')} − ${L('a','N')} = ${v}`;return CH('S','摘要：性質3',SUMP,T(LP('a','MN'),LP('a',FR('M','N'))),[T(LP('a','M + N'),LP('a','M − N')),T(LP('a','MN'),LP('a','M − N')),T(LP('a','M + N'),LP('a',FR('M','N')))],["取 a = 2、M = 8、N = 4，先算出各個對數的值，再逐一檢驗每個選項。"],K4+`<p>同底對數相加（減），真數相乘（除）。</p>`)}
+function eS4(){const a=P([2,3,5]),[p,q]=SH([2,3,5,7]);return ERR('辨誤：性質3',`${L(a,p)} + ${L(a,q)} = ${L(a,p+q)}`,`不正確，應為 ${L(a,p*q)}`,[`不正確，應為 ${L(a,Math.abs(p-q))}`,`不正確，應為 ${L(a,p)} × ${L(a,q)}`],["取 a = 2，真數用 2 與 4，分別算出等號兩邊的值再比較。"])}
+function cS4(t){t=t||P([1,2,3]);
+ if(t==1){if(Math.random()<.35){const z=P([[2,5,1],[4,25,2],[5,20,2],[25,4,2],[2,50,2]]);return FQ('性質3',`${LG(z[0])} + ${LG(z[1])} = ？`,[z[2],1],H4)}
+  const a=P([2,3,5]);let k,i;do{k=R(3,5);i=R(1,k-1)}while(i==k-i);return FQ('性質3',`${L(a,a**i)} + ${L(a,a**(k-i))} = ？`,[k,1],H4)}
+ if(t==2){const a=P([2,3,5]),k=R(1,2),j=R(1,2),u=a**(j+k),v=a**j,ng=Math.random()<.35;return FQ('性質3',ng?`${L(a,v)} − ${L(a,u)} = ？`:`${L(a,u)} − ${L(a,v)} = ？`,[ng?-k:k,1],H4)}
+ const z=P([[2,[12,6,9],3],[3,[18,6,4],3],[2,[20,5,25],2],[5,[50,10,4],3],[2,[24,8,6],5],[3,[45,6,10],3]]);return FQ('性質3',`${L(z[0],z[1][0])} + ${L(z[0],z[1][1])} − ${L(z[0],z[1][2])} = ？`,[z[2],1],H4)}
+/* 性質 4、5 */
+function wS5(){const a=P([2,3]),x=a==2?R(1,3):R(1,2),s=R(2,3),M=a**x,r=R(2,3),b=a**r;let t;do{t=R(3,5)}while(t%r==0);return SOC('性質4、5',[
+ ST(`${E(M,s)} = ${M**s}，${L(a,M**s)} = ？`,fm(x*s),ND(x*s),`${M**s} 是 ${a} 的幾次方？可先把 ${M} 寫成 ${a} 的次方。`,`${L(a,E(M,s))} = ${x*s}`),
+ ST(`${L(a,M)} = ${x}，${s} × ${L(a,M)} = ？`,fm(x*s),ND(x*s),`先把 ${L(a,M)} 的值代入，再乘以 ${s}。`,`${s} ${L(a,M)} = ${x*s}`),
+ ST(`${L(a,E(M,s))} 與 ${s} ${L(a,M)} 的大小關係？`,'相等',['相差 '+s,'互為倒數','沒有關係'],`比較前兩題的結果。`,`所以 ${L(a,E(M,s))} = ${s} ${L(a,M)}（性質 4）`),
+ ST(`令 ${L(b,E(a,t))} = x，則 ${E(b,'x')} = ${E(a,t)}。因 ${b} = ${E(a,r)}，故 ${E(a,r+'x')} = ${E(a,t)}，x = ？`,FR(t,r),[FR(r,t),String(r*t),String(t-r)],`底數相同時，指數必須相等，先列出等式再解 x。`,`${L(b,E(a,t))} = ${FR(t,r)}`),
+ ST(`依上題，${L(E('a','r'),E('M','s'))} = （　）× ${L('a','M')}，括號內為？`,FR('s','r'),[FR('r','s'),'rs','s − r'],`對照上題：真數的次方與底數的次方，哪一個放分子、哪一個放分母？`,`${L(E('a','r'),E('M','s'))} = ${FR('s','r')} ${L('a','M')}（性質 5）`)])}
+function sS5(){const T=(u,v)=>`${L('a',E('M','s'))} = ${u}；${L(E('a','r'),E('M','s'))} = ${v}`;return CH('S','摘要：性質4、5',SUMP,T(`s ${L('a','M')}`,`${FR('s','r')} ${L('a','M')}`),[T(`(${L('a','M')})<sup>s</sup>`,`${FR('s','r')} ${L('a','M')}`),T(`s ${L('a','M')}`,`${FR('r','s')} ${L('a','M')}`),T(`M ${L('a','s')}`,`rs ${L('a','M')}`)],["取 a = 2、M = 2、s = 3、r = 2 代入，逐項檢驗每個選項。"],K5)}
+function eS5(){const p=P([3,5,7]),s=R(2,4);return ERR('辨誤：性質4',`${L(2,E(p,s))} = ${p} ${L(2,s)}`,`不正確，應為 ${s} ${L(2,p)}`,[`不正確，應為 (${L(2,p)})<sup>${s}</sup>`,`不正確，應為 ${L(2,p+s)}`],["取 p = 2、s = 3 代入，分別算出等號兩邊的值再比較。"])}
+function cS5(t){t=t||P([1,2]);
+ if(t==1){const a=P([2,3]),x=a==2?R(1,3):R(1,2),s=P([2,3,-1,-2]);return FQ('性質4',`${L(a,E(a**x,fm(s)))} = ？`,[x*s,1],H5)}
+ const a=P([2,3]),r=R(2,3);let t2;do{t2=R(3,5)}while(t2%r==0);return FQ('性質5',`${L(a**r,E(a,t2))} = ？（以分數作答）`,[t2,r],H5)}
+/* 性質 6、7 */
+function wS6(){const [p,q,c,d]=SH([2,3,5,7]);return SOC('性質6、7',[
+ ST(`令 ${L(p,q)} = x，則 ${E(p,'x')} = ${q}。兩邊取常用對數：${LG(E(p,'x'))} = ${LG(q)}。左邊可化為？`,`x ${LG(p)}`,[`${p} ${LG('x')}`,`x + ${LG(p)}`,`(${LG(p)})<sup>x</sup>`],`回想性質 4：真數是某數的 x 次方時，可以怎麼化簡？`,`${LG(E(p,'x'))} = x ${LG(p)}`),
+ ST(`x ${LG(p)} = ${LG(q)}，x = ？`,FR(LG(q),LG(p)),[FR(LG(p),LG(q)),`${LG(q)} − ${LG(p)}`,`${LG(q)} × ${LG(p)}`],`等式兩邊同除以 x 的係數。`,`${L(p,q)} = ${FR(LG(q),LG(p))}`),
+ ST(`${L(p,q)} = ${FR(LG(q),LG(p))}。換成任意底數 b，換底公式 ${L('a','M')} = ？`,FR(L('b','M'),L('b','a')),[FR(L('b','a'),L('b','M')),`${L('b','M')} × ${L('b','a')}`,`${L('b','M')} − ${L('b','a')}`],`對照上面的結果：分子、分母的真數各是原式的哪一個數？`,`${L('a','M')} = ${FR(L('b','M'),L('b','a'))}（換底公式）`),
+ ST(`${L(p,q)} × ${L(q,c)} × ${L(c,d)}：每一項換成常用對數後約分，剩下？`,FR(LG(d),LG(p)),[FR(LG(p),LG(d)),`${LG(q)} × ${LG(c)}`,'1'],`每一項都變成 ${FR('log 真數','log 底數')}；全部寫出來，找出分子與分母相同的因式。`,`約分後得 ${FR(LG(d),LG(p))}`),
+ ST(`所以 ${L(p,q)} × ${L(q,c)} × ${L(c,d)} = ？`,L(p,d),[L(d,p),`${L(p,q)} + ${L(c,d)}`,'1'],`看約分後剩下的分子與分母，各對應哪個真數與底數。`,`${L(p,q)} × ${L(q,c)} × ${L(c,d)} = ${L(p,d)}（連鎖律）`)])}
+function sS6(){const T=(u,v)=>`${L('a','M')} = ${u}；${L('a','b')} × ${L('b','c')} × ${L('c','d')} = ${v}`;return CH('S','摘要：性質6、7',SUMP,T(FR(L('b','M'),L('b','a')),L('a','d')),[T(FR(L('b','a'),L('b','M')),L('a','d')),T(FR(L('b','M'),L('b','a')),L('d','a')),T(`${L('b','M')} − ${L('b','a')}`,`${L('a','b')} + ${L('b','c')} + ${L('c','d')}`)],["換底式可用 a = 4、M = 8、b = 2 檢驗；連鎖律則觀察約分後剩下什麼。"],K6)}
+function eS6(){const [a,b,p]=SH([2,3,5,7]);return ERR('辨誤：換底公式',`${L(a,p)} = ${FR(L(b,a),L(b,p))}`,'不正確，分子與分母顛倒了',[`不正確，應為 ${L(b,p)} − ${L(b,a)}`,`不正確，應為 ${L(b,p)} × ${L(b,a)}`],["取 a = 4、真數 8、b = 2 代入，分別算出等號兩邊的值再比較。"])}
+function cS6(t){t=t||P([1,2,3]);
+ if(t==1){const [p,q,b0]=SH([2,3,5,7,10]);const Lb=x=>b0==10?LG(x):L(b0,x);return CH('Q','換底公式',`將 ${L(p,q)} 改寫成以 ${b0==10?'10（常用對數）':b0} 為底的對數比，下列何者正確？`,FR(Lb(q),Lb(p)),[FR(Lb(p),Lb(q)),`${Lb(q)} − ${Lb(p)}`,`${Lb(q)} × ${Lb(p)}`],["換底公式中，真數的對數與底數的對數，各放分子還是分母？新底數必須一致。"])}
+ if(t==2){const lin=(x,y)=>[x?`${x>1?x:''}a`:'',y?`${y>1?y:''}b`:''].filter(Boolean).join(' + ');let i,j,k,l,D,M,o;
+  do{k=R(0,2);l=R(0,2);i=R(0,3);j=R(0,2);D=2**k*3**l;M=2**i*3**j;o=D>1&&M>1?[FR(lin(i,j),lin(k,l)),FR(lin(k,l),lin(i,j)),FR(lin(j,i),lin(l,k)),`${lin(i,j)} − ${lin(k,l)}`]:[]}
+  while(D<2||M<2||M==D||(l==0&&j==0)||(k==0&&i==0)||new Set(o).size<4);
+  return CH('Q','換底公式',`已知 log 2 = a，log 3 = b，則 ${L(D,M)} = ？`,o[0],o.slice(1),["先換成常用對數，再把真數與底數分解成 2 與 3 的乘積，用性質 3、4 展開。"])}
+ const a=P([2,3]),k=R(2,4),[b,c]=SH([5,6,7]),Hc=["相鄰兩項中，前一項的真數等於後一項的底數，可用連鎖律合併。"];
+ if(Math.random()<.5)return FQ('連鎖律',`${L(a,b)} × ${L(b,c)} × ${L(c,a**k)} = ？`,[k,1],Hc);
+ return FQ('連鎖律',`${L(a,b)} × ${L(b,a**k)} = ？`,[k,1],Hc)}
+const WS='<p><b>W 觀看</b>：回答引導問題，自己推導。<br><b>S 摘要</b>：整理出性質。<br><b>Q 提問</b>：辨誤、應用，並寫下疑問。</p>';
+const COND='<p>設 a、b、M、N &gt; 0，a ≠ 1、b ≠ 1，r ≠ 0，s 為實數。</p>';
+const PEN2='<p>填空題的空白區可用觸控筆或手指手寫計算。</p>';
+const INFO=[INFOold[0],INFOold[1],
+`<h3>對數的定義（複習）</h3><div class="bx">a<sup>x</sup> = b ⇔ log<sub>a</sub> b = x</div><p>log<sub>a</sub> b 有意義：a &gt; 0、a ≠ 1、b &gt; 0。</p><p>例：3<sup>4</sup> = 81 ⇔ log<sub>3</sub> 81 = 4</p>`+PEN2,
+`<h3>性質 1、2</h3>`+WS+`<p>約定：以 10 為底的對數稱為常用對數，log<sub>10</sub> x 簡寫為 log x。</p>`+COND+PEN2,
+`<h3>性質 3：對數的加減</h3>`+WS+COND+PEN2,
+`<h3>性質 4、5：真數的次方</h3>`+WS+COND+PEN2,
+`<h3>性質 6、7：換底與連鎖</h3>`+WS+COND+PEN2,
+`<h3>綜合小測驗</h3><p>共 7 題，每題只能作答一次，作答後立即顯示對錯，不提供提示與答案。</p><p>全部答對才通過；未全對則重新測驗，題目重新產生。</p>`+PEN2];
+const G=[Gold[0],Gold[1],
+()=>[qConv(false),qConv(true),qMean(),qVal(1),qVal(2)],
+()=>[wS3(),sS3(),eS3(),cS3(P([1,2])),cS3(3),NOTE()],
+()=>[wS4(),sS4(),eS4(),cS4(1),cS4(2),cS4(3),NOTE()],
+()=>[wS5(),sS5(),eS5(),cS5(1),cS5(2),NOTE()],
+()=>[wS6(),sS6(),eS6(),cS6(1),cS6(2),cS6(3),NOTE()],
+()=>[cS3(),cS4(),cS4(3),cS5(),cS6(),P([eS3,eS4,eS5,eS6])(),P([sS3,sS4,sS5,sS6])()]];
 /* ---------- 引擎 ---------- */
-let S={un:0,pass:new Set(),cur:0,qi:0,qs:[],tries:0,res:[],quiz:false,ok:false};
+let S={un:0,pass:new Set(),cur:0,qi:0,qs:[],tries:0,res:[],quiz:false,ok:false,cards:[]};
 function nav(){$('#nav').innerHTML=NAMES.map((n,i)=>`<button class="nv ${i==S.cur?'on':''} ${S.pass.has(i)?'ok':''}" ${i>S.un?'disabled':''} onclick="openStage(${i})"><b>${S.pass.has(i)?'✓':i>S.un?'🔒':i+1}</b>${n}</button>`).join('');$('#hs').textContent=`已通過 ${S.pass.size}/${NAMES.length}`}
 const BADX=/(?:^|\D)(\d+)<sup>\1<\/sup>/;
 const TXT=q=>[q.p,...(q.o||[]),...[].concat(q.h||[]),...((q.steps||[]).flatMap(s=>[s.p,...s.o,s.e,s.h]))].join(' ');
 function genStage(i){let qs,t=0;do{qs=G[i]();t++}while(t<500&&qs.some(q=>BADX.test(TXT(q))));return qs}
-function openStage(i){S.cur=i;S.quiz=i==NAMES.length-1;S.qs=genStage(i);S.qi=0;S.res=[];show()}
-function show(){nav();$('#info').innerHTML=INFO[S.cur];if(S.qi>=S.qs.length)return fin();
+function openStage(i){S.cur=i;S.quiz=i==NAMES.length-1;S.qs=genStage(i);S.qi=0;S.res=[];S.cards=[];show()}
+function info(){$('#info').innerHTML=INFO[S.cur]+(S.cards.length?'<p><b>已整理的性質</b></p>'+S.cards.join(''):'');fixAll()}
+function show(){nav();info();if(S.qi>=S.qs.length)return fin();
  const q=S.qs[S.qi];S.tries=0;S.ok=false;
- $('#play').innerHTML=`<div class="bar">${S.qs.map((_,i)=>`<span class="dot ${i<S.qi?'d':i==S.qi?'c':''}"></span>`).join('')}</div><div class="pr">${q.p}</div><div id="area"></div><div id="fb"></div><div id="act"></div>`;
+ $('#play').innerHTML=`<div class="bar">${S.qs.map((_,i)=>`<span class="dot ${i<S.qi?'d':i==S.qi?'c':''}"></span>`).join('')}</div><div class="pr">${q.ph&&!S.quiz?`<span class="wb ${q.ph}">${{W:"W 觀看",S:"S 摘要",Q:"Q 提問"}[q.ph]}</span>`:''}${q.p}</div><div id="area"></div><div id="fb"></div><div id="act"></div>`;
  fb('','');RD[q.t](q,$('#area'));fixAll()}
 function fixAll(){document.querySelectorAll('sup:not(.se)').forEach(x=>{if(x.querySelector('.fr'))x.classList.add('se')})}
 function fb(m,c){const e=$('#fb');e.className=c;e.innerHTML=m;fixAll()}
 function nextBtn(){$('#act').innerHTML=`<button class="big" onclick="S.qi++;show()">${S.qi==S.qs.length-1?'完成本關':'下一題'} ›</button>`}
-function retest(){const q=S.qs[S.qi];let n,t=0;do{n=q.re();t++}while(t<500&&(BADX.test(TXT(n))||TXT(n)==TXT(q)));n.re=q.re;n.lv=q.lv;n.fail=0;S.qs[S.qi]=n;show()}
-function judge(ok,q){if(S.quiz){if(ok){S.ok=true;if(q.fail){fb('正確。此題型曾答錯，需以新數據的同類型題目重測；第一次就答對才算通過。','g');$('#act').innerHTML='<button class="big" onclick="retest()">重測此題型（新數據） ›</button>'}else{S.res[S.qi]=1;fb('正確。','g');nextBtn()}}else{q.fail=(q.fail||0)+1;q.lv=(q.lv||0)+1;fb('不正確。提示：'+q.h[Math.min(q.lv-1,q.h.length-1)],'r')}return}
- if(ok){S.ok=true;fb('正確。','g');nextBtn()}else{S.tries++;fb('不正確。提示：'+q.h[Math.min(S.tries-1,q.h.length-1)],'r')}}
+function judge(ok,q){if(S.quiz){S.ok=true;S.res[S.qi]=ok?1:0;fb(ok?'正確。':'不正確。',ok?'g':'r');nextBtn();return}
+ if(ok){S.ok=true;fb('正確。','g');nextBtn();if(q.rv){S.cards.push(q.rv);info()}}else{S.tries++;fb('不正確。提示：'+q.h[Math.min(S.tries-1,q.h.length-1)],'r')}}
 const RD={
+soc(q,a){let i=0,dn=[];const L2=x=>`<div class="dl"${x}>${dn.map(y=>`<div>✓ ${y}</div>`).join('')}</div>`;const go=()=>{const s=q.steps[i];
+ a.innerHTML=L2('')+`<div class="pr2">${s.p}</div><div class="opts">${s.o.map((o,j)=>`<button class="op" data-i="${j}">${o}</button>`).join('')}</div>`;fixAll();
+ a.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(S.ok)return;if(+b.dataset.i==s.a){dn.push(s.e);i++;if(i==q.steps.length){S.ok=true;a.innerHTML=L2(' style="max-height:none"');fixAll();fb('推導完成，可進入下一步。','g');nextBtn()}else{fb('正確。','g');go()}}else{b.classList.add('r');fb('不正確。提示：'+s.h,'r')}})};go()},
+note(q,a){a.innerHTML='<textarea placeholder="例如：我不懂為什麼……"></textarea>';fb('此欄僅供自己整理想法，不計分。','n');S.ok=true;nextBtn()},
 choice(q,a){const ob=`<div class="opts">${q.o.map((o,i)=>`<button class="op" data-i="${i}">${o}</button>`).join('')}</div>`;a.innerHTML=q.calc?`<div class="fw"><div class="cw">${ob}</div><div class="pd"></div></div>`:ob;if(q.calc)pad(a.querySelector('.pd'));
  a.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(S.ok)return;const ok=+b.dataset.i==q.a;b.classList.add(ok?'g':'r');judge(ok,q)})},
 multi(q,a){a.innerHTML=`<div class="opts">${q.o.map((o,i)=>`<button class="op" data-i="${i}">${o}</button>`).join('')}</div><button class="big" id="cf">確認答案</button>`;
@@ -180,7 +277,7 @@ function pad(box){box.innerHTML='<canvas></canvas><div class="pt"><button data-a
  cv.onpointermove=e=>{if(!cur||e.pointerId!=pid)return;e.preventDefault();(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(x=>{cur.p.push(pt(x));seg(cur,cur.p.length-1)})};
  cv.onpointerup=cv.onpointercancel=e=>{if(cur){tail(cur);cur=null}};
  box.querySelectorAll('.pt button').forEach(b=>b.onclick=()=>{const k=b.dataset.a;if(k=='u')st.pop();else if(k=='c')st=[];else{er=!er;b.classList.toggle('on',er)}dr()})}
-document.addEventListener('selectstart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>{if(e.target.tagName!='TEXTAREA')e.preventDefault()});document.addEventListener('contextmenu',e=>e.preventDefault());
 function fin(){let html;
  if(S.quiz){const w=S.qs.filter((q,i)=>!S.res[i]);
   if(w.length){html=`<h2>小測驗未通過（答對 ${S.qs.length-w.length}/${S.qs.length}）</h2><p>需全部答對才能通過。需加強的項目：</p><ul>${w.map(q=>`<li>${q.tag}：${q.h[0]}</li>`).join('')}</ul><button class="big" onclick="openStage(NAMES.length-1)">重新測驗（題目重新產生）</button>`;$('#play').innerHTML=`<div class="res">${html}</div>`;return}}
