@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>對數性質美學工坊 Studio Log｜2-2.2 對數的性質（蘇格拉底 × WSQ）</title>
+<title>對數性質美學工坊 Studio Log｜2-2.2 對數的性質（蘇格拉底 × WSQ 色彩強化版）</title>
 <style>
   :root {
     --bg-cream: #FAF6F0;
@@ -25,6 +25,40 @@
     --shadow-sm: 0 3px 10px rgba(47, 51, 68, 0.06);
     --radius-lg: 16px;
     --radius-md: 12px;
+
+    /* 數學角色專屬視覺記憶色系 */
+    --c-base: #C84B31;   /* 底數 a：赤陶橘紅 */
+    --c-arg:  #1B7F5C;   /* 真數 M, N：翡翠森林綠 */
+    --c-exp:  #6C4AB6;   /* 真數次方 s / 指數 r：皇家紫羅蘭 */
+    --c-bexp: #B26E12;   /* 底數次方 r / 新底數 b：琥珀金棕 */
+  }
+
+  .cb { color: var(--c-base) !important; font-weight: 800; }
+  .ca { color: var(--c-arg) !important; font-weight: 800; }
+  .ce { color: var(--c-exp) !important; font-weight: 800; }
+  .cr { color: var(--c-bexp) !important; font-weight: 800; }
+
+  .color-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: #FFFDF9;
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1px solid #E5DDD0;
+  }
+  .legend-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .legend-dot i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
   }
 
   * {
@@ -57,6 +91,16 @@
     width: 100%;
     height: 100dvh;
     overflow: hidden;
+  }
+
+  .safari-tip-banner {
+    background: #FFF3CD;
+    color: #664D03;
+    border-bottom: 1px solid #FFECB5;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
   }
 
   /* 頂部關卡導覽列 */
@@ -118,7 +162,7 @@
     padding: 5px 8px;
     border-radius: 99px;
     border: 1.5px solid transparent;
-    background: rgba(255,255,255,0.64);
+    background: rgba(255,255,255,0.68);
     color: var(--ink-main);
     font-size: 11.5px;
     font-weight: 700;
@@ -134,9 +178,22 @@
     color: var(--terracotta);
     box-shadow: var(--shadow-sm);
   }
-  .lv-pill.done .lv-num { background: var(--sage); color: #fff; }
-  .lv-pill.active .lv-num { background: var(--terracotta); color: #fff; }
-  .lv-pill.locked { opacity: 0.44; cursor: not-allowed; }
+  .lv-pill.active .lv-num {
+    background: var(--terracotta);
+    color: #fff;
+  }
+  .lv-pill.completed .lv-num {
+    background: var(--sage);
+    color: #fff;
+  }
+  .lv-pill.active.completed {
+    border-color: var(--sage);
+    color: #1E5742;
+  }
+  .lv-pill.locked {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
   .lv-num {
     width: 18px;
     height: 18px;
@@ -243,9 +300,9 @@
     background: var(--lavender-light);
     color: var(--lavender);
   }
-  .wsq-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+  .wsq-pills { display: flex; gap: 5px; flex-wrap: wrap; }
   .sub-pill {
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
     background: var(--bg-soft);
     color: var(--ink-muted);
     font-size: 11.2px;
@@ -254,20 +311,37 @@
     border-radius: 99px;
     cursor: pointer;
     font-family: inherit;
+    transition: 0.15s;
   }
-  .sub-pill.active { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
-  .sub-pill.done { border-color: var(--sage); color: var(--sage); background: var(--sage-light); }
-  .sub-pill.active.done { background: var(--terracotta); color: #fff; }
+  .sub-pill.active {
+    background: var(--terracotta);
+    color: #fff;
+    border-color: var(--terracotta);
+  }
+  .sub-pill.done {
+    border-color: var(--sage);
+    color: #1E5742;
+    background: var(--sage-light);
+  }
+  .sub-pill.active.done {
+    background: var(--sage);
+    color: #fff;
+    border-color: var(--sage);
+  }
+  .sub-pill.locked-sub {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
 
   .problem-stem {
     font-size: 13.8px;
     font-weight: 700;
-    line-height: 1.62;
+    line-height: 1.6;
     color: var(--ink-main);
     flex-shrink: 0;
   }
 
-  /* 標準數學視覺圖解區 */
+  /* 色彩強化視覺圖解區 */
   .diagram-box {
     margin-top: 7px;
     background: #FCF9F4;
@@ -277,15 +351,20 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 156px;
+    min-height: 158px;
     flex-shrink: 0;
   }
   .diag-caption {
-    font-size: 11.5px;
+    font-size: 11.3px;
     font-weight: 800;
     color: var(--ink-muted);
     margin-bottom: 5px;
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
   }
   .diag-grid {
     display: grid;
@@ -312,13 +391,14 @@
     text-align: center;
     transition: 0.2s;
   }
-  .diag-card.theme-terra { background: var(--terracotta-light); border-color: var(--terracotta); }
-  .diag-card.theme-mustard { background: var(--mustard-light); border-color: var(--mustard); }
-  .diag-card.theme-lav { background: var(--lavender-light); border-color: var(--lavender); }
+  .diag-card.theme-terra { background: #FFF7F5; border-color: #E8B4A6; }
+  .diag-card.theme-mustard { background: #FFFCF2; border-color: #E6CB93; }
+  .diag-card.theme-lav { background: #FAF8FE; border-color: #C5BCE0; }
   .diag-card.theme-soft { background: #FAF7F0; border-color: #DCD3C4; }
   .diag-card.unlocked {
-    background: var(--sage-light) !important;
+    background: #F2FAF6 !important;
     border-color: var(--sage) !important;
+    box-shadow: 0 2px 6px rgba(82, 145, 122, 0.12);
   }
   .dc-title {
     font-size: 11px;
@@ -326,20 +406,17 @@
     color: var(--ink-main);
     line-height: 1.2;
   }
-  .diag-card.theme-terra .dc-title { color: #B5492E; }
-  .diag-card.theme-mustard .dc-title { color: #8A5D0B; }
-  .diag-card.theme-lav .dc-title { color: #5C4E85; }
   .diag-card.unlocked .dc-title { color: #1E5742; }
 
   .dc-formula {
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--ink-main);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    min-height: 46px;
+    min-height: 48px;
     padding: 2px 0;
   }
   .dc-note {
@@ -384,7 +461,7 @@
     padding: 5px 9px;
     font-size: 12.6px;
     font-weight: 700;
-    color: #204F3E;
+    color: var(--ink-main);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -394,8 +471,7 @@
   }
   .deduction-item.wsq-note {
     border-left-color: var(--lavender);
-    color: #3F3463;
-    background: #F9F7FD;
+    background: #FAF8FE;
   }
   .deduction-empty {
     font-size: 12px;
@@ -408,7 +484,7 @@
     to { opacity: 1; transform: translateX(0); }
   }
 
-  /* 右欄上方：作答與 WSQ 互動卡 */
+  /* 右欄上方：作答與回顧卡 */
   .answer-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -485,6 +561,26 @@
     border-color: var(--terracotta);
     background: var(--terracotta-light);
     box-shadow: 0 0 0 3px rgba(217, 107, 79, 0.18);
+  }
+
+  /* 已完成小關卡的回顧清單樣式 */
+  .review-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 4px 0 8px;
+    max-height: 120px;
+    overflow-y: auto;
+  }
+  .review-step-row {
+    font-size: 12.5px;
+    background: #F6FAF8;
+    border: 1px solid #CBE5D8;
+    border-radius: 8px;
+    padding: 5px 9px;
+    color: var(--ink-main);
+    font-weight: 700;
+    line-height: 1.5;
   }
 
   /* 精巧數字鍵盤 */
@@ -587,7 +683,7 @@
     padding: 6px 13px;
     border-radius: 9px;
     border: none;
-    font-size: 12.8px;
+    font-size: 12.6px;
     font-weight: 800;
     cursor: pointer;
     font-family: inherit;
@@ -661,11 +757,7 @@
   }
 
   /* =========================================================
-     標準教科書等級數學排版系統
-     1. 直式上下分子分母分數 (.math-frac)
-     2. 標準右上角指數上標 (.math-pow-group / .math-sup)
-     3. 一筆畫無縫向量根式符號且上緣橫線完整覆蓋內容 (.math-sqrt)
-     4. 對數底數明確落在 log 右下偏低且略小 (.math-log-base)
+     標準教科書等級數學排版系統（直式分數、右上角指數、一筆畫根式、下標對數）
      ========================================================= */
   .math {
     font-family: "Times New Roman", "Georgia", serif;
@@ -679,7 +771,6 @@
   }
   .math-italic { font-style: italic; }
 
-  /* 1. 直式上下分子分母分數 */
   .math-frac {
     display: inline-flex;
     flex-direction: column;
@@ -709,22 +800,15 @@
   .k-btn .math-frac > .num { padding: 0 2px 1px; border-bottom-width: 1.2px; }
   .k-btn .math-frac > .den { padding: 1px 2px 0; }
 
-  /* 2. 標準指數上標排版 */
   .math-pow-group {
     display: inline-flex;
     align-items: flex-start;
     vertical-align: baseline;
     margin: 0.16em 1.5px 0 1.5px;
   }
-  .math-pow-group.has-frac-exp {
-    margin-top: 0.48em;
-  }
-  .math-pow-group.has-log-exp {
-    margin-top: 0.28em;
-  }
-  .math-pow-group.tall-base {
-    vertical-align: middle;
-  }
+  .math-pow-group.has-frac-exp { margin-top: 0.48em; }
+  .math-pow-group.has-log-exp { margin-top: 0.28em; }
+  .math-pow-group.tall-base { vertical-align: middle; }
   .math-pow-base {
     display: inline-block;
     line-height: 1.06;
@@ -747,14 +831,10 @@
     margin-left: 2px;
     transform: translateY(-44%);
   }
-  .math-sup .math-frac {
-    font-size: 1em;
-    margin: 0 1px;
-  }
+  .math-sup .math-frac { font-size: 1em; margin: 0 1px; }
   .math-sup .math-frac > .num { border-bottom-width: 1.2px; padding: 0 2px 1px; }
   .math-sup .math-frac > .den { padding: 1px 2px 0; }
 
-  /* 3. 一筆畫無縫根式符號：左勾角在頂點 y=0 與上緣橫線完美無縫接合且完整覆蓋內容 */
   .math-sqrt {
     display: inline-flex;
     align-items: baseline;
@@ -801,11 +881,8 @@
     background: currentColor;
     border-radius: 0 1px 1px 0;
   }
-  .math-sqrt .rad-body .math-pow-group {
-    margin-top: 0.28em;
-  }
+  .math-sqrt .rad-body .math-pow-group { margin-top: 0.28em; }
 
-  /* 自適應高括號 */
   .math-paren {
     display: inline-flex;
     align-items: stretch;
@@ -826,16 +903,13 @@
     padding: 1px;
   }
 
-  /* 4. 對數結構：底數明確落在 log 右下偏低且略小 */
   .math-log-group {
     display: inline-flex;
     align-items: baseline;
     vertical-align: baseline;
     margin: 0 2px 0.24em 2px;
   }
-  .math-log-group.common-log {
-    margin-bottom: 0;
-  }
+  .math-log-group.common-log { margin-bottom: 0; }
   .math-log-word {
     font-family: "Times New Roman", Georgia, serif;
     font-style: normal;
@@ -844,8 +918,8 @@
   }
   .math-log-base {
     font-family: "Times New Roman", Georgia, serif;
-    font-size: 0.62em;
-    font-weight: 700;
+    font-size: 0.64em;
+    font-weight: 800;
     line-height: 1;
     position: relative;
     top: 0.56em;
@@ -861,9 +935,7 @@
     display: inline-flex;
     align-items: center;
   }
-  .common-log .math-log-arg {
-    margin-left: 3px;
-  }
+  .common-log .math-log-arg { margin-left: 3px; }
 
   /* WSQ 筆記預覽彈窗 */
   .modal-mask {
@@ -880,7 +952,7 @@
   .modal-box {
     background: var(--bg-card);
     border-radius: 18px;
-    max-width: 640px;
+    max-width: 650px;
     width: 100%;
     max-height: 84dvh;
     display: flex;
@@ -907,6 +979,12 @@
 </head>
 <body>
 
+<noscript>
+  <div class="safari-tip-banner">
+    ⚠️ 偵測到目前檢視器未啟用互動程式（例如 iPad「檔案」App 的快速查看預覽），請點擊右上角「分享」按鈕並選擇「在 Safari 中打開」即可開始使用！
+  </div>
+</noscript>
+
 <div class="app-shell">
   <!-- 頂部 8 關導覽列 -->
   <header class="top-header">
@@ -914,7 +992,7 @@
       <div class="brand-badge">log</div>
       <div>
         <div class="brand-title">對數性質工坊</div>
-        <div class="brand-sub">先備複習 ➔ 2-2.2 蘇格拉底 × WSQ</div>
+        <div class="brand-sub">先備複習 ➔ 2-2.2 色彩記憶 × WSQ</div>
       </div>
     </div>
 
@@ -922,27 +1000,27 @@
 
     <div class="header-actions">
       <button class="mini-btn" onclick="openWsqModal()" title="查看我的 WSQ 學習摘要與提問">📝 WSQ 筆記</button>
-      <button class="mini-btn" onclick="rerollCurrentLevel()" title="重新隨機命題">🎲 隨機換題</button>
+      <button class="mini-btn" onclick="rerollCurrentLevel()" title="重新隨機抽取本關新題目">🎲 隨機換題</button>
       <button class="mini-btn" id="sound-btn" onclick="toggleSound()">🔊 音效</button>
     </div>
   </header>
 
   <!-- 左右雙欄主舞台（iPad 橫向單頁零捲動、直向自適應） -->
   <main class="stage-grid">
-    <!-- 左側：題目與標準數學式視覺圖解 ＋ 蘇格拉底推演／WSQ 紀錄板 -->
+    <!-- 左側：題目與色彩強化視覺圖解 ＋ 蘇格拉底推演／WSQ 紀錄板 -->
     <section class="left-pane">
       <div class="panel-card" style="flex:1;">
         <div class="problem-header">
-          <span class="tag-chip" id="left-tag">載入中</span>
+          <span class="tag-chip" id="left-tag">準備中</span>
           <div class="wsq-pills" id="sub-pills"></div>
         </div>
 
-        <div class="problem-stem" id="problem-stem"></div>
+        <div class="problem-stem" id="problem-stem">若畫面未自動顯示題目，請點選右上角「分享 ➔ 在 Safari 中打開」。</div>
 
-        <!-- 標準數學式視覺圖解區 -->
+        <!-- 色彩強化標準數學式視覺圖解區 -->
         <div class="diagram-box" id="diagram-box"></div>
 
-        <!-- 左下紀錄板：每算對一步才列出該步結果 -->
+        <!-- 左下紀錄板：每算對一步才列出該步結果，回溯關卡時完整保留 -->
         <div class="deduction-board">
           <div class="deduction-title">
             <span id="deduction-header-text">📋 蘇格拉底推演紀錄（算對一步才解鎖列出）</span>
@@ -953,13 +1031,13 @@
       </div>
     </section>
 
-    <!-- 右側：蘇格拉底／WSQ 作答區 ＋ 白底點陣手寫計算紙 -->
+    <!-- 右側：蘇格拉底／WSQ 作答與回顧區 ＋ 白底點陣手寫計算紙 -->
     <section class="right-pane">
       <div class="answer-card" id="answer-card"></div>
 
       <div class="scratchpad-card" id="scratchpad-card">
         <div class="scratchpad-bar">
-          <span class="scratchpad-title" id="pad-title">✏️ 手寫計算區（支援觸控筆與手指流暢演算・可清除）</span>
+          <span class="scratchpad-title" id="pad-title">✏️ 手寫計算區（各小關卡筆跡皆自動保留・可清除）</span>
           <div class="pad-tools">
             <button type="button" class="pad-btn active" id="ptool-dark" onclick="setPadTool('dark')">
               <span class="dot-ink" style="background:#1E2230;"></span>黑筆
@@ -993,7 +1071,7 @@
 
 <script>
 /* =========================================================
-   關卡架構定義
+   關卡架構與全域狀態保存資料庫（levelStore 確保返回任何關卡絕不遺失進度！）
    ========================================================= */
 const LEVELS = [
   { id: 1, title: "複習1：指數定義", mode: "prereq" },
@@ -1010,16 +1088,12 @@ const state = {
   currentLevel: 1,
   unlockedLevel: 1,
   completedLevels: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false },
+  levelStore: {},
   soundOn: true,
   padTool: "dark",
   penOnly: false,
-  phaseIdx: 0,
-  phases: [],
-  stepIdx: 0,
-  revealedLogs: [],
-  slotVal: "",
-  selectedChoice: null,
   wsqJournal: {},
+  quizInitialized: false,
   quizAttempt: 0,
   quizIdx: 0,
   quizQuestions: [],
@@ -1028,7 +1102,7 @@ const state = {
 };
 
 /* =========================================================
-   標準數學排版核心函式
+   色彩視覺強化 & 標準數學排版核心函式
    ========================================================= */
 function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -1043,24 +1117,29 @@ function shuffle(arr) {
 function fmtSigned(n) { return String(n).replace("-", "&minus;"); }
 function mVar(v) { return `<span class="math-italic">${v}</span>`; }
 
-// 1. 直式上下分子分母分數
+function cB(content) { return `<span class="cb">${content}</span>`; }
+function cA(content) { return `<span class="ca">${content}</span>`; }
+function cE(content) { return `<span class="ce">${content}</span>`; }
+function cR(content) { return `<span class="cr">${content}</span>`; }
+
+function renderLegend(items) {
+  return `<span class="color-legend">${items.map(([col, txt]) => `<span class="legend-dot"><i style="background:${col}"></i>${txt}</span>`).join("")}</span>`;
+}
+
 function mFrac(num, den) {
   return `<span class="math-frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
 }
 
-// 2. 自適應伸縮高括號
 function mParen(innerHtml) {
   return `<span class="math-paren"><svg class="math-paren-svg" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8.5,1.5 C2.2,8.5 2.2,31.5 8.5,38.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="math-paren-body">${innerHtml}</span><svg class="math-paren-svg" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5,1.5 C7.8,8.5 7.8,31.5 1.5,38.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>`;
 }
 
-// 3. 一筆畫無縫根式符號（上緣橫線完整覆蓋內容）
 function mSqrt(body, coef = "", index = "") {
   const idxHtml = index ? `<span class="rad-index">${index}</span>` : "";
   const hookSvg = `<svg class="rad-hook" viewBox="0 0 16 26" preserveAspectRatio="none" aria-hidden="true"><path d="M 1,15.5 L 4.2,13.2 L 9.2,24.8 L 15.8,0 L 17.2,0" fill="none" stroke="currentColor" stroke-width="1.65" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   return `<span class="math">${coef}<span class="math-sqrt">${idxHtml}<span class="rad-inner">${hookSvg}<span class="rad-body">${body}</span></span></span></span>`;
 }
 
-// 4. 標準指數上標
 function mPow(baseHtml, expHtml) {
   const bStr = String(baseHtml);
   const expStr = String(expHtml);
@@ -1077,7 +1156,6 @@ function mPow(baseHtml, expHtml) {
   return `<span class="${grpCls}"><span class="math-pow-base">${bStr}</span><span class="${supCls}">${expStr}</span></span>`;
 }
 
-// 5. 標準對數排版
 function mLog(baseHtml, argHtml) {
   if (baseHtml === "" || baseHtml === null) {
     return `<span class="math math-log-group common-log"><span class="math-log-word">log</span><span class="math-log-arg">${argHtml}</span></span>`;
@@ -1112,7 +1190,7 @@ function parseMathInput(str) {
 }
 
 /* =========================================================
-   音效引擎（Web Audio API）
+   音效引擎
    ========================================================= */
 let audioCtx = null;
 function playTone(type) {
@@ -1164,31 +1242,34 @@ function toggleSound() {
 }
 
 /* =========================================================
-   標準數學式視覺圖解卡生成器
+   色彩視覺強化標準數學圖解卡生成器
    ========================================================= */
 function diagExpDef(step = 0) {
   return `
-    <div class="diag-caption">🥐 先備基石(一)：四種指數基本定義（設 <span class="math">${mVar("a")} &gt; 0</span>）</div>
+    <div class="diag-caption">
+      <span>🥐 先備基石(一)：四種指數基本定義（設 <span class="math">${cB(mVar("a"))} &gt; 0</span>）</span>
+      ${renderLegend([['#C84B31', '底數'], ['#6C4AB6', '次方'], ['#B26E12', '根指數/分母']])}
+    </div>
     <div class="diag-grid cols-4">
       <div class="diag-card theme-terra ${step >= 1 ? 'unlocked' : ''}">
         <div class="dc-title">正整數指數</div>
-        <div class="dc-formula">${mPow(mVar("a"), mVar("n"))} <span class="math">= ${mVar("a")}&middot;${mVar("a")}&hellip;${mVar("a")}</span></div>
-        <div class="dc-note">連乘 <span class="math">${mVar("n")}</span> 次</div>
+        <div class="dc-formula">${mPow(cB(mVar("a")), cE(mVar("n")))} <span class="math">= ${cB(mVar("a"))}&middot;${cB(mVar("a"))}&hellip;${cB(mVar("a"))}</span></div>
+        <div class="dc-note">連乘 ${cE(mVar("n"))} 次</div>
       </div>
       <div class="diag-card theme-mustard ${step >= 1 ? 'unlocked' : ''}">
         <div class="dc-title">零指數</div>
-        <div class="dc-formula">${mPow(mVar("a"), 0)} <span class="math">= 1</span></div>
+        <div class="dc-formula">${mPow(cB(mVar("a")), cE(0))} <span class="math">= 1</span></div>
         <div class="dc-note">非零數 0 次方為 1</div>
       </div>
       <div class="diag-card theme-lav ${step >= 2 ? 'unlocked' : ''}">
         <div class="dc-title">負整數指數</div>
-        <div class="dc-formula">${mPow(mVar("a"), `&minus;${mVar("n")}`)} <span class="math">= ${mFrac(1, mPow(mVar("a"), mVar("n")))}</span></div>
+        <div class="dc-formula">${mPow(cB(mVar("a")), cE(`&minus;${mVar("n")}`))} <span class="math">= ${mFrac(1, mPow(cB(mVar("a")), cE(mVar("n"))))}</span></div>
         <div class="dc-note">負號代表倒數</div>
       </div>
       <div class="diag-card theme-soft ${step >= 3 ? 'unlocked' : ''}">
         <div class="dc-title">分數指數</div>
-        <div class="dc-formula">${mPow(mVar("a"), mFrac(mVar("m"), mVar("n")))} <span class="math">=</span> ${mSqrt(mPow(mVar("a"), mVar("m")), "", mVar("n"))}</div>
-        <div class="dc-note">分母開根號・分子次方</div>
+        <div class="dc-formula">${mPow(cB(mVar("a")), mFrac(cE(mVar("m")), cR(mVar("n"))))} <span class="math">=</span> ${mSqrt(mPow(cB(mVar("a")), cE(mVar("m"))), "", cR(mVar("n")))}</div>
+        <div class="dc-note">${cR("分母開根號")}・${cE("分子次方")}</div>
       </div>
     </div>
   `;
@@ -1196,21 +1277,24 @@ function diagExpDef(step = 0) {
 
 function diagExpLaw(step = 0) {
   return `
-    <div class="diag-caption">🎨 先備基石(二)：對數性質推導必備的三大指數律</div>
+    <div class="diag-caption">
+      <span>🎨 先備基石(二)：對數性質推導必備的三大指數律</span>
+      ${renderLegend([['#C84B31', '同底數 a'], ['#6C4AB6', '次方 x'], ['#1B7F5C', '次方 y / s']])}
+    </div>
     <div class="diag-grid cols-3">
       <div class="diag-card theme-terra ${step >= 1 ? 'unlocked' : ''}">
         <div class="dc-title">同底相乘 ⇒ 次方相加</div>
-        <div class="dc-formula">${mPow(mVar("a"), mVar("x"))} <span class="math">&middot;</span> ${mPow(mVar("a"), mVar("y"))} <span class="math">=</span> ${mPow(mVar("a"), `${mVar("x")}+${mVar("y")}`)}</div>
+        <div class="dc-formula">${mPow(cB(mVar("a")), cE(mVar("x")))} <span class="math">&middot;</span> ${mPow(cB(mVar("a")), cA(mVar("y")))} <span class="math">=</span> ${mPow(cB(mVar("a")), `${cE(mVar("x"))}+${cA(mVar("y"))}`)}</div>
         <div class="dc-note">預備推導對數相加</div>
       </div>
       <div class="diag-card theme-mustard ${step >= 2 ? 'unlocked' : ''}">
         <div class="dc-title">同底相除 ⇒ 次方相減</div>
-        <div class="dc-formula"><span class="math">${mFrac(mPow(mVar("a"), mVar("x")), mPow(mVar("a"), mVar("y")))} =</span> ${mPow(mVar("a"), `${mVar("x")}&minus;${mVar("y")}`)}</div>
+        <div class="dc-formula"><span class="math">${mFrac(mPow(cB(mVar("a")), cE(mVar("x"))), mPow(cB(mVar("a")), cA(mVar("y"))))} =</span> ${mPow(cB(mVar("a")), `${cE(mVar("x"))}&minus;${cA(mVar("y"))}`)}</div>
         <div class="dc-note">預備推導對數相減</div>
       </div>
       <div class="diag-card theme-lav ${step >= 3 ? 'unlocked' : ''}">
         <div class="dc-title">次方再次方 ⇒ 相乘</div>
-        <div class="dc-formula">${mPow(mParen(mPow(mVar("a"), mVar("x"))), mVar("s"))} <span class="math">=</span> ${mPow(mVar("a"), `${mVar("s")}${mVar("x")}`)}</div>
+        <div class="dc-formula">${mPow(mParen(mPow(cB(mVar("a")), cE(mVar("x")))), cA(mVar("s")))} <span class="math">=</span> ${mPow(cB(mVar("a")), `${cA(mVar("s"))}${cE(mVar("x"))}`)}</div>
         <div class="dc-note">預備推導次方搬家</div>
       </div>
     </div>
@@ -1219,22 +1303,25 @@ function diagExpLaw(step = 0) {
 
 function diagLogDef(step = 0) {
   return `
-    <div class="diag-caption">🔑 先備基石(三)：對數定義互化與有意義三要件</div>
+    <div class="diag-caption">
+      <span>🔑 先備基石(三)：對數定義色彩位置對應</span>
+      ${renderLegend([['#C84B31', '底數 a'], ['#1B7F5C', '真數 b'], ['#6C4AB6', '次方/對數值 x']])}
+    </div>
     <div class="diag-grid cols-3">
       <div class="diag-card theme-mustard ${step >= 1 ? 'unlocked' : ''}">
         <div class="dc-title">指數與對數互化</div>
-        <div class="dc-formula">${mPow(mVar("a"), mVar("x"))} <span class="math">= ${mVar("b")} &hArr; ${mVar("x")} =</span> ${mLog(mVar("a"), mVar("b"))}</div>
-        <div class="dc-note">底數 <span class="math">${mVar("a")}</span> 在底下・真數 <span class="math">${mVar("b")}</span></div>
+        <div class="dc-formula">${mPow(cB(mVar("a")), cE(mVar("x")))} <span class="math">= ${cA(mVar("b"))} &hArr; ${cE(mVar("x"))} =</span> ${mLog(cB(mVar("a")), cA(mVar("b")))}</div>
+        <div class="dc-note">${cB("底數 a")} 恆在底・${cE("次方 x")} 為對數值</div>
       </div>
       <div class="diag-card theme-terra ${step >= 2 ? 'unlocked' : ''}">
         <div class="dc-title">求值核心心法</div>
-        <div class="dc-formula">令 ${mLog(mVar("a"), mVar("b"))} <span class="math">= ${mVar("x")} &rArr;</span> ${mPow(mVar("a"), mVar("x"))} <span class="math">= ${mVar("b")}</span></div>
+        <div class="dc-formula">令 ${mLog(cB(mVar("a")), cA(mVar("b")))} <span class="math">= ${cE(mVar("x"))} &rArr;</span> ${mPow(cB(mVar("a")), cE(mVar("x")))} <span class="math">= ${cA(mVar("b"))}</span></div>
         <div class="dc-note">轉回同底指數比次方</div>
       </div>
       <div class="diag-card theme-lav ${step >= 3 ? 'unlocked' : ''}">
         <div class="dc-title">有意義三要件</div>
-        <div class="dc-formula"><span class="math">${mVar("a")} &gt; 0, ${mVar("a")} &ne; 1, ${mVar("b")} &gt; 0</span></div>
-        <div class="dc-note">底真皆正且底不為 1</div>
+        <div class="dc-formula"><span class="math">${cB(mVar("a"))} &gt; 0, ${cB(mVar("a"))} &ne; 1, ${cA(mVar("b"))} &gt; 0</span></div>
+        <div class="dc-note">${cB("底")}與${cA("真")}皆正且${cB("底 ≠ 1")}</div>
       </div>
     </div>
   `;
@@ -1242,27 +1329,30 @@ function diagLogDef(step = 0) {
 
 function diagProp12(unlockedCount = 0) {
   return `
-    <div class="diag-caption">🌟 2-2.2 常用對數與基本消去性質（答對一步自動解鎖公式卡）</div>
+    <div class="diag-caption">
+      <span>🌟 2-2.2 常用對數與消去還原性質</span>
+      ${renderLegend([['#C84B31', '底數 a (同色相消)'], ['#6C4AB6', '次方 r'], ['#1B7F5C', '真數 M']])}
+    </div>
     <div class="diag-grid cols-4">
       <div class="diag-card theme-lav ${unlockedCount >= 2 ? 'unlocked' : ''}">
         <div class="dc-title">常用對數（十進位）</div>
-        <div class="dc-formula">${mLog(10, mVar("x"))} <span class="math">=</span> ${mLog("", mVar("x"))}</div>
-        <div class="dc-note">底數 10 省略不寫</div>
+        <div class="dc-formula">${mLog(cB(10), cA(mVar("x")))} <span class="math">=</span> ${mLog("", cA(mVar("x")))}</div>
+        <div class="dc-note">底數 ${cB("10")} 省略不寫</div>
       </div>
       <div class="diag-card theme-soft ${unlockedCount >= 2 ? 'unlocked' : ''}">
         <div class="dc-title">性質 1：0 與 1</div>
-        <div class="dc-formula">${mLog(mVar("a"), 1)}<span class="math">=${unlockedCount >= 1 ? '0' : '?'}</span>，${mLog(mVar("a"), mVar("a"))}<span class="math">=${unlockedCount >= 2 ? '1' : '?'}</span></div>
-        <div class="dc-note">真數 1 得 0・底真同得 1</div>
+        <div class="dc-formula">${mLog(cB(mVar("a")), cA(1))}<span class="math">=${unlockedCount >= 1 ? cE(0) : '?'}</span>，${mLog(cB(mVar("a")), cB(mVar("a")))}<span class="math">=${unlockedCount >= 2 ? cE(1) : '?'}</span></div>
+        <div class="dc-note">真數 1 得 0・底真同色得 1</div>
       </div>
       <div class="diag-card theme-terra ${unlockedCount >= 3 ? 'unlocked' : ''}">
         <div class="dc-title">性質 2(1)：對數消底</div>
-        <div class="dc-formula">${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))} <span class="math">= ${unlockedCount >= 3 ? mVar("r") + ' ✓' : '?'}</span></div>
-        <div class="dc-note">底真同底直接留下次方</div>
+        <div class="dc-formula">${mLog(cB(mVar("a")), mPow(cB(mVar("a")), cE(mVar("r"))))} <span class="math">= ${unlockedCount >= 3 ? cE(mVar("r")) : '?'}</span></div>
+        <div class="dc-note">${cB("橘紅 a")} 相消，留下${cE("紫色 r")}</div>
       </div>
       <div class="diag-card theme-mustard ${unlockedCount >= 4 ? 'unlocked' : ''}">
         <div class="dc-title">性質 2(2)：指數還原</div>
-        <div class="dc-formula">${mPow(mVar("a"), mLog(mVar("a"), mVar("M")))} <span class="math">= ${unlockedCount >= 4 ? mVar("M") + ' ✓' : '?'}</span></div>
-        <div class="dc-note">指數與對數互逆抵消</div>
+        <div class="dc-formula">${mPow(cB(mVar("a")), mLog(cB(mVar("a")), cA(mVar("M"))))} <span class="math">= ${unlockedCount >= 4 ? cA(mVar("M")) : '?'}</span></div>
+        <div class="dc-note">${cB("橘紅 a")} 相消，還原${cA("綠色 M")}</div>
       </div>
     </div>
   `;
@@ -1270,17 +1360,20 @@ function diagProp12(unlockedCount = 0) {
 
 function diagProp3(unlockedCount = 0) {
   return `
-    <div class="diag-caption">🔗 性質 3：設 ${mLog(mVar("a"), mVar("M"))} <span class="math">= ${mVar("x")}</span>、${mLog(mVar("a"), mVar("N"))} <span class="math">= ${mVar("y")}</span>（即 ${mPow(mVar("a"), mVar("x"))} <span class="math">= ${mVar("M")}</span>, ${mPow(mVar("a"), mVar("y"))} <span class="math">= ${mVar("N")}</span>）</div>
+    <div class="diag-caption">
+      <span>🔗 性質 3：同底對數相加(減) ⇔ 真數相乘(除)</span>
+      ${renderLegend([['#C84B31', '同底數 a'], ['#1B7F5C', '第一真數 M'], ['#6C4AB6', '第二真數 N']])}
+    </div>
     <div class="diag-grid cols-2">
       <div class="diag-card theme-terra ${unlockedCount >= 2 ? 'unlocked' : ''}">
         <div class="dc-title">同底對數相加 ⇒ 真數相乘</div>
-        <div class="dc-formula">${mLog(mVar("a"), mVar("M"))} <span class="math">+</span> ${mLog(mVar("a"), mVar("N"))} <span class="math">=</span> ${unlockedCount >= 2 ? mLog(mVar("a"), `(${mVar("M")}${mVar("N")})`) + ' ✓' : mLog(mVar("a"), '(?)')}</div>
-        <div class="dc-note">原理：<span class="math">${mVar("M")}&middot;${mVar("N")} =</span> ${mPow(mVar("a"), mVar("x"))}<span class="math">&middot;</span>${mPow(mVar("a"), mVar("y"))} <span class="math">=</span> ${mPow(mVar("a"), `${mVar("x")}+${mVar("y")}`)}</div>
+        <div class="dc-formula">${mLog(cB(mVar("a")), cA(mVar("M")))} <span class="math">+</span> ${mLog(cB(mVar("a")), cE(mVar("N")))} <span class="math">=</span> ${unlockedCount >= 2 ? mLog(cB(mVar("a")), `(${cA(mVar("M"))}${cE(mVar("N"))})`) : mLog(cB(mVar("a")), '(?)')}</div>
+        <div class="dc-note">${cB("同底 a 不變")}，${cA("真數 M")} 與 ${cE("真數 N")} 相乘</div>
       </div>
       <div class="diag-card theme-mustard ${unlockedCount >= 3 ? 'unlocked' : ''}">
         <div class="dc-title">同底對數相減 ⇒ 真數相除</div>
-        <div class="dc-formula">${mLog(mVar("a"), mVar("M"))} <span class="math">&minus;</span> ${mLog(mVar("a"), mVar("N"))} <span class="math">=</span> ${unlockedCount >= 3 ? mLog(mVar("a"), mFrac(mVar("M"), mVar("N"))) + ' ✓' : mLog(mVar("a"), '(?)')}</div>
-        <div class="dc-note">原理：<span class="math">${mFrac(mVar("M"), mVar("N"))} = ${mFrac(mPow(mVar("a"), mVar("x")), mPow(mVar("a"), mVar("y")))} =</span> ${mPow(mVar("a"), `${mVar("x")}&minus;${mVar("y")}`)}</div>
+        <div class="dc-formula">${mLog(cB(mVar("a")), cA(mVar("M")))} <span class="math">&minus;</span> ${mLog(cB(mVar("a")), cE(mVar("N")))} <span class="math">=</span> ${unlockedCount >= 3 ? mLog(cB(mVar("a")), mFrac(cA(mVar("M")), cE(mVar("N")))) : mLog(cB(mVar("a")), '(?)')}</div>
+        <div class="dc-note">${cA("被減真數 M 在分子")}，${cE("減項真數 N 在分母")}</div>
       </div>
     </div>
   `;
@@ -1288,17 +1381,20 @@ function diagProp3(unlockedCount = 0) {
 
 function diagProp45(unlockedCount = 0) {
   return `
-    <div class="diag-caption">🚀 性質 4 &amp; 5：真數與底數的「次方往前搬家法則」</div>
+    <div class="diag-caption">
+      <span>🚀 性質 4 &amp; 5：真數與底數的「次方搬家色彩軌跡」</span>
+      ${renderLegend([['#6C4AB6', '真數次方 s (分子)'], ['#B26E12', '底數次方 r (分母)'], ['#C84B31', '底 a'], ['#1B7F5C', '真 M']])}
+    </div>
     <div class="diag-grid cols-2">
       <div class="diag-card theme-lav ${unlockedCount >= 1 ? 'unlocked' : ''}">
-        <div class="dc-title">性質 4：真數次方往前搬</div>
-        <div class="dc-formula">${mLog(mVar("a"), mPow(mVar("M"), mVar("s")))} <span class="math">= ${unlockedCount >= 1 ? mVar("s") : '(?)'} &middot;</span> ${mLog(mVar("a"), mVar("M"))}</div>
-        <div class="dc-note">例：${mLog("", mPow(5, 3))} <span class="math">= 3</span>${mLog("", 5)}</div>
+        <div class="dc-title">性質 4：真數次方雙向搬移</div>
+        <div class="dc-formula">${mLog(cB(mVar("a")), mPow(cA(mVar("M")), cE(mVar("s"))))} <span class="math">= ${unlockedCount >= 1 ? cE(mVar("s")) : '(?)'} &middot;</span> ${mLog(cB(mVar("a")), cA(mVar("M")))}</div>
+        <div class="dc-note">${cE("紫色次方 s")} 往前搬當係數（亦可逆向搬回真數次方！）</div>
       </div>
       <div class="diag-card theme-terra ${unlockedCount >= 2 ? 'unlocked' : ''}">
-        <div class="dc-title">性質 5：真數次方分子・底數次方分母</div>
-        <div class="dc-formula">${mLog(mPow(mVar("a"), mVar("r")), mPow(mVar("M"), mVar("s")))} <span class="math">= ${unlockedCount >= 2 ? mFrac(mVar("s"), mVar("r")) : mFrac('?', '?')}</span> ${mLog(mVar("a"), mVar("M"))}</div>
-        <div class="dc-note">例：${mLog(mPow(5, 3), mPow(7, 2))} <span class="math">= ${mFrac(2, 3)}</span>${mLog(5, 7)}</div>
+        <div class="dc-title">性質 5：上紫當分子・下金當分母</div>
+        <div class="dc-formula">${mLog(mPow(cB(mVar("a")), cR(mVar("r"))), mPow(cA(mVar("M")), cE(mVar("s"))))} <span class="math">= ${unlockedCount >= 2 ? mFrac(cE(mVar("s")), cR(mVar("r"))) : mFrac('?', '?')}</span> ${mLog(cB(mVar("a")), cA(mVar("M")))}</div>
+        <div class="dc-note">例：${mLog(mPow(cB(5), cR(3)), mPow(cA(7), cE(2)))} <span class="math">= ${mFrac(cE(2), cR(3))}</span>${mLog(cB(5), cA(7))}</div>
       </div>
     </div>
   `;
@@ -1306,78 +1402,95 @@ function diagProp45(unlockedCount = 0) {
 
 function diagProp67(unlockedCount = 0) {
   return `
-    <div class="diag-caption">🔄 性質 6 換底公式 &amp; 性質 7 連鎖律（分式交叉約分對消）</div>
+    <div class="diag-caption">
+      <span>🔄 性質 6 換底公式 &amp; 性質 7 連鎖律（同色對消！）</span>
+      ${renderLegend([['#C84B31', '首底 a (留分母/底)'], ['#1B7F5C', '尾真 M,d (留分子/真)'], ['#6C4AB6', '中間項對消']])}
+    </div>
     <div class="diag-grid cols-2">
       <div class="diag-card theme-mustard ${unlockedCount >= 1 ? 'unlocked' : ''}">
-        <div class="dc-title">性質 6：換底公式（底數放分母）</div>
-        <div class="dc-formula">${mLog(mVar("a"), mVar("M"))} <span class="math">= ${mFrac(mLog(mVar("b"), mVar("M")), mLog(mVar("b"), mVar("a")))} = ${unlockedCount >= 1 ? mFrac(mLog("", mVar("M")), mLog("", mVar("a"))) : mFrac('?', '?')}</span></div>
-        <div class="dc-note">可換成以 10 為底的常用對數處理</div>
+        <div class="dc-title">性質 6：換底公式（真上・底下）</div>
+        <div class="dc-formula">${mLog(cB(mVar("a")), cA(mVar("M")))} <span class="math">= ${mFrac(mLog(cR(mVar("b")), cA(mVar("M"))), mLog(cR(mVar("b")), cB(mVar("a"))))} = ${unlockedCount >= 1 ? mFrac(mLog("", cA(mVar("M"))), mLog("", cB(mVar("a")))) : mFrac('?', '?')}</span></div>
+        <div class="dc-note">${cA("綠真數 M 放分子")}，${cB("紅底數 a 放分母")}</div>
       </div>
       <div class="diag-card theme-lav ${unlockedCount >= 3 ? 'unlocked' : ''}">
-        <div class="dc-title">性質 7：連鎖律（首底留底・尾真留真）</div>
-        <div class="dc-formula">${mLog(mVar("a"), mVar("b"))} <span class="math">&times;</span> ${mLog(mVar("b"), mVar("c"))} <span class="math">&times;</span> ${mLog(mVar("c"), mVar("d"))} <span class="math">=</span> ${unlockedCount >= 3 ? mLog(mVar("a"), mVar("d")) + ' ✓' : '?'}</div>
-        <div class="dc-note">換底後中間的 <span class="math">${mVar("b")}, ${mVar("c")}</span> 分子分母約分消去</div>
+        <div class="dc-title">性質 7：連鎖律（中間同色約分消去）</div>
+        <div class="dc-formula">${mLog(cB(mVar("a")), cE(mVar("b")))} <span class="math">&times;</span> ${mLog(cE(mVar("b")), cR(mVar("c")))} <span class="math">&times;</span> ${mLog(cR(mVar("c")), cA(mVar("d")))} <span class="math">=</span> ${unlockedCount >= 3 ? mLog(cB(mVar("a")), cA(mVar("d"))) : '?'}</div>
+        <div class="dc-note">中間 ${cE("紫 b")} 與 ${cR("金 c")} 對消，留 ${cB("首底 a")} 與 ${cA("尾真 d")}</div>
       </div>
     </div>
   `;
 }
 
 /* =========================================================
-   嚴謹審校關卡題庫產生器（杜絕任何底數、次方、真數角色重疊或退化特例）
+   嚴謹審校題庫產生器
    ========================================================= */
+function createLevelRecord(lv) {
+  const phases = generatePhasesForLevel(lv);
+  phases.forEach(ph => {
+    ph.stepIdx = 0;
+    ph.done = false;
+    ph.logs = [];
+    ph.slotVal = "";
+    ph.selectedChoice = null;
+    ph.padData = "";
+    ph.qNote = "";
+    ph.answeredSteps = [];
+  });
+  return {
+    phaseIdx: 0,
+    phases
+  };
+}
+
 function generatePhasesForLevel(lv) {
   // ---------- 第 1 關：先備複習(一) 指數基本定義 ----------
   if (lv === 1) {
-    // 嚴選底數與次方不相等且避開 2^2 的組合
-    const posPair = pick([[2, 3], [2, 4], [3, 4], [4, 3], [5, 2]]);
+    const posPair = pick([[2, 3], [2, 5], [3, 4], [4, 3], [5, 2]]);
     const b1 = posPair[0], e1 = posPair[1];
     const zBase = pick([6, 7, 9, 12]);
-
     const negPair = pick([[2, 3], [3, 2], [4, 3], [5, 2]]);
     const negB = negPair[0], negE = negPair[1];
-
     const fItem = pick([
       { b: 8, m: 2, n: 3, ans: 4 },
       { b: 27, m: 2, n: 3, ans: 9 },
       { b: 16, m: 3, n: 4, ans: 8 },
-      { b: 9, m: 3, n: 2, ans: 27 },
-      { b: 25, m: 1, n: 2, ans: 5 }
+      { b: 9, m: 3, n: 2, ans: 27 }
     ]);
 
     return [
       {
         pillName: "先備任務：四種指數求值",
         tag: "先備複習 1｜指數基本定義",
-        stem: `推導對數性質前，請先透過蘇格拉底逐步演練喚醒「正整數、零、負數與分數指數」四個關鍵定義：`,
+        stem: `推導對數性質前，請先透過色彩對應演練喚醒「正整數、零、負數與分數指數」四個關鍵定義：`,
         renderDiag: (s) => diagExpDef(s),
         steps: [
           {
-            prompt: `步驟 1【正整數與零指數】：非零數的 0 次方必為 1！請在手寫區計算 ${mPow(b1, e1)} <span class="math">+</span> ${mPow(zBase, 0)} 的值：`,
-            type: "fill", prefix: `${mPow(b1, e1)} <span class="math">+</span> ${mPow(zBase, 0)} <span class="math">=</span>`,
+            prompt: `步驟 1【正整數與零指數】：非零數的 0 次方必為 1！請在手寫區計算 ${mPow(cB(b1), cE(e1))} <span class="math">+</span> ${mPow(cB(zBase), cE(0))} 的值：`,
+            type: "fill", prefix: `${mPow(cB(b1), cE(e1))} <span class="math">+</span> ${mPow(cB(zBase), cE(0))} <span class="math">=</span>`,
             ans: Math.pow(b1, e1) + 1,
             hint: `先算 ${b1} 連乘 ${e1} 次，再加上 ${mPow(zBase, 0)} <span class="math">= 1</span>（注意不是加 0 喔）！`,
-            logHtml: `正整數與零指數：${mPow(b1, e1)} <span class="math">+</span> ${mPow(zBase, 0)} <span class="math">= ${Math.pow(b1, e1)} + 1 = ${Math.pow(b1, e1) + 1}</span>`
+            logHtml: `正整數與零指數：${mPow(cB(b1), cE(e1))} <span class="math">+</span> ${mPow(cB(zBase), cE(0))} <span class="math">= ${Math.pow(b1, e1)} + 1 = ${Math.pow(b1, e1) + 1}</span>`
           },
           {
-            prompt: `步驟 2【負整數指數】：次方負號代表「倒數」，請按右側分數鍵 ${mFrac(mVar("a"), mVar("b"))} 輸入 ${mPow(negB, `&minus;${negE}`)} 的最簡分數值：`,
-            type: "fill", prefix: `${mPow(negB, `&minus;${negE}`)} <span class="math">=</span>`,
+            prompt: `步驟 2【負整數指數】：次方負號代表「倒數」，請按右側分數鍵 ${mFrac(mVar("a"), mVar("b"))} 輸入 ${mPow(cB(negB), cE(`&minus;${negE}`))} 的最簡分數值：`,
+            type: "fill", prefix: `${mPow(cB(negB), cE(`&minus;${negE}`))} <span class="math">=</span>`,
             ans: 1 / Math.pow(negB, negE),
-            hint: `負指數不會變成負數！它代表分子為 1、分母為 ${mPow(negB, negE)} 的正分數，算出分母後以分數鍵輸入！`,
-            logHtml: `負整數指數：${mPow(negB, `&minus;${negE}`)} <span class="math">= ${mFrac(1, mPow(negB, negE))} = ${mFrac(1, Math.pow(negB, negE))}</span>`
+            hint: `負指數不會變成負數！它代表分子為 1、分母為 ${mPow(negB, negE)} 的正分數！`,
+            logHtml: `負整數指數：${mPow(cB(negB), cE(`&minus;${negE}`))} <span class="math">= ${mFrac(1, mPow(cB(negB), cE(negE)))} = ${mFrac(1, Math.pow(negB, negE))}</span>`
           },
           {
-            prompt: `步驟 3【分數指數】：分母開根號、分子取次方！請計算 ${mPow(fItem.b, mFrac(fItem.m, fItem.n))} 的值：`,
-            type: "fill", prefix: `${mPow(fItem.b, mFrac(fItem.m, fItem.n))} <span class="math">=</span>`,
+            prompt: `步驟 3【分數指數】：${cR("分母開根號")}、${cE("分子取次方")}！請計算 ${mPow(cB(fItem.b), mFrac(cE(fItem.m), cR(fItem.n)))} 的值：`,
+            type: "fill", prefix: `${mPow(cB(fItem.b), mFrac(cE(fItem.m), cR(fItem.n)))} <span class="math">=</span>`,
             ans: fItem.ans,
             hint: `先求根式 ${mSqrt(fItem.b, "", fItem.n === 2 ? "" : fItem.n)}（想誰連乘 ${fItem.n} 次等於 ${fItem.b}），算出後再取 ${fItem.m} 次方！`,
-            logHtml: `分數指數：${mPow(fItem.b, mFrac(fItem.m, fItem.n))} <span class="math">=</span> ${mPow(mParen(mSqrt(fItem.b, "", fItem.n === 2 ? "" : fItem.n)), fItem.m)} <span class="math">= ${fItem.ans}</span>`
+            logHtml: `分數指數：${mPow(cB(fItem.b), mFrac(cE(fItem.m), cR(fItem.n)))} <span class="math">=</span> ${mPow(mParen(mSqrt(cB(fItem.b), "", fItem.n === 2 ? "" : cR(fItem.n))), cE(fItem.m))} <span class="math">= ${fItem.ans}</span>`
           }
         ]
       }
     ];
   }
 
-  // ---------- 第 2 關：先備複習(二) 指數律（杜絕 2+2=2×2 與分子分母同次方） ----------
+  // ---------- 第 2 關：先備複習(二) 指數律 ----------
   if (lv === 2) {
     const b1 = pick([2, 3, 5, 7]);
     let m1 = randInt(3, 6), n1 = pick([-2, 2, 4, 5]);
@@ -1388,12 +1501,10 @@ function generatePhasesForLevel(lv) {
     let n2 = randInt(2, 8);
     while (n2 === m2 || m2 - n2 === b2) n2 = randInt(2, 8);
 
-    // 次方再次方：嚴格排除 (b^2)^2（避免 2+2 與 2×2 同為 4），且確保底數、內外次方三數完全不同
     const powLawTuple = pick([
       { b: 5, p: 2, q: 3 },
       { b: 5, p: 3, q: 2 },
       { b: 2, p: 3, q: 4 },
-      { b: 2, p: 4, q: 3 },
       { b: 7, p: 2, q: 3 },
       { b: 3, p: 2, q: 4 }
     ]);
@@ -1406,47 +1517,46 @@ function generatePhasesForLevel(lv) {
         renderDiag: (s) => diagExpLaw(s),
         steps: [
           {
-            prompt: `步驟 1【同底數相乘】：若 ${mPow(b1, m1)} <span class="math">&times;</span> ${mPow(b1, fmtSigned(n1))} <span class="math">=</span> ${mPow(b1, mVar("k"))}，求次方 <span class="math">${mVar("k")}</span>：`,
+            prompt: `步驟 1【同底數相乘】：若 ${mPow(cB(b1), cE(m1))} <span class="math">&times;</span> ${mPow(cB(b1), cA(fmtSigned(n1)))} <span class="math">=</span> ${mPow(cB(b1), mVar("k"))}，求次方 <span class="math">${mVar("k")}</span>：`,
             type: "fill", prefix: `次方 <span class="math">${mVar("k")} =</span>`,
             ans: m1 + n1,
-            hint: `同底數相乘，兩個次方要「相加」：計算 <span class="math">${m1} + (${fmtSigned(n1)})</span>！`,
-            logHtml: `同底相乘次方相加：${mPow(b1, m1)} <span class="math">&times;</span> ${mPow(b1, fmtSigned(n1))} <span class="math">=</span> ${mPow(b1, fmtSigned(m1 + n1))}`
+            hint: `同底數相乘，兩個次方要「相加」：計算 <span class="math">${cE(m1)} + (${cA(fmtSigned(n1))})</span>！`,
+            logHtml: `同底相乘次方相加：${mPow(cB(b1), cE(m1))} <span class="math">&times;</span> ${mPow(cB(b1), cA(fmtSigned(n1)))} <span class="math">=</span> ${mPow(cB(b1), fmtSigned(m1 + n1))}`
           },
           {
-            prompt: `步驟 2【同底數相除】：若 <span class="math">${mFrac(mPow(b2, m2), mPow(b2, n2))} =</span> ${mPow(b2, mVar("k"))}，求次方 <span class="math">${mVar("k")}</span>：`,
+            prompt: `步驟 2【同底數相除】：若 <span class="math">${mFrac(mPow(cB(b2), cE(m2)), mPow(cB(b2), cA(n2)))} =</span> ${mPow(cB(b2), mVar("k"))}，求次方 <span class="math">${mVar("k")}</span>：`,
             type: "fill", prefix: `次方 <span class="math">${mVar("k")} =</span>`,
             ans: m2 - n2,
-            hint: `同底數相除，用「分子次方 ${m2} 減去 分母次方 ${n2}」，若分子次方較小記得帶負號！`,
-            logHtml: `同底相除次方相減：<span class="math">${mFrac(mPow(b2, m2), mPow(b2, n2))} =</span> ${mPow(b2, fmtSigned(m2 - n2))}`
+            hint: `同底數相除，用「分子次方 ${cE(m2)} 減去 分母次方 ${cA(n2)}」，若分子次方較小記得帶負號！`,
+            logHtml: `同底相除次方相減：<span class="math">${mFrac(mPow(cB(b2), cE(m2)), mPow(cB(b2), cA(n2)))} =</span> ${mPow(cB(b2), fmtSigned(m2 - n2))}`
           },
           {
-            prompt: `步驟 3【次方再次方】：若 ${mPow(mParen(mPow(powLawTuple.b, powLawTuple.p)), powLawTuple.q)} <span class="math">=</span> ${mPow(powLawTuple.b, mVar("k"))}，求次方 <span class="math">${mVar("k")}</span>：`,
+            prompt: `步驟 3【次方再次方】：若 ${mPow(mParen(mPow(cB(powLawTuple.b), cE(powLawTuple.p))), cA(powLawTuple.q))} <span class="math">=</span> ${mPow(cB(powLawTuple.b), mVar("k"))}，求次方 <span class="math">${mVar("k")}</span>：`,
             type: "fill", prefix: `次方 <span class="math">${mVar("k")} =</span>`,
             ans: powLawTuple.p * powLawTuple.q,
-            hint: `括號內外都有次方時，兩個次方要「相乘」：<span class="math">${powLawTuple.p} &times; ${powLawTuple.q}</span>（注意不是相加喔）！`,
-            logHtml: `次方再次方相乘：${mPow(mParen(mPow(powLawTuple.b, powLawTuple.p)), powLawTuple.q)} <span class="math">=</span> ${mPow(powLawTuple.b, powLawTuple.p * powLawTuple.q)}`
+            hint: `括號內外都有次方時，兩個次方要「相乘」：<span class="math">${cE(powLawTuple.p)} &times; ${cA(powLawTuple.q)}</span>！`,
+            logHtml: `次方再次方相乘：${mPow(mParen(mPow(cB(powLawTuple.b), cE(powLawTuple.p))), cA(powLawTuple.q))} <span class="math">=</span> ${mPow(cB(powLawTuple.b), powLawTuple.p * powLawTuple.q)}`
           }
         ]
       }
     ];
   }
 
-  // ---------- 第 3 關：先備複習(三) 對數定義（確保底數與求出的對數值不重疊） ----------
+  // ---------- 第 3 關：先備複習(三) 對數定義 ----------
   if (lv === 3) {
-    const defPair1 = pick([[2, 3], [2, 4], [3, 4], [4, 3], [5, 2], [5, 3]]);
+    const defPair1 = pick([[2, 3], [2, 5], [3, 4], [4, 3], [5, 2], [5, 3]]);
     const b1 = defPair1[0], e1 = defPair1[1], arg1 = Math.pow(b1, e1);
 
     const useFrac2 = Math.random() < 0.55;
     let expr2, ans2, b2, e2;
     if (useFrac2) {
-      const fp = pick([[2, 3], [2, 4], [3, 2], [3, 4], [5, 2]]);
+      const fp = pick([[2, 3], [2, 5], [3, 2], [3, 4], [5, 2]]);
       b2 = fp[0]; e2 = fp[1];
-      expr2 = mLog(mFrac(1, b2), Math.pow(b2, e2));
+      expr2 = mLog(cB(mFrac(1, b2)), cA(Math.pow(b2, e2)));
       ans2 = -e2;
     } else {
-      // 平方根分母為 2，故底數避開 2，選 3, 5, 7 避免底數與 1/2 的分母混淆
       b2 = pick([3, 5, 7]);
-      expr2 = mLog(b2, mSqrt(b2));
+      expr2 = mLog(cB(b2), cA(mSqrt(b2)));
       ans2 = 0.5;
     }
 
@@ -1458,27 +1568,27 @@ function generatePhasesForLevel(lv) {
       {
         pillName: "先備任務：對數定義與條件",
         tag: "先備複習 3｜2-2.1 對數的定義",
-        stem: `最後一站先備複習！熟記「${mPow(mVar("a"), mVar("x"))} <span class="math">= ${mVar("b")} &hArr; ${mVar("x")} =</span> ${mLog(mVar("a"), mVar("b"))}」與有意義三條件，就能輕鬆推導對數性質：`,
+        stem: `最後一站先備複習！熟記色彩位置「${mPow(cB(mVar("a")), cE(mVar("x")))} <span class="math">= ${cA(mVar("b"))} &hArr; ${cE(mVar("x"))} =</span> ${mLog(cB(mVar("a")), cA(mVar("b")))}」與有意義三條件：`,
         renderDiag: (s) => diagLogDef(s),
         steps: [
           {
-            prompt: `步驟 1【定義互化與求值】：根據對數定義，${mLog(b1, arg1)} 代表「${b1} 的幾次方會等於 ${arg1}」？`,
-            type: "fill", prefix: `${mLog(b1, arg1)} <span class="math">=</span>`,
+            prompt: `步驟 1【定義互化與求值】：根據對數定義，${mLog(cB(b1), cA(arg1))} 代表「${cB(b1)} 的幾次方會等於 ${cA(arg1)}」？`,
+            type: "fill", prefix: `${mLog(cB(b1), cA(arg1))} <span class="math">=</span>`,
             ans: e1,
-            hint: `在手寫區算算看 ${b1} 連乘幾次會變成 ${arg1}！`,
-            logHtml: `由 ${mPow(b1, e1)} <span class="math">= ${arg1}</span>，依對數定義得 ${mLog(b1, arg1)} <span class="math">= ${e1}</span>`
+            hint: `在手寫區算算看底數 ${cB(b1)} 連乘幾次會變成真數 ${cA(arg1)}！`,
+            logHtml: `由 ${mPow(cB(b1), cE(e1))} <span class="math">= ${cA(arg1)}</span>，依對數定義得 ${mLog(cB(b1), cA(arg1))} <span class="math">= ${cE(e1)}</span>`
           },
           {
-            prompt: `步驟 2【進階定義求值】：令 ${expr2} <span class="math">= ${mVar("x")}</span> 轉回指數式，求出 <span class="math">${mVar("x")}</span> 的值：`,
+            prompt: `步驟 2【進階定義求值】：令 ${expr2} <span class="math">= ${cE(mVar("x"))}</span> 轉回指數式，求出 <span class="math">${cE(mVar("x"))}</span> 的值：`,
             type: "fill", prefix: `${expr2} <span class="math">=</span>`,
             ans: ans2,
             hint: useFrac2
               ? `底數 <span class="math">${mFrac(1, b2)}</span> 可改寫為 ${mPow(b2, "&minus;1")}，真數是 ${mPow(b2, e2)}，比較次方要注意正負號喔！`
               : `平方根式 ${mSqrt(b2)} 可改寫為 ${mPow(b2, mFrac(1, 2))}，請用右側分數鍵輸入最簡分數！`,
-            logHtml: `轉回指數比對次方得：${expr2} <span class="math">= ${useFrac2 ? fmtSigned(ans2) : mFrac(1, 2)}</span>`
+            logHtml: `轉回指數比對次方得：${expr2} <span class="math">= ${cE(useFrac2 ? fmtSigned(ans2) : mFrac(1, 2))}</span>`
           },
           {
-            prompt: `步驟 3【有意義三條件】：若 ${mLog(`(${mVar("x")}&minus;${kCond})`, `(${mCond}&minus;${mVar("x")})`)} 有意義，整數 <span class="math">${mVar("x")}</span> 應為下列何者？`,
+            prompt: `步驟 3【有意義三條件】：若 ${mLog(cB(`(${mVar("x")}&minus;${kCond})`), cA(`(${mCond}&minus;${mVar("x")})`))} 有意義，整數 <span class="math">${mVar("x")}</span> 應為下列何者？`,
             type: "choice",
             options: [
               optAns3,
@@ -1487,92 +1597,89 @@ function generatePhasesForLevel(lv) {
               `<span class="math">${mVar("x")} = ${mCond}</span>`
             ],
             ans: optAns3,
-            hint: `代入檢查：底數必須大於 0 且「不等於 1」，真數必須大於 0，找出唯一符合三要件的整數！`,
-            logHtml: `有意義條件檢驗：當 ${optAns3} 時，底數 <span class="math">= 2 &gt; 0 (&ne;1)</span> 且真數 <span class="math">= 1 &gt; 0</span> ✓`
+            hint: `代入檢查：${cB("底數")}必須大於 0 且「不等於 1」，${cA("真數")}必須大於 0，找出唯一符合三要件的整數！`,
+            logHtml: `有意義條件檢驗：當 ${optAns3} 時，${cB("底數 = 2")} &gt; 0 (&ne;1) 且 ${cA("真數 = 1")} &gt; 0 ✓`
           }
         ]
       }
     ];
   }
 
-  // ---------- 第 4 關：2-2.2 常用對數與性質 1、2（徹底杜絕 log_5 5^5 = 5 與 7^(log_7 7) = 7！） ----------
+  // ---------- 第 4 關：2-2.2 常用對數與性質 1、2（已修復 qM 陣列過濾語法） ----------
   if (lv === 4) {
     const rBase1 = pick([3, 5, 7, 9]);
 
-    // 性質 2(1)：嚴格確保底數 rBase2 與次方 rExp2 絕對不相等（rBase2 !== rExp2）！
     const rBase2 = pick([2, 3, 5, 6]);
-    const validExps2 = [4, 5, 6, 7, 8, 9].filter(v => v !== rBase2);
+    const validExps2 = [4, 5, 7, 8, 9].filter(v => v !== rBase2);
     const rExp2 = pick(validExps2);
 
-    // 性質 2(2)：嚴格確保底數 rBase3 與真數 rArg3 互質且不相等（杜絕 7^(log_7 7)=7 與可整除次方）！
     const rBase3 = pick([2, 3, 5]);
     const rArg3 = pick([7, 11, 13]);
 
-    // Q 綜合挑戰：確保各數互不重複且 qM 非 qB 的次方
-    const qExp = pick([2, 3, 4]);
-    const qB = qExp === 3 ? 5 : 3;
-    const qM = pick([7, 11, 13]);
-    const zB = pick([6, 8]);
+    const qBigExp = pick([12, 15, 18, 23]);
+    const qB = pick([3, 6, 7]);
+    const qM = pick([11, 13, 17].filter(v => v !== qBigExp));
+    const zB = pick([4, 8, 9]);
 
-    const sAns4 = `底數為 10；且 ${mLog(mVar("a"), 1)} <span class="math">= 0</span>、${mLog(mVar("a"), mVar("a"))} <span class="math">= 1</span>、${mPow(mVar("a"), mLog(mVar("a"), mVar("M")))} <span class="math">= ${mVar("M")}</span>`;
+    const sAns4 = `底數為 ${cB(10)}；且 ${mLog(cB(mVar("a")), cA(1))} <span class="math">= 0</span>、${mLog(cB(mVar("a")), mPow(cB(mVar("a")), cE(mVar("r"))))} <span class="math">= ${cE(mVar("r"))}</span>、${mPow(cB(mVar("a")), mLog(cB(mVar("a")), cA(mVar("M"))))} <span class="math">= ${cA(mVar("M"))}</span>`;
 
     return [
       {
         wsqType: "W",
         pillName: "W 觀察推演",
-        tag: "2-2.2 W｜常用對數與性質 1~2 推導",
-        stem: `十進位中，將<strong>以 10 為底的對數稱為「常用對數」</strong>，底數 10 通常省略不寫，即 ${mLog(10, mVar("x"))} <span class="math">=</span> ${mLog("", mVar("x"))}。請依序推導基本性質 1 與 2：`,
+        tag: "2-2.2 W｜常用對數與性質 1~2 色彩推導",
+        stem: `十進位中將<strong>以 ${cB(10)} 為底的對數稱為「常用對數」</strong>，底數 ${cB(10)} 省略不寫：${mLog(cB(10), cA(mVar("x")))} <span class="math">=</span> ${mLog("", cA(mVar("x")))}。觀察<strong>${cB("橘紅底數")}、${cE("紫色次方")}、${cA("綠色真數")}</strong>的消去關係：`,
         renderDiag: (s) => diagProp12(s),
         steps: [
           {
-            prompt: `步驟 1【推導性質 1(1)】：因為任何合法底數的 0 次方皆為 1（如 ${mPow(rBase1, 0)} <span class="math">= 1</span>），請問 ${mLog(rBase1, 1)} 的值是多少？`,
-            type: "fill", prefix: `${mLog(rBase1, 1)} <span class="math">=</span>`,
+            prompt: `步驟 1【推導性質 1(1)】：因為 ${mPow(cB(rBase1), cE(0))} <span class="math">= ${cA(1)}</span>，請問真數為 1 時，${mLog(cB(rBase1), cA(1))} 的值是多少？`,
+            type: "fill", prefix: `${mLog(cB(rBase1), cA(1))} <span class="math">=</span>`,
             ans: 0,
-            hint: `由對數定義想：${rBase1} 的幾次方會等於 1？`,
-            logHtml: `性質 1(1) 真數為 1：${mLog(mVar("a"), 1)} <span class="math">= 0</span>（例：${mLog(rBase1, 1)} <span class="math">= 0</span>，常用對數 ${mLog("", 1)} <span class="math">= 0</span>）`
+            hint: `由對數定義想：${cB(rBase1)} 的幾次方會等於 ${cA(1)}？`,
+            logHtml: `性質 1(1)：${mLog(cB(mVar("a")), cA(1))} <span class="math">= ${cE(0)}</span>（例：${mLog(cB(rBase1), cA(1))} <span class="math">= 0</span>，常用對數 ${mLog("", cA(1))} <span class="math">= 0</span>）`
           },
           {
-            prompt: `步驟 2【推導性質 1(2) 與常用對數】：因為 ${mPow(mVar("a"), 1)} <span class="math">= ${mVar("a")}</span>，底數與真數相同時對數值為 1。請問省略底數的常用對數 ${mLog("", 10)}（即 ${mLog(10, 10)}）等於多少？`,
-            type: "fill", prefix: `${mLog("", 10)} <span class="math">=</span>`,
+            prompt: `步驟 2【推導性質 1(2) 與常用對數】：因為 ${mPow(cB(mVar("a")), cE(1))} <span class="math">= ${cB(mVar("a"))}</span>，底數與真數同色相等時對數值為 1。請問省略底數的常用對數 ${mLog("", cB(10))}（即 ${mLog(cB(10), cB(10))}）等於多少？`,
+            type: "fill", prefix: `${mLog("", cB(10))} <span class="math">=</span>`,
             ans: 1,
-            hint: `常用對數 ${mLog("", 10)} 的底數是 10，10 的幾次方等於 10 呢？`,
-            logHtml: `性質 1(2) 底真相同：${mLog(mVar("a"), mVar("a"))} <span class="math">= 1</span>（故常用對數 ${mLog("", 10)} <span class="math">=</span> ${mLog(10, 10)} <span class="math">= 1</span>）`
+            hint: `常用對數 ${mLog("", 10)} 省略的底數正是 ${cB(10)}，底數與真數都是 ${cB(10)} 喔！`,
+            logHtml: `性質 1(2)：${mLog(cB(mVar("a")), cB(mVar("a")))} <span class="math">= ${cE(1)}</span>（故常用對數 ${mLog("", cB(10))} <span class="math">=</span> ${mLog(cB(10), cB(10))} <span class="math">= ${cE(1)}</span>）`
           },
           {
-            prompt: `步驟 3【推導性質 2(1)】：由對數定義知 ${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))} 代表「<span class="math">${mVar("a")}</span> 的幾次方會等於 ${mPow(mVar("a"), mVar("r"))}」，據此求 ${mLog(rBase2, mPow(rBase2, rExp2))} 的值：`,
-            type: "fill", prefix: `${mLog(rBase2, mPow(rBase2, rExp2))} <span class="math">=</span>`,
+            prompt: `步驟 3【推導性質 2(1) 對數消底】：觀察顏色！在 ${mLog(cB(rBase2), mPow(cB(rBase2), cE(rExp2)))} 中，底數與真數的底同為<strong>${cB(`橘紅色 ${rBase2}`)}</strong>，兩者抵消後留下的<strong>${cE("紫色次方")}</strong>是多少？`,
+            type: "fill", prefix: `${mLog(cB(rBase2), mPow(cB(rBase2), cE(rExp2)))} <span class="math">=</span>`,
             ans: rExp2,
-            hint: `看清楚是誰的幾次方喔！問「${rBase2} 的幾次方等於 ${mPow(rBase2, rExp2)}」，消去底數 ${rBase2} 後留下的是右上角的次方！`,
-            logHtml: `性質 2(1) 對數消底：${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))} <span class="math">= ${mVar("r")}</span>（例：${mLog(rBase2, mPow(rBase2, rExp2))} <span class="math">= ${rExp2}</span>）`
+            hint: `注意別填成底數 ${rBase2} 喔！問「${cB(rBase2)} 的幾次方等於 ${mPow(cB(rBase2), cE(rExp2))}」，消去底數 ${cB(rBase2)} 後留下的是紫色次方 ${cE(rExp2)}！`,
+            logHtml: `性質 2(1) 對數消底：${mLog(cB(mVar("a")), mPow(cB(mVar("a")), cE(mVar("r"))))} <span class="math">= ${cE(mVar("r"))}</span>（例：${mLog(cB(rBase2), mPow(cB(rBase2), cE(rExp2)))} <span class="math">= ${cE(rExp2)}</span>）`
           },
           {
-            prompt: `步驟 4【推導性質 2(2)】：設 ${mLog(rBase3, rArg3)} <span class="math">= ${mVar("x")}</span>，依定義知 ${mPow(rBase3, mVar("x"))} <span class="math">= ${rArg3}</span>。把次方上的 <span class="math">${mVar("x")}</span> 換回原本對數，請問 ${mPow(rBase3, mLog(rBase3, rArg3))} 等於多少？`,
-            type: "fill", prefix: `${mPow(rBase3, mLog(rBase3, rArg3))} <span class="math">=</span>`,
+            prompt: `步驟 4【推導性質 2(2) 指數還原】：在 ${mPow(cB(rBase3), mLog(cB(rBase3), cA(rArg3)))} 中，雖然 ${mLog(cB(rBase3), cA(rArg3))} 算不出整數，但指數底與對數底同為<strong>${cB(`橘紅色 ${rBase3}`)}</strong>互逆抵消，會直接還原出哪個<strong>${cA("綠色真數")}</strong>？`,
+            type: "fill", prefix: `${mPow(cB(rBase3), mLog(cB(rBase3), cA(rArg3)))} <span class="math">=</span>`,
             ans: rArg3,
-            hint: `既然 ${mPow(rBase3, mVar("x"))} <span class="math">= ${rArg3}</span>，將次方 <span class="math">${mVar("x")}</span> 寫回 ${mLog(rBase3, rArg3)}，指數底數與對數底數同為 ${rBase3} 互逆抵消，還原出真數！`,
-            logHtml: `性質 2(2) 指數對數互逆還原：${mPow(mVar("a"), mLog(mVar("a"), mVar("M")))} <span class="math">= ${mVar("M")}</span>（例：${mPow(rBase3, mLog(rBase3, rArg3))} <span class="math">= ${rArg3}</span>）`
+            hint: `設 ${mLog(cB(rBase3), cA(rArg3))} <span class="math">= ${mVar("x")}</span>，依定義知 ${mPow(cB(rBase3), mVar("x"))} <span class="math">= ${cA(rArg3)}</span>，因此兩個 ${cB(rBase3)} 抵消後直接還原出綠色真數！`,
+            logHtml: `性質 2(2) 指數還原：${mPow(cB(mVar("a")), mLog(cB(mVar("a")), cA(mVar("M"))))} <span class="math">= ${cA(mVar("M"))}</span>（例：${mPow(cB(rBase3), mLog(cB(rBase3), cA(rArg3)))} <span class="math">= ${cA(rArg3)}</span>）`
           }
         ]
       },
       {
         wsqType: "S",
         pillName: "S 重點摘要",
-        tag: "2-2.2 S｜Summarize 歸納常用對數與性質 1~2",
-        stem: `請將剛才親手推演的結論整理成你的<strong>結構化摘要筆記</strong>：`,
+        tag: "2-2.2 S｜Summarize 色彩消去規律歸納",
+        stem: `對照上方四張色彩公式卡，整理常用對數與性質 1、2 的消去記憶法則：`,
         renderDiag: () => diagProp12(4),
         steps: [
           {
-            prompt: `【S 摘要歸納】看到省略底數的對數符號 ${mLog("", 5)} 或 ${mLog("", "0.3")} 時，代表底數為多少？且下列哪組恆等式完全正確？`,
+            prompt: `【S 摘要歸納】看到省略底數的 ${mLog("", cA(5))} 代表底數為何？且下列哪組色彩消去公式完全正確？`,
             type: "choice",
             options: [
               sAns4,
-              `底數為 1；且 ${mLog(mVar("a"), 1)} <span class="math">= 1</span>、${mLog(mVar("a"), mVar("a"))} <span class="math">= 0</span>`,
-              `底數為 2；且 ${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))} <span class="math">= ${mVar("a")}</span>`,
-              `底數為 10；且 ${mLog("", 10)} <span class="math">= 10</span>`
+              `底數為 10；且 ${mLog(cB(mVar("a")), mPow(cB(mVar("a")), cE(mVar("r"))))} <span class="math">= ${cB(mVar("a"))}</span>（誤留底數）`,
+              `底數為 1；且 ${mPow(cB(mVar("a")), mLog(cB(mVar("a")), cA(mVar("M"))))} <span class="math">= ${cB(mVar("a"))}</span>（誤留底數）`,
+              `底數為 10；且 ${mLog(cB(mVar("a")), cA(1))} <span class="math">= 1</span>`
             ],
             ans: sAns4,
-            hint: `常用對數源自十進位，省略底數代表底數為 10；且 ${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))} 消去底數後留下的是次方 <span class="math">${mVar("r")}</span> 喔！`,
-            logHtml: `【S 摘要】常用對數 ${mLog("", mVar("x"))} <span class="math">=</span> ${mLog(10, mVar("x"))}；恆等式 ${mLog(mVar("a"), 1)}<span class="math">=0</span>、${mLog(mVar("a"), mVar("a"))}<span class="math">=1</span>、${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))}<span class="math">=${mVar("r")}</span>、${mPow(mVar("a"), mLog(mVar("a"), mVar("M")))}<span class="math">=${mVar("M")}</span>`,
+            hint: `同為${cB("橘紅色的底數 a")} 相遇會抵消，在性質 2(1) 會留下${cE("紫色次方 r")}，在性質 2(2) 會還原出${cA("綠色真數 M")}！`,
+            logHtml: `【S 摘要】常用對數省略底數 ${cB(10)}；同色底數 ${cB(mVar("a"))} 相消：${mLog(cB(mVar("a")), mPow(cB(mVar("a")), cE(mVar("r"))))}<span class="math">=${cE(mVar("r"))}</span>、${mPow(cB(mVar("a")), mLog(cB(mVar("a")), cA(mVar("M"))))}<span class="math">=${cA(mVar("M"))}</span>`,
             isWsqSummary: true
           }
         ]
@@ -1580,88 +1687,100 @@ function generatePhasesForLevel(lv) {
       {
         wsqType: "Q",
         pillName: "Q 反思提問",
-        tag: "2-2.2 Q｜Question 綜合反思與提問",
-        stem: `運用剛歸納的摘要解開下方綜合題，並可在提問欄寫下你的學習反思或疑問：`,
+        tag: "2-2.2 Q｜Question 必須操作消底與還原的實戰題",
+        stem: `下方算式中 ${mPow(10, qBigExp)} 數字極大、${mLog(qB, qM)} 為無理數，<strong>無法硬算，必須直接套用性質 1 與性質 2 消去求值</strong>：`,
         renderDiag: () => diagProp12(4),
         steps: [
           {
-            prompt: `【Q 綜合應用】請在手寫區計算：${mLog("", Math.pow(10, qExp))} <span class="math">+</span> ${mPow(qB, mLog(qB, qM))} <span class="math">+</span> ${mLog(zB, 1)} 的值為多少？`,
+            prompt: `【Q 性質操作實戰】請運用性質 1 與性質 2 直接消去求值：${mLog("", mPow(cB(10), cE(qBigExp)))} <span class="math">+</span> ${mPow(cB(qB), mLog(cB(qB), cA(qM)))} <span class="math">+</span> ${mLog(cB(zB), cA(1))}`,
             type: "fill",
             prefix: `原式 <span class="math">=</span>`,
-            ans: qExp + qM,
-            hint: `拆成三項看：${Math.pow(10, qExp)} 是 ${mPow(10, qExp)}，故第 1 項為 ${qExp}；第 2 項底數同為 ${qB} 還原得真數 ${qM}；第 3 項真數為 1 得 0！`,
-            logHtml: `【Q 挑戰通過】${mLog("", Math.pow(10, qExp))} <span class="math">+</span> ${mPow(qB, mLog(qB, qM))} <span class="math">+</span> ${mLog(zB, 1)} <span class="math">= ${qExp} + ${qM} + 0 = ${qExp + qM}</span>`,
+            ans: qBigExp + qM,
+            hint: `第 1 項常用對數底數為 ${cB(10)}，與真數底 ${cB(10)} 抵消直接得紫色次方 ${cE(qBigExp)}；第 2 項兩個 ${cB(qB)} 抵消直接還原綠色真數 ${cA(qM)}；第 3 項真數為 1 得 0！`,
+            logHtml: `【Q 挑戰通過】${mLog("", mPow(cB(10), cE(qBigExp)))} <span class="math">+</span> ${mPow(cB(qB), mLog(cB(qB), cA(qM)))} <span class="math">+</span> ${mLog(cB(zB), cA(1))} <span class="math">= ${cE(qBigExp)} + ${cA(qM)} + 0 = ${qBigExp + qM}</span>`,
             hasQuestionInput: true,
-            qPlaceholder: "選填提問：例如「若指數底數與對數底數不同，還能直接抵消還原嗎？」"
+            qPlaceholder: "選填提問：例如「如果遇到 9^(log₃ 5)，底數 9 和 3 不同時該怎麼先變同底？」"
           }
         ]
       }
     ];
   }
 
-  // ---------- 第 5 關：2-2.2 對數加減性質 3（確保 M ≠ N、各角色數字不重疊、單項不可獨立求整數） ----------
+  // ---------- 第 5 關：2-2.2 對數加減性質 3 ----------
   if (lv === 5) {
-    // 步驟 1 數字驗證：嚴選 M ≠ N、e1 ≠ e2、e1+e2 ≠ baseA 且 M+N ≠ M*N 的純淨組合
     const expDemo = pick([
-      { base: 2, e1: 2, e2: 3, M: 4, N: 8 },   // log_2 4 + log_2 8 = 2 + 3 = 5 = log_2 32
-      { base: 2, e1: 1, e2: 3, M: 2, N: 8 },   // log_2 2 + log_2 8 = 1 + 3 = 4 = log_2 16
-      { base: 3, e1: 1, e2: 3, M: 3, N: 27 }   // log_3 3 + log_3 27 = 1 + 3 = 4 = log_3 81
+      { base: 2, e1: 2, e2: 3, M: 4, N: 8 },
+      { base: 2, e1: 1, e2: 3, M: 2, N: 8 },
+      { base: 3, e1: 1, e2: 3, M: 3, N: 27 }
     ]);
 
-    // 步驟 3 相減驗證：嚴選互質且非 10 次方的真數對
     const divDemo = pick([
       { M: 8, N: 5 },
       { M: 7, N: 3 },
-      { M: 9, N: 4 },
-      { M: 11, N: 6 }
+      { M: 11, N: 4 }
     ]);
 
-    const w2Ans = `${mLog(mVar("a"), `(${mVar("M")} &times; ${mVar("N")})`)}`;
-    const sAns5 = `${mLog(mVar("a"), mVar("M"))} <span class="math">+</span> ${mLog(mVar("a"), mVar("N"))} <span class="math">=</span> ${mLog(mVar("a"), `(${mVar("M")}${mVar("N")})`)}（同底對數相加 = 真數相乘）`;
+    const w2Ans = `${mLog(cB(mVar("a")), `(${cA(mVar("M"))} &times; ${cE(mVar("N"))})`)}`;
+    const sAns5 = `${mLog(cB(mVar("a")), cA(mVar("M")))} <span class="math">+</span> ${mLog(cB(mVar("a")), cE(mVar("N")))} <span class="math">=</span> ${mLog(cB(mVar("a")), `(${cA(mVar("M"))}${cE(mVar("N"))})`)}（同底對數相加 = 真數相乘）`;
 
-    // Q 合併求值：每一題皆為單項無理數、合併後整數次方，且底數、兩真數、答案完全不重疊
-    const combo = pick([
-      { expr: `${mLog("", 2)} <span class="math">+</span> ${mLog("", 5)}`, ans: 1, detail: `${mLog("", 2)} <span class="math">+</span> ${mLog("", 5)} <span class="math">=</span> ${mLog("", 10)} <span class="math">= 1</span>` },
-      { expr: `${mLog("", 4)} <span class="math">+</span> ${mLog("", 25)}`, ans: 2, detail: `${mLog("", 4)} <span class="math">+</span> ${mLog("", 25)} <span class="math">=</span> ${mLog("", 100)} <span class="math">= 2</span>` },
-      { expr: `${mLog(6, 4)} <span class="math">+</span> ${mLog(6, 9)}`, ans: 2, detail: `${mLog(6, 4)} <span class="math">+</span> ${mLog(6, 9)} <span class="math">=</span> ${mLog(6, 36)} <span class="math">= 2</span>` },
-      { expr: `${mLog(2, 48)} <span class="math">&minus;</span> ${mLog(2, 3)}`, ans: 4, detail: `${mLog(2, 48)} <span class="math">&minus;</span> ${mLog(2, 3)} <span class="math">=</span> ${mLog(2, 16)} <span class="math">= 4</span>` },
-      { expr: `${mLog(5, 75)} <span class="math">&minus;</span> ${mLog(5, 3)}`, ans: 2, detail: `${mLog(5, 75)} <span class="math">&minus;</span> ${mLog(5, 3)} <span class="math">=</span> ${mLog(5, 25)} <span class="math">= 2</span>` }
-    ]);
+    const pureProp3Pool = [
+      {
+        expr: `${mLog(cB(6), cA(9))} <span class="math">+</span> ${mLog(cB(6), cE(8))} <span class="math">&minus;</span> ${mLog(cB(6), cR(2))}`,
+        ans: 2,
+        detail: `${mLog(cB(6), cA(9))} <span class="math">+</span> ${mLog(cB(6), cE(8))} <span class="math">&minus;</span> ${mLog(cB(6), cR(2))} <span class="math">=</span> ${mLog(cB(6), mFrac(`${cA(9)}&times;${cE(8)}`, cR(2)))} <span class="math">=</span> ${mLog(cB(6), 36)} <span class="math">= 2</span>`
+      },
+      {
+        expr: `${mLog(cB(2), cA(12))} <span class="math">+</span> ${mLog(cB(2), cE(6))} <span class="math">&minus;</span> ${mLog(cB(2), cR(9))}`,
+        ans: 3,
+        detail: `${mLog(cB(2), cA(12))} <span class="math">+</span> ${mLog(cB(2), cE(6))} <span class="math">&minus;</span> ${mLog(cB(2), cR(9))} <span class="math">=</span> ${mLog(cB(2), mFrac(`${cA(12)}&times;${cE(6)}`, cR(9)))} <span class="math">=</span> ${mLog(cB(2), 8)} <span class="math">= 3</span>`
+      },
+      {
+        expr: `${mLog(cB(3), cA(18))} <span class="math">+</span> ${mLog(cB(3), cE(15))} <span class="math">&minus;</span> ${mLog(cB(3), cR(10))}`,
+        ans: 3,
+        detail: `${mLog(cB(3), cA(18))} <span class="math">+</span> ${mLog(cB(3), cE(15))} <span class="math">&minus;</span> ${mLog(cB(3), cR(10))} <span class="math">=</span> ${mLog(cB(3), mFrac(`${cA(18)}&times;${cE(15)}`, cR(10)))} <span class="math">=</span> ${mLog(cB(3), 27)} <span class="math">= 3</span>`
+      },
+      {
+        expr: `${mLog("", cA(25))} <span class="math">+</span> ${mLog("", cE(12))} <span class="math">&minus;</span> ${mLog("", cR(3))}`,
+        ans: 2,
+        detail: `${mLog("", cA(25))} <span class="math">+</span> ${mLog("", cE(12))} <span class="math">&minus;</span> ${mLog("", cR(3))} <span class="math">=</span> ${mLog("", mFrac(`${cA(25)}&times;${cE(12)}`, cR(3)))} <span class="math">=</span> ${mLog("", 100)} <span class="math">= 2</span>`
+      }
+    ];
+    const q3Task = pick(pureProp3Pool);
 
     return [
       {
         wsqType: "W",
         pillName: "W 觀察推演",
-        tag: "2-2.2 W｜對數加減性質 3 推導",
-        stem: `當兩個<strong>同底數</strong>的對數相加或相減時，真數會怎麼變化？我們先用具體數字實驗，再用指數律嚴謹證明：`,
+        tag: "2-2.2 W｜對數加減性質 3 色彩推導",
+        stem: `當兩個<strong>${cB("同底數")}</strong>的對數相加或相減時，<strong>${cA("真數 M")}</strong> 與 <strong>${cE("真數 N")}</strong> 會如何合併？`,
         renderDiag: (s) => diagProp3(s),
         steps: [
           {
-            prompt: `步驟 1【數字實驗】：已知 ${mLog(expDemo.base, expDemo.M)} <span class="math">= ${expDemo.e1}</span> 且 ${mLog(expDemo.base, expDemo.N)} <span class="math">= ${expDemo.e2}</span>，相加得 ${expDemo.e1 + expDemo.e2}。請問 ${expDemo.e1 + expDemo.e2} 等於以 ${expDemo.base} 為底、真數為多少的對數？`,
-            type: "fill", prefix: `${mLog(expDemo.base, expDemo.M)} <span class="math">+</span> ${mLog(expDemo.base, expDemo.N)} <span class="math">= <span class="math-log-group"><span class="math-log-word">log</span><span class="math-log-base">${expDemo.base}</span></span></span>`,
+            prompt: `步驟 1【數字實驗】：已知 ${mLog(cB(expDemo.base), cA(expDemo.M))} <span class="math">= ${expDemo.e1}</span> 且 ${mLog(cB(expDemo.base), cE(expDemo.N))} <span class="math">= ${expDemo.e2}</span>，相加得 ${expDemo.e1 + expDemo.e2}。請問 ${expDemo.e1 + expDemo.e2} 等於以 ${cB(expDemo.base)} 為底、真數為多少的對數？`,
+            type: "fill", prefix: `${mLog(cB(expDemo.base), cA(expDemo.M))} <span class="math">+</span> ${mLog(cB(expDemo.base), cE(expDemo.N))} <span class="math">= <span class="math-log-group"><span class="math-log-word">log</span><span class="math-log-base">${cB(expDemo.base)}</span></span></span>`,
             ans: expDemo.M * expDemo.N,
-            hint: `計算 ${mPow(expDemo.base, expDemo.e1 + expDemo.e2)}，你會發現它剛好就是兩個真數 <span class="math">${expDemo.M} &times; ${expDemo.N}</span> 相乘（而不是相加）！`,
-            logHtml: `數字驗證：${mLog(expDemo.base, expDemo.M)} <span class="math">+</span> ${mLog(expDemo.base, expDemo.N)} <span class="math">=</span> ${mLog(expDemo.base, `(${expDemo.M}&times;${expDemo.N})`)} <span class="math">=</span> ${mLog(expDemo.base, expDemo.M * expDemo.N)}`
+            hint: `計算 ${mPow(expDemo.base, expDemo.e1 + expDemo.e2)}，它正好就是 ${cA(expDemo.M)} <span class="math">&times;</span> ${cE(expDemo.N)} 兩真數相乘！`,
+            logHtml: `數字驗證：${mLog(cB(expDemo.base), cA(expDemo.M))} <span class="math">+</span> ${mLog(cB(expDemo.base), cE(expDemo.N))} <span class="math">=</span> ${mLog(cB(expDemo.base), `(${cA(expDemo.M)}&times;${cE(expDemo.N)})`)} <span class="math">=</span> ${mLog(cB(expDemo.base), expDemo.M * expDemo.N)}`
           },
           {
-            prompt: `步驟 2【符號證明】：設 ${mLog(mVar("a"), mVar("M"))} <span class="math">= ${mVar("x")}</span>、${mLog(mVar("a"), mVar("N"))} <span class="math">= ${mVar("y")}</span>（即 ${mPow(mVar("a"), mVar("x"))} <span class="math">= ${mVar("M")}</span>, ${mPow(mVar("a"), mVar("y"))} <span class="math">= ${mVar("N")}</span>）。由指數律 <span class="math">${mVar("M")}&times;${mVar("N")} =</span> ${mPow(mVar("a"), mVar("x"))}<span class="math">&times;</span>${mPow(mVar("a"), mVar("y"))} <span class="math">=</span> ${mPow(mVar("a"), `${mVar("x")}+${mVar("y")}`)}，轉回對數可得 <span class="math">${mVar("x")} + ${mVar("y")}</span> 等於何者？`,
+            prompt: `步驟 2【符號證明】：設 ${mLog(cB(mVar("a")), cA(mVar("M")))} <span class="math">= ${mVar("x")}</span>、${mLog(cB(mVar("a")), cE(mVar("N")))} <span class="math">= ${mVar("y")}</span>。由指數律 <span class="math">${cA(mVar("M"))}&times;${cE(mVar("N"))} =</span> ${mPow(cB(mVar("a")), `${mVar("x")}+${mVar("y")}`)}，轉回對數可得 <span class="math">${mVar("x")} + ${mVar("y")}</span> 等於何者？`,
             type: "choice",
             options: [
               w2Ans,
-              `${mLog(mVar("a"), `(${mVar("M")} + ${mVar("N")})`)}`,
-              `${mLog(mVar("a"), mVar("M"))} <span class="math">&times;</span> ${mLog(mVar("a"), mVar("N"))}`,
-              `${mLog(`2${mVar("a")}`, `(${mVar("M")}${mVar("N")})`)}`
+              `${mLog(cB(mVar("a")), `(${cA(mVar("M"))} + ${cE(mVar("N"))})`)}`,
+              `${mLog(cB(mVar("a")), cA(mVar("M")))} <span class="math">&times;</span> ${mLog(cB(mVar("a")), cE(mVar("N")))}`,
+              `${mLog(`2${cB(mVar("a"))}`, `(${cA(mVar("M"))}${cE(mVar("N"))})`)}`
             ],
             ans: w2Ans,
-            hint: `因為 ${mPow(mVar("a"), `${mVar("x")}+${mVar("y")}`)} <span class="math">= ${mVar("M")}&times;${mVar("N")}</span>，依對數定義次方 <span class="math">${mVar("x")}+${mVar("y")}</span> 就是以 <span class="math">${mVar("a")}</span> 為底、<span class="math">(${mVar("M")}&times;${mVar("N")})</span> 的對數！`,
-            logHtml: `性質 3(1) 證明完成：${mLog(mVar("a"), mVar("M"))} <span class="math">+</span> ${mLog(mVar("a"), mVar("N"))} <span class="math">=</span> ${mLog(mVar("a"), `(${mVar("M")}${mVar("N")})`)}`
+            hint: `同底數 ${cB(mVar("a"))} 不變，兩個對數相加等於內部真數 <span class="math">(${cA(mVar("M"))} &times; ${cE(mVar("N"))})</span> 相乘！`,
+            logHtml: `性質 3(1) 證明：${mLog(cB(mVar("a")), cA(mVar("M")))} <span class="math">+</span> ${mLog(cB(mVar("a")), cE(mVar("N")))} <span class="math">=</span> ${mLog(cB(mVar("a")), `(${cA(mVar("M"))}${cE(mVar("N"))})`)}`
           },
           {
-            prompt: `步驟 3【相減推演】：同理，由指數相除 <span class="math">${mFrac(mVar("M"), mVar("N"))} = ${mFrac(mPow(mVar("a"), mVar("x")), mPow(mVar("a"), mVar("y")))} =</span> ${mPow(mVar("a"), `${mVar("x")}&minus;${mVar("y")}`)}，若計算常用對數 ${mLog("", divDemo.M)} <span class="math">&minus;</span> ${mLog("", divDemo.N)} <span class="math">=</span> ${mLog("", mVar("k"))}，請問真數 <span class="math">${mVar("k")}</span> 為何？（請按分數鍵 ${mFrac(mVar("a"), mVar("b"))} 輸入）`,
+            prompt: `步驟 3【相減推演】：同理，同底對數相減等於真數相除。若 ${mLog("", cA(divDemo.M))} <span class="math">&minus;</span> ${mLog("", cE(divDemo.N))} <span class="math">=</span> ${mLog("", mVar("k"))}，請問真數 <span class="math">${mVar("k")}</span> 為何？（按分數鍵 ${mFrac(mVar("a"), mVar("b"))} 輸入）`,
             type: "fill", prefix: `真數 <span class="math">${mVar("k")} =</span>`,
             ans: divDemo.M / divDemo.N,
-            hint: `同底對數相減，等於真數「相除」（前真數 ${divDemo.M} 當分子、後真數 ${divDemo.N} 當分母），請用右側分數鍵輸入！`,
-            logHtml: `性質 3(2) 證明完成：${mLog(mVar("a"), mVar("M"))} <span class="math">&minus;</span> ${mLog(mVar("a"), mVar("N"))} <span class="math">=</span> ${mLog(mVar("a"), mFrac(mVar("M"), mVar("N")))}（例：${mLog("", divDemo.M)} <span class="math">&minus;</span> ${mLog("", divDemo.N)} <span class="math">=</span> ${mLog("", mFrac(divDemo.M, divDemo.N))}）`
+            hint: `被減項的綠色真數 ${cA(divDemo.M)} 放分子，減項的紫色真數 ${cE(divDemo.N)} 放分母！`,
+            logHtml: `性質 3(2) 證明：${mLog(cB(mVar("a")), cA(mVar("M")))} <span class="math">&minus;</span> ${mLog(cB(mVar("a")), cE(mVar("N")))} <span class="math">=</span> ${mLog(cB(mVar("a")), mFrac(cA(mVar("M")), cE(mVar("N"))))}（例：${mLog("", cA(divDemo.M))} <span class="math">&minus;</span> ${mLog("", cE(divDemo.N))} <span class="math">=</span> ${mLog("", mFrac(cA(divDemo.M), cE(divDemo.N)))}）`
           }
         ]
       },
@@ -1669,7 +1788,7 @@ function generatePhasesForLevel(lv) {
         wsqType: "S",
         pillName: "S 重點摘要",
         tag: "2-2.2 S｜Summarize 口訣與常見迷思辨析",
-        stem: `對數加減性質是初學者最容易混淆的地方！請完成摘要辨析，避開常見陷阱：`,
+        stem: `確認對數加減性質的核心口訣，避開初學者最常犯的拆括號陷阱：`,
         renderDiag: () => diagProp3(3),
         steps: [
           {
@@ -1677,13 +1796,13 @@ function generatePhasesForLevel(lv) {
             type: "choice",
             options: [
               sAns5,
-              `${mLog(mVar("a"), `(${mVar("M")}+${mVar("N")})`)} <span class="math">=</span> ${mLog(mVar("a"), mVar("M"))} <span class="math">+</span> ${mLog(mVar("a"), mVar("N"))}（真數相加拆開）`,
-              `${mLog(mVar("a"), mVar("M"))} <span class="math">&times;</span> ${mLog(mVar("a"), mVar("N"))} <span class="math">=</span> ${mLog(mVar("a"), `(${mVar("M")}+${mVar("N")})`)}`,
-              `${mLog(mVar("a"), mVar("M"))} <span class="math">&minus;</span> ${mLog(mVar("a"), mVar("N"))} <span class="math">=</span> ${mLog(mVar("a"), `(${mVar("M")}&minus;${mVar("N")})`)}`
+              `${mLog(cB(mVar("a")), `(${cA(mVar("M"))}+${cE(mVar("N"))})`)} <span class="math">=</span> ${mLog(cB(mVar("a")), cA(mVar("M")))} <span class="math">+</span> ${mLog(cB(mVar("a")), cE(mVar("N")))}`,
+              `${mLog(cB(mVar("a")), cA(mVar("M")))} <span class="math">&times;</span> ${mLog(cB(mVar("a")), cE(mVar("N")))} <span class="math">=</span> ${mLog(cB(mVar("a")), `(${cA(mVar("M"))}+${cE(mVar("N"))})`)}`,
+              `${mLog(cB(mVar("a")), cA(mVar("M")))} <span class="math">&minus;</span> ${mLog(cB(mVar("a")), cE(mVar("N")))} <span class="math">=</span> ${mLog(cB(mVar("a")), `(${cA(mVar("M"))}&minus;${cE(mVar("N"))})`)}`
             ],
             ans: sAns5,
-            hint: `口訣：『同底對數相加（減），真數相乘（除）』！真數內部做加減法 ${mLog(mVar("a"), `(${mVar("M")}+${mVar("N")})`)} 是不能拆開的喔！`,
-            logHtml: `【S 摘要】口訣：<strong>同底對數相加(減)，真數相乘(除)</strong>；切記 ${mLog("", `(${mVar("M")}+${mVar("N")})`)} <span class="math">&ne;</span> ${mLog("", mVar("M"))} <span class="math">+</span> ${mLog("", mVar("N"))}！`,
+            hint: `口訣：『同底對數相加（減），真數相乘（除）』！真數內部相加 ${mLog(cB(mVar("a")), `(${cA(mVar("M"))}+${cE(mVar("N"))})`)} 是沒有拆開公式的喔！`,
+            logHtml: `【S 摘要】<strong>同底對數相加(減) &hArr; 真數相乘(除)</strong>；切記 ${mLog("", `(${cA(mVar("M"))}+${cE(mVar("N"))})`)} <span class="math">&ne;</span> ${mLog("", cA(mVar("M")))} <span class="math">+</span> ${mLog("", cE(mVar("N")))}！`,
             isWsqSummary: true
           }
         ]
@@ -1691,108 +1810,119 @@ function generatePhasesForLevel(lv) {
       {
         wsqType: "Q",
         pillName: "Q 反思提問",
-        tag: "2-2.2 Q｜Question 湊整次方實戰與提問",
-        stem: `單獨算不出整數的對數，透過性質 3 合併真數後往往能直接求出漂亮整數：`,
+        tag: "2-2.2 Q｜Question 必須使用性質 3 加減合併的實戰題",
+        stem: `下方三個對數單獨看全都是無理數，<strong>唯有同時運用性質 3(1) 與 3(2) 將真數乘除合併為單一對數</strong>才能求出精確值：`,
         renderDiag: () => diagProp3(3),
         steps: [
           {
-            prompt: `【Q 合併求值】請利用性質 3 將真數合併後求值：${combo.expr} 等於多少？`,
-            type: "fill", prefix: `${combo.expr} <span class="math">=</span>`,
-            ans: combo.ans,
-            hint: "相加就把兩真數相乘、相減就把兩真數相除，再觀察合併後的新真數是底數（未寫底數即 10）的幾次方！",
-            logHtml: `【Q 挑戰通過】${combo.detail}`,
+            prompt: `【Q 性質 3 綜合實戰】請在手寫區將真數「相加相乘、相減相除」合併為一個對數後求值：${q3Task.expr}`,
+            type: "fill", prefix: `原式 <span class="math">=</span>`,
+            ans: q3Task.ans,
+            hint: "把相加的兩真數相乘放分子、相減的真數放分母，約分後看看新真數是底數（未寫底數即 10）的幾次方！",
+            logHtml: `【Q 挑戰通過】${q3Task.detail}`,
             hasQuestionInput: true,
-            qPlaceholder: "選填提問：例如「如果兩個對數的底數不同，可以直接將真數相乘嗎？」"
+            qPlaceholder: "選填提問：例如「如果對數前面有係數（如 2 log 3），要先怎麼處理才能合併真數？」"
           }
         ]
       }
     ];
   }
 
-  // ---------- 第 6 關：2-2.2 次方搬家性質 4、5（嚴選 a, M, r, s 四數大於 1 且完全不重疊！） ----------
+  // ---------- 第 6 關：2-2.2 次方搬家性質 4、5 ----------
   if (lv === 6) {
-    // 步驟 1：真數與次方絕對不重疊
     const p4BaseM = pick([6, 7]);
     const sExp1 = pick([-4, -3, -2, 3, 4, 5]);
 
-    // 步驟 2：性質 5 嚴選 (a, r, M, s) 四個大於 1 的正整數完全不重疊、r 與 s 互質且 M 非 a 的次方
     const p5Tuple = pick([
-      { a: 5, r: 3, M: 7, s: 2 },   // {5, 3, 7, 2} 全異
-      { a: 5, r: 2, M: 7, s: 3 },   // {5, 2, 7, 3} 全異
-      { a: 6, r: 4, M: 11, s: 3 },  // {6, 4, 11, 3} 全異
-      { a: 7, r: 3, M: 5, s: 4 },   // {7, 3, 5, 4} 全異
-      { a: 6, r: 3, M: 7, s: 2 }    // {6, 3, 7, 2} 全異
+      { a: 5, r: 3, M: 7, s: 2 },
+      { a: 5, r: 2, M: 7, s: 3 },
+      { a: 6, r: 4, M: 11, s: 3 },
+      { a: 7, r: 3, M: 5, s: 4 }
     ]);
 
-    // 步驟 3：根式求值嚴格確保底數與根指數不同（杜絕 log_3 ³√3 = 1/3）
-    const rootTuple = pick([
-      { b: 3, idx: 5 },
-      { b: 5, idx: 3 },
-      { b: 7, idx: 4 },
-      { b: 2, idx: 5 }
+    const prop45Challenge = pick([
+      {
+        prompt: `【Q 性質 4 逆向搬家實戰】對數前有係數時不能直接用性質 3！請先用性質 4 將係數 <span class="ce">2</span> 搬回真數次方變成 ${mLog(cB(3), mPow(cA(6), cE(2)))}，再與後項相減求值：<span class="math">${cE(2)}</span>${mLog(cB(3), cA(6))} <span class="math">&minus;</span> ${mLog(cB(3), cA(4))}`,
+        prefix: `原式 <span class="math">=</span>`,
+        ans: 2,
+        hint: `先用性質 4：<span class="math">2</span>${mLog(3, 6)} <span class="math">=</span> ${mLog(3, mPow(6, 2))} <span class="math">=</span> ${mLog(3, 36)}；再減去 ${mLog(3, 4)} 變成真數相除 <span class="math">${mFrac(36, 4)} = 9</span>，最後算 ${mLog(3, 9)}！`,
+        logHtml: `【Q 挑戰通過】<span class="math">${cE(2)}</span>${mLog(cB(3), cA(6))} <span class="math">&minus;</span> ${mLog(cB(3), cA(4))} <span class="math">=</span> ${mLog(cB(3), mPow(cA(6), cE(2)))} <span class="math">&minus;</span> ${mLog(cB(3), cA(4))} <span class="math">=</span> ${mLog(cB(3), mFrac(36, 4))} <span class="math">=</span> ${mLog(cB(3), 9)} <span class="math">= 2</span>`
+      },
+      {
+        prompt: `【Q 性質 4 逆向搬家實戰】請先用性質 4 將係數 <span class="ce">2</span> 搬回真數次方，再合併求常用對數值：<span class="math">${cE(2)}</span>${mLog("", cA(5))} <span class="math">+</span> ${mLog("", cA(4))}`,
+        prefix: `原式 <span class="math">=</span>`,
+        ans: 2,
+        hint: `先用性質 4：<span class="math">2</span>${mLog("", 5)} <span class="math">=</span> ${mLog("", mPow(5, 2))} <span class="math">=</span> ${mLog("", 25)}；再加上 ${mLog("", 4)} 變成真數相乘 <span class="math">25 &times; 4 = 100</span>，最後求 ${mLog("", 100)}！`,
+        logHtml: `【Q 挑戰通過】<span class="math">${cE(2)}</span>${mLog("", cA(5))} <span class="math">+</span> ${mLog("", cA(4))} <span class="math">=</span> ${mLog("", mPow(cA(5), cE(2)))} <span class="math">+</span> ${mLog("", cA(4))} <span class="math">=</span> ${mLog("", 100)} <span class="math">= 2</span>`
+      },
+      {
+        prompt: `【Q 性質 5 代數轉換實戰】若已知某正數 <span class="math">${cA(mVar("M"))}</span> 滿足 ${mLog(cB(2), cA(mVar("M")))} <span class="math">= 6</span>，請直接運用性質 5 求出 ${mLog(cB(8), mPow(cA(mVar("M")), cE(2)))} 的值！（提示：將底數 8 改寫為 ${mPow(cB(2), cR(3))}）`,
+        prefix: `${mLog(cB(8), mPow(cA(mVar("M")), cE(2)))} <span class="math">=</span>`,
+        ans: 4,
+        hint: `將底數 8 寫成 ${mPow(cB(2), cR(3))}，由性質 5 得 ${mLog(mPow(cB(2), cR(3)), mPow(cA(mVar("M")), cE(2)))} <span class="math">= ${mFrac(cE(2), cR(3))}</span> ${mLog(cB(2), cA(mVar("M")))}，再將已知的 6 代入相乘！`,
+        logHtml: `【Q 挑戰通過】${mLog(cB(8), mPow(cA(mVar("M")), cE(2)))} <span class="math">=</span> ${mLog(mPow(cB(2), cR(3)), mPow(cA(mVar("M")), cE(2)))} <span class="math">= ${mFrac(cE(2), cR(3))} &times; 6 = 4</span>`
+      }
     ]);
 
-    const sAns6 = `真數次方當分子、底數次方當分母 <span class="math">&rArr; ${mFrac(mVar("s"), mVar("r"))}</span> ${mLog(mVar("a"), mVar("M"))}`;
-
-    // Q 秒殺求值：連背後隱藏的質數底 pBase 與次方 r, s 也完全不重疊！
-    const evalCase = pick([
-      { b: 8, arg: 16, pBase: 2, r: 3, s: 4, ans: 4 / 3, desc: `${mLog(8, 16)} <span class="math">=</span> ${mLog(mPow(2,3), mPow(2,4))} <span class="math">= ${mFrac(4,3)}</span> ${mLog(2,2)} <span class="math">= ${mFrac(4,3)}</span>` },
-      { b: 16, arg: 8, pBase: 2, r: 4, s: 3, ans: 3 / 4, desc: `${mLog(16, 8)} <span class="math">=</span> ${mLog(mPow(2,4), mPow(2,3))} <span class="math">= ${mFrac(3,4)}</span> ${mLog(2,2)} <span class="math">= ${mFrac(3,4)}</span>` },
-      { b: 25, arg: 125, pBase: 5, r: 2, s: 3, ans: 3 / 2, desc: `${mLog(25, 125)} <span class="math">=</span> ${mLog(mPow(5,2), mPow(5,3))} <span class="math">= ${mFrac(3,2)}</span> ${mLog(5,5)} <span class="math">= ${mFrac(3,2)}</span>` },
-      { b: 125, arg: 25, pBase: 5, r: 3, s: 2, ans: 2 / 3, desc: `${mLog(125, 25)} <span class="math">=</span> ${mLog(mPow(5,3), mPow(5,2))} <span class="math">= ${mFrac(2,3)}</span> ${mLog(5,5)} <span class="math">= ${mFrac(2,3)}</span>` },
-      { b: 8, arg: 32, pBase: 2, r: 3, s: 5, ans: 5 / 3, desc: `${mLog(8, 32)} <span class="math">=</span> ${mLog(mPow(2,3), mPow(2,5))} <span class="math">= ${mFrac(5,3)}</span> ${mLog(2,2)} <span class="math">= ${mFrac(5,3)}</span>` }
+    const evalStep3 = pick([
+      { b: 8, arg: 16, p: 2, r: 3, s: 4 },
+      { b: 16, arg: 8, p: 2, r: 4, s: 3 },
+      { b: 25, arg: 125, p: 5, r: 2, s: 3 },
+      { b: 125, arg: 25, p: 5, r: 3, s: 2 }
     ]);
+
+    const sAns6 = `${cE("紫色真數次方 s")} 當分子、${cR("琥珀色底數次方 r")} 當分母 <span class="math">&rArr; ${mFrac(cE(mVar("s")), cR(mVar("r")))}</span> ${mLog(cB(mVar("a")), cA(mVar("M")))}`;
 
     return [
       {
         wsqType: "W",
         pillName: "W 觀察推演",
-        tag: "2-2.2 W｜次方搬家性質 4 & 5 推導",
-        stem: `由性質 3 可知 ${mLog("", mPow(5, 3))} <span class="math">=</span> ${mLog("", "(5&times;5&times;5)")} <span class="math">=</span> ${mLog("", 5)} <span class="math">+</span> ${mLog("", 5)} <span class="math">+</span> ${mLog("", 5)} <span class="math">= 3</span>${mLog("", 5)}！真數的次方可以直接搬到對數最前面當係數：`,
+        tag: "2-2.2 W｜次方搬家性質 4 & 5 色彩推導",
+        stem: `觀察次方搬家色彩軌跡：<strong>${cE("紫色真數次方 s")}</strong> 搬到前面當分子（係數），<strong>${cR("琥珀色底數次方 r")}</strong> 搬到前面當分母！`,
         renderDiag: (s) => diagProp45(s),
         steps: [
           {
-            prompt: `步驟 1【性質 4 真數次方提前】：不管次方是正數或負數都能往前搬！若 ${mLog("", mPow(p4BaseM, fmtSigned(sExp1)))} <span class="math">= ${mVar("k")} &middot;</span> ${mLog("", p4BaseM)}，請問係數 <span class="math">${mVar("k")}</span> 為多少？`,
+            prompt: `步驟 1【性質 4 真數次方提前】：若 ${mLog("", mPow(cA(p4BaseM), cE(fmtSigned(sExp1))))} <span class="math">= ${mVar("k")} &middot;</span> ${mLog("", cA(p4BaseM))}，請問搬到前面的係數 <span class="math">${mVar("k")}</span> 為多少？`,
             type: "fill", prefix: `係數 <span class="math">${mVar("k")} =</span>`,
             ans: sExp1,
-            hint: `把真數 ${p4BaseM} 右上角的次方直接搬到 log 最前面當係數（注意若有負號也要一起搬喔）！`,
-            logHtml: `性質 4：${mLog(mVar("a"), mPow(mVar("M"), mVar("s")))} <span class="math">= ${mVar("s")}</span> ${mLog(mVar("a"), mVar("M"))}（例：${mLog("", mPow(p4BaseM, fmtSigned(sExp1)))} <span class="math">= ${fmtSigned(sExp1)}</span>${mLog("", p4BaseM)}）`
+            hint: `把真數 ${cA(p4BaseM)} 右上角的<strong>${cE("紫色次方")}</strong>直接搬到 log 最前面當係數（含正負號）！`,
+            logHtml: `性質 4：${mLog(cB(mVar("a")), mPow(cA(mVar("M")), cE(mVar("s"))))} <span class="math">= ${cE(mVar("s"))}</span> ${mLog(cB(mVar("a")), cA(mVar("M")))}（例：${mLog("", mPow(cA(p4BaseM), cE(fmtSigned(sExp1))))} <span class="math">= ${cE(fmtSigned(sExp1))}</span>${mLog("", cA(p4BaseM))}）`
           },
           {
-            prompt: `步驟 2【性質 5 底數也有次方】：設 ${mLog(mVar("a"), mVar("M"))} <span class="math">= ${mVar("x")}</span>（即 ${mPow(mVar("a"), mVar("x"))} <span class="math">= ${mVar("M")}</span>）。則 ${mPow(mVar("M"), mVar("s"))} <span class="math">=</span> ${mPow(mParen(mPow(mVar("a"), mVar("x"))), mVar("s"))} <span class="math">=</span> ${mPow(mParen(mPow(mVar("a"), mVar("r"))), mFrac(`${mVar("s")}${mVar("x")}`, mVar("r")))}。若 ${mLog(mPow(p5Tuple.a, p5Tuple.r), mPow(p5Tuple.M, p5Tuple.s))} <span class="math">= ${mVar("k")} &middot;</span> ${mLog(p5Tuple.a, p5Tuple.M)}，請問分數係數 <span class="math">${mVar("k")}</span> 為何？`,
+            prompt: `步驟 2【性質 5 底真次方同時搬】：若 ${mLog(mPow(cB(p5Tuple.a), cR(p5Tuple.r)), mPow(cA(p5Tuple.M), cE(p5Tuple.s)))} <span class="math">= ${mVar("k")} &middot;</span> ${mLog(cB(p5Tuple.a), cA(p5Tuple.M))}，請問分數係數 <span class="math">${mVar("k")}</span> 為何？（按分數鍵 ${mFrac(mVar("a"), mVar("b"))} 輸入）`,
             type: "fill", prefix: `分數係數 <span class="math">${mVar("k")} =</span>`,
             ans: p5Tuple.s / p5Tuple.r,
-            hint: `真數的次方 ${p5Tuple.s} 搬出去當「分子」，底數的次方 ${p5Tuple.r} 搬出去當「分母」，請按右側分數鍵 ${mFrac(mVar("a"), mVar("b"))} 輸入！`,
-            logHtml: `性質 5：${mLog(mPow(mVar("a"), mVar("r")), mPow(mVar("M"), mVar("s")))} <span class="math">= ${mFrac(mVar("s"), mVar("r"))}</span> ${mLog(mVar("a"), mVar("M"))}（例：${mLog(mPow(p5Tuple.a, p5Tuple.r), mPow(p5Tuple.M, p5Tuple.s))} <span class="math">= ${mFrac(p5Tuple.s, p5Tuple.r)}</span>${mLog(p5Tuple.a, p5Tuple.M)}）`
+            hint: `上方<strong>${cE(`紫色真數次方 ${p5Tuple.s}`)}</strong> 當分子，下方<strong>${cR(`琥珀色底數次方 ${p5Tuple.r}`)}</strong> 當分母！`,
+            logHtml: `性質 5：${mLog(mPow(cB(mVar("a")), cR(mVar("r"))), mPow(cA(mVar("M")), cE(mVar("s"))))} <span class="math">= ${mFrac(cE(mVar("s")), cR(mVar("r")))}</span> ${mLog(cB(mVar("a")), cA(mVar("M")))}（例：${mLog(mPow(cB(p5Tuple.a), cR(p5Tuple.r)), mPow(cA(p5Tuple.M), cE(p5Tuple.s)))} <span class="math">= ${mFrac(cE(p5Tuple.s), cR(p5Tuple.r))}</span>${mLog(cB(p5Tuple.a), cA(p5Tuple.M))}）`
           },
           {
-            prompt: `步驟 3【根式換分數指數搬家】：求 ${mLog(rootTuple.b, mSqrt(rootTuple.b, "", rootTuple.idx))} 時，因根式 ${mSqrt(rootTuple.b, "", rootTuple.idx)} <span class="math">=</span> ${mPow(rootTuple.b, mFrac(1, rootTuple.idx))}，搬出次方並搭配 ${mLog(rootTuple.b, rootTuple.b)} <span class="math">= 1</span>，結果為多少？`,
-            type: "fill", prefix: `${mLog(rootTuple.b, mSqrt(rootTuple.b, "", rootTuple.idx))} <span class="math">=</span>`,
-            ans: 1 / rootTuple.idx,
-            hint: `把真數右上角的分數次方 <span class="math">${mFrac(1, rootTuple.idx)}</span> 搬到對數前面，再乘上 ${mLog(rootTuple.b, rootTuple.b)} <span class="math">= 1</span>，以分數鍵輸入即可！`,
-            logHtml: `根式結合性質 4：${mLog(rootTuple.b, mSqrt(rootTuple.b, "", rootTuple.idx))} <span class="math">=</span> ${mLog(rootTuple.b, mPow(rootTuple.b, mFrac(1, rootTuple.idx)))} <span class="math">= ${mFrac(1, rootTuple.idx)}</span>`
+            prompt: `步驟 3【性質 5 化同底數求值】：將 ${mLog(evalStep3.b, evalStep3.arg)} 改寫為 ${mLog(mPow(cB(evalStep3.p), cR(evalStep3.r)), mPow(cB(evalStep3.p), cE(evalStep3.s)))}，搭配 ${mLog(cB(evalStep3.p), cB(evalStep3.p))} <span class="math">= 1</span>，可秒殺得最簡分數值為多少？`,
+            type: "fill", prefix: `${mLog(evalStep3.b, evalStep3.arg)} <span class="math">=</span>`,
+            ans: evalStep3.s / evalStep3.r,
+            hint: `搬出分數係數 <span class="math">${mFrac(cE(evalStep3.s), cR(evalStep3.r))}</span> 後，後面的 ${mLog(evalStep3.p, evalStep3.p)} <span class="math">= 1</span>！`,
+            logHtml: `性質 5 求值：${mLog(evalStep3.b, evalStep3.arg)} <span class="math">=</span> ${mLog(mPow(cB(evalStep3.p), cR(evalStep3.r)), mPow(cB(evalStep3.p), cE(evalStep3.s)))} <span class="math">= ${mFrac(cE(evalStep3.s), cR(evalStep3.r))}</span>`
           }
         ]
       },
       {
         wsqType: "S",
         pillName: "S 重點摘要",
-        tag: "2-2.2 S｜Summarize 次方搬家位置記憶法",
-        stem: `當底數與真數同時帶有次方 ${mLog(mPow(mVar("a"), mVar("r")), mPow(mVar("M"), mVar("s")))} 時，如何一眼記住誰在分子、誰在分母？`,
+        tag: "2-2.2 S｜Summarize 次方搬家色彩記憶法",
+        stem: `對照上方色彩圖解，確認 ${mLog(mPow(cB(mVar("a")), cR(mVar("r"))), mPow(cA(mVar("M")), cE(mVar("s"))))} 的分子分母對應關係：`,
         renderDiag: () => diagProp45(3),
         steps: [
           {
-            prompt: `【S 位置直覺摘要】觀察書寫高低位置：真數 ${mPow(mVar("M"), mVar("s"))} 位置較高、底數 ${mPow(mVar("a"), mVar("r"))} 位置較低，搬到對數前面形成分數係數時，正確規則為何？`,
+            prompt: `【S 位置直覺摘要】觀察高低與色彩：真數次方 ${cE(mVar("s"))} 位置較高、底數次方 ${cR(mVar("r"))} 位置較低，搬到對數前面時正確規則為何？`,
             type: "choice",
             options: [
               sAns6,
-              `底數次方當分子、真數次方當分母 <span class="math">&rArr; ${mFrac(mVar("r"), mVar("s"))}</span> ${mLog(mVar("a"), mVar("M"))}`,
-              `兩個次方直接相乘 <span class="math">&rArr; (${mVar("r")} &times; ${mVar("s")})</span> ${mLog(mVar("a"), mVar("M"))}`,
-              `兩個次方直接相減 <span class="math">&rArr; (${mVar("s")} &minus; ${mVar("r")})</span> ${mLog(mVar("a"), mVar("M"))}`
+              `${cR("底數次方 r")} 當分子、${cE("真數次方 s")} 當分母 <span class="math">&rArr; ${mFrac(cR(mVar("r")), cE(mVar("s")))}</span> ${mLog(cB(mVar("a")), cA(mVar("M")))}`,
+              `兩個次方直接相乘 <span class="math">&rArr; (${cR(mVar("r"))} &times; ${cE(mVar("s"))})</span> ${mLog(cB(mVar("a")), cA(mVar("M")))}`,
+              `兩個次方直接相減 <span class="math">&rArr; (${cE(mVar("s"))} &minus; ${cR(mVar("r"))})</span> ${mLog(cB(mVar("a")), cA(mVar("M")))}`
             ],
             ans: sAns6,
-            hint: "順著高低位置記最直覺：位在上方的真數次方當分子、位在下方的底數次方當分母！",
-            logHtml: `【S 摘要】視覺記憶口訣：<strong>上方的真數次方當分子、下方的底數次方當分母</strong> <span class="math">&rArr; ${mFrac(mVar("s"), mVar("r"))}</span> ${mLog(mVar("a"), mVar("M"))}`,
+            hint: "順著高低位置記最直覺：位在上方的紫色真數次方當分子、位在下方的琥珀色底數次方當分母！",
+            logHtml: `【S 摘要】視覺口訣：<strong>${cE("上紫（真數次方）當分子")}、${cR("下金（底數次方）當分母")}</strong> <span class="math">&rArr; ${mFrac(cE(mVar("s")), cR(mVar("r")))}</span> ${mLog(cB(mVar("a")), cA(mVar("M")))}`,
             isWsqSummary: true
           }
         ]
@@ -1800,84 +1930,88 @@ function generatePhasesForLevel(lv) {
       {
         wsqType: "Q",
         pillName: "Q 反思提問",
-        tag: "2-2.2 Q｜Question 化同底數秒殺求值",
-        stem: `現在把 ${mLog(evalCase.b, evalCase.arg)} 的底數與真數都換成 ${evalCase.pBase} 的次方，用性質 5 就能秒殺求值！`,
+        tag: "2-2.2 Q｜Question 雙向操作性質 4 & 5 實戰",
+        stem: `性質 4 不只能把次方搬到前面，還能<strong>逆向把係數搬回真數次方</strong>，或搭配性質 5 進行代數求值：`,
         renderDiag: () => diagProp45(3),
         steps: [
           {
-            prompt: `【Q 秒殺挑戰】將 ${evalCase.b} 與 ${evalCase.arg} 都改寫為 ${evalCase.pBase} 的次方，利用性質 5 求出 ${mLog(evalCase.b, evalCase.arg)} 的最簡分數值：`,
-            type: "fill", prefix: `${mLog(evalCase.b, evalCase.arg)} <span class="math">=</span>`,
-            ans: evalCase.ans,
-            hint: `在手寫區寫出 ${evalCase.b} <span class="math">=</span> ${mPow(evalCase.pBase, evalCase.r)}、${evalCase.arg} <span class="math">=</span> ${mPow(evalCase.pBase, evalCase.s)}，再套用「真數次方當分子、底數次方當分母」！`,
-            logHtml: `【Q 挑戰通過】${evalCase.desc}`,
+            prompt: prop45Challenge.prompt,
+            type: "fill",
+            prefix: prop45Challenge.prefix,
+            ans: prop45Challenge.ans,
+            hint: prop45Challenge.hint,
+            logHtml: prop45Challenge.logHtml,
             hasQuestionInput: true,
-            qPlaceholder: "選填提問：例如「若底數為分數，改寫為負整數次方後也能套用性質 5 嗎？」"
+            qPlaceholder: "選填提問：例如「如果底數是 √a（即 1/2 次方），搬到分母後分數要怎麼化簡？」"
           }
         ]
       }
     ];
   }
 
-  // ---------- 第 7 關：2-2.2 換底公式與連鎖律性質 6、7（嚴選互質無理數鏈，杜絕任何首尾重疊！） ----------
+  // ---------- 第 7 關：2-2.2 換底公式與連鎖律性質 6、7 ----------
   if (lv === 7) {
     const hbA = pick([3, 5, 7]), hbM = pick([12, 17, 19]);
-    const recPair = pick([[2, 5], [3, 7], [5, 8]]);
+    const revChange = pick([
+      { base: 3, arg: 81, ans: 4 },
+      { base: 2, arg: 32, ans: 5 },
+      { base: 5, arg: 125, ans: 3 },
+      { base: 4, arg: 64, ans: 3 }
+    ]);
 
-    // 步驟 3 連鎖律：嚴選每一項單獨皆為無理數、四個底真全異且 chBase ≠ chPow 的純淨組合
     const chainTuple = pick([
-      { a: 2, b: 5, c: 7, d: 8, ans: 3 },     // log_2 5 * log_5 7 * log_7 8 = log_2 8 = 3
-      { a: 2, b: 3, c: 5, d: 16, ans: 4 },    // log_2 3 * log_3 5 * log_5 16 = log_2 16 = 4
-      { a: 3, b: 5, c: 7, d: 9, ans: 2 },     // log_3 5 * log_5 7 * log_7 9 = log_3 9 = 2
-      { a: 3, b: 2, c: 5, d: 81, ans: 4 },    // log_3 2 * log_2 5 * log_5 81 = log_3 81 = 4
-      { a: 5, b: 3, c: 7, d: 25, ans: 2 },    // log_5 3 * log_3 7 * log_7 25 = log_5 25 = 2
-      { a: 5, b: 2, c: 7, d: 125, ans: 3 }    // log_5 2 * log_2 7 * log_7 125 = log_5 125 = 3
+      { a: 2, b: 5, c: 7, d: 8, ans: 3 },
+      { a: 2, b: 3, c: 5, d: 16, ans: 4 },
+      { a: 3, b: 5, c: 7, d: 9, ans: 2 },
+      { a: 3, b: 2, c: 5, d: 81, ans: 4 },
+      { a: 5, b: 3, c: 7, d: 25, ans: 2 },
+      { a: 5, b: 2, c: 7, d: 125, ans: 3 }
     ]);
 
-    // Q 綜合大挑戰：嚴選兩底數 {a, b} 與兩次方 {s, r} 四數完全不重疊！
     const qCombo = pick([
-      { a: 3, b: 5, s: 2, r: 4, bPow: 25, aPow: 81, ans: 8 },   // {3, 5, 2, 4} 全異：log_3 25 * log_5 81 = 8
-      { a: 2, b: 5, s: 3, r: 4, bPow: 125, aPow: 16, ans: 12 }, // {2, 5, 3, 4} 全異：log_2 125 * log_5 16 = 12
-      { a: 5, b: 7, s: 2, r: 3, bPow: 49, aPow: 125, ans: 6 },  // {5, 7, 2, 3} 全異：log_5 49 * log_7 125 = 6
-      { a: 3, b: 7, s: 2, r: 4, bPow: 49, aPow: 81, ans: 8 }    // {3, 7, 2, 4} 全異：log_3 49 * log_7 81 = 8
+      { a: 3, b: 5, s: 2, r: 4, bPow: 25, aPow: 81, ans: 8 },
+      { a: 2, b: 5, s: 3, r: 4, bPow: 125, aPow: 16, ans: 12 },
+      { a: 5, b: 7, s: 2, r: 3, bPow: 49, aPow: 125, ans: 6 },
+      { a: 3, b: 7, s: 2, r: 4, bPow: 49, aPow: 81, ans: 8 }
     ]);
 
-    const w1Ans = `<span class="math">${mFrac(mLog("", hbM), mLog("", hbA))}</span>（原真數在分子、原底數在分母）`;
-    const sAns7 = `用換底公式換成常用對數 <span class="math">${mFrac(mLog("", "真"), mLog("", "底"))}</span>，再進行分子分母交叉約分（連鎖律）`;
+    const w1Ans = `<span class="math">${mFrac(mLog("", cA(hbM)), mLog("", cB(hbA)))}</span>（${cA("原真數在分子")}、${cB("原底數在分母")}）`;
+    const sAns7 = `用換底公式換成 <span class="math">${mFrac(mLog("", cA("真")), mLog("", cB("底")))}</span>，再將同色相同的分子分母交叉約分（連鎖律）`;
 
     return [
       {
         wsqType: "W",
         pillName: "W 觀察推演",
-        tag: "2-2.2 W｜換底公式與連鎖律推導",
-        stem: `工程計算機上通常只有常用對數 <span class="math">log</span> 鍵，那該如何計算 ${mLog(hbA, hbM)}？我們可利用性質 4 推導出<strong>「換底公式」</strong>與<strong>「連鎖律」</strong>：`,
+        tag: "2-2.2 W｜換底公式與連鎖律色彩推導",
+        stem: `當遇到不同底數的對數相除或相乘時，利用<strong>「換底公式（${cA("真數放分子")}、${cB("底數放分母")}）」</strong>就能輕鬆約分對消：`,
         renderDiag: (s) => diagProp67(s),
         steps: [
           {
-            prompt: `步驟 1【推導換底公式】：設 <span class="math">${mVar("x")} =</span> ${mLog(hbA, hbM)}，則 ${mPow(hbA, mVar("x"))} <span class="math">= ${hbM}</span>。兩邊同取常用對數得 ${mLog("", mPow(hbA, mVar("x")))} <span class="math">=</span> ${mLog("", hbM)} <span class="math">&rArr; ${mVar("x")} &middot;</span> ${mLog("", hbA)} <span class="math">=</span> ${mLog("", hbM)}。移項後 <span class="math">${mVar("x")}</span> 等於哪個分式？`,
+            prompt: `步驟 1【推導換底公式】：設 <span class="math">${mVar("x")} =</span> ${mLog(cB(hbA), cA(hbM))}，即 ${mPow(cB(hbA), mVar("x"))} <span class="math">= ${cA(hbM)}</span>。兩邊取常用對數得 <span class="math">${mVar("x")} &middot;</span> ${mLog("", cB(hbA))} <span class="math">=</span> ${mLog("", cA(hbM))}。移項後 <span class="math">${mVar("x")}</span> 等於哪個分式？`,
             type: "choice",
             options: [
               w1Ans,
-              `<span class="math">${mFrac(mLog("", hbA), mLog("", hbM))}</span>（原底數在分子、原真數在分母）`,
-              `${mLog("", `(${hbM} &minus; ${hbA})`)}`,
-              `${mLog("", mFrac(hbM, hbA))}`
+              `<span class="math">${mFrac(mLog("", cB(hbA)), mLog("", cA(hbM)))}</span>（原底數在分子、原真數在分母）`,
+              `${mLog("", `(${cA(hbM)} &minus; ${cB(hbA)})`)}`,
+              `${mLog("", mFrac(cA(hbM), cB(hbA)))}`
             ],
             ans: w1Ans,
-            hint: `將等式兩邊同除以 ${mLog("", hbA)}，原真數的對數在分子、原底數的對數在分母！`,
-            logHtml: `性質 6 換底公式：${mLog(mVar("a"), mVar("M"))} <span class="math">= ${mFrac(mLog(mVar("b"), mVar("M")), mLog(mVar("b"), mVar("a")))} = ${mFrac(mLog("", mVar("M")), mLog("", mVar("a")))}</span>`
+            hint: `兩邊同除以 ${mLog("", cB(hbA))}，<strong>${cA("綠色原真數")}</strong>在分子、<strong>${cB("橘紅原底數")}</strong>在分母！`,
+            logHtml: `性質 6 換底公式：${mLog(cB(mVar("a")), cA(mVar("M")))} <span class="math">= ${mFrac(mLog(cR(mVar("b")), cA(mVar("M"))), mLog(cR(mVar("b")), cB(mVar("a"))))} = ${mFrac(mLog("", cA(mVar("M"))), mLog("", cB(mVar("a"))))}</span>`
           },
           {
-            prompt: `步驟 2【換底倒數相乘】：利用換底公式將 ${mLog(recPair[0], recPair[1])} <span class="math">&times;</span> ${mLog(recPair[1], recPair[0])} 換成常用對數：<span class="math">${mFrac(mLog("", recPair[1]), mLog("", recPair[0]))} &times; ${mFrac(mLog("", recPair[0]), mLog("", recPair[1]))}</span>，交叉約分後結果是多少？`,
-            type: "fill", prefix: `${mLog(recPair[0], recPair[1])} <span class="math">&times;</span> ${mLog(recPair[1], recPair[0])} <span class="math">=</span>`,
-            ans: 1,
-            hint: `分子與分母的 ${mLog("", recPair[1])} 對消、${mLog("", recPair[0])} 也對消，全部約分完等於 1！`,
-            logHtml: `倒數關係：${mLog(mVar("a"), mVar("b"))} <span class="math">&times;</span> ${mLog(mVar("b"), mVar("a"))} <span class="math">= 1</span>（例：${mLog(recPair[0], recPair[1])} <span class="math">&times;</span> ${mLog(recPair[1], recPair[0])} <span class="math">= 1</span>）`
+            prompt: `步驟 2【逆用換底公式求值】：單獨看 ${mLog("", cA(revChange.arg))} 與 ${mLog("", cB(revChange.base))} 都是算不出整數的常用對數，但逆用換底公式可將分式 <span class="math">${mFrac(mLog("", cA(revChange.arg)), mLog("", cB(revChange.base)))}</span> 合併回 ${mLog(cB(revChange.base), cA(revChange.arg))}！請算出它的值：`,
+            type: "fill", prefix: `<span class="math">${mFrac(mLog("", cA(revChange.arg)), mLog("", cB(revChange.base)))} =</span>`,
+            ans: revChange.ans,
+            hint: `合併回 ${mLog(cB(revChange.base), cA(revChange.arg))} 後，算算看 ${cA(revChange.arg)} 是分母底數 ${cB(revChange.base)} 的幾次方！（切記不能把 log 直接約掉變 ${revChange.arg}÷${revChange.base} 喔！）`,
+            logHtml: `換底逆向合併：<span class="math">${mFrac(mLog("", cA(revChange.arg)), mLog("", cB(revChange.base)))} =</span> ${mLog(cB(revChange.base), cA(revChange.arg))} <span class="math">= ${revChange.ans}</span>`
           },
           {
-            prompt: `步驟 3【連鎖律性質 7】：將 ${mLog(chainTuple.a, chainTuple.b)} <span class="math">&times;</span> ${mLog(chainTuple.b, chainTuple.c)} <span class="math">&times;</span> ${mLog(chainTuple.c, chainTuple.d)} 換成常用對數相乘，中間的 ${mLog("", chainTuple.b)} 與 ${mLog("", chainTuple.c)} 約分消去後只剩 ${mLog(chainTuple.a, chainTuple.d)}，請算出它的值：`,
+            prompt: `步驟 3【連鎖律性質 7】：計算 ${mLog(cB(chainTuple.a), cE(chainTuple.b))} <span class="math">&times;</span> ${mLog(cE(chainTuple.b), cR(chainTuple.c))} <span class="math">&times;</span> ${mLog(cR(chainTuple.c), cA(chainTuple.d))} 時，換成常用對數後中間同色的 <strong>${cE(chainTuple.b)}</strong> 與 <strong>${cR(chainTuple.c)}</strong> 約分消去，只剩首尾 ${mLog(cB(chainTuple.a), cA(chainTuple.d))}，請算出結果：`,
             type: "fill", prefix: `連鎖相乘結果 <span class="math">=</span>`,
             ans: chainTuple.ans,
-            hint: `首尾相連剩下 ${mLog(chainTuple.a, chainTuple.d)}，算算看 ${chainTuple.d} 是底數 ${chainTuple.a} 的幾次方！`,
-            logHtml: `性質 7 連鎖律：${mLog(chainTuple.a, chainTuple.b)} <span class="math">&times;</span> ${mLog(chainTuple.b, chainTuple.c)} <span class="math">&times;</span> ${mLog(chainTuple.c, chainTuple.d)} <span class="math">=</span> ${mLog(chainTuple.a, chainTuple.d)} <span class="math">= ${chainTuple.ans}</span>`
+            hint: `首底留 ${cB(chainTuple.a)}、尾真留 ${cA(chainTuple.d)}，求出 ${mLog(cB(chainTuple.a), cA(chainTuple.d))} 的值！`,
+            logHtml: `性質 7 連鎖律：${mLog(cB(chainTuple.a), cE(chainTuple.b))} <span class="math">&times;</span> ${mLog(cE(chainTuple.b), cR(chainTuple.c))} <span class="math">&times;</span> ${mLog(cR(chainTuple.c), cA(chainTuple.d))} <span class="math">=</span> ${mLog(cB(chainTuple.a), cA(chainTuple.d))} <span class="math">= ${chainTuple.ans}</span>`
           }
         ]
       },
@@ -1885,7 +2019,7 @@ function generatePhasesForLevel(lv) {
         wsqType: "S",
         pillName: "S 重點摘要",
         tag: "2-2.2 S｜Summarize 換底公式與連鎖律要訣",
-        stem: `整理換底公式與連鎖律的使用時機與記憶口訣：`,
+        stem: `整理換底公式與連鎖律的使用時機與同色對消口訣：`,
         renderDiag: () => diagProp67(3),
         steps: [
           {
@@ -1895,11 +2029,11 @@ function generatePhasesForLevel(lv) {
               sAns7,
               "直接把不同底數乘在一起、真數加在一起",
               "直接套用性質 3 把真數相乘",
-              "不同底數的對數永遠無法相乘化簡"
+              `看到 <span class="math">${mFrac(mLog("", 81), mLog("", 3))}</span> 直接把 log 劃掉變成 <span class="math">81 &divide; 3 = 27</span>`
             ],
             ans: sAns7,
-            hint: "性質 3 只能用在「同底對數相加減」；遇到「不同底數對數相乘」，換底公式與連鎖律就是最佳工具！",
-            logHtml: `【S 摘要】不同底數對數相乘 &rArr; <strong>換成常用對數 <span class="math">${mFrac(mLog("", "真"), mLog("", "底"))}</span> 交叉約分（連鎖律）</strong>`,
+            hint: "性質 3 只能用在「同底對數相加減」；遇到「不同底數對數相乘」，換底公式與連鎖律交叉約分才是正解！",
+            logHtml: `【S 摘要】不同底數對數相乘 &rArr; <strong>換成常用對數 <span class="math">${mFrac(mLog("", cA("真")), mLog("", cB("底")))}</span> 交叉約分（連鎖律）</strong>`,
             isWsqSummary: true
           }
         ]
@@ -1907,16 +2041,16 @@ function generatePhasesForLevel(lv) {
       {
         wsqType: "Q",
         pillName: "Q 反思提問",
-        tag: "2-2.2 Q｜Question 換底與次方綜合挑戰",
-        stem: `結合第 6 關「次方搬家」與本關「換底約分」，挑戰進階綜合題：`,
+        tag: "2-2.2 Q｜Question 次方搬家 × 換底連鎖綜合實戰",
+        stem: `結合性質 4「次方搬家」與性質 6、7「換底倒數相消」，解開單項皆為無理數的乘積：`,
         renderDiag: () => diagProp67(3),
         steps: [
           {
-            prompt: `【Q 綜合大挑戰】試在手寫區計算 ${mLog(qCombo.a, qCombo.bPow)} <span class="math">&times;</span> ${mLog(qCombo.b, qCombo.aPow)} 的值！（提示：先將 ${qCombo.bPow} 改寫為 ${mPow(qCombo.b, qCombo.s)}、${qCombo.aPow} 改寫為 ${mPow(qCombo.a, qCombo.r)} 把次方搬到前面，再用換底約分！）`,
-            type: "fill", prefix: `${mLog(qCombo.a, qCombo.bPow)} <span class="math">&times;</span> ${mLog(qCombo.b, qCombo.aPow)} <span class="math">=</span>`,
+            prompt: `【Q 綜合大挑戰】試在手寫區計算 ${mLog(cB(qCombo.a), cA(qCombo.bPow))} <span class="math">&times;</span> ${mLog(cB(qCombo.b), cA(qCombo.aPow))} 的值！（提示：先將 ${qCombo.bPow} 寫成 ${mPow(qCombo.b, cE(qCombo.s))}、${qCombo.aPow} 寫成 ${mPow(qCombo.a, cE(qCombo.r))} 把次方搬到前面，再用連鎖對消！）`,
+            type: "fill", prefix: `${mLog(cB(qCombo.a), cA(qCombo.bPow))} <span class="math">&times;</span> ${mLog(cB(qCombo.b), cA(qCombo.aPow))} <span class="math">=</span>`,
             ans: qCombo.ans,
-            hint: `由性質 4 知 ${mLog(qCombo.a, mPow(qCombo.b, qCombo.s))} <span class="math">= ${qCombo.s}</span>${mLog(qCombo.a, qCombo.b)}，且 ${mLog(qCombo.b, mPow(qCombo.a, qCombo.r))} <span class="math">= ${qCombo.r}</span>${mLog(qCombo.b, qCombo.a)}；後面兩對數互為倒數相乘得 1！`,
-            logHtml: `【Q 挑戰通過】${mLog(qCombo.a, qCombo.bPow)} <span class="math">&times;</span> ${mLog(qCombo.b, qCombo.aPow)} <span class="math">= ${qCombo.s}</span>${mLog(qCombo.a, qCombo.b)} <span class="math">&times; ${qCombo.r}</span>${mLog(qCombo.b, qCombo.a)} <span class="math">= ${qCombo.ans} &times; 1 = ${qCombo.ans}</span>`,
+            hint: `由性質 4 知原式 <span class="math">= ${cE(qCombo.s)}</span>${mLog(qCombo.a, qCombo.b)} <span class="math">&times; ${cE(qCombo.r)}</span>${mLog(qCombo.b, qCombo.a)}；後面兩對數換底對消相乘得 1！`,
+            logHtml: `【Q 挑戰通過】${mLog(cB(qCombo.a), cA(qCombo.bPow))} <span class="math">&times;</span> ${mLog(cB(qCombo.b), cA(qCombo.aPow))} <span class="math">= ${cE(qCombo.s)}</span>${mLog(cB(qCombo.a), cE(qCombo.b))} <span class="math">&times; ${cE(qCombo.r)}</span>${mLog(cE(qCombo.b), cB(qCombo.a))} <span class="math">= ${qCombo.ans}</span>`,
             hasQuestionInput: true,
             qPlaceholder: "選填提問：寫下你對換底公式或連鎖律的心得與疑問..."
           }
@@ -1929,66 +2063,62 @@ function generatePhasesForLevel(lv) {
 }
 
 /* =========================================================
-   第 8 關：大師認證總測驗（6 大核心題型嚴謹命題，須全對通關）
+   第 8 關：大師認證總測驗
    ========================================================= */
 function buildLevel8Quiz() {
+  state.quizInitialized = true;
   state.quizAttempt += 1;
   state.quizIdx = 0;
   state.quizLocked = false;
   state.quizFeedbackHtml = "";
 
-  // Q1：常用對數與基本性質 1、2（確保 zB, p10, b1, m1 全異且 m1 非 b1 次方）
-  const p10 = pick([2, 3, 4]);
-  const b1 = p10 === 3 ? 5 : 3;
-  const m1 = pick([7, 11, 13]);
-  const zB = pick([6, 8, 9]);
+  const p10 = pick([14, 17, 21]);
+  const b1 = pick([3, 5, 6]);
+  const m1 = pick([11, 13, 19]);
+  const zB = pick([4, 7, 8]);
   const q1 = {
-    num: 1, tag: "題型 1｜常用對數與消去還原性質（填充）", type: "fill",
-    stem: `試求下列各式合併計算的值： ${mLog(zB, 1)} <span class="math">+</span> ${mLog("", Math.pow(10, p10))} <span class="math">+</span> ${mPow(b1, mLog(b1, m1))}`,
+    num: 1, tag: "題型 1｜常用對數與性質 1、2 消底還原", type: "fill",
+    stem: `請運用常用對數與性質 1、2 直接消去化簡求值： ${mLog(cB(zB), cA(1))} <span class="math">+</span> ${mLog("", mPow(cB(10), cE(p10)))} <span class="math">+</span> ${mPow(cB(b1), mLog(cB(b1), cA(m1)))}`,
     diagHtml: diagProp12(4),
     prefix: `原式 <span class="math">=</span>`, suffix: ``,
     ans: p10 + m1, userStr: "",
-    hint: `分三項計算：${mLog(mVar("a"), 1)} <span class="math">= 0</span>；常用對數 ${mLog("", mPow(10, mVar("n")))} <span class="math">= ${mVar("n")}</span>；指數還原性質 ${mPow(mVar("a"), mLog(mVar("a"), mVar("M")))} <span class="math">= ${mVar("M")}</span>，將三數相加即可！`,
+    hint: `分三項套用性質：${mLog(cB(mVar("a")), cA(1))} <span class="math">= 0</span>；常用對數消去底數 10 得 ${cE(p10)}；指數還原消去 ${cB(b1)} 得 ${cA(m1)}，三數相加即可！`,
     padData: ""
   };
 
-  // Q2：性質 3 同底對數相加（單項皆不可獨立化為整數，且各數字互不重疊）
   const q2Pick = pick([
-    { expr: `${mLog("", 5)} <span class="math">+</span> ${mLog("", 20)}`, ans: 2 },
-    { expr: `${mLog("", 25)} <span class="math">+</span> ${mLog("", 40)}`, ans: 3 },
-    { expr: `${mLog(6, 4)} <span class="math">+</span> ${mLog(6, 9)}`, ans: 2 },
-    { expr: `${mLog(12, 3)} <span class="math">+</span> ${mLog(12, 4)}`, ans: 1 },
-    { expr: `${mLog(6, 9)} <span class="math">+</span> ${mLog(6, 24)}`, ans: 3 }
+    { expr: `${mLog(cB(6), cA(4))} <span class="math">+</span> ${mLog(cB(6), cE(9))}`, ans: 2 },
+    { expr: `${mLog(cB(12), cA(3))} <span class="math">+</span> ${mLog(cB(12), cE(4))}`, ans: 1 },
+    { expr: `${mLog("", cA(25))} <span class="math">+</span> ${mLog("", cE(40))}`, ans: 3 },
+    { expr: `${mLog(cB(2), cA(48))} <span class="math">&minus;</span> ${mLog(cB(2), cE(3))}`, ans: 4 },
+    { expr: `${mLog(cB(5), cA(75))} <span class="math">&minus;</span> ${mLog(cB(5), cE(3))}`, ans: 2 }
   ]);
   const q2 = {
-    num: 2, tag: "題型 2｜同底對數相加（真數相乘）", type: "fill",
-    stem: `運用對數性質 3 將同底對數合併求值： ${q2Pick.expr}`,
+    num: 2, tag: "題型 2｜性質 3 同底對數加減合併", type: "fill",
+    stem: `單項對數皆無法單獨化為整數，請運用<strong>性質 3</strong> 將真數合併後求值： ${q2Pick.expr}`,
     diagHtml: diagProp3(3),
     prefix: `原式 <span class="math">=</span>`, suffix: ``,
     ans: q2Pick.ans, userStr: "",
-    hint: `同底對數相加 &rArr; 將兩真數「相乘」合併為 ${mLog(mVar("a"), `(${mVar("M")}${mVar("N")})`)}，再看新真數是底數（省略底數即 10）的幾次方！`,
+    hint: `同底對數相加將真數「相乘」、相減將真數「相除」，合併成一個對數後再看新真數是底數的幾次方！`,
     padData: ""
   };
 
-  // Q3：性質 3 同底對數相減（單項皆不可獨立化為整數，且底數、兩真數、答案互不重疊）
   const q3Pick = pick([
-    { expr: `${mLog(2, 48)} <span class="math">&minus;</span> ${mLog(2, 3)}`, ans: 4 },
-    { expr: `${mLog(3, 54)} <span class="math">&minus;</span> ${mLog(3, 6)}`, ans: 2 },
-    { expr: `${mLog(5, 75)} <span class="math">&minus;</span> ${mLog(5, 3)}`, ans: 2 },
-    { expr: `${mLog("", 300)} <span class="math">&minus;</span> ${mLog("", 3)}`, ans: 2 },
-    { expr: `${mLog(2, 5)} <span class="math">&minus;</span> ${mLog(2, 40)}`, ans: -3 }
+    { expr: `<span class="math">${cE(2)}</span>${mLog(cB(3), cA(6))} <span class="math">&minus;</span> ${mLog(cB(3), cA(4))}`, ans: 2 },
+    { expr: `<span class="math">${cE(2)}</span>${mLog(cB(2), cA(6))} <span class="math">&minus;</span> ${mLog(cB(2), cA(9))}`, ans: 2 },
+    { expr: `<span class="math">${cE(3)}</span>${mLog(cB(2), cA(6))} <span class="math">&minus;</span> ${mLog(cB(2), cA(27))}`, ans: 3 },
+    { expr: `<span class="math">${cE(2)}</span>${mLog("", cA(5))} <span class="math">+</span> ${mLog("", cA(40))}`, ans: 3 }
   ]);
   const q3 = {
-    num: 3, tag: "題型 3｜同底對數相減（真數相除）", type: "fill",
-    stem: `運用對數性質 3 將同底對數合併求值： ${q3Pick.expr}`,
-    diagHtml: diagProp3(3),
+    num: 3, tag: "題型 3｜性質 4 係數搬回次方與合併", type: "fill",
+    stem: `對數前方有係數時，請先用<strong>性質 4</strong> 將係數搬回真數次方，再用性質 3 合併求值： ${q3Pick.expr}`,
+    diagHtml: diagProp45(3),
     prefix: `原式 <span class="math">=</span>`, suffix: ``,
     ans: q3Pick.ans, userStr: "",
-    hint: `同底對數相減 &rArr; 將真數相除合併為 ${mLog(mVar("a"), mFrac(mVar("M"), mVar("N")))}，再算出它是底數的幾次方（若為倒數分數請留意負次方）！`,
+    hint: `先套用 <span class="math">${cE(mVar("s"))}</span>${mLog(cB(mVar("a")), cA(mVar("M")))} <span class="math">=</span> ${mLog(cB(mVar("a")), mPow(cA(mVar("M")), cE(mVar("s"))))} 把前方係數搬進真數次方，接著再將兩真數相乘（或相除）！`,
     padData: ""
   };
 
-  // Q4：性質 4 & 5 底數與真數次方搬家求值（隱藏質數底與兩次方三者皆不重疊）
   const q4Pick = pick([
     { b: 8, m: 16, ans: 4 / 3 },
     { b: 16, m: 8, ans: 3 / 4 },
@@ -1998,49 +2128,47 @@ function buildLevel8Quiz() {
     { b: 9, m: 243, ans: 5 / 2 }
   ]);
   const q4 = {
-    num: 4, tag: "題型 4｜底數與真數次方性質 5（填充）", type: "fill",
-    stem: `將底數與真數化為相同質數的次方，利用性質 5 求 ${mLog(q4Pick.b, q4Pick.m)} 的最簡分數值：`,
+    num: 4, tag: "題型 4｜性質 5 底數與真數次方搬家", type: "fill",
+    stem: `將底數與真數化為相同質數的次方，利用<strong>性質 5</strong> 求 ${mLog(cB(q4Pick.b), cA(q4Pick.m))} 的最簡分數值：`,
     diagHtml: diagProp45(3),
-    prefix: `${mLog(q4Pick.b, q4Pick.m)} <span class="math">=</span>`, suffix: ``,
+    prefix: `${mLog(cB(q4Pick.b), cA(q4Pick.m))} <span class="math">=</span>`, suffix: ``,
     ans: q4Pick.ans, userStr: "",
-    hint: `把底數寫成 ${mPow(mVar("a"), mVar("r"))}、真數寫成 ${mPow(mVar("a"), mVar("s"))}，套用性質 5（真數次方當分子、底數次方當分母），按分數鍵 ${mFrac(mVar("a"), mVar("b"))} 輸入！`,
+    hint: `把底數寫成 ${mPow(cB(mVar("a")), cR(mVar("r")))}、真數寫成 ${mPow(cB(mVar("a")), cE(mVar("s")))}，套用性質 5（${cE("真數次方當分子")}、${cR("底數次方當分母")}），按分數鍵 ${mFrac(mVar("a"), mVar("b"))} 輸入！`,
     padData: ""
   };
 
-  // Q5：性質 6 換底公式與觀念辨析（cA 選 5 或 7，避免與誘答項次方 2, 3 重疊）
-  const cA = pick([5, 7]), cM = pick([11, 13, 19]);
-  const q5AnsOpt = `${mLog(cA, cM)} <span class="math">= ${mFrac(mLog("", cM), mLog("", cA))}</span>`;
+  const cA5 = pick([5, 7]), cM5 = pick([11, 13, 19]);
+  const q5AnsOpt = `${mLog(cB(cA5), cA(cM5))} <span class="math">= ${mFrac(mLog("", cA(cM5)), mLog("", cB(cA5)))}</span>`;
   const q5 = {
-    num: 5, tag: "題型 5｜換底公式與對數性質辨析（選擇）", type: "choice",
+    num: 5, tag: "題型 5｜性質 6 換底公式與性質辨析（選擇）", type: "choice",
     stem: `下列關於對數性質與換底公式的變形，哪一個等式是<strong>完全正確</strong>的？`,
     diagHtml: diagProp67(1),
     options: shuffle([
       q5AnsOpt,
-      `${mLog(cA, cM)} <span class="math">= ${mFrac(mLog("", cA), mLog("", cM))}</span>`,
-      `${mLog(cA, `(${cM} + 2)`)} <span class="math">=</span> ${mLog(cA, cM)} <span class="math">+</span> ${mLog(cA, 2)}`,
-      `${mLog(mPow(cA, 2), mPow(cM, 3))} <span class="math">= ${mFrac(2, 3)}</span> ${mLog(cA, cM)}`
+      `${mLog(cB(cA5), cA(cM5))} <span class="math">= ${mFrac(mLog("", cB(cA5)), mLog("", cA(cM5)))}</span>`,
+      `${mLog(cB(cA5), `(${cA(cM5)} + 2)`)} <span class="math">=</span> ${mLog(cB(cA5), cA(cM5))} <span class="math">+</span> ${mLog(cB(cA5), 2)}`,
+      `${mLog(mPow(cB(cA5), cR(2)), mPow(cA(cM5), cE(3)))} <span class="math">= ${mFrac(cR(2), cE(3))}</span> ${mLog(cB(cA5), cA(cM5))}`
     ]),
     ans: q5AnsOpt,
-    hint: "檢查換底公式：原真數在分子、原底數在分母！並注意真數相加不可拆開，且性質 5 應為真數次方除以底數次方喔！",
+    hint: `檢查換底公式：${cA("原真數在分子")}、${cB("原底數在分母")}！並注意真數相加不可拆開，且性質 5 應為${cE("真數次方")}除以${cR("底數次方")}喔！`,
     padData: ""
   };
 
-  // Q6：性質 7 連鎖律與根式次方綜合計算（嚴選無理數鏈且底數與根指數／次方完全不重疊）
   const q6Case = pick([
     { a: 2, b: 3, c: 5, endHtml: mSqrt(2, "", 3), ans: 1 / 3 },
     { a: 5, b: 2, c: 7, endHtml: mSqrt(5, "", 3), ans: 1 / 3 },
     { a: 3, b: 2, c: 7, endHtml: mSqrt(3, "", 4), ans: 1 / 4 },
-    { a: 2, b: 3, c: 7, endHtml: "8", ans: 3 },
-    { a: 3, b: 5, c: 7, endHtml: "9", ans: 2 },
+    { a: 2, b: 5, c: 7, endHtml: "8", ans: 3 },
+    { a: 3, b: 5, c: 7, endHtml: "81", ans: 4 },
     { a: 5, b: 2, c: 7, endHtml: "125", ans: 3 }
   ]);
   const q6 = {
-    num: 6, tag: "題型 6｜連鎖律相乘化簡（填充）", type: "fill",
-    stem: `利用換底公式或連鎖律（性質 7），在手寫區計算： ${mLog(q6Case.a, q6Case.b)} <span class="math">&times;</span> ${mLog(q6Case.b, q6Case.c)} <span class="math">&times;</span> ${mLog(q6Case.c, q6Case.endHtml)}`,
+    num: 6, tag: "題型 6｜性質 7 連鎖律相乘化簡", type: "fill",
+    stem: `利用換底公式或<strong>連鎖律（性質 7）</strong>，在手寫區計算： ${mLog(cB(q6Case.a), cE(q6Case.b))} <span class="math">&times;</span> ${mLog(cE(q6Case.b), cR(q6Case.c))} <span class="math">&times;</span> ${mLog(cR(q6Case.c), cA(q6Case.endHtml))}`,
     diagHtml: diagProp67(3),
     prefix: `乘積 <span class="math">=</span>`, suffix: ``,
     ans: q6Case.ans, userStr: "",
-    hint: `換成常用對數後，中間項分子分母交叉約分消去，首尾相連只剩 ${mLog(q6Case.a, q6Case.endHtml)}，再將真數寫成 ${q6Case.a} 的次方即可求得結果！`,
+    hint: `換成常用對數後，中間同色的 ${cE(q6Case.b)} 與 ${cR(q6Case.c)} 交叉約分消去，首尾相連只剩 ${mLog(cB(q6Case.a), cA(q6Case.endHtml))}，再將真數寫成 ${cB(q6Case.a)} 的次方即可！`,
     padData: ""
   };
 
@@ -2048,16 +2176,42 @@ function buildLevel8Quiz() {
 }
 
 /* =========================================================
-   導覽列與主舞台渲染控制
+   狀態保存、關卡切換與主舞台渲染
    ========================================================= */
+function saveCurrentScratchpad() {
+  if (!padCanvas) return;
+  let dataUrl = "";
+  try { dataUrl = padCanvas.toDataURL(); } catch (e) {}
+
+  if (state.currentLevel < 8) {
+    const rec = state.levelStore[state.currentLevel];
+    if (rec && rec.phases[rec.phaseIdx]) {
+      rec.phases[rec.phaseIdx].padData = dataUrl;
+      const qInp = document.getElementById("wsq-q-input");
+      if (qInp) {
+        rec.phases[rec.phaseIdx].qNote = qInp.value;
+        state.wsqJournal["L" + state.currentLevel + "_Q"] = qInp.value;
+      }
+    }
+  } else {
+    const curQ = state.quizQuestions[state.quizIdx];
+    if (curQ) curQ.padData = dataUrl;
+  }
+}
+
 function renderTopNav() {
   const nav = document.getElementById("level-pills");
   nav.innerHTML = LEVELS.map(lv => {
     const locked = lv.id > state.unlockedLevel;
     const active = lv.id === state.currentLevel;
-    const done = state.completedLevels[lv.id];
-    const cls = ["lv-pill", active ? "active" : "", locked ? "locked" : "", done ? "done" : ""].join(" ");
-    const badge = locked ? "🔒" : (done ? "✓" : lv.id);
+    const isCompleted = Boolean(state.completedLevels[lv.id]);
+    const cls = [
+      "lv-pill",
+      active ? "active" : "",
+      locked ? "locked" : "",
+      isCompleted ? "completed" : ""
+    ].filter(Boolean).join(" ");
+    const badge = locked ? "🔒" : (isCompleted ? "✓" : lv.id);
     return `
       <button class="${cls}" onclick="switchLevel(${lv.id})">
         <span class="lv-num">${badge}</span>
@@ -2072,62 +2226,55 @@ function switchLevel(lvId) {
     playTone("hint");
     return;
   }
+  saveCurrentScratchpad();
   playTone("tap");
   state.currentLevel = lvId;
+
   if (lvId < 8) {
-    state.phases = generatePhasesForLevel(lvId);
-    state.phaseIdx = 0;
-    resetStepState();
+    if (!state.levelStore[lvId]) {
+      state.levelStore[lvId] = createLevelRecord(lvId);
+    }
   } else {
-    buildLevel8Quiz();
+    if (!state.quizInitialized) {
+      buildLevel8Quiz();
+    }
   }
-  clearScratchpad();
-  renderStage();
+  renderStage(true);
 }
 
 function rerollCurrentLevel() {
   playTone("tap");
-  if (state.currentLevel < 8) {
-    state.phases = generatePhasesForLevel(state.currentLevel);
-    state.phaseIdx = 0;
-    resetStepState();
+  const lv = state.currentLevel;
+  if (lv < 8) {
+    state.levelStore[lv] = createLevelRecord(lv);
+    state.completedLevels[lv] = false;
   } else {
     buildLevel8Quiz();
   }
   clearScratchpad();
-  renderStage();
-}
-
-function resetStepState() {
-  state.stepIdx = 0;
-  state.revealedLogs = [];
-  state.slotVal = "";
-  state.selectedChoice = null;
+  renderStage(true);
 }
 
 function switchPhase(idx) {
-  const targetP = state.phases[idx];
-  if (idx > 0 && !state.phases[idx - 1]._done) {
+  const rec = state.levelStore[state.currentLevel];
+  if (!rec) return;
+  if (idx > 0 && !rec.phases[idx - 1].done) {
     playTone("hint");
     return;
   }
+  saveCurrentScratchpad();
   playTone("tap");
-  state.phaseIdx = idx;
-  state.stepIdx = targetP._savedStep || 0;
-  state.revealedLogs = [...(targetP._savedLogs || [])];
-  state.slotVal = "";
-  state.selectedChoice = null;
-  clearScratchpad();
-  renderStage();
+  rec.phaseIdx = idx;
+  renderStage(true);
 }
 
-function renderStage() {
+function renderStage(restorePad = false) {
   renderTopNav();
   requestAnimationFrame(refreshScratchpadSize);
   if (state.currentLevel < 8) {
-    renderGuidedWsqStage();
+    renderGuidedWsqStage(restorePad);
   } else {
-    renderQuizStage(true);
+    renderQuizStage(restorePad);
   }
 }
 
@@ -2153,35 +2300,37 @@ function renderCompactKeypad() {
   `;
 }
 
-function renderGuidedWsqStage() {
-  const p = state.phases[state.phaseIdx];
+function renderGuidedWsqStage(restorePad = false) {
+  const rec = state.levelStore[state.currentLevel];
+  const p = rec.phases[rec.phaseIdx];
   document.getElementById("left-tag").textContent = `第 ${state.currentLevel} 關｜${p.tag}`;
 
   const subPills = document.getElementById("sub-pills");
-  if (state.phases.length > 1) {
-    subPills.innerHTML = state.phases.map((ph, idx) => {
-      const locked = idx > 0 && !state.phases[idx - 1]._done;
-      const cls = ["sub-pill", idx === state.phaseIdx ? "active" : "", ph._done ? "done" : ""].join(" ");
-      return `<button class="${cls}" style="${locked ? 'opacity:0.45;cursor:not-allowed;' : ''}" onclick="switchPhase(${idx})">${ph.pillName}${ph._done ? ' ✓' : ''}</button>`;
-    }).join("");
-  } else {
-    subPills.innerHTML = `<span class="sub-pill active">${p.pillName}${p._done ? ' ✓' : ''}</span>`;
-  }
+  subPills.innerHTML = rec.phases.map((ph, idx) => {
+    const locked = idx > 0 && !rec.phases[idx - 1].done;
+    const isCurrent = idx === rec.phaseIdx;
+    const cls = [
+      "sub-pill",
+      isCurrent ? "active" : "",
+      ph.done ? "done" : "",
+      locked ? "locked-sub" : ""
+    ].filter(Boolean).join(" ");
+    return `<button class="${cls}" onclick="switchPhase(${idx})">${ph.pillName}${ph.done ? ' ✓' : ''}</button>`;
+  }).join("");
 
   document.getElementById("problem-stem").innerHTML = p.stem;
-  document.getElementById("diagram-box").innerHTML = p.renderDiag(state.stepIdx);
+  document.getElementById("diagram-box").innerHTML = p.renderDiag(p.stepIdx);
 
   let allLogs = [];
-  state.phases.forEach((ph, idx) => {
-    const logs = idx === state.phaseIdx ? state.revealedLogs : (ph._savedLogs || []);
-    logs.forEach(item => allLogs.push(item));
+  rec.phases.forEach(ph => {
+    ph.logs.forEach(item => allLogs.push(item));
   });
 
   const totalSteps = p.steps.length;
   document.getElementById("deduction-header-text").textContent = state.currentLevel >= 4
-    ? "📋 蘇格拉底推演 & WSQ 學習紀錄（每完成一步即時收錄）"
-    : "📋 蘇格拉底推演紀錄（每算對一步自動列於此處）";
-  document.getElementById("deduction-count").textContent = `本階段 ${Math.min(state.stepIdx, totalSteps)} / ${totalSteps}`;
+    ? "📋 本關推演 & WSQ 學習紀錄（切換關卡自動保留）"
+    : "📋 本關蘇格拉底推演紀錄（切換關卡自動保留）";
+  document.getElementById("deduction-count").textContent = `此小關 ${Math.min(p.stepIdx, totalSteps)} / ${totalSteps} 步`;
 
   const dList = document.getElementById("deduction-list");
   if (allLogs.length === 0) {
@@ -2194,42 +2343,53 @@ function renderGuidedWsqStage() {
     dList.parentElement.scrollTop = dList.parentElement.scrollHeight;
   }
 
-  document.getElementById("pad-title").textContent = "✏️ 手寫計算區（支援 Apple Pencil 與手指流暢演算・可隨時清除）";
+  document.getElementById("pad-title").textContent = `✏️ ${p.pillName} 專屬手寫計算區（返回查看時自動保留筆跡）`;
   const ansCard = document.getElementById("answer-card");
 
-  if (state.stepIdx >= totalSteps) {
-    const hasNextPhase = state.phaseIdx < state.phases.length - 1;
-    const allPhasesDone = state.phases.every(ph => ph._done);
-    const nextPhaseName = hasNextPhase ? state.phases[state.phaseIdx + 1].pillName : "";
+  if (p.stepIdx >= totalSteps) {
+    const hasNextPhase = rec.phaseIdx < rec.phases.length - 1;
+    const allPhasesDone = rec.phases.every(ph => ph.done);
+    const nextPhaseName = hasNextPhase ? rec.phases[rec.phaseIdx + 1].pillName : "";
+
+    const reviewRows = p.answeredSteps.map((recStep, i) => `
+      <div class="review-step-row">
+        <span style="color:var(--sage);">✓ 步驟 ${i + 1} 作答紀錄：</span>${recStep}
+      </div>
+    `).join("");
 
     ansCard.innerHTML = `
       <div class="step-progress-bar">
-        <span class="step-badge" style="background:var(--sage-light);color:var(--sage);">🎉 ${p.pillName} 完成！</span>
+        <span class="step-badge" style="background:var(--sage-light);color:#1E5742;">✓ ${p.pillName} 已完成（可點上方小關卡自由回顧）</span>
       </div>
-      <div style="font-size:13.8px; font-weight:700; color:#204F3E; margin:4px 0 9px;">
-        ${hasNextPhase
-          ? `太棒了！推演步驟已記錄於左側，請繼續進入下一階段「${nextPhaseName}」！`
-          : `恭喜完成本關所有學習挑戰！已成功解鎖第 ${state.currentLevel + 1} 關！`}
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        ${hasNextPhase ? `<button class="btn-action lavender" onclick="switchPhase(${state.phaseIdx + 1})">進入 ${nextPhaseName} →</button>` : ""}
-        ${allPhasesDone ? `<button class="btn-action sage" onclick="switchLevel(${state.currentLevel + 1})">🏆 前往第 ${state.currentLevel + 1} 關 →</button>` : ""}
-        <button class="btn-action outline" onclick="rerollCurrentLevel()">🎲 換隨機數據再練一次</button>
+      <div class="review-summary-list">${reviewRows}</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+        <span style="font-size:12px; font-weight:700; color:var(--ink-muted);">
+          ${allPhasesDone ? "🌟 本關所有小關卡皆已完成打勾！" : `尚有小關卡未完成，請繼續進入「${nextPhaseName}」`}
+        </span>
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          ${hasNextPhase ? `<button class="btn-action lavender" onclick="switchPhase(${rec.phaseIdx + 1})">進入 ${nextPhaseName} →</button>` : ""}
+          ${allPhasesDone ? `<button class="btn-action sage" onclick="switchLevel(${state.currentLevel + 1})">🏆 前往第 ${state.currentLevel + 1} 關 →</button>` : ""}
+          <button class="btn-action outline" onclick="rerollCurrentLevel()">🎲 抽新題重練本關</button>
+        </div>
       </div>
     `;
+    if (restorePad) {
+      requestAnimationFrame(() => loadCanvasData(p.padData || ""));
+    }
     return;
   }
 
-  const curStep = p.steps[state.stepIdx];
+  const curStep = p.steps[p.stepIdx];
   const badgeCls = p.wsqType === "S" ? "step-badge wsq-s" : (p.wsqType === "Q" ? "step-badge wsq-q" : "step-badge");
   const badgeLabel = p.wsqType
-    ? `WSQ [${p.wsqType}]｜步驟 ${state.stepIdx + 1} / ${totalSteps}`
-    : `蘇格拉底引導｜步驟 ${state.stepIdx + 1} / ${totalSteps}`;
+    ? `WSQ [${p.wsqType}]｜步驟 ${p.stepIdx + 1} / ${totalSteps}`
+    : `蘇格拉底引導｜步驟 ${p.stepIdx + 1} / ${totalSteps}`;
 
+  const savedQVal = p.qNote || state.wsqJournal["L" + state.currentLevel + "_Q"] || "";
   const qInputHtml = curStep.hasQuestionInput ? `
     <div class="wsq-reflect-box">
       <span style="font-size:11.8px;font-weight:800;color:#635847;">💬 WSQ 提問筆記：</span>
-      <input type="text" id="wsq-q-input" class="wsq-input" placeholder="${curStep.qPlaceholder || '寫下你的學習心得或疑問（選填）...'}" value="${state.wsqJournal['L' + state.currentLevel + '_Q'] || ''}">
+      <input type="text" id="wsq-q-input" class="wsq-input" placeholder="${curStep.qPlaceholder || '寫下你的學習心得或疑問（選填）...'}" value="${savedQVal.replace(/"/g, '&quot;')}">
     </div>
   ` : "";
 
@@ -2244,7 +2404,7 @@ function renderGuidedWsqStage() {
           <div class="socratic-prompt">${curStep.prompt}</div>
           <div class="fill-row">
             <span>${curStep.prefix || ""}</span>
-            <span class="slot-box active" id="slot-ans">${formatSlotValue(state.slotVal)}</span>
+            <span class="slot-box active" id="slot-ans">${formatSlotValue(p.slotVal)}</span>
             <span>${curStep.suffix || ""}</span>
           </div>
           ${qInputHtml}
@@ -2267,7 +2427,7 @@ function renderGuidedWsqStage() {
           <div class="socratic-prompt">${curStep.prompt}</div>
           <div class="choice-grid" style="${singleCol ? 'grid-template-columns: 1fr;' : ''}">
             ${curStep._shuffledOpts.map((opt, idx) => `
-              <button class="choice-btn ${state.selectedChoice === opt ? 'selected' : ''}" onclick="pickChoice(${idx})">
+              <button class="choice-btn ${p.selectedChoice === opt ? 'selected' : ''}" onclick="pickChoice(${idx})">
                 <span style="width:21px;height:21px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">${String.fromCharCode(65 + idx)}</span>
                 <span>${opt}</span>
               </button>
@@ -2282,20 +2442,27 @@ function renderGuidedWsqStage() {
       </div>
     `;
   }
+
+  if (restorePad) {
+    requestAnimationFrame(() => loadCanvasData(p.padData || ""));
+  }
 }
 
 function pickChoice(idx) {
   playTone("tap");
   if (state.currentLevel === 8) {
     if (state.quizLocked) return;
-    saveQuizPad();
+    saveCurrentScratchpad();
     const q = state.quizQuestions[state.quizIdx];
     q.userChoice = q.options[idx];
     renderQuizStage(false);
   } else {
-    const curStep = state.phases[state.phaseIdx].steps[state.stepIdx];
-    state.selectedChoice = curStep._shuffledOpts[idx];
-    renderGuidedWsqStage();
+    saveCurrentScratchpad();
+    const rec = state.levelStore[state.currentLevel];
+    const p = rec.phases[rec.phaseIdx];
+    const curStep = p.steps[p.stepIdx];
+    p.selectedChoice = curStep._shuffledOpts[idx];
+    renderGuidedWsqStage(false);
   }
 }
 
@@ -2311,12 +2478,16 @@ function pressKey(k) {
     const pill = document.getElementById(`qz-pill-${state.quizIdx}`);
     if (pill) pill.classList.toggle("done", Boolean(q.userStr));
   } else {
+    const rec = state.levelStore[state.currentLevel];
+    const p = rec.phases[rec.phaseIdx];
     const qInp = document.getElementById("wsq-q-input");
-    if (qInp) state.wsqJournal["L" + state.currentLevel + "_Q"] = qInp.value;
-
-    state.slotVal = applyKeyEdit(state.slotVal || "", k);
+    if (qInp) {
+      p.qNote = qInp.value;
+      state.wsqJournal["L" + state.currentLevel + "_Q"] = qInp.value;
+    }
+    p.slotVal = applyKeyEdit(p.slotVal || "", k);
     const el = document.getElementById("slot-ans");
-    if (el) el.innerHTML = formatSlotValue(state.slotVal);
+    if (el) el.innerHTML = formatSlotValue(p.slotVal);
   }
 }
 
@@ -2338,22 +2509,28 @@ function submitStepAction() {
     return;
   }
 
-  const p = state.phases[state.phaseIdx];
-  const curStep = p.steps[state.stepIdx];
+  saveCurrentScratchpad();
+  const rec = state.levelStore[state.currentLevel];
+  const p = rec.phases[rec.phaseIdx];
+  const curStep = p.steps[p.stepIdx];
   const fb = document.getElementById("step-feedback");
 
   const qInp = document.getElementById("wsq-q-input");
   const userNote = qInp ? qInp.value.trim() : "";
-  if (qInp) state.wsqJournal["L" + state.currentLevel + "_Q"] = userNote;
+  if (qInp) {
+    p.qNote = userNote;
+    state.wsqJournal["L" + state.currentLevel + "_Q"] = userNote;
+  }
 
+  let studentAnswerDisplay = "";
   if (curStep.type === "fill") {
-    if (!state.slotVal) {
+    if (!p.slotVal) {
       playTone("hint");
       fb.className = "feedback-strip show hint";
       fb.innerHTML = "💡 請先使用右側數字鍵盤輸入你的計算結果喔！";
       return;
     }
-    const parsed = parseMathInput(state.slotVal);
+    const parsed = parseMathInput(p.slotVal);
     if (!parsed.valid || Math.abs(parsed.value - curStep.ans) > 1e-9) {
       playTone("hint");
       fb.className = "feedback-strip show hint";
@@ -2366,39 +2543,43 @@ function submitStepAction() {
       fb.innerHTML = "💡 數值方向正確，但請約分化簡為最簡分數或整數喔！";
       return;
     }
+    studentAnswerDisplay = `${curStep.prefix || ""} <strong style="color:var(--terracotta);">${formatSlotValue(p.slotVal)}</strong> ${curStep.suffix || ""}`;
   } else {
-    if (!state.selectedChoice) {
+    if (!p.selectedChoice) {
       playTone("hint");
       fb.className = "feedback-strip show hint";
       fb.innerHTML = "💡 請先點選一個選項再確認送出！";
       return;
     }
-    if (state.selectedChoice !== curStep.ans) {
+    if (p.selectedChoice !== curStep.ans) {
       playTone("hint");
       fb.className = "feedback-strip show hint";
       fb.innerHTML = `💡 思考提示：${curStep.hint}`;
       return;
     }
+    studentAnswerDisplay = p.selectedChoice;
   }
 
-  state.revealedLogs.push(curStep.logHtml);
+  p.logs.push(curStep.logHtml);
+  p.answeredSteps.push(studentAnswerDisplay);
+
   if (curStep.isWsqSummary) {
     state.wsqJournal["L" + state.currentLevel + "_S"] = curStep.logHtml;
   }
   if (curStep.hasQuestionInput && userNote) {
-    state.revealedLogs.push(`【Q 我的提問筆記】${userNote.replace(/</g, "&lt;")}`);
+    const cleanNote = userNote.replace(/</g, "&lt;");
+    p.logs.push(`【Q 我的提問筆記】${cleanNote}`);
+    p.answeredSteps.push(`提問筆記：${cleanNote}`);
   }
 
-  state.stepIdx += 1;
-  state.slotVal = "";
-  state.selectedChoice = null;
-  p._savedLogs = [...state.revealedLogs];
-  p._savedStep = state.stepIdx;
+  p.stepIdx += 1;
+  p.slotVal = "";
+  p.selectedChoice = null;
 
-  if (state.stepIdx >= p.steps.length) {
-    p._done = true;
-    const allDone = state.phases.every(ph => ph._done);
-    if (allDone) {
+  if (p.stepIdx >= p.steps.length) {
+    p.done = true;
+    const allPhasesDone = rec.phases.every(ph => ph.done);
+    if (allPhasesDone) {
       state.completedLevels[state.currentLevel] = true;
       if (state.unlockedLevel < state.currentLevel + 1) {
         state.unlockedLevel = state.currentLevel + 1;
@@ -2410,13 +2591,14 @@ function submitStepAction() {
   } else {
     playTone("step");
   }
-  renderStage();
+  renderStage(false);
 }
 
 /* =========================================================
    WSQ 學習歷程筆記彈窗
    ========================================================= */
 function openWsqModal() {
+  saveCurrentScratchpad();
   playTone("tap");
   const body = document.getElementById("wsq-modal-body");
   const wsqLevels = [
@@ -2433,7 +2615,7 @@ function openWsqModal() {
     return `
       <div style="background:var(--bg-soft); border-radius:12px; padding:12px 14px; margin-bottom:10px; border:1px solid var(--border);">
         <div style="font-weight:800; color:var(--terracotta); margin-bottom:5px;">
-          第 ${item.lv} 關｜${item.name} ${done ? '<span style="color:var(--sage);">✓ 已完成</span>' : '<span style="color:var(--ink-muted);">（尚未完成）</span>'}
+          第 ${item.lv} 關｜${item.name} ${done ? '<span style="color:var(--sage);">✓ 已完成全部 WSQ</span>' : '<span style="color:var(--ink-muted);">（尚未完成全部小關卡）</span>'}
         </div>
         <div style="font-size:13px; margin-bottom:4px;">
           <strong>📌 S 規律摘要：</strong>${sNote ? sNote : '<span style="color:var(--ink-muted);">完成本關 S 階段後自動收錄</span>'}
@@ -2459,16 +2641,8 @@ function isQuizAnswered(q) {
   return q.type === "fill" ? Boolean(q.userStr) : Boolean(q.userChoice);
 }
 
-function saveQuizPad() {
-  const curQ = state.quizQuestions[state.quizIdx];
-  const canvas = document.getElementById("scratchpad-canvas");
-  if (curQ && canvas) {
-    try { curQ.padData = canvas.toDataURL(); } catch (e) {}
-  }
-}
-
 function jumpQuiz(idx) {
-  saveQuizPad();
+  saveCurrentScratchpad();
   playTone("tap");
   state.quizIdx = idx;
   renderQuizStage(true);
@@ -2482,7 +2656,7 @@ function renderQuizStage(restorePad = true) {
   const subPills = document.getElementById("sub-pills");
   subPills.innerHTML = state.quizQuestions.map((item, i) => {
     const cls = ["sub-pill", i === state.quizIdx ? "active" : "", isQuizAnswered(item) ? "done" : ""].join(" ");
-    return `<button class="${cls}" id="qz-pill-${i}" onclick="jumpQuiz(${i})">Q${item.num}</button>`;
+    return `<button class="${cls}" id="qz-pill-${i}" onclick="jumpQuiz(${i})">Q${item.num}${isQuizAnswered(item) ? ' · 已填' : ''}</button>`;
   }).join("");
 
   document.getElementById("problem-stem").innerHTML = q.stem;
@@ -2495,14 +2669,14 @@ function renderQuizStage(restorePad = true) {
   if (!state.quizFeedbackHtml) {
     dList.innerHTML = `
       <div class="deduction-empty">
-        🎯 <strong>通關規則：</strong>涵蓋 2-2.2 對數的性質 6 大必考題型，選擇與填充題皆可於右下手寫區演算（切換題號自動保留筆跡）。須 <strong>6 題全對</strong>才算過關，未全對將給予思考提示並重新隨機命題！
+        🎯 <strong>通關規則：</strong>每題皆針對 2-2.2 特定對數性質設計，須實際操作該性質化簡求值（切換題號或返回前關皆會自動保留作答與手寫筆跡）。須 <strong>6 題全對</strong>本關才會打勾通過！
       </div>
     `;
   } else {
     dList.innerHTML = state.quizFeedbackHtml;
   }
 
-  document.getElementById("pad-title").textContent = `✏️ Q${q.num} 專屬手寫計算區（切換題號自動保留手寫筆跡）`;
+  document.getElementById("pad-title").textContent = `✏️ Q${q.num} 專屬手寫計算區（切換題號或關卡自動保留筆跡）`;
 
   const ansCard = document.getElementById("answer-card");
   const navBtns = `
@@ -2519,12 +2693,12 @@ function renderQuizStage(restorePad = true) {
   if (q.type === "fill") {
     ansCard.innerHTML = `
       <div class="step-progress-bar">
-        <span class="step-badge">第 ${q.num} / ${totalQ} 題（填充計算）</span>
+        <span class="step-badge">第 ${q.num} / ${totalQ} 題（性質操作計算）</span>
         ${navBtns}
       </div>
       <div class="interact-split">
         <div>
-          <div class="socratic-prompt">請在下方手寫區化簡演算，並輸入最簡答案：</div>
+          <div class="socratic-prompt">請在下方手寫區運用對數性質化簡，並輸入最簡答案：</div>
           <div class="fill-row">
             <span>${q.prefix || ""}</span>
             <span class="slot-box active" id="slot-quiz">${formatSlotValue(q.userStr)}</span>
@@ -2566,7 +2740,7 @@ function retryNewQuiz() {
   playTone("tap");
   buildLevel8Quiz();
   clearScratchpad();
-  renderQuizStage(true);
+  renderStage(true);
 }
 
 function checkQuizItem(q) {
@@ -2576,7 +2750,7 @@ function checkQuizItem(q) {
 }
 
 function submitFullQuiz() {
-  saveQuizPad();
+  saveCurrentScratchpad();
   const totalQ = state.quizQuestions.length;
   const unans = state.quizQuestions.filter(q => !isQuizAnswered(q));
   if (unans.length > 0) {
@@ -2596,16 +2770,16 @@ function submitFullQuiz() {
     state.quizFeedbackHtml = `
       <div class="deduction-item" style="border-left-color:var(--sage); flex-direction:column; align-items:flex-start; gap:4px;">
         <div style="font-size:14.2px;">🎓 <strong>恭喜 ${totalQ} / ${totalQ} 滿分榮獲【2-2.2 對數性質大師認證】！</strong></div>
-        <div style="font-size:12.2px; color:#2F3344; font-weight:600;">從指數與對數先備定義到 7 大對數運算性質皆已完全融會貫通！可點選右上角「📝 WSQ 筆記」回顧學習摘要，或隨時回溯任一關卡練習。</div>
+        <div style="font-size:12.2px; color:#2F3344; font-weight:600;">第 8 關已正式打勾通關！你可以隨時點選上方第 1～7 關回顧先前做過的各小關卡內容與手寫算式。</div>
       </div>
     `;
-    renderStage();
+    renderStage(false);
   } else {
     playTone("hint");
     state.quizLocked = true;
     state.quizFeedbackHtml = `
       <div style="font-size:12.5px; font-weight:800; color:var(--danger); margin-bottom:4px;">
-        📋 本次答對 ${totalQ - wrongs.length} / ${totalQ} 題（須全對才算通關，請閱讀提示後重新隨機抽題）：
+        📋 本次答對 ${totalQ - wrongs.length} / ${totalQ} 題（須全對才可打勾通關，請閱讀提示後重新隨機抽題）：
       </div>
       ${wrongs.map(w => `
         <div class="deduction-item" style="border-left-color:var(--mustard); color:#6B4C10; font-size:12px;">
@@ -2737,6 +2911,7 @@ function initScratchpadEngine() {
     activeId = null;
     lastPt = null;
     lastMid = null;
+    saveCurrentScratchpad();
   };
 
   padCanvas.onpointerup = endStroke;
@@ -2786,14 +2961,32 @@ function clearScratchpad() {
   padCtx.globalCompositeOperation = "source-over";
   padCtx.clearRect(0, 0, r.width, r.height);
   padCtx.restore();
-  if (state.currentLevel === 8 && state.quizQuestions[state.quizIdx]) {
+  if (state.currentLevel < 8) {
+    const rec = state.levelStore[state.currentLevel];
+    if (rec && rec.phases[rec.phaseIdx]) rec.phases[rec.phaseIdx].padData = "";
+  } else if (state.quizQuestions[state.quizIdx]) {
     state.quizQuestions[state.quizIdx].padData = "";
   }
 }
 
-// 啟動學具
-initScratchpadEngine();
-switchLevel(1);
+// 確保 DOM 載入完成後啟動學具
+function bootstrapApp() {
+  try {
+    initScratchpadEngine();
+    switchLevel(1);
+  } catch (err) {
+    const stemEl = document.getElementById("problem-stem");
+    if (stemEl) {
+      stemEl.textContent = "啟動時發生錯誤：" + err.message;
+    }
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootstrapApp);
+} else {
+  bootstrapApp();
+}
 </script>
 </body>
 </html>
