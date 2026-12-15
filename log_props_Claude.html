@@ -17,11 +17,11 @@ header span{margin-left:auto;font-weight:400;font-size:.8rem;opacity:.85}
 .nv{display:flex;align-items:center;gap:.5rem;text-align:left;border:2px solid transparent;background:#fff;border-radius:.6rem;padding:.25rem .45rem;font:inherit;font-size:.74rem;line-height:1.2;color:var(--ink);cursor:pointer;flex:1 1 0;min-width:6rem;white-space:nowrap}
 .nv b{width:1.35rem;height:1.35rem;border-radius:50%;background:var(--ln);display:grid;place-items:center;flex:none;font-size:.8rem}
 .nv.on{border-color:var(--ac);background:var(--ac2)}.nv.ok b{background:var(--ok);color:#fff}.nv:disabled{opacity:.5;cursor:default}
-#main{flex:1;display:flex;gap:.8rem;padding:.8rem;min-width:0}
-#info{width:30%;flex:none;background:var(--pn);border-radius:.8rem;padding:.9rem 1rem;overflow:auto;font-size:.88rem;line-height:1.75;border-left:.4rem solid var(--ac)}
+#main{flex:1;display:flex;gap:.8rem;padding:.8rem;min-width:0;min-height:0}
+#info{width:30%;flex:none;min-height:0;background:var(--pn);border-radius:.8rem;padding:.9rem 1rem;overflow:auto;font-size:.88rem;line-height:1.75;border-left:.4rem solid var(--ac)}
 #info h3{margin:.1rem 0 .5rem;font-size:1.05rem}#info p{margin:.4rem 0}
 .bx{background:var(--ac2);border-radius:.5rem;padding:.4rem .6rem;text-align:center;font-size:1.05rem;margin:.5rem 0}
-#play{flex:1;background:var(--pn);border-radius:.8rem;padding:.9rem 1.2rem;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+#play{flex:1;min-height:0;background:var(--pn);border-radius:.8rem;padding:.9rem 1.2rem;display:flex;flex-direction:column;min-width:0;overflow:hidden}
 .bar{display:flex;gap:.4rem;margin-bottom:.5rem}.dot{height:.45rem;flex:1;border-radius:1rem;background:var(--ln)}.dot.d{background:var(--ok)}.dot.c{background:var(--ac)}
 .pr{font-size:1.15rem;line-height:1.7;margin-bottom:.5rem}
 #area{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}#area>*{flex:none}#area>.fw{flex:1 1 auto}
@@ -253,7 +253,7 @@ function fb(m,c){const e=$('#fb');e.className=c;e.innerHTML=m;fixAll()}
 function nextBtn(){$('#act').innerHTML=`<button class="big" onclick="S.qi++;show()">${S.qi==S.qs.length-1?'完成本關':'下一題'} ›</button>`}
 function retest(){const q=S.qs[S.qi];let n,t=0;do{n=q.re();t++}while(t<500&&(BADX.test(TXT(n))||TXT(n)==TXT(q)));n.re=q.re;n.lv=q.lv;n.fail=0;S.qs[S.qi]=n;show()}
 function judge(ok,q){if(S.quiz){if(ok){S.ok=true;if(q.fail){fb('正確。此題型曾答錯，需以新數據的同類型題目重測；第一次就答對才算通過。','g');$('#act').innerHTML='<button class="big" onclick="retest()">重測此題型（新數據） ›</button>'}else{S.res[S.qi]=1;fb('正確。','g');nextBtn()}}else{q.fail=(q.fail||0)+1;q.lv=(q.lv||0)+1;fb('不正確。提示：'+q.h[Math.min(q.lv-1,q.h.length-1)],'r')}return}
- if(ok){S.ok=true;fb('正確。','g');nextBtn();if(q.rv){S.cards.push(q.rv);info()}}else{S.tries++;fb('不正確。提示：'+q.h[Math.min(S.tries-1,q.h.length-1)],'r')}}
+ if(ok){S.ok=true;fb('正確。','g');nextBtn();if(q.rv){if(!S.cards.includes(q.rv))S.cards.push(q.rv);info()}}else{S.tries++;fb('不正確。提示：'+q.h[Math.min(S.tries-1,q.h.length-1)],'r')}}
 const RD={
 soc(q,a){let i=0,dn=[];const L2=x=>`<div class="dl"${x}>${dn.map(y=>`<div>✓ ${y}</div>`).join('')}</div>`;
  const draw=(s,lock)=>{a.innerHTML=L2('')+`<div class="pr2">${s.p}</div><div class="opts">${s.o.map((o,j)=>`<button class="op ${lock&&j==s.a?'g':''}" data-i="${j}">${o}</button>`).join('')}</div>`;fixAll();
