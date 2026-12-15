@@ -255,9 +255,14 @@ function retest(){const q=S.qs[S.qi];let n,t=0;do{n=q.re();t++}while(t<500&&(BAD
 function judge(ok,q){if(S.quiz){if(ok){S.ok=true;if(q.fail){fb('正確。此題型曾答錯，需以新數據的同類型題目重測；第一次就答對才算通過。','g');$('#act').innerHTML='<button class="big" onclick="retest()">重測此題型（新數據） ›</button>'}else{S.res[S.qi]=1;fb('正確。','g');nextBtn()}}else{q.fail=(q.fail||0)+1;q.lv=(q.lv||0)+1;fb('不正確。提示：'+q.h[Math.min(q.lv-1,q.h.length-1)],'r')}return}
  if(ok){S.ok=true;fb('正確。','g');nextBtn();if(q.rv){S.cards.push(q.rv);info()}}else{S.tries++;fb('不正確。提示：'+q.h[Math.min(S.tries-1,q.h.length-1)],'r')}}
 const RD={
-soc(q,a){let i=0,dn=[];const L2=x=>`<div class="dl"${x}>${dn.map(y=>`<div>✓ ${y}</div>`).join('')}</div>`;const go=()=>{const s=q.steps[i];
- a.innerHTML=L2('')+`<div class="pr2">${s.p}</div><div class="opts">${s.o.map((o,j)=>`<button class="op" data-i="${j}">${o}</button>`).join('')}</div>`;fixAll();
- a.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(S.ok)return;if(+b.dataset.i==s.a){dn.push(s.e);i++;if(i==q.steps.length){S.ok=true;a.innerHTML=L2(' style="max-height:none"');fixAll();fb('推導完成，可進入下一步。','g');nextBtn()}else{fb('正確。','g');go()}}else{b.classList.add('r');fb('不正確。提示：'+s.h,'r')}})};go()},
+soc(q,a){let i=0,dn=[];const L2=x=>`<div class="dl"${x}>${dn.map(y=>`<div>✓ ${y}</div>`).join('')}</div>`;
+ const draw=(s,lock)=>{a.innerHTML=L2('')+`<div class="pr2">${s.p}</div><div class="opts">${s.o.map((o,j)=>`<button class="op ${lock&&j==s.a?'g':''}" data-i="${j}">${o}</button>`).join('')}</div>`;fixAll();
+  a.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>{if(lock||S.ok)return;
+   if(+b.dataset.i==s.a){dn.push(s.e);i++;
+    if(i==q.steps.length){S.ok=true;a.innerHTML=L2(' style="max-height:none"');fixAll();fb('推導完成，可進入下一題。','g');nextBtn()}
+    else{draw(s,true);fb('正確。請按「下一步」繼續推導。','g');const ac=$('#act');ac.innerHTML='<button class="big">下一步 ›</button>';ac.querySelector('button').addEventListener('click',()=>{ac.innerHTML='';fb('','');draw(q.steps[i],false)})}}
+   else{b.classList.add('r');fb('不正確。提示：'+s.h,'r')}}))};
+ draw(q.steps[0],false)},
 note(q,a){a.innerHTML='<textarea placeholder="例如：我不懂為什麼……"></textarea>';const ta=a.querySelector('textarea');ta.oninput=()=>q.note=ta.value;fb('此欄僅供自己整理想法，不計分。','n');S.ok=true;nextBtn()},
 choice(q,a){const ob=`<div class="opts">${q.o.map((o,i)=>`<button class="op" data-i="${i}">${o}</button>`).join('')}</div>`;a.innerHTML=q.calc?`<div class="fw"><div class="cw">${ob}</div><div class="pd"></div></div>`:ob;if(q.calc)pad(a.querySelector('.pd'));
  a.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(S.ok)return;const ok=+b.dataset.i==q.a;b.classList.add(ok?'g':'r');judge(ok,q)})},
