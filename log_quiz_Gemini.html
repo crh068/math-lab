@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>2-2 對數定義與性質｜20 題循序綜合測驗</title>
+<style>
+  :root {
+    --bg-cream: #FAF6F0;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F3ECE1;
+    --ink-main: #2F3344;
+    --ink-muted: #6C7085;
+    --terracotta: #D96B4F;
+    --terracotta-light: #FBEAE5;
+    --sage: #4E8F78;
+    --sage-light: #E4F3EC;
+    --mustard: #DF9E32;
+    --mustard-light: #FDF3DF;
+    --lavender: #76689E;
+    --lavender-light: #EFEBF7;
+    --danger: #D1495B;
+    --danger-light: #FCEBEC;
+    --border: #E3DBD0;
+    --shadow-sm: 0 3px 10px rgba(47, 51, 68, 0.06);
+    --radius-lg: 16px;
+    --radius-md: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "PingFang TC", "Noto Sans TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--ink-main);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    background: linear-gradient(90deg, #F3ECE0 0%, #EAE1D2 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--terracotta), var(--mustard));
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-title {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .brand-sub {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .top-stats {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 5px 13px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-main);
+  }
+  .stat-pill span {
+    color: var(--terracotta);
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn-primary { background: var(--terracotta); color: #fff; box-shadow: 0 3px 8px rgba(217,107,79,0.25); }
+  .btn-sage { background: var(--sage); color: #fff; box-shadow: 0 3px 8px rgba(78,143,120,0.25); }
+  .btn-outline { background: var(--bg-card); color: var(--ink-main); border: 1.5px solid var(--border); }
+
+  .container {
+    max-width: 1220px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 14px 16px 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .fallback-card {
+    background: var(--bg-card);
+    border: 2px solid var(--mustard);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    line-height: 1.7;
+  }
+
+  .q-nav-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 10px 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .q-nav-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 5px;
+  }
+  @media (max-width: 960px) {
+    .q-grid { grid-template-columns: repeat(10, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .q-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+
+  .q-dot {
+    height: 32px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.14s;
+  }
+  .q-dot.answered {
+    background: var(--lavender-light);
+    border-color: var(--lavender);
+    color: var(--lavender);
+  }
+  .q-dot.current {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  .quiz-stage {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+  @media (max-width: 860px) {
+    .quiz-stage { grid-template-columns: 1fr; }
+  }
+
+  .question-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .q-badge {
+    background: var(--terracotta-light);
+    color: var(--terracotta);
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 99px;
+  }
+  .q-topic-tag {
+    background: var(--lavender-light);
+    color: var(--lavender);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .q-stem {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.85;
+    color: var(--ink-main);
+    padding: 12px 14px;
+    background: #FCF9F4;
+    border: 1px solid #EAE2D3;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+
+  .options-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .options-list { grid-template-columns: 1fr; }
+  }
+
+  .opt-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--bg-soft);
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink-main);
+    transition: 0.14s;
+    min-height: 56px;
+  }
+  .opt-card:hover {
+    border-color: #C7B9A5;
+  }
+  .opt-card.selected {
+    border-color: var(--terracotta);
+    background: var(--terracotta-light);
+    box-shadow: 0 2px 8px rgba(217, 107, 79, 0.16);
+  }
+  .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+    color: var(--ink-main);
+  }
+  .opt-card.selected .opt-letter {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: #fff;
+  }
+
+  .q-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .warn-banner {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: var(--mustard-light);
+    border: 1px solid var(--mustard);
+    color: #6B4C10;
+    font-size: 13px;
+    font-weight: 700;
+    display: none;
+  }
+  .warn-banner.show { display: block; }
+
+  /* 右側白底手寫計算區 */
+  .pad-card {
+    background: #FFFEFA;
+    border: 1.5px solid #DCD2C2;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    min-height: 320px;
+  }
+  .pad-bar {
+    padding: 7px 12px;
+    background: #F4EDE2;
+    border-bottom: 1px solid #E2D9C8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pad-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #5A5347;
+  }
+  .pad-tools {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .pad-tool {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    border-radius: 7px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--ink-main);
+  }
+  .pad-tool.active {
+    border-color: var(--terracotta);
+    background: var(--terracotta-light);
+    color: var(--terracotta);
+  }
+  .ink-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .pad-stage {
+    flex: 1;
+    position: relative;
+    min-height: 260px;
+    background-color: #FFFEFA;
+    background-image: radial-gradient(#D7CDBD 1.15px, transparent 1.15px);
+    background-size: 18px 18px;
+    touch-action: none;
+  }
+  .pad-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: transparent !important;
+    touch-action: none !important;
+    cursor: crosshair;
+  }
+
+  /* 成績結算與錯題回饋檢討頁面 */
+  .result-hero {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+    align-items: center;
+  }
+  @media (max-width: 780px) {
+    .result-hero { grid-template-columns: 1fr; text-align: center; }
+  }
+
+  .score-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--terracotta-light), var(--mustard-light));
+    border: 4px solid var(--terracotta);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+  }
+  .score-circle.high {
+    background: linear-gradient(135deg, var(--sage-light), #F2FAF6);
+    border-color: var(--sage);
+  }
+  .score-num {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--terracotta);
+  }
+  .score-circle.high .score-num { color: var(--sage); }
+  .score-unit {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-muted);
+  }
+
+  .topic-bars {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 16px;
+    margin-top: 10px;
+  }
+  @media (max-width: 600px) {
+    .topic-bars { grid-template-columns: 1fr; }
+  }
+  .t-bar-item {
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .t-bar-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3px;
+  }
+  .t-bar-track {
+    height: 8px;
+    background: var(--bg-soft);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .t-bar-fill {
+    height: 100%;
+    background: var(--sage);
+    border-radius: 99px;
+  }
+
+  .review-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .filter-tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--bg-soft);
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .f-tab {
+    border: none;
+    background: transparent;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .f-tab.active {
+    background: var(--bg-card);
+    color: var(--terracotta);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .rev-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-left: 5px solid var(--sage);
+    border-radius: 14px;
+    padding: 15px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .rev-card.wrong {
+    border-left-color: var(--danger);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .status-tag {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .status-tag.ok { background: var(--sage-light); color: #1E5742; }
+  .status-tag.bad { background: var(--danger-light); color: var(--danger); }
+
+  .rev-stem {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+  .rev-ans-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .ans-pill {
+    padding: 6px 12px;
+    border-radius: 9px;
+    background: var(--bg-soft);
+  }
+  .ans-pill.user-bad {
+    background: var(--danger-light);
+    color: #821D2A;
+    border: 1px solid #F0B6BE;
+  }
+  .ans-pill.correct-ok {
+    background: var(--sage-light);
+    color: #1B523E;
+    border: 1px solid #B6DEC9;
+  }
+
+  .trap-alert {
+    background: var(--mustard-light);
+    border: 1px solid var(--mustard);
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 13.5px;
+    color: #63450B;
+    margin-bottom: 8px;
+    line-height: 1.65;
+  }
+  .explain-box {
+    background: #F8F6F2;
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 13.5px;
+    color: var(--ink-main);
+    line-height: 1.7;
+  }
+
+  /* =========================================================
+     標準數學式排版（含分數真數與 log 平行對齊、根式底數緊貼 log 右下角）
+     ========================================================= */
+  .math {
+    font-family: "Times New Roman", "Georgia", serif;
+    font-size: 1.14em;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+  }
+  .math-italic { font-style: italic; }
+
+  .math-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-size: 0.86em;
+    line-height: 1.08;
+  }
+  .math-frac > .num {
+    border-bottom: 1.45px solid currentColor;
+    padding: 0 3.5px 2px;
+    width: 100%;
+    text-align: center;
+  }
+  .math-frac > .den {
+    padding: 2px 3.5px 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .math-pow-group {
+    display: inline-flex;
+    align-items: flex-start;
+    vertical-align: middle;
+    margin: 0.16em 1.5px 0 1.5px;
+  }
+  .math-pow-group.has-frac-exp { margin-top: 0.48em; }
+  .math-pow-group.has-log-exp { margin-top: 0.34em; }
+  .math-pow-group.tall-base { vertical-align: middle; }
+  .math-pow-base { display: inline-block; line-height: 1.06; }
+  .math-sup {
+    font-size: 0.68em;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 1.5px;
+    transform: translateY(-38%);
+  }
+  .math-sup.is-frac-exp { font-size: 0.58em; margin-left: 2px; transform: translateY(-56%); }
+  .math-sup.is-log-exp { font-size: 0.68em; margin-left: 2px; transform: translateY(-48%); }
+  .math-sup .math-frac { font-size: 1em; margin: 0 1px; }
+
+  .math-sqrt {
+    display: inline-flex;
+    align-items: baseline;
+    vertical-align: middle;
+    margin: 4px 3px 2px 2px;
+  }
+  .math-sqrt .rad-index {
+    font-size: 0.6em;
+    font-weight: 700;
+    line-height: 1;
+    align-self: flex-start;
+    margin-right: -0.3em;
+    transform: translateY(-0.2em);
+    z-index: 1;
+  }
+  .math-sqrt .rad-inner {
+    display: inline-flex;
+    align-items: stretch;
+    position: relative;
+  }
+  .math-sqrt .rad-hook {
+    width: 0.62em;
+    min-width: 9.5px;
+    height: auto;
+    align-self: stretch;
+    flex-shrink: 0;
+    overflow: visible;
+    display: block;
+  }
+  .math-sqrt .rad-body {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18em 0.28em 0.06em 0.12em;
+    line-height: 1.12;
+  }
+  .math-sqrt .rad-body::before {
+    content: "";
+    position: absolute;
+    left: -0.6px;
+    right: 0;
+    top: -0.825px;
+    height: 1.65px;
+    background: currentColor;
+  }
+
+  .math-paren {
+    display: inline-flex;
+    align-items: stretch;
+    vertical-align: middle;
+    margin: 0 1px;
+  }
+  .math-paren-svg {
+    width: 0.42em;
+    min-width: 7px;
+    height: auto;
+    align-self: stretch;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+  .math-paren-body { display: inline-flex; align-items: center; padding: 1px; }
+
+  /* 對數群組：採 align-items: center，使真數為分數時，分數線精準與 log 平行對齊 */
+  .math-log-group {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+  }
+  .math-log-word {
+    font-family: "Times New Roman", Georgia, serif;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .math-log-base {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 0.64em;
+    font-weight: 800;
+    line-height: 1;
+    position: relative;
+    top: 0.54em;
+    margin-left: 0.5px;
+    margin-right: 4px;
+    color: #554438;
+    display: inline-flex;
+    align-items: center;
+  }
+  .math-log-base .math {
+    font-size: 1em;
+    vertical-align: baseline;
+  }
+  .math-log-base.is-sqrt-base {
+    font-size: 0.52em;
+    top: 0.62em;
+    margin-left: 0px;
+    margin-right: 3px;
+  }
+  .math-log-base.is-sqrt-base .math-sqrt {
+    margin: 0 1px 0 0;
+    vertical-align: baseline;
+  }
+  .math-log-base.is-sqrt-base .math-sqrt .rad-hook {
+    width: 0.56em;
+    min-width: 7px;
+  }
+  .math-log-base.is-sqrt-base .math-sqrt .rad-body {
+    padding: 0.12em 0.18em 0.02em 0.08em;
+  }
+  .math-log-base.is-sqrt-base .math-sqrt .rad-body::before {
+    height: 1.25px;
+    top: -0.6px;
+  }
+  .math-log-base.is-frac-base {
+    font-size: 0.56em;
+    top: 0.64em;
+    margin-left: 0.5px;
+    margin-right: 3.5px;
+  }
+  .math-log-arg {
+    font-family: "Times New Roman", Georgia, serif;
+    line-height: 1.05;
+    display: inline-flex;
+    align-items: center;
+  }
+  .math-log-arg.is-frac-arg {
+    margin-left: 1px;
+  }
+  .math-log-arg.is-frac-arg .math-frac {
+    margin: 0 2px;
+    font-size: 0.84em;
+  }
+  .common-log .math-log-arg {
+    margin-left: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">log</div>
+    <div>
+      <div class="brand-title">2-2 對數的定義與性質｜循序綜合測驗</div>
+      <div class="brand-sub">先測「對數定義（有意義 ➔ 底數真數確認 ➔ 求值）」，再測「對數性質」</div>
+    </div>
+  </div>
+
+  <div class="top-stats">
+    <div class="stat-pill" id="attempt-pill">第 <span>1</span> 次測驗</div>
+    <div class="stat-pill" id="progress-pill">作答進度：<span>0</span> / 20 題</div>
+    <button class="btn btn-outline" onclick="confirmRestartQuiz()">🔄 重新隨機測驗</button>
+  </div>
+</header>
+
+<main class="container" id="main-container">
+  <div class="fallback-card">
+    <div style="font-size:32px; margin-bottom:6px;">📱</div>
+    <h3 style="margin:0 0 8px;">正在載入 20 題互動測驗…</h3>
+    <p style="margin:0; font-size:14.5px; color:#5A5347;">
+      若您使用 iPad「檔案」App 或 LINE 直接預覽而停在此畫面，因系統預覽器會限制互動程式執行，<br>
+      請點選右上角<strong>「分享」圖示</strong>並選擇<strong>「在 Safari 中打開」</strong>即可立即開始測驗！
+    </p>
+  </div>
+</main>
+
+<script>
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+function pick(arr) {
+  if (!arr || !arr.length) return null;
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+function shuffle(arr) {
+  if (!Array.isArray(arr)) return [];
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i];
+    a[i] = a[j];
+    a[j] = tmp;
+  }
+  return a;
+}
+function mVar(v) {
+  return `<span class="math-italic">${v}</span>`;
+}
+function mFrac(num, den) {
+  return `<span class="math-frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+}
+function mParen(innerHtml) {
+  return `<span class="math-paren"><svg class="math-paren-svg" viewBox="0 0 10 40" preserveAspectRatio="none"><path d="M8.5,1.5 C2.2,8.5 2.2,31.5 8.5,38.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="math-paren-body">${innerHtml}</span><svg class="math-paren-svg" viewBox="0 0 10 40" preserveAspectRatio="none"><path d="M1.5,1.5 C7.8,8.5 7.8,31.5 1.5,38.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>`;
+}
+function mSqrt(body, coef = "", index = "") {
+  const idxHtml = index ? `<span class="rad-index">${index}</span>` : "";
+  const hookSvg = `<svg class="rad-hook" viewBox="0 0 16 26" preserveAspectRatio="none"><path d="M 1,15.5 L 4.2,13.2 L 9.2,24.8 L 15.8,0 L 17.2,0" fill="none" stroke="currentColor" stroke-width="1.65" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `<span class="math">${coef}<span class="math-sqrt">${idxHtml}<span class="rad-inner">${hookSvg}<span class="rad-body">${body}</span></span></span></span>`;
+}
+function mPow(baseHtml, expHtml) {
+  const bStr = String(baseHtml);
+  const expStr = String(expHtml);
+  const isFrac = expStr.includes("math-frac");
+  const isLog = expStr.includes("math-log-group");
+  const hasTallBase = bStr.includes("math-paren") || bStr.includes("math-frac");
+  const supCls = isFrac ? "math-sup is-frac-exp" : (isLog ? "math-sup is-log-exp" : "math-sup");
+  const grpCls = [
+    "math", "math-pow-group",
+    isFrac ? "has-frac-exp" : (isLog ? "has-log-exp" : ""),
+    hasTallBase ? "tall-base" : ""
+  ].filter(Boolean).join(" ");
+  return `<span class="${grpCls}"><span class="math-pow-base">${bStr}</span><span class="${supCls}">${expStr}</span></span>`;
+}
+function mLog(baseHtml, argHtml) {
+  const aStr = String(argHtml);
+  const isFracArg = aStr.includes("math-frac");
+  const argCls = isFracArg ? "math-log-arg is-frac-arg" : "math-log-arg";
+
+  if (baseHtml === "" || baseHtml === null) {
+    return `<span class="math math-log-group common-log"><span class="math-log-word">log</span><span class="${argCls}">${aStr}</span></span>`;
+  }
+  const bStr = String(baseHtml);
+  const isSqrtBase = bStr.includes("math-sqrt");
+  const isFracBase = bStr.includes("math-frac");
+  const baseCls = [
+    "math-log-base",
+    isSqrtBase ? "is-sqrt-base" : "",
+    isFracBase ? "is-frac-base" : ""
+  ].filter(Boolean).join(" ");
+  return `<span class="math math-log-group"><span class="math-log-word">log</span><span class="${baseCls}">${bStr}</span><span class="${argCls}">${aStr}</span></span>`;
+}
+
+/* =========================================================
+   20 題循序命題庫：
+   [1~2] 對數定義：有意義條件
+   [3~5] 對數定義：底數、真數確認與指對數互換
+   [6~8] 對數定義：基礎求值（整數次方、根號、分數底數）
+   [9~20] 對數性質：性質 1 ~ 性質 7 與符號代換
+   ========================================================= */
+function build20Questions() {
+  const qs = [];
+
+  /* 第 1 題：有意義條件（判別哪一個對數有意義） */
+  const valid1 = pick([
+    { expr: mLog(mSqrt(3), 1), note: `底數 ${mSqrt(3)} &gt; 0 且不等於 1，真數 1 &gt; 0，完全符合三要件！` },
+    { expr: mLog("&pi;", 2), note: `圓周率 &pi; &approx; 3.14 &gt; 0 且不等於 1，真數 2 &gt; 0，完全符合三要件！` },
+    { expr: mLog(mSqrt(2), 5), note: `底數 ${mSqrt(2)} &gt; 0 且不等於 1，真數 5 &gt; 0，完全符合三要件！` }
+  ]);
+  const bNeg1 = pick([2, 3, 5]);
+  qs.push({
+    topic: "1. 定義：有意義條件",
+    typeLabel: "對數定義(一)｜判斷對數是否有意義",
+    stem: `根據對數有意義的三要件，下列哪一個對數是<strong>「有意義」</strong>的？`,
+    options: [
+      { html: valid1.expr, correct: true },
+      { html: mLog(1, pick([3, 5, 7])), correct: false, trap: "底數不能等於 1！因為 1 的任何次方都等於 1，無法唯一決定對數值，所以規定底數 a &ne; 1。" },
+      { html: mLog(pick([3, 4, 6]), 0), correct: false, trap: "真數必須嚴格大於 0（b &gt; 0）！任何正數的次方都不可能等於 0，所以真數為 0 無意義。" },
+      { html: pick([mLog(`&minus;${bNeg1}`, 4), mLog(4, `(&minus;${bNeg1})`)]), correct: false, trap: "底數與真數都必須大於 0，不能出現負數！" }
+    ],
+    explanation: `${mLog(mVar("a"), mVar("b"))} 有意義的三要件為：底數 ${mVar("a")} &gt; 0、${mVar("a")} &ne; 1 且真數 ${mVar("b")} &gt; 0。注意「真數可以等於 1」，規定不能等於 1 的是「底數」。${valid1.note}`
+  });
+
+  /* 第 2 題：有意義條件（求未知數 x） */
+  const k2 = randInt(1, 3);
+  const m2 = k2 + 3;
+  const ansX2 = k2 + 2;
+  qs.push({
+    topic: "1. 定義：有意義條件",
+    typeLabel: "對數定義(一)｜有意義條件求未知數",
+    stem: `若對數式 ${mLog(`(${mVar("x")} &minus; ${k2})`, `(${m2} &minus; ${mVar("x")})`)} 有意義，則整數 <span class="math">${mVar("x")}</span> 必須為下列哪一個數？`,
+    options: [
+      { html: `<span class="math">${mVar("x")} = ${ansX2}</span>`, correct: true },
+      { html: `<span class="math">${mVar("x")} = ${k2 + 1}</span>`, correct: false, trap: `若代入 x = ${k2 + 1}，底數會變成 (${k2 + 1} &minus; ${k2}) = 1，違反了「底數不能等於 1」的條件！` },
+      { html: `<span class="math">${mVar("x")} = ${k2}</span>`, correct: false, trap: `若代入 x = ${k2}，底數會變成 0，違反了「底數必須大於 0」的條件！` },
+      { html: `<span class="math">${mVar("x")} = ${m2}</span>`, correct: false, trap: `若代入 x = ${m2}，真數會變成 (${m2} &minus; ${m2}) = 0，違反了「真數必須大於 0」的條件！` }
+    ],
+    explanation: `由有意義三要件得：(1) 底數 <span class="math">${mVar("x")} &minus; ${k2} &gt; 0 &rArr; ${mVar("x")} &gt; ${k2}</span>；(2) 底數 <span class="math">${mVar("x")} &minus; ${k2} &ne; 1 &rArr; ${mVar("x")} &ne; ${k2 + 1}</span>；(3) 真數 <span class="math">${m2} &minus; ${mVar("x")} &gt; 0 &rArr; ${mVar("x")} &lt; ${m2}</span>。因此唯一符合的整數為 <span class="math">${mVar("x")} = ${ansX2}</span>。`
+  });
+
+  /* 第 3 題：底數、真數位置與讀法確認 */
+  const t3 = pick([
+    { a: 3, x: 4, b: 81 },
+    { a: 2, x: 5, b: 32 },
+    { a: 5, x: 3, b: 125 },
+    { a: 4, x: 3, b: 64 }
+  ]);
+  qs.push({
+    topic: "2. 定義：底數真數確認",
+    typeLabel: "對數定義(二)｜底數與真數位置確認",
+    stem: `在對數式 ${mLog(t3.a, t3.b)} <span class="math">= ${t3.x}</span> 中，關於「底數」與「真數」的確認，下列哪一項完全正確？`,
+    options: [
+      { html: `底數為 <strong>${t3.a}</strong>，真數為 <strong>${t3.b}</strong>（讀作以 ${t3.a} 為底數時 ${t3.b} 的對數）`, correct: true },
+      { html: `底數為 <strong>${t3.b}</strong>，真數為 <strong>${t3.a}</strong>（讀作以 ${t3.b} 為底數時 ${t3.a} 的對數）`, correct: false, trap: `你把底數與真數顛倒了！寫在 log 右下角較小位置的是「底數（${t3.a}）」，寫在右方與 log 同高的是「真數（${t3.b}）」。` },
+      { html: `底數為 <strong>${t3.a}</strong>，真數為 <strong>${t3.x}</strong>`, correct: false, trap: `等號右邊的 ${t3.x} 是「對數值（即指數的次方）」，不是真數喔！真數是緊接在 log 右方的 ${t3.b}。` },
+      { html: `底數為 <strong>${t3.x}</strong>，真數為 <strong>${t3.b}</strong>`, correct: false, trap: `你把對數值（次方 ${t3.x}）誤認成底數了！底數位於 log 符號的右下角（${t3.a}）。` }
+    ],
+    explanation: `對數符號 ${mLog(mVar("a"), mVar("b"))} <span class="math">= ${mVar("x")}</span> 讀作「以 ${mVar("a")} 為底數時 ${mVar("b")} 的對數」，其中右下角的 ${t3.a} 為「底數」，右方的 ${t3.b} 為「真數」，等號右邊的 ${t3.x} 為對數值。`
+  });
+
+  /* 第 4 題：底數、真數確認與指對數互換（正整數次方） */
+  const t4 = pick([
+    { a: 2, x: 6, b: 64 },
+    { a: 3, x: 5, b: 243 },
+    { a: 5, x: 2, b: 25 },
+    { a: 6, x: 3, b: 216 }
+  ]);
+  qs.push({
+    topic: "2. 定義：底數真數確認",
+    typeLabel: "對數定義(二)｜指數式改寫為對數式",
+    stem: `將指數式 ${mPow(t4.a, t4.x)} <span class="math">= ${t4.b}</span> 改寫成對數式，確認底數與真數位置後，下列何者正確？`,
+    options: [
+      { html: `${mLog(t4.a, t4.b)} <span class="math">= ${t4.x}</span>`, correct: true },
+      { html: `${mLog(t4.a, t4.x)} <span class="math">= ${t4.b}</span>`, correct: false, trap: `你把「真數（${t4.b}）」與「對數結果（次方 ${t4.x}）」的位置寫反了！` },
+      { html: `${mLog(t4.b, t4.a)} <span class="math">= ${t4.x}</span>`, correct: false, trap: `你把「底數（${t4.a}）」與「真數（${t4.b}）」位置顛倒了！底數依然放在 log 右下角。` },
+      { html: `${mLog(t4.x, t4.b)} <span class="math">= ${t4.a}</span>`, correct: false, trap: `你誤把「次方（${t4.x}）」放到底數位置了！指數的底數 ${t4.a} 才是對數的底數。` }
+    ],
+    explanation: `根據 ${mPow(mVar("a"), mVar("x"))} <span class="math">= ${mVar("b")} &hArr;</span> ${mLog(mVar("a"), mVar("b"))} <span class="math">= ${mVar("x")}</span>：底數 ${t4.a} 在 log 右下角、真數為 ${t4.b}、次方 ${t4.x} 在等號右邊，故為 ${mLog(t4.a, t4.b)} <span class="math">= ${t4.x}</span>。`
+  });
+
+  /* 第 5 題：指對數互換（負指數與分數真數） */
+  const t5 = pick([
+    { a: 3, k: 2, den: 9 },
+    { a: 2, k: 3, den: 8 },
+    { a: 5, k: 2, den: 25 },
+    { a: 4, k: 2, den: 16 }
+  ]);
+  qs.push({
+    topic: "2. 定義：底數真數確認",
+    typeLabel: "對數定義(二)｜負指數與對數式互換",
+    stem: `將對數式 ${mLog(t5.a, mFrac(1, t5.den))} <span class="math">= &minus;${t5.k}</span> 還原為指數式，下列何者正確？`,
+    options: [
+      { html: `${mPow(t5.a, `&minus;${t5.k}`)} <span class="math">= ${mFrac(1, t5.den)}</span>`, correct: true },
+      { html: `${mPow(t5.a, t5.k)} <span class="math">= &minus;${mFrac(1, t5.den)}</span>`, correct: false, trap: `真數必須大於 0，等號右邊的 &minus;${t5.k} 是「次方」，負次方代表倒數而非負數！` },
+      { html: `${mPow(mParen(mFrac(1, t5.den)), t5.a)} <span class="math">= &minus;${t5.k}</span>`, correct: false, trap: `你誤把真數 <span class="math">${mFrac(1, t5.den)}</span> 當成底數了！log 右下角的 ${t5.a} 才是底數。` },
+      { html: `${mPow(`(&minus;${t5.a})`, t5.k)} <span class="math">= ${mFrac(1, t5.den)}</span>`, correct: false, trap: `底數必須大於 0，負號是屬於次方（&minus;${t5.k}）而不是加在底數 ${t5.a} 前面。` }
+    ],
+    explanation: `確認底數為 ${t5.a}、對數值（次方）為 &minus;${t5.k}、真數為 <span class="math">${mFrac(1, t5.den)}</span>，還原為指數式即為 ${mPow(t5.a, `&minus;${t5.k}`)} <span class="math">= ${mFrac(1, t5.den)}</span>。`
+  });
+
+  /* 第 6 題：對數定義求值（整數次方） */
+  const t6 = pick([
+    { a: 3, e: 4, b: 81 },
+    { a: 2, e: 5, b: 32 },
+    { a: 4, e: 3, b: 64 },
+    { a: 5, e: 3, b: 125 }
+  ]);
+  qs.push({
+    topic: "3. 定義：基礎求值",
+    typeLabel: "對數定義(三)｜整數次方對數求值",
+    stem: `利用對數的定義，求 ${mLog(t6.a, t6.b)} 的值為何？`,
+    options: [
+      { html: `<span class="math">${t6.e}</span>`, correct: true },
+      { html: `<span class="math">${t6.b / t6.a}</span>`, correct: false, trap: `你直接把真數除以底數（${t6.b} &divide; ${t6.a} = ${t6.b / t6.a}）了！對數是問「${t6.a} 連乘幾次等於 ${t6.b}」，不是相除喔。` },
+      { html: `<span class="math">${mFrac(1, t6.e)}</span>`, correct: false, trap: `真數 ${t6.b} 比底數 ${t6.a} 大，答案是整數 ${t6.e}，不需要取倒數變成分數。` },
+      { html: `<span class="math">&minus;${t6.e}</span>`, correct: false, trap: "只有當底數或真數其中之一為小於 1 的分數（倒數關係）時才會出現負號。" }
+    ],
+    explanation: `令 ${mLog(t6.a, t6.b)} <span class="math">= ${mVar("x")}</span>，則 ${mPow(t6.a, mVar("x"))} <span class="math">= ${t6.b} =</span> ${mPow(t6.a, t6.e)}，故得 <span class="math">${mVar("x")} = ${t6.e}</span>。`
+  });
+
+  /* 第 7 題：對數定義求值（根號真數） */
+  const t7 = pick([
+    { a: 5, idx: 2, rootHtml: mSqrt(5), ansHtml: mFrac(1, 2) },
+    { a: 7, idx: 2, rootHtml: mSqrt(7), ansHtml: mFrac(1, 2) },
+    { a: 3, idx: 4, rootHtml: mSqrt(3, "", 4), ansHtml: mFrac(1, 4) },
+    { a: 2, idx: 5, rootHtml: mSqrt(2, "", 5), ansHtml: mFrac(1, 5) }
+  ]);
+  qs.push({
+    topic: "3. 定義：基礎求值",
+    typeLabel: "對數定義(三)｜根號真數對數求值",
+    stem: `利用對數的定義，求 ${mLog(t7.a, t7.rootHtml)} 的值為何？`,
+    options: [
+      { html: `<span class="math">${t7.ansHtml}</span>`, correct: true },
+      { html: `<span class="math">${t7.idx}</span>`, correct: false, trap: `開 ${t7.idx} 次根號對應的是「分數次方 <span class="math">${t7.ansHtml}</span>」，而不是整數 ${t7.idx} 次方！` },
+      { html: `<span class="math">&minus;${t7.ansHtml}</span>`, correct: false, trap: `根號在分子位置（不是倒數），次方應該為正分數 <span class="math">${t7.ansHtml}</span>，沒有負號。` },
+      { html: `<span class="math">${t7.a}</span>`, correct: false, trap: "這是底數的數值，請將根號改寫為分數指數再求值。" }
+    ],
+    explanation: `因為 ${t7.rootHtml} <span class="math">=</span> ${mPow(t7.a, t7.ansHtml)}，所以 ${mLog(t7.a, t7.rootHtml)} <span class="math">= ${t7.ansHtml}</span>。`
+  });
+
+  /* 第 8 題：對數定義求值（分數底數） */
+  const t8 = pick([
+    { k: 2, p: 3, arg: 8, ans: -3 },
+    { k: 2, p: 5, arg: 32, ans: -5 },
+    { k: 3, p: 2, arg: 9, ans: -2 },
+    { k: 3, p: 4, arg: 81, ans: -4 }
+  ]);
+  qs.push({
+    topic: "3. 定義：基礎求值",
+    typeLabel: "對數定義(三)｜分數底數對數求值",
+    stem: `利用對數的定義，求 ${mLog(mFrac(1, t8.k), t8.arg)} 的值為何？`,
+    options: [
+      { html: `<span class="math">&minus;${t8.p}</span>`, correct: true },
+      { html: `<span class="math">${t8.p}</span>`, correct: false, trap: `你漏掉負號了！底數是 <span class="math">${mFrac(1, t8.k)}</span>（小於 1 的分數），要變成大於 1 的整數 ${t8.arg} 必須取「負次方」。` },
+      { html: `<span class="math">&minus;${mFrac(1, t8.p)}</span>`, correct: false, trap: `分數 <span class="math">${mFrac(1, t8.k)}</span> 轉為 ${t8.k} 產生的是「負號」，次方數字本身仍是整數 ${t8.p}，不會變成分數。` },
+      { html: `<span class="math">${mFrac(1, t8.p)}</span>`, correct: false, trap: `建議先將底數 <span class="math">${mFrac(1, t8.k)}</span> 寫成 ${mPow(t8.k, "&minus;1")}，再轉回指數式比對次方！` }
+    ],
+    explanation: `令 ${mLog(mFrac(1, t8.k), t8.arg)} <span class="math">= ${mVar("x")}</span>，則 ${mPow(mParen(mFrac(1, t8.k)), mVar("x"))} <span class="math">= ${t8.arg} &rArr;</span> ${mPow(t8.k, `&minus;${mVar("x")}`)} <span class="math">=</span> ${mPow(t8.k, t8.p)}，得 <span class="math">${mVar("x")} = &minus;${t8.p}</span>。`
+  });
+
+  /* =======================================================
+     第二階段：對數的性質（性質 1 -> 性質 7 -> 代數符號代換）
+     ======================================================= */
+
+  /* 第 9 題：常用對數與性質 1（log_a 1 = 0, log_a a = 1） */
+  const t9 = pick([
+    { b1: 7, b2: 4, p10: 3 },
+    { b1: 6, b2: 9, p10: 2 },
+    { b1: 8, b2: 5, p10: 4 }
+  ]);
+  const ans9 = t9.p10 + 0 - 1;
+  qs.push({
+    topic: "4. 性質：基本消去 1~2",
+    typeLabel: "對數性質(1)｜常用對數與性質 1",
+    stem: `化簡計算 ${mLog("", Math.pow(10, t9.p10))} <span class="math">+</span> ${mLog(t9.b1, 1)} <span class="math">&minus;</span> ${mLog(t9.b2, t9.b2)} 的值為何？`,
+    options: [
+      { html: `<span class="math">${ans9}</span>`, correct: true },
+      { html: `<span class="math">${t9.p10 + 1}</span>`, correct: false, trap: "你把性質 1 的兩個結論記反了！真數為 1 時對數值為「0」（不是 1），底數與真數相同時才是「1」（不是 0）。" },
+      { html: `<span class="math">${Math.pow(10, t9.p10) - 1}</span>`, correct: false, trap: `常用對數 ${mLog("", Math.pow(10, t9.p10))} 省略的是底數 10，它的值等於次方 ${t9.p10}，不是真數 ${Math.pow(10, t9.p10)} 本身！` },
+      { html: `<span class="math">${t9.p10}</span>`, correct: false, trap: `請檢查最後一項是「減去」${mLog(t9.b2, t9.b2)}（即 &minus;1），漏算了最後一項喔！` }
+    ],
+    explanation: `常用對數 ${mLog("", Math.pow(10, t9.p10))} <span class="math">=</span> ${mLog(10, mPow(10, t9.p10))} <span class="math">= ${t9.p10}</span>；由性質 1 知 ${mLog(t9.b1, 1)} <span class="math">= 0</span>，${mLog(t9.b2, t9.b2)} <span class="math">= 1</span>，故原式 <span class="math">= ${t9.p10} + 0 &minus; 1 = ${ans9}</span>。`
+  });
+
+  /* 第 10 題：性質 2(1) 對數消底 log_a (a^r) = r */
+  const t10 = pick([
+    { a: 3, r: 8 },
+    { a: 2, r: 7 },
+    { a: 5, r: 6 },
+    { a: 4, r: 9 }
+  ]);
+  qs.push({
+    topic: "4. 性質：基本消去 1~2",
+    typeLabel: "對數性質(2)｜對數消底公式",
+    stem: `利用對數基本性質，求 ${mLog(t10.a, mPow(t10.a, t10.r))} 的值為何？`,
+    options: [
+      { html: `<span class="math">${t10.r}</span>`, correct: true },
+      { html: `<span class="math">${t10.a}</span>`, correct: false, trap: `你誤留成底數 ${t10.a} 了！在 ${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))} 中，相同的底數 ${t10.a} 會消去，留下的是次方 ${t10.r}。` },
+      { html: `<span class="math">${t10.a * t10.r}</span>`, correct: false, trap: `不能直接把底數與次方相乘（${t10.a} &times; ${t10.r}）！問的是「${t10.a} 的幾次方等於 ${mPow(t10.a, t10.r)}」。` },
+      { html: `<span class="math">${mFrac(t10.r, t10.a)}</span>`, correct: false, trap: `底數 ${t10.a} 的次方是 1 次方（不是 ${t10.a} 次方），所以不需除以 ${t10.a}。` }
+    ],
+    explanation: `由對數基本性質 2(1)：${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))} <span class="math">= ${mVar("r")}</span>，直接得 ${mLog(t10.a, mPow(t10.a, t10.r))} <span class="math">= ${t10.r}</span>。`
+  });
+
+  /* 第 11 題：性質 2(2) 指數還原 a^(log_a M) = M */
+  const t11 = pick([
+    { a: 3, M: 7 },
+    { a: 5, M: 11 },
+    { a: 2, M: 13 },
+    { a: 6, M: 17 }
+  ]);
+  qs.push({
+    topic: "4. 性質：基本消去 1~2",
+    typeLabel: "對數性質(2)｜指數還原公式",
+    stem: `利用對數基本性質，求 ${mPow(t11.a, mLog(t11.a, t11.M))} 的值為何？`,
+    options: [
+      { html: `<span class="math">${t11.M}</span>`, correct: true },
+      { html: `<span class="math">${t11.a}</span>`, correct: false, trap: `指數的底數 ${t11.a} 與次方對數的底數 ${t11.a} 互逆抵消後，會還原出真數 ${t11.M}，不是底數 ${t11.a}！` },
+      { html: `<span class="math">${t11.a * t11.M}</span>`, correct: false, trap: `指數與對數抵消後直接留下真數 ${t11.M}，不需要再乘上底數 ${t11.a}。` },
+      { html: `<span class="math">1</span>`, correct: false, trap: `只有在次方為 0 時結果才是 1；此處 ${mLog(t11.a, t11.M)} 並非 0，而是使 ${t11.a} 變成 ${t11.M} 的次方。` }
+    ],
+    explanation: `由對數基本性質 2(2)：${mPow(mVar("a"), mLog(mVar("a"), mVar("M")))} <span class="math">= ${mVar("M")}</span>，故 ${mPow(t11.a, mLog(t11.a, t11.M))} <span class="math">= ${t11.M}</span>。`
+  });
+
+  /* 第 12 題：性質 3(1) 同底對數相加 */
+  const t12 = pick([
+    { bHtml: "", bNum: 10, M: 2, N: 50, prod: 100, ans: 2 },
+    { bHtml: "", bNum: 10, M: 4, N: 250, prod: 1000, ans: 3 },
+    { bHtml: "6", bNum: 6, M: 4, N: 9, prod: 36, ans: 2 },
+    { bHtml: "4", bNum: 4, M: 2, N: 32, prod: 64, ans: 3 }
+  ]);
+  const baseLabel12 = t12.bHtml || "";
+  qs.push({
+    topic: "5. 性質：加減與次方 3~5",
+    typeLabel: "對數性質(3)｜同底對數相加",
+    stem: `化簡求值：${mLog(baseLabel12, t12.M)} <span class="math">+</span> ${mLog(baseLabel12, t12.N)} <span class="math">= ?</span>`,
+    options: [
+      { html: `<span class="math">${t12.ans}</span>`, correct: true },
+      { html: `${mLog(baseLabel12, t12.M + t12.N)}`, correct: false, trap: `你把兩個真數直接「相加」（${t12.M} + ${t12.N} = ${t12.M + t12.N}）了！口訣是「同底對數相加，真數相乘」才對。` },
+      { html: `<span class="math">${t12.prod}</span>`, correct: false, trap: `真數相乘得到 ${t12.prod} 後，別忘了還要取以 ${t12.bNum} 為底的對數 ${mLog(baseLabel12, t12.prod)}，算出它是 ${t12.bNum} 的幾次方！` },
+      { html: `<span class="math">${t12.ans * 2}</span>`, correct: false, trap: `合併成單一對數 ${mLog(baseLabel12, t12.prod)} 後，只需要算一次 ${t12.bNum} 的次方即可，不需再乘 2。` }
+    ],
+    explanation: `利用性質 3(1)：${mLog(baseLabel12, t12.M)} <span class="math">+</span> ${mLog(baseLabel12, t12.N)} <span class="math">=</span> ${mLog(baseLabel12, `(${t12.M}&times;${t12.N})`)} <span class="math">=</span> ${mLog(baseLabel12, t12.prod)} <span class="math">= ${t12.ans}</span>。`
+  });
+
+  /* 第 13 題：性質 3(2) 同底對數相減 */
+  const t13 = pick([
+    { bHtml: "3", bNum: 3, M: 45, N: 5, quot: 9, ans: 2 },
+    { bHtml: "", bNum: 10, M: 500, N: 5, quot: 100, ans: 2 },
+    { bHtml: "2", bNum: 2, M: 48, N: 3, quot: 16, ans: 4 },
+    { bHtml: "5", bNum: 5, M: 75, N: 3, quot: 25, ans: 2 }
+  ]);
+  qs.push({
+    topic: "5. 性質：加減與次方 3~5",
+    typeLabel: "對數性質(3)｜同底對數相減",
+    stem: `化簡求值：${mLog(t13.bHtml, t13.M)} <span class="math">&minus;</span> ${mLog(t13.bHtml, t13.N)} <span class="math">= ?</span>`,
+    options: [
+      { html: `<span class="math">${t13.ans}</span>`, correct: true },
+      { html: `${mLog(t13.bHtml, t13.M - t13.N)}`, correct: false, trap: `你把兩個真數直接「相減」（${t13.M} &minus; ${t13.N} = ${t13.M - t13.N}）了！口訣是「同底對數相減，真數相除」。` },
+      { html: `<span class="math">&minus;${t13.ans}</span>`, correct: false, trap: `被減數真數 ${t13.M} 放分子、減數真數 ${t13.N} 放分母，相除得 ${t13.quot}，答案應為正數 ${t13.ans}。` },
+      { html: `<span class="math">${t13.quot}</span>`, correct: false, trap: `真數相除得到 ${t13.quot} 之後，還要再求出以 ${t13.bNum} 為底的對數值 ${mLog(t13.bHtml, t13.quot)} 喔！` }
+    ],
+    explanation: `利用性質 3(2)：${mLog(t13.bHtml, t13.M)} <span class="math">&minus;</span> ${mLog(t13.bHtml, t13.N)} <span class="math">=</span> ${mLog(t13.bHtml, mFrac(t13.M, t13.N))} <span class="math">=</span> ${mLog(t13.bHtml, t13.quot)} <span class="math">= ${t13.ans}</span>。`
+  });
+
+  /* 第 14 題：性質 4 係數搬回次方與合併 */
+  const t14 = pick([
+    { bHtml: "3", c: 2, M: 6, N: 4, ans: 2 },
+    { bHtml: "2", c: 2, M: 6, N: 9, ans: 2 },
+    { bHtml: "", c: 2, M: 5, N: 4, ans: 2 }
+  ]);
+  const isAdd14 = t14.bHtml === "";
+  const stem14 = isAdd14
+    ? `<span class="math">${t14.c}</span>${mLog("", t14.M)} <span class="math">+</span> ${mLog("", t14.N)} <span class="math">= ?</span>`
+    : `<span class="math">${t14.c}</span>${mLog(t14.bHtml, t14.M)} <span class="math">&minus;</span> ${mLog(t14.bHtml, t14.N)} <span class="math">= ?</span>`;
+  qs.push({
+    topic: "5. 性質：加減與次方 3~5",
+    typeLabel: "對數性質(4)｜係數搬回次方與合併",
+    stem: `先利用性質 4 處理對數前方的係數，再化簡求值：${stem14}`,
+    options: [
+      { html: `<span class="math">${t14.ans}</span>`, correct: true },
+      { html: isAdd14 ? `${mLog("", t14.c * t14.M * t14.N)}` : `<span class="math">1</span>`, correct: false, trap: `你把係數 ${t14.c} 直接「乘進真數」變成 ${t14.c * t14.M} 了！由性質 4 ${mVar("s")}${mLog(mVar("a"), mVar("M"))} = ${mLog(mVar("a"), mPow(mVar("M"), mVar("s")))}，係數搬進去應該變成真數的「次方」（${mPow(t14.M, t14.c)} = ${Math.pow(t14.M, t14.c)}）！` },
+      { html: `<span class="math">${Math.pow(t14.M, t14.c)}</span>`, correct: false, trap: `把係數搬進次方得到 ${Math.pow(t14.M, t14.c)} 後，還要與後面的對數進行性質 3 合併並求對數值喔！` },
+      { html: `<span class="math">4</span>`, correct: false, trap: "請檢查合併後的真數是底數的 2 次方，而不是 4 次方。" }
+    ],
+    explanation: isAdd14
+      ? `先用性質 4 得 <span class="math">2</span>${mLog("", 5)} <span class="math">=</span> ${mLog("", mPow(5, 2))} <span class="math">=</span> ${mLog("", 25)}，再用性質 3 得 ${mLog("", 25)} <span class="math">+</span> ${mLog("", 4)} <span class="math">=</span> ${mLog("", 100)} <span class="math">= 2</span>。`
+      : `先用性質 4 得 <span class="math">${t14.c}</span>${mLog(t14.bHtml, t14.M)} <span class="math">=</span> ${mLog(t14.bHtml, mPow(t14.M, t14.c))} <span class="math">=</span> ${mLog(t14.bHtml, Math.pow(t14.M, t14.c))}，再用性質 3 相減得 ${mLog(t14.bHtml, mFrac(Math.pow(t14.M, t14.c), t14.N))} <span class="math">= 2</span>。`
+  });
+
+  /* 第 15 題：性質 5 底數與真數次方 */
+  const t15 = pick([
+    { b: 8, arg: "32", ansHtml: mFrac(5, 3), revHtml: mFrac(3, 5), negHtml: `&minus;${mFrac(5, 3)}`, detail: `${mLog(8, 32)} <span class="math">=</span> ${mLog(mPow(2, 3), mPow(2, 5))} <span class="math">= ${mFrac(5, 3)}</span>` },
+    { b: 27, arg: mFrac(1, 9), ansHtml: `&minus;${mFrac(2, 3)}`, revHtml: `&minus;${mFrac(3, 2)}`, negHtml: mFrac(2, 3), detail: `${mLog(27, mFrac(1, 9))} <span class="math">=</span> ${mLog(mPow(3, 3), mPow(3, "&minus;2"))} <span class="math">= &minus;${mFrac(2, 3)}</span>` },
+    { b: mFrac(1, 4), arg: "8", ansHtml: `&minus;${mFrac(3, 2)}`, revHtml: `&minus;${mFrac(2, 3)}`, negHtml: mFrac(3, 2), detail: `${mLog(mFrac(1, 4), 8)} <span class="math">=</span> ${mLog(mPow(2, "&minus;2"), mPow(2, 3))} <span class="math">= &minus;${mFrac(3, 2)}</span>` },
+    { b: 16, arg: "8", ansHtml: mFrac(3, 4), revHtml: mFrac(4, 3), negHtml: `&minus;${mFrac(3, 4)}`, detail: `${mLog(16, 8)} <span class="math">=</span> ${mLog(mPow(2, 4), mPow(2, 3))} <span class="math">= ${mFrac(3, 4)}</span>` }
+  ]);
+  qs.push({
+    topic: "5. 性質：加減與次方 3~5",
+    typeLabel: "對數性質(5)｜底真次方同時搬家",
+    stem: `化簡求值：${mLog(t15.b, t15.arg)} <span class="math">= ?</span>`,
+    options: [
+      { html: `<span class="math">${t15.ansHtml}</span>`, correct: true },
+      { html: `<span class="math">${t15.revHtml}</span>`, correct: false, trap: `你把分子和分母顛倒了！由性質 5 ${mLog(mPow(mVar("a"), mVar("r")), mPow(mVar("M"), mVar("s")))} = ${mFrac(mVar("s"), mVar("r"))} ${mLog(mVar("a"), mVar("M"))}，「真數的次方」在分子、「底數的次方」在分母。` },
+      { html: `<span class="math">${t15.negHtml}</span>`, correct: false, trap: "正負號判斷錯了！請檢查底數與真數是否有一方為小於 1 的分數（負次方）。" },
+      { html: `<span class="math">${mFrac(1, 2)}</span>`, correct: false, trap: "請分別將底數與真數改寫為相同質數的次方，再將兩次方相除。" }
+    ],
+    explanation: `將底數與真數化為同質數次方，利用性質 5（真數次方當分子、底數次方當分母）：${t15.detail}。`
+  });
+
+  /* 第 16 題：性質 5 結合根式求值（含根式底數 log_{√5} ³√5） */
+  const t16 = pick([
+    { bHtml: mSqrt(5), argHtml: mSqrt(5, "", 3), ansHtml: mFrac(2, 3), revHtml: mFrac(3, 2), prodHtml: mFrac(1, 6), baseNum: 5 },
+    { bHtml: "49", argHtml: mSqrt(7, "", 3), ansHtml: mFrac(1, 6), revHtml: mFrac(2, 3), prodHtml: mFrac(3, 2), baseNum: 7 },
+    { bHtml: "27", argHtml: mSqrt(3), ansHtml: mFrac(1, 6), revHtml: mFrac(3, 2), prodHtml: mFrac(2, 3), baseNum: 3 }
+  ]);
+  qs.push({
+    topic: "5. 性質：加減與次方 3~5",
+    typeLabel: "對數性質(5)｜根式次方與性質 5 綜合",
+    stem: `將根式改寫為分數指數後，化簡求值：${mLog(t16.bHtml, t16.argHtml)} <span class="math">= ?</span>`,
+    options: [
+      { html: `<span class="math">${t16.ansHtml}</span>`, correct: true },
+      { html: `<span class="math">${t16.revHtml}</span>`, correct: false, trap: "你把分子分母寫反了！記得「真數的分數次方」放分子，「底數的次方」放分母，繁分數相除時分母要取倒數相乘。" },
+      { html: `<span class="math">${t16.prodHtml}</span>`, correct: false, trap: "繁分數化簡時是「分子次方 &divide; 分母次方」，不是兩個分數直接相乘喔！" },
+      { html: `<span class="math">&minus;${t16.ansHtml}</span>`, correct: false, trap: "根號與正整數次方皆為正數指數，結果為正分數，沒有負號。" }
+    ],
+    explanation: `將底數與真數都改寫為 ${t16.baseNum} 的分數次方，套用性質 5「真數次方除以底數次方」，化簡後得 <span class="math">${t16.ansHtml}</span>。`
+  });
+
+  /* 第 17 題：性質 6 換底公式逆用 */
+  const t17 = pick([
+    { num: 16, den: 8, base: 2, pNum: 4, pDen: 3, ansHtml: mFrac(4, 3), revHtml: mFrac(3, 4), naiveVal: "2" },
+    { num: 27, den: 9, base: 3, pNum: 3, pDen: 2, ansHtml: mFrac(3, 2), revHtml: mFrac(2, 3), naiveVal: "3" },
+    { num: 32, den: 4, base: 2, pNum: 5, pDen: 2, ansHtml: mFrac(5, 2), revHtml: mFrac(2, 5), naiveVal: "8" }
+  ]);
+  qs.push({
+    topic: "6. 性質：換底、連鎖與代換",
+    typeLabel: "對數性質(6)｜換底公式逆向求值",
+    stem: `化簡分式 <span class="math">${mFrac(mLog("", t17.num), mLog("", t17.den))}</span> 的值為何？`,
+    options: [
+      { html: `<span class="math">${t17.ansHtml}</span>`, correct: true },
+      { html: `<span class="math">${t17.naiveVal}</span>`, correct: false, trap: `你直接把分子分母的 log 符號劃掉，算成 ${t17.num} &divide; ${t17.den} = ${t17.naiveVal} 了！這是對數運算的大忌，log 不能直接約分，必須用換底公式合併為 ${mLog(t17.den, t17.num)}。` },
+      { html: `<span class="math">${t17.revHtml}</span>`, correct: false, trap: `逆用換底公式時，分母的真數 ${t17.den} 是新底數、分子的真數 ${t17.num} 是新真數，你把上下次方寫反了！` },
+      { html: `${mLog("", t17.num - t17.den)}`, correct: false, trap: "兩個對數「相減」才是真數相除，兩個對數「相除」應該用換底公式合併底數！" }
+    ],
+    explanation: `逆用換底公式（性質 6）：<span class="math">${mFrac(mLog("", t17.num), mLog("", t17.den))} =</span> ${mLog(t17.den, t17.num)} <span class="math">=</span> ${mLog(mPow(t17.base, t17.pDen), mPow(t17.base, t17.pNum))} <span class="math">= ${t17.ansHtml}</span>。`
+  });
+
+  /* 第 18 題：性質 6 與性質 2(2) 綜合 */
+  const t18 = pick([
+    { a: 6, M: 7 },
+    { a: 9, M: 6 },
+    { a: 5, M: 8 },
+    { a: 7, M: 11 }
+  ]);
+  qs.push({
+    topic: "6. 性質：換底、連鎖與代換",
+    typeLabel: "對數性質(6)｜換底公式結合指數還原",
+    stem: `試求 ${mPow(t18.a, mFrac(mLog("", t18.M), mLog("", t18.a)))} 的值為何？`,
+    options: [
+      { html: `<span class="math">${t18.M}</span>`, correct: true },
+      { html: `<span class="math">${t18.a}</span>`, correct: false, trap: `次方的分式先用換底公式變成 ${mLog(t18.a, t18.M)}，再與底數 ${t18.a} 抵消，留下的是真數 ${t18.M}，不是底數 ${t18.a}！` },
+      { html: `<span class="math">${mFrac(t18.M, t18.a)}</span>`, correct: false, trap: `次方 <span class="math">${mFrac(mLog("", t18.M), mLog("", t18.a))}</span> 不能直接把 log 約掉變 <span class="math">${mFrac(t18.M, t18.a)}</span> 喔！` },
+      { html: `<span class="math">${t18.a * t18.M}</span>`, correct: false, trap: `指數與對數互逆抵消後直接還原出 ${t18.M}，不需要再乘以 ${t18.a}。` }
+    ],
+    explanation: `先由換底公式知 <span class="math">${mFrac(mLog("", t18.M), mLog("", t18.a))} =</span> ${mLog(t18.a, t18.M)}，再由性質 2(2) 得 ${mPow(t18.a, mLog(t18.a, t18.M))} <span class="math">= ${t18.M}</span>。`
+  });
+
+  /* 第 19 題：性質 7 連鎖律 */
+  const t19 = pick([
+    { a: 2, b: 6, c: 7, d: 8, ans: 3, revHtml: mFrac(1, 3) },
+    { a: 3, b: 4, c: 6, d: 9, ans: 2, revHtml: mFrac(1, 2) },
+    { a: 4, b: 5, c: 7, d: 16, ans: 2, revHtml: mFrac(1, 2) },
+    { a: 2, b: 5, c: 9, d: 32, ans: 5, revHtml: mFrac(1, 5) }
+  ]);
+  qs.push({
+    topic: "6. 性質：換底、連鎖與代換",
+    typeLabel: "對數性質(7)｜連鎖律相乘求值",
+    stem: `試求 ${mLog(t19.a, t19.b)} <span class="math">&times;</span> ${mLog(t19.b, t19.c)} <span class="math">&times;</span> ${mLog(t19.c, t19.d)} 的值為何？`,
+    options: [
+      { html: `<span class="math">${t19.ans}</span>`, correct: true },
+      { html: `<span class="math">${t19.revHtml}</span>`, correct: false, trap: `你把連鎖後的首尾位置寫顛倒了！連鎖律留下「最前面的底數 ${t19.a}」與「最後面的真數 ${t19.d}」，即 ${mLog(t19.a, t19.d)}，不是 ${mLog(t19.d, t19.a)}。` },
+      { html: `<span class="math">${t19.d}</span>`, correct: false, trap: `交叉約分後得到的是 ${mLog(t19.a, t19.d)}，還要再算出 ${t19.d} 是 ${t19.a} 的幾次方才算完成喔！` },
+      { html: `<span class="math">1</span>`, correct: false, trap: `只有當首底與尾真完全相同時連鎖乘積才會等於 1；此處首底是 ${t19.a}、尾真是 ${t19.d}。` }
+    ],
+    explanation: `由連鎖律（性質 7）：中間的 ${t19.b} 與 ${t19.c} 換底後約分消去，原式 <span class="math">=</span> ${mLog(t19.a, t19.d)} <span class="math">=</span> ${mLog(t19.a, mPow(t19.a, t19.ans))} <span class="math">= ${t19.ans}</span>。`
+  });
+
+  /* 第 20 題：綜合性質符號代換 */
+  const t20 = [
+    {
+      stem: `設 ${mLog("", 2)} <span class="math">= ${mVar("a")}</span>，${mLog("", 3)} <span class="math">= ${mVar("b")}</span>，試以 <span class="math">${mVar("a")}, ${mVar("b")}</span> 表示 ${mLog("", 12)}：`,
+      ans: `2a + b`,
+      traps: [
+        { html: `a + 2b`, trap: "質因數分解的次方配錯邊了！12 = 2² &times; 3，是 2 有二次方、3 有一次方，應為 2a + b。" },
+        { html: `a²b`, trap: "真數相乘（12 = 2² &times; 3）取對數後會變成「對數相加」，而不是把 a 與 b 相乘！" },
+        { html: `2ab`, trap: "對數內部的乘法會拆成外部的「加法」，不是把係數和 a, b 全部乘在一起喔。" }
+      ],
+      exp: `因為 <span class="math">12 = 2² &times; 3</span>，利用性質 3(1) 與性質 4 得 ${mLog("", 12)} <span class="math">=</span> ${mLog("", mPow(2, 2))} <span class="math">+</span> ${mLog("", 3)} <span class="math">= 2${mVar("a")} + ${mVar("b")}</span>。`
+    },
+    {
+      stem: `設 ${mLog("", 2)} <span class="math">= ${mVar("a")}</span>，${mLog("", 3)} <span class="math">= ${mVar("b")}</span>，試以 <span class="math">${mVar("a")}, ${mVar("b")}</span> 表示 ${mLog("", 5)}：`,
+      ans: `1 &minus; a`,
+      traps: [
+        { html: `a &minus; 1`, trap: `減法順序顛倒了！因為 5 = 10 &divide; 2，所以 ${mLog("", 5)} = ${mLog("", 10)} &minus; ${mLog("", 2)} = 1 &minus; a。` },
+        { html: `a + b`, trap: `5 不是 2 &times; 3（2 &times; 3 = 6）！求常用對數 ${mLog("", 5)} 的關鍵技巧是把 5 改寫成 <span class="math">${mFrac(10, 2)}</span>。` },
+        { html: `${mFrac(1, "a")}`, trap: `5 是 10 &divide; 2 的商，不是 2 的倒數，不能寫成 <span class="math">${mFrac(1, "a")}</span>。` }
+      ],
+      exp: `利用常用對數底數為 10 的特性：${mLog("", 5)} <span class="math">=</span> ${mLog("", mFrac(10, 2))} <span class="math">=</span> ${mLog("", 10)} <span class="math">&minus;</span> ${mLog("", 2)} <span class="math">= 1 &minus; ${mVar("a")}</span>。`
+    },
+    {
+      stem: `設 ${mLog("", 2)} <span class="math">= ${mVar("a")}</span>，${mLog("", 3)} <span class="math">= ${mVar("b")}</span>，試以 <span class="math">${mVar("a")}, ${mVar("b")}</span> 表示 ${mLog("", mFrac(2, 3))}：`,
+      ans: `a &minus; b`,
+      traps: [
+        { html: `b &minus; a`, trap: "分子減分母的順序寫反了！被除數 2 在分子、除數 3 在分母，應該是 a &minus; b。" },
+        { html: `${mFrac("a", "b")}`, trap: "真數相除取對數後會變成「兩個對數相減」，而不是把 a 與 b 相除！" },
+        { html: `a + b`, trap: "相乘才是 a + b，真數相除應該用減法喔！" }
+      ],
+      exp: `利用性質 3(2)：${mLog("", mFrac(2, 3))} <span class="math">=</span> ${mLog("", 2)} <span class="math">&minus;</span> ${mLog("", 3)} <span class="math">= ${mVar("a")} &minus; ${mVar("b")}</span>。`
+    }
+  ];
+  const p20 = pick(t20);
+  qs.push({
+    topic: "6. 性質：換底、連鎖與代換",
+    typeLabel: "對數性質綜合｜以 a, b 表示對數",
+    stem: p20.stem,
+    options: [
+      { html: `<span class="math">${p20.ans}</span>`, correct: true },
+      ...p20.traps.map(tr => ({ html: `<span class="math">${tr.html}</span>`, correct: false, trap: tr.trap }))
+    ],
+    explanation: p20.exp
+  });
+
+  /* 保持循序題號 1~20（有意義 -> 底數真數確認 -> 求值 -> 對數性質），每題四個選項隨機洗牌 */
+  return qs.map((q, idx) => ({
+    ...q,
+    num: idx + 1,
+    options: shuffle(q.options),
+    userPickIdx: null
+  }));
+}
+
+const appState = {
+  attempt: 0,
+  questions: [],
+  currentIdx: 0,
+  submitted: false,
+  reviewFilter: "wrong"
+};
+
+function startNewQuiz() {
+  appState.attempt += 1;
+  appState.questions = build20Questions();
+  appState.currentIdx = 0;
+  appState.submitted = false;
+  appState.reviewFilter = "wrong";
+  clearScratchpad();
+  renderQuiz();
+}
+
+function confirmRestartQuiz() {
+  if (!appState.submitted && appState.questions.some(q => q.userPickIdx !== null)) {
+    if (!window.confirm("確定要放棄目前作答進度，重新隨機產生 20 題新測驗嗎？")) return;
+  }
+  startNewQuiz();
+}
+
+function updateTopStats() {
+  document.getElementById("attempt-pill").innerHTML = `第 <span>${appState.attempt}</span> 次測驗`;
+  const answeredCount = appState.questions.filter(q => q.userPickIdx !== null).length;
+  document.getElementById("progress-pill").innerHTML = `作答進度：<span>${answeredCount}</span> / ${appState.questions.length} 題`;
+}
+
+function renderQuiz() {
+  updateTopStats();
+  const container = document.getElementById("main-container");
+
+  if (appState.submitted) {
+    renderResultReport(container);
+    return;
+  }
+
+  if (!appState.questions || appState.questions.length === 0) {
+    appState.questions = build20Questions();
+  }
+  if (appState.currentIdx < 0 || appState.currentIdx >= appState.questions.length) {
+    appState.currentIdx = 0;
+  }
+
+  const q = appState.questions[appState.currentIdx];
+  const letters = ["A", "B", "C", "D"];
+
+  container.innerHTML = `
+    <section class="q-nav-card">
+      <div class="q-nav-header">
+        <span>📋 題號導覽（Q1~Q8 對數定義 ➔ Q9~Q20 對數性質・完成 20 題後按「交卷計分」）</span>
+        <span>紫色代表已作答・橘紅代表目前題目</span>
+      </div>
+      <div class="q-grid">
+        ${appState.questions.map((item, idx) => {
+          const cls = [
+            "q-dot",
+            item.userPickIdx !== null ? "answered" : "",
+            idx === appState.currentIdx ? "current" : ""
+          ].filter(Boolean).join(" ");
+          return `<button class="${cls}" onclick="jumpToQ(${idx})">${idx + 1}</button>`;
+        }).join("")}
+      </div>
+    </section>
+
+    <section class="quiz-stage">
+      <div class="question-card">
+        <div>
+          <div class="q-meta">
+            <span class="q-badge">第 ${q.num} 題 / 共 ${appState.questions.length} 題</span>
+            <span class="q-topic-tag">${q.topic}｜${q.typeLabel}</span>
+          </div>
+
+          <div class="q-stem">${q.stem}</div>
+
+          <div class="options-list">
+            ${q.options.map((opt, oIdx) => `
+              <button class="opt-card ${q.userPickIdx === oIdx ? 'selected' : ''}" onclick="selectOption(${oIdx})">
+                <span class="opt-letter">${letters[oIdx]}</span>
+                <span>${opt.html}</span>
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="warn-banner" id="submit-warn"></div>
+        </div>
+
+        <div class="q-footer">
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline" onclick="jumpToQ(${appState.currentIdx - 1})" ${appState.currentIdx === 0 ? "disabled" : ""}>← 上一題</button>
+            <button class="btn btn-outline" onclick="jumpToQ(${appState.currentIdx + 1})" ${appState.currentIdx === appState.questions.length - 1 ? "disabled" : ""}>下一題 →</button>
+          </div>
+
+          <button class="btn btn-sage" onclick="submitQuiz()">🏆 完成 20 題，交卷計分</button>
+        </div>
+      </div>
+
+      <aside class="pad-card">
+        <div class="pad-bar">
+          <span class="pad-title">✏️ 空白手寫計算紙（支援觸控筆或滑鼠演算）</span>
+          <div class="pad-tools">
+            <button type="button" class="pad-tool active" id="tool-dark" onclick="setPadColor('dark')">
+              <span class="ink-dot" style="background:#1E2230;"></span>黑筆
+            </button>
+            <button type="button" class="pad-tool" id="tool-blue" onclick="setPadColor('blue')">
+              <span class="ink-dot" style="background:#1D63B8;"></span>藍筆
+            </button>
+            <button type="button" class="pad-tool" id="tool-red" onclick="setPadColor('red')">
+              <span class="ink-dot" style="background:#D95338;"></span>紅筆
+            </button>
+            <button type="button" class="pad-tool" id="tool-eraser" onclick="setPadColor('eraser')">橡皮擦</button>
+            <button type="button" class="pad-tool" onclick="clearScratchpad()">🗑️ 清除</button>
+          </div>
+        </div>
+        <div class="pad-stage">
+          <canvas id="scratchpad-canvas" class="pad-canvas"></canvas>
+        </div>
+      </aside>
+    </section>
+  `;
+
+  setPadColor(padTool);
+  requestAnimationFrame(initScratchpad);
+}
+
+function jumpToQ(idx) {
+  if (idx < 0 || idx >= appState.questions.length) return;
+  appState.currentIdx = idx;
+  renderQuiz();
+}
+
+function selectOption(optIdx) {
+  appState.questions[appState.currentIdx].userPickIdx = optIdx;
+  renderQuiz();
+}
+
+function submitQuiz() {
+  const unans = appState.questions.filter(q => q.userPickIdx === null);
+  if (unans.length > 0) {
+    const warn = document.getElementById("submit-warn");
+    if (warn) {
+      warn.className = "warn-banner show";
+      warn.innerHTML = `💡 還有第 <strong>${unans.map(q => q.num).join("、")}</strong> 題尚未作答！請完成全部 20 題後再交卷計分。`;
+    }
+    return;
+  }
+  appState.submitted = true;
+  appState.reviewFilter = "wrong";
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderResultReport(container) {
+  const letters = ["A", "B", "C", "D"];
+  let correctCount = 0;
+  const topicStats = {};
+
+  appState.questions.forEach(q => {
+    if (!topicStats[q.topic]) topicStats[q.topic] = { total: 0, ok: 0 };
+    topicStats[q.topic].total += 1;
+    const pickedOpt = q.options[q.userPickIdx];
+    q.isUserCorrect = Boolean(pickedOpt && pickedOpt.correct);
+    if (q.isUserCorrect) {
+      correctCount += 1;
+      topicStats[q.topic].ok += 1;
+    }
+  });
+
+  const score = correctCount * 5;
+  const wrongList = appState.questions.filter(q => !q.isUserCorrect);
+  if (wrongList.length === 0) appState.reviewFilter = "all";
+
+  const displayList = appState.reviewFilter === "wrong" ? wrongList : appState.questions;
+
+  const topicBarsHtml = Object.entries(topicStats).map(([topic, st]) => {
+    const pct = Math.round((st.ok / st.total) * 100);
+    return `
+      <div class="t-bar-item">
+        <div class="t-bar-top">
+          <span>${topic}</span>
+          <span style="color:${st.ok === st.total ? 'var(--sage)' : 'var(--terracotta)'};">${st.ok} / ${st.total} 題 (${pct}%)</span>
+        </div>
+        <div class="t-bar-track"><div class="t-bar-fill" style="width:${pct}%;"></div></div>
+      </div>
+    `;
+  }).join("");
+
+  container.innerHTML = `
+    <section class="result-hero">
+      <div class="score-circle ${score >= 80 ? 'high' : ''}">
+        <div class="score-num">${score}</div>
+        <div class="score-unit">分（對 ${correctCount}/20 題）</div>
+      </div>
+
+      <div>
+        <h2 style="margin:0 0 6px; font-size:19px;">
+          ${score === 100 ? "🎓 太神啦！20 題滿分全對，對數定義與性質完全精通！" :
+            score >= 80 ? "🌟 表現優異！僅有少數幾題落入誘答陷阱，檢討完就能拿滿分！" :
+            "📋 測驗完成！請仔細閱讀下方錯題的「誘答陷阱分析」，再重新挑戰一次！"}
+        </h2>
+        <div class="topic-bars">${topicBarsHtml}</div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn btn-primary" onclick="startNewQuiz()">🔄 重新隨機測驗（新 20 題）</button>
+      </div>
+    </section>
+
+    <section class="review-controls">
+      <div class="filter-tabs">
+        <button class="f-tab ${appState.reviewFilter === 'wrong' ? 'active' : ''}" onclick="setReviewFilter('wrong')" ${wrongList.length === 0 ? 'disabled style="opacity:0.45"' : ''}>
+          ❌ 僅看錯誤題目回饋（${wrongList.length} 題）
+        </button>
+        <button class="f-tab ${appState.reviewFilter === 'all' ? 'active' : ''}" onclick="setReviewFilter('all')">
+          📖 查看全部 20 題詳解
+        </button>
+      </div>
+      <span style="font-size:12.5px; font-weight:700; color:var(--ink-muted);">
+        每題皆標示你選的答案、正確答案與「為何該選項是誤導陷阱」
+      </span>
+    </section>
+
+    <section class="review-list">
+      ${displayList.map(q => {
+        const userOpt = q.options[q.userPickIdx];
+        const correctIdx = q.options.findIndex(o => o.correct);
+        const correctOpt = q.options[correctIdx];
+        return `
+          <div class="rev-card ${q.isUserCorrect ? '' : 'wrong'}">
+            <div class="rev-head">
+              <div>
+                <span class="status-tag ${q.isUserCorrect ? 'ok' : 'bad'}">${q.isUserCorrect ? '✓ 答對 (+5分)' : '✗ 答錯'}</span>
+                <span style="font-weight:800; margin-left:8px; font-size:14px;">第 ${q.num} 題｜${q.typeLabel}</span>
+              </div>
+              <span class="q-topic-tag">${q.topic}</span>
+            </div>
+
+            <div class="rev-stem">${q.stem}</div>
+
+            <div class="rev-ans-row">
+              <div class="ans-pill ${q.isUserCorrect ? 'correct-ok' : 'user-bad'}">
+                你的選擇：(${letters[q.userPickIdx]}) ${userOpt.html}
+              </div>
+              ${!q.isUserCorrect ? `
+                <div class="ans-pill correct-ok">
+                  正確答案：(${letters[correctIdx]}) ${correctOpt.html}
+                </div>
+              ` : ""}
+            </div>
+
+            ${!q.isUserCorrect && userOpt.trap ? `
+              <div class="trap-alert">
+                <strong>⚠️ 誘答選項診斷：</strong>${userOpt.trap}
+              </div>
+            ` : ""}
+
+            <div class="explain-box">
+              <strong>💡 標準解題解析：</strong>${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </section>
+  `;
+}
+
+function setReviewFilter(mode) {
+  appState.reviewFilter = mode;
+  renderQuiz();
+}
+
+/* 白底流暢手寫計算紙引擎（支援黑筆、藍筆、紅筆、橡皮擦） */
+let savedPadDataUrl = "";
+let padTool = "dark";
+
+function setPadColor(tool) {
+  padTool = tool;
+  ["dark", "blue", "red", "eraser"].forEach(t => {
+    const el = document.getElementById("tool-" + t);
+    if (el) el.classList.toggle("active", t === tool);
+  });
+}
+
+function clearScratchpad() {
+  savedPadDataUrl = "";
+  const canvas = document.getElementById("scratchpad-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const r = canvas.getBoundingClientRect();
+  ctx.clearRect(0, 0, r.width, r.height);
+}
+
+function initScratchpad() {
+  const canvas = document.getElementById("scratchpad-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d", { alpha: true });
+
+  const rect = canvas.getBoundingClientRect();
+  if (!rect || rect.width === 0 || rect.height === 0) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.floor(rect.width * dpr);
+  canvas.height = Math.floor(rect.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  if (savedPadDataUrl) {
+    const img = new Image();
+    img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+    img.src = savedPadDataUrl;
+  }
+
+  const blockTouch = (e) => {
+    if (e.cancelable) e.preventDefault();
+  };
+  canvas.addEventListener("touchstart", blockTouch, { passive: false });
+  canvas.addEventListener("touchmove", blockTouch, { passive: false });
+
+  let drawing = false;
+  let lastPt = null;
+  let lastMid = null;
+  let cachedR = rect;
+
+  function applyBrush() {
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    if (padTool === "eraser") {
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.strokeStyle = "rgba(0,0,0,1)";
+      ctx.lineWidth = 22;
+    } else {
+      ctx.globalCompositeOperation = "source-over";
+      if (padTool === "red") ctx.strokeStyle = "#D95338";
+      else if (padTool === "blue") ctx.strokeStyle = "#1D63B8";
+      else ctx.strokeStyle = "#1E2230";
+      ctx.lineWidth = 2.4;
+    }
+  }
+
+  canvas.onpointerdown = (e) => {
+    if (e.cancelable) e.preventDefault();
+    cachedR = canvas.getBoundingClientRect();
+    drawing = true;
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch (err) {}
+    const pt = { x: e.clientX - cachedR.left, y: e.clientY - cachedR.top };
+    lastPt = pt;
+    lastMid = pt;
+    applyBrush();
+    ctx.beginPath();
+    ctx.moveTo(pt.x, pt.y);
+    ctx.lineTo(pt.x + 0.05, pt.y + 0.05);
+    ctx.stroke();
+  };
+
+  canvas.onpointermove = (e) => {
+    if (!drawing || !lastPt) return;
+    if (e.cancelable) e.preventDefault();
+    const list = (typeof e.getCoalescedEvents === "function" && e.getCoalescedEvents().length > 0)
+      ? e.getCoalescedEvents() : [e];
+    applyBrush();
+    ctx.beginPath();
+    ctx.moveTo(lastMid.x, lastMid.y);
+    for (let i = 0; i < list.length; i++) {
+      const pt = { x: list[i].clientX - cachedR.left, y: list[i].clientY - cachedR.top };
+      const mid = { x: (lastPt.x + pt.x) * 0.5, y: (lastPt.y + pt.y) * 0.5 };
+      ctx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y);
+      lastPt = pt;
+      lastMid = mid;
+    }
+    ctx.stroke();
+  };
+
+  const finishStroke = () => {
+    if (!drawing) return;
+    drawing = false;
+    lastPt = null;
+    lastMid = null;
+    try {
+      savedPadDataUrl = canvas.toDataURL();
+    } catch (err) {}
+  };
+
+  canvas.onpointerup = finishStroke;
+  canvas.onpointercancel = finishStroke;
+}
+
+function bootstrapQuiz() {
+  try {
+    startNewQuiz();
+  } catch (err) {
+    const c = document.getElementById("main-container");
+    if (c) {
+      c.innerHTML = `<div class="fallback-card" style="border-color:#D1495B;"><strong>程式執行異常：</strong>${err.message}</div>`;
+    }
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootstrapQuiz);
+} else {
+  bootstrapQuiz();
+}
+</script>
+</body>
+</html>
