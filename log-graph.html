@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>對數函數闖關挑戰 (iPad版)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <style>
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background-color: #f8fafc; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+
+        #portrait-toast { opacity: 0; pointer-events: none; transition: opacity 0.5s; transform: translateX(-50%); z-index: 100; }
+        @media (orientation: portrait) {
+            #portrait-toast { opacity: 1; }
+            #app-container { flex-direction: column; }
+            .left-panel { width: 100% !important; height: 50% !important; border-right: none; border-bottom: 2px solid #e2e8f0; }
+            .right-panel { width: 100% !important; height: 50% !important; }
+        }
+
+        .level-panel { display: none; height: 100%; animation: fade 0.3s ease-out; flex-direction: column; }
+        .level-active { display: flex; }
+        @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+        canvas.graph-canvas { touch-action: none; background-color: #ffffff; width: 100%; height: 100%; cursor: crosshair; }
+
+        .custom-checkbox input:checked + div { background-color: #475569; border-color: #475569; }
+        .custom-checkbox input:checked + div svg { display: block; }
+        .custom-radio input:checked + div { background-color: #4f46e5; border-color: #4f46e5; }
+        .custom-radio input:checked + div .inner-dot { display: block; }
+
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; height: 38px; cursor: pointer; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 28px; width: 28px; border-radius: 50%; background: #4f46e5; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3); margin-top: -10px; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 8px; background: #cbd5e1; border-radius: 4px; }
+
+        input[type=text]:disabled { background-color: #dcfce7; color: #166534; font-weight: bold; border-color: #86efac; cursor: not-allowed; }
+        input.active-cell { border-color: #4f46e5 !important; background-color: #eef2ff !important; box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.25); }
+
+        .msg-box { transition: all 0.3s; font-size: 0.92rem; line-height: 1.5; }
+        .msg-err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+        .msg-succ { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+        .msg-warn { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+
+        .left-panel-content { scroll-behavior: smooth; }
+
+        #toast-container { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+        .sys-toast { padding: 10px 20px; border-radius: 999px; color: white; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); animation: slideUp 0.3s ease-out, fadeOut 0.3s ease-in 2.7s forwards; }
+        .toast-err { background-color: #ef4444; }
+        .toast-succ { background-color: #10b981; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+        /* 手寫計算區（米白點陣紙・240Hz 流暢筆跡） */
+        .scratch-stage {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+            background-color: #fffefa;
+            background-image: radial-gradient(#cbd5e1 1.15px, transparent 1.15px);
+            background-size: 20px 20px;
+            touch-action: none;
+        }
+        #scratch-cvs {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            background: transparent !important;
+            touch-action: none !important;
+            cursor: crosshair;
+        }
+
+        /* 數字鍵盤按鈕 */
+        .kp-btn {
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            font-weight: 800;
+            font-size: 16px;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            transition: transform 0.08s ease, background 0.12s ease;
+        }
+        .kp-btn:active { transform: scale(0.94); background: #e0e7ff; }
+        .kp-btn.fn { background: #e2e8f0; font-size: 13px; }
+        .kp-btn.ok { background: #4f46e5; color: #fff; border-color: #4f46e5; font-size: 14px; }
+        .kp-btn.ok:active { background: #4338ca; }
+
+        /* 蘇格拉底紀錄列 */
+        .soc-log {
+            background: #f0fdf4;
+            border-left: 3px solid #16a34a;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 0.85rem;
+            color: #14532d;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen">
+
+    <div id="portrait-toast" class="fixed top-4 left-1/2 bg-amber-100 text-amber-800 px-6 py-3 rounded-full shadow-lg font-bold border border-amber-300 flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+        建議橫向操作以獲得最佳體驗
+    </div>
+
+    <div id="toast-container"></div>
+
+    <div id="app-container" class="flex w-full h-full p-2 gap-2 box-border">
+        <!-- Left Panel (動態寬度：繪圖關卡 4/12，其餘關卡 5/12) -->
+        <div id="left-panel" class="left-panel w-5/12 bg-white rounded-xl shadow flex flex-col overflow-hidden border border-slate-200 transition-all duration-200">
+            <header class="bg-indigo-900 text-white p-3 flex flex-col gap-2 shrink-0">
+                <div class="flex justify-between items-center">
+                    <h1 class="text-base font-bold">2-2.3 對數函數圖形互動學具</h1>
+                </div>
+                <div class="flex items-center justify-between px-1" id="prog-bar"></div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-3.5 relative left-panel-content" id="level-scroll">
+                
+                <!-- Level 1 -->
+                <div id="lvl-1" class="level-panel level-active">
+                    <h2 class="text-xl font-bold mb-3 border-b pb-2 text-slate-800">第 1 關：對數函數條件</h2>
+                    <p class="mb-4 text-slate-700 font-medium">若 \( f(x) = \log_a x \) 為一「對數函數」，其底數 \( a \) 和真數 \( x \) 須滿足哪些定義與條件？（複選）</p>
+                    <div id="l1-opts" class="space-y-2 mb-4"></div>
+                    <div id="l1-msg" class="msg-box hidden p-3 rounded mt-auto mb-2"></div>
+                    <button onclick="checkL1()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-lg text-lg transition">驗證答案</button>
+                    <button id="btn-next-1" onclick="nextLvl(2)" class="hidden mt-2 w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-lg text-lg transition">進入下一關 →</button>
+                </div>
+
+                <!-- Levels 2-5 -->
+                <div id="lvl-2" class="level-panel"></div>
+                <div id="lvl-3" class="level-panel"></div>
+                <div id="lvl-4" class="level-panel"></div>
+                <div id="lvl-5" class="level-panel"></div>
+
+                <!-- Level 6 (蘇格拉底 5 步大小判斷) -->
+                <div id="lvl-6" class="level-panel">
+                    <h2 class="text-xl font-bold mb-2 border-b pb-2 text-slate-800">第 6 關：大小判斷（蘇格拉底引導）</h2>
+                    <div id="l6-status" class="flex justify-between bg-slate-100 p-2 rounded mb-2 font-bold text-slate-700 text-sm"></div>
+                    <div class="bg-white p-3 rounded border mb-2 shadow-sm">
+                        <div class="text-sm font-bold text-indigo-900 mb-1" id="l6-q-title"></div>
+                        <div id="l6-soc-logs" class="space-y-1.5 mt-2"></div>
+                    </div>
+                    <div id="l6-step-box" class="bg-indigo-50/70 p-3 rounded border border-indigo-200 mb-2 shadow-sm">
+                        <div class="text-xs font-black text-indigo-700 mb-1" id="l6-step-badge"></div>
+                        <p class="font-bold text-slate-800 text-sm mb-2.5" id="l6-step-prompt"></p>
+                        <div id="l6-opts" class="space-y-2"></div>
+                    </div>
+                    <div id="l6-msg" class="msg-box hidden p-2.5 rounded mt-auto mb-2"></div>
+                    <button id="btn-l6-sub" onclick="checkL6Step()" class="w-full bg-indigo-700 hover:bg-indigo-600 text-white font-bold py-2.5 rounded-lg text-base transition">驗證此步驟</button>
+                    <button id="btn-l6-nxt" onclick="nextL6Q()" class="hidden w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 rounded-lg text-base transition">下一題 →</button>
+                    <button id="btn-next-6" onclick="nextLvl(7)" class="hidden mt-2 w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 rounded-lg text-lg transition">進入最終關卡 →</button>
+                </div>
+
+                <!-- Level 7 (總合複習：含蘇格拉底大小判斷流程) -->
+                <div id="lvl-7" class="level-panel">
+                    <h2 class="text-xl font-bold mb-2 border-b pb-2 text-slate-800">第 7 關：總合複習</h2>
+                    <div id="l7-status" class="flex justify-between bg-slate-100 p-2 rounded mb-2 font-bold text-slate-700 text-sm"></div>
+                    <div class="bg-white p-3.5 rounded border mb-2 shadow-sm">
+                        <h3 id="l7-q-title" class="font-bold mb-2 text-indigo-900"></h3>
+                        <div id="l7-soc-logs" class="space-y-1.5 mb-2"></div>
+                        <div id="l7-step-badge" class="hidden text-xs font-black text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded inline-block mb-1.5"></div>
+                        <p id="l7-step-prompt" class="hidden font-bold text-slate-800 text-sm mb-2"></p>
+                        <div id="l7-q-opts" class="space-y-2"></div>
+                    </div>
+                    <div id="l7-msg" class="msg-box hidden p-2.5 rounded mt-auto mb-2"></div>
+                    <button id="btn-l7-sub" onclick="checkL7()" class="w-full bg-indigo-700 hover:bg-indigo-600 text-white font-bold py-2.5 rounded-lg text-base transition">送出答案</button>
+                    <button id="btn-l7-nxt" onclick="nextL7()" class="hidden w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 rounded-lg text-base transition">下一題 →</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Right Panel (Canvas / 表格找點手寫計算區) -->
+        <div id="right-panel" class="right-panel w-7/12 relative h-full bg-white rounded-xl shadow border border-slate-200 overflow-hidden transition-all duration-200 flex flex-col">
+            <!-- 直角坐標畫布 -->
+            <canvas id="cvs" class="graph-canvas"></canvas>
+
+            <!-- 第 2、3、4、5 關「表格找點階段」專屬手寫計算區（驗證全對進入下一階段時自動移除！） -->
+            <div id="scratch-overlay" class="hidden absolute inset-0 bg-white flex-col z-30">
+                <div class="bg-slate-100 border-b border-slate-200 px-3 py-2 flex items-center justify-between flex-wrap gap-2 shrink-0">
+                    <div class="font-bold text-sm text-slate-700 flex items-center gap-1.5">
+                        ✏️ 表格找點手寫計算區（支援觸控筆與手指）
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button type="button" id="sp-dark" onclick="setScratchTool('dark')" class="px-2.5 py-1 rounded-md text-xs font-bold border border-indigo-500 bg-indigo-50 text-indigo-700">● 黑筆</button>
+                        <button type="button" id="sp-blue" onclick="setScratchTool('blue')" class="px-2.5 py-1 rounded-md text-xs font-bold border border-slate-300 bg-white text-blue-700">● 藍筆</button>
+                        <button type="button" id="sp-red" onclick="setScratchTool('red')" class="px-2.5 py-1 rounded-md text-xs font-bold border border-slate-300 bg-white text-red-600">● 紅筆</button>
+                        <button type="button" id="sp-eraser" onclick="setScratchTool('eraser')" class="px-2.5 py-1 rounded-md text-xs font-bold border border-slate-300 bg-white text-slate-700">🧽 橡皮擦</button>
+                        <button type="button" onclick="undoScratch()" class="px-2.5 py-1 rounded-md text-xs font-bold border border-slate-300 bg-amber-50 text-amber-800 hover:bg-amber-100">↩ 返回</button>
+                        <button type="button" onclick="clearScratch()" class="px-2.5 py-1 rounded-md text-xs font-bold border border-slate-300 bg-red-50 text-red-700 hover:bg-red-100">🗑️ 清除</button>
+                    </div>
+                </div>
+                <div class="scratch-stage">
+                    <canvas id="scratch-cvs"></canvas>
+                </div>
+                <div class="bg-indigo-50 border-t border-indigo-100 px-3 py-1.5 text-xs font-bold text-indigo-800 text-center shrink-0">
+                    完成左側全部表格填空後，此計算區將自動移除並展開大尺寸直角坐標平面！
+                </div>
+            </div>
+
+            <!-- 完全通關畫面 -->
+            <div id="victory" class="absolute inset-0 bg-white/95 backdrop-blur hidden flex-col items-center justify-center z-50">
+                <div class="text-7xl mb-4">🏆</div>
+                <h1 class="text-4xl font-black mb-2 text-indigo-900">完全通關！</h1>
+                <p class="text-lg text-slate-600 mb-6 font-bold">您已充分掌握對數函數的圖形與特徵</p>
+                <button onclick="location.reload()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105">重新挑戰</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const TOTAL_LVL = 7;
+    let curLvl = 1;
+    let maxUnlocked = 1;
+    let cvs, ctx, cw, ch, unit, ox, oy, dpr;
+    let activeInputMeta = null; // { lvl, idx, x }
+
+    // Core Data
+    let lData = {
+        2: {
+            step: 1, xs: [1/4, 1/2, 1, 2, 4], xLabels: ['\\frac{1}{4}', '\\frac{1}{2}', '1', '2', '4'],
+            targets: [], plotted: [], trace: [], traceMinY: Infinity, traceMaxY: -Infinity, traceDone: false,
+            funcStr: '\\log_2 x', func: x => Math.log2(x),
+            base: 2, isChallenge: false, showExpSym: false
+        },
+        3: {
+            step: 1, xs: [1/9, 1/3, 1, 3, 9], xLabels: ['\\frac{1}{9}', '\\frac{1}{3}', '1', '3', '9'],
+            targets: [], plotted: [], path: [], funcStr: '\\log_3 x', func: x => Math.log(x) / Math.log(3),
+            base: 3, isChallenge: true
+        },
+        4: {
+            step: 1, xs: [1/4, 1/2, 1, 2, 4], xLabels: ['\\frac{1}{4}', '\\frac{1}{2}', '1', '2', '4'],
+            targets: [], plotted: [], trace: [], traceMinY: Infinity, traceMaxY: -Infinity, traceDone: false,
+            funcStr: '\\log_{\\frac{1}{2}} x', func: x => Math.log(x) / Math.log(0.5),
+            base: 0.5, isChallenge: false, showExpSym: false, showXSym: false
+        },
+        5: {
+            step: 1, xs: [1/9, 1/3, 1, 3, 9], xLabels: ['\\frac{1}{9}', '\\frac{1}{3}', '1', '3', '9'],
+            targets: [], plotted: [], path: [], funcStr: '\\log_{\\frac{1}{3}} x', func: x => Math.log(x) / Math.log(1/3),
+            base: 1/3, isChallenge: true
+        }
+    };
+    let isDrawing = false, curPath = [];
+
+    // Level 1 Data
+    const l1Opts = [
+        { id:'l1a', t:'\\( a \\gt 0 \\)', c:true }, 
+        { id:'l1b', t:'\\( a \\neq 1 \\)', c:true }, 
+        { id:'l1c', t:'\\( a \\ge 0 \\)', c:false }, 
+        { id:'l1d', t:'\\( x \\gt 0 \\) (真數必為正)', c:true }, 
+        { id:'l1e', t:'\\( x \\in \\mathbb{R} \\) (任意實數)', c:false, isExpConfuse: true }, 
+        { id:'l1f', t:'\\( y \\gt 0 \\)', c:false, isRes: true }
+    ];
+
+    // Characteristics for Levels 2 & 4
+    const featOpts = {
+        2: [
+            {t:'恆過定點 \\( (1, 0) \\)', c:true},
+            {t:'恆在 \\( y \\) 軸右方', c:true},
+            {t:'為遞增函數', c:true},
+            {t:'與 \\( y=2^x \\) 對稱於直線 \\( y=x \\)', c:true},
+            {t:'過 \\( (0, 1) \\)', c:false},
+            {t:'會與 \\( y \\) 軸相交', c:false},
+            {t:'為遞減函數', c:false}
+        ],
+        4: [
+            {t:'恆過定點 \\( (1, 0) \\)', c:true},
+            {t:'恆在 \\( y \\) 軸右方', c:true},
+            {t:'為遞減函數', c:true},
+            {t:'與 \\( y=\\log_2 x \\) 對稱於 \\( x \\) 軸', c:true},
+            {t:'為遞增函數', c:false},
+            {t:'會與 \\( y \\) 軸相交', c:false},
+            {t:'過 \\( (0, 1) \\)', c:false}
+        ]
+    };
+
+    // Level 6 Socratic Comparison Pool
+    const l6Pool = [
+        {
+            type:'inc', baseTex:'2', baseRange:'gt1', mono:'inc',
+            items:['\\log_2 5', '\\log_2 0.7', '\\log_2 3'],
+            argsSorted:['0.7', '3', '5'],
+            sorted:['\\log_2 0.7', '\\log_2 3', '\\log_2 5'],
+            exp:'底數 \\( 2 \\gt 1 \\) (遞增)，真數越大，對數值越大。'
+        },
+        {
+            type:'inc', baseTex:'3', baseRange:'gt1', mono:'inc',
+            items:['\\log_3 4', '\\log_3 6', '\\log_3 5'],
+            argsSorted:['4', '5', '6'],
+            sorted:['\\log_3 4', '\\log_3 5', '\\log_3 6'],
+            exp:'底數 \\( 3 \\gt 1 \\) (遞增)，真數越大，對數值越大。'
+        },
+        {
+            type:'inc', baseTex:'5', baseRange:'gt1', mono:'inc',
+            items:['\\log_5 7', '\\log_5 2', '\\log_5 0.4'],
+            argsSorted:['0.4', '2', '7'],
+            sorted:['\\log_5 0.4', '\\log_5 2', '\\log_5 7'],
+            exp:'底數 \\( 5 \\gt 1 \\) (遞增)，真數越大，對數值越大。'
+        },
+        {
+            type:'dec', baseTex:'0.3', baseRange:'0to1', mono:'dec',
+            items:['\\log_{0.3} \\frac{1}{5}', '\\log_{0.3} 6', '\\log_{0.3} 2'],
+            argsSorted:['\\frac{1}{5}', '2', '6'],
+            sorted:['\\log_{0.3} 6', '\\log_{0.3} 2', '\\log_{0.3} \\frac{1}{5}'],
+            exp:'底數 \\( 0 \\lt 0.3 \\lt 1 \\) (遞減)，真數越大，對數值反而越小。'
+        },
+        {
+            type:'dec', baseTex:'\\frac{1}{3}', baseRange:'0to1', mono:'dec',
+            items:['\\log_{\\frac{1}{3}} \\frac{1}{5}', '\\log_{\\frac{1}{3}} \\frac{1}{6}', '\\log_{\\frac{1}{3}} \\frac{1}{7}'],
+            argsSorted:['\\frac{1}{7}', '\\frac{1}{6}', '\\frac{1}{5}'],
+            sorted:['\\log_{\\frac{1}{3}} \\frac{1}{5}', '\\log_{\\frac{1}{3}} \\frac{1}{6}', '\\log_{\\frac{1}{3}} \\frac{1}{7}'],
+            exp:'底數 \\( 0 \\lt \\frac{1}{3} \\lt 1 \\) (遞減)，且 \\( \\frac{1}{7} \\lt \\frac{1}{6} \\lt \\frac{1}{5} \\)，套入後變號得 \\( \\log_{\\frac{1}{3}}\\frac{1}{7} \\gt \\log_{\\frac{1}{3}}\\frac{1}{6} \\gt \\log_{\\frac{1}{3}}\\frac{1}{5} \\)。'
+        },
+        {
+            type:'dec', baseTex:'\\frac{1}{2}', baseRange:'0to1', mono:'dec',
+            items:['\\log_{\\frac{1}{2}} 3', '\\log_{\\frac{1}{2}} 0.5', '\\log_{\\frac{1}{2}} 5'],
+            argsSorted:['0.5', '3', '5'],
+            sorted:['\\log_{\\frac{1}{2}} 5', '\\log_{\\frac{1}{2}} 3', '\\log_{\\frac{1}{2}} 0.5'],
+            exp:'底數 \\( 0 \\lt \\frac{1}{2} \\lt 1 \\) (遞減)，真數越大，對數值反而越小。'
+        }
+    ];
+    let l6Qs = [], l6Idx = 0, l6Step = 1, l6Logs = [], l6Mistakes = 0;
+
+    // Level 7 Pool (includes Socratic comparison items!)
+    const l7Pool = [
+        { type:'s', q:'\\( y=\\log_a x \\) 的底數與真數條件為何？', opts:[{t:'\\( a \\gt 0, a \\neq 1 \\) 且 \\( x \\gt 0 \\)', c:true}, {t:'\\( a \\gt 0 \\) 且 \\( x \\in \\mathbb{R} \\)', c:false}, {t:'\\( a \\ge 0 \\) 且 \\( x \\ge 0 \\)', c:false}] },
+        { type:'s', q:'對數函數圖形恆通過哪一個定點？', opts:[{t:'\\( (1, 0) \\)', c:true}, {t:'\\( (0, 1) \\)', c:false}, {t:'\\( (0, 0) \\)', c:false}] },
+        { type:'s', q:'\\( y=\\log_3 x \\) 為遞增或遞減函數？', opts:[{t:'遞增函數', c:true}, {t:'遞減函數', c:false}] },
+        { type:'s', q:'\\( y=\\log_{\\frac{1}{3}} x \\) 為遞增或遞減函數？', opts:[{t:'遞減函數', c:true}, {t:'遞增函數', c:false}] },
+        { type:'s', q:'\\( y=\\log_a x \\) 與 \\( y=a^x \\) 的圖形對稱於哪一條直線？', opts:[{t:'直線 \\( y=x \\)', c:true}, {t:'\\( x \\) 軸', c:false}, {t:'\\( y \\) 軸', c:false}] },
+        { type:'s', q:'\\( y=\\log_a x \\) 與 \\( y=\\log_{\\frac{1}{a}} x \\) 的圖形對稱於？', opts:[{t:'\\( x \\) 軸', c:true}, {t:'\\( y \\) 軸', c:false}, {t:'直線 \\( y=x \\)', c:false}] },
+        { type:'m', q:'下列哪些函數為「遞減」函數？', opts:[{t:'\\( y=\\log_{\\frac{1}{2}} x \\)', c:true}, {t:'\\( y=\\log_{0.3} x \\)', c:true}, {t:'\\( y=\\log_3 x \\)', c:false}] },
+        { type:'m', q:'關於對數函數 \\( y=\\log_a x \\) 的圖形特徵，下列何者正確？', opts:[{t:'圖形恆在 \\( y \\) 軸右方', c:true}, {t:'恆通過定點 \\( (1, 0) \\)', c:true}, {t:'圖形會與 \\( y \\) 軸相交', c:false}] },
+        { type:'m', q:'下列哪些為合法的對數函數？', opts:[{t:'\\( y=\\log_{\\sqrt{2}} x \\)', c:true}, {t:'\\( y=\\log_{-2} x \\)', c:false}, {t:'\\( y=\\log_1 x \\)', c:false}, {t:'\\( y=\\log_{0.5} x \\)', c:true}] },
+        {
+            type:'soc',
+            baseTex:'4', baseRange:'gt1', mono:'inc',
+            items:['\\log_4 9', '\\log_4 2', '\\log_4 0.5'],
+            argsSorted:['0.5', '2', '9'],
+            sorted:['\\log_4 0.5', '\\log_4 2', '\\log_4 9'],
+            q:'請依蘇格拉底步驟比較大小：\\( \\log_4 9 , \\log_4 2 , \\log_4 0.5 \\)'
+        },
+        {
+            type:'soc',
+            baseTex:'0.5', baseRange:'0to1', mono:'dec',
+            items:['\\log_{0.5} 7', '\\log_{0.5} 1', '\\log_{0.5} 3'],
+            argsSorted:['1', '3', '7'],
+            sorted:['\\log_{0.5} 7', '\\log_{0.5} 3', '\\log_{0.5} 1'],
+            q:'請依蘇格拉底步驟比較大小：\\( \\log_{0.5} 7 , \\log_{0.5} 1 , \\log_{0.5} 3 \\)'
+        }
+    ];
+    let l7Qs = [], l7Idx = 0, l7Score = 0, l7SocStep = 1, l7SocLogs = [], l7SocFailed = false;
+
+    // Utils
+    const shuf = arr => arr.slice().sort(() => Math.random() - 0.5);
+    const msg = (id, txt, type) => {
+        let el = document.getElementById(id);
+        el.innerHTML = txt;
+        renderMath(el);
+        el.className = `msg-box p-2.5 rounded mt-auto mb-2 font-medium msg-${type}`;
+    };
+    const showToast = (txt, type='err') => {
+        let box = document.createElement('div');
+        box.className = `sys-toast toast-${type}`;
+        box.innerText = txt;
+        let container = document.getElementById('toast-container');
+        container.appendChild(box);
+        setTimeout(() => { if(box.parentNode) box.parentNode.removeChild(box); }, 3000);
+    };
+    const renderMath = (el=document.body) => {
+        if(window.renderMathInElement) renderMathInElement(el, {delimiters: [{left: "\\(", right: "\\)", display: false}]});
+    };
+
+    // Init
+    window.onload = () => {
+        buildLvlHTML(); initUI(); initCvs(); initScratch();
+        genL1(); renderMath();
+        window.addEventListener('resize', () => { initCvs(); resizeScratch(); });
+        cvs.addEventListener('pointerdown', pDown);
+        cvs.addEventListener('pointermove', pMove);
+        window.addEventListener('pointerup', pUp);
+        cvs.addEventListener('pointercancel', pUp);
+        cvs.addEventListener('pointerleave', pUp);
+    };
+
+    // Layout Ratio Switcher (Larger Cartesian Plane for Levels 2-5!)
+    function applyLayoutForLevel(l) {
+        const left = document.getElementById('left-panel');
+        const right = document.getElementById('right-panel');
+        if (l >= 2 && l <= 5) {
+            left.classList.remove('w-5/12'); left.classList.add('w-4/12');
+            right.classList.remove('w-7/12'); right.classList.add('w-8/12');
+        } else {
+            left.classList.remove('w-4/12'); left.classList.add('w-5/12');
+            right.classList.remove('w-8/12'); right.classList.add('w-7/12');
+        }
+        setTimeout(() => { initCvs(); resizeScratch(); }, 220);
+        updateScratchVisibility();
+    }
+
+    function updateScratchVisibility() {
+        const ov = document.getElementById('scratch-overlay');
+        if (curLvl >= 2 && curLvl <= 5 && lData[curLvl] && lData[curLvl].step === 1) {
+            ov.classList.remove('hidden');
+            ov.classList.add('flex');
+            setTimeout(() => resizeScratch(true), 40);
+        } else {
+            ov.classList.add('hidden');
+            ov.classList.remove('flex');
+        }
+    }
+
+    // UI & Nav
+    function initUI() { updateProg(); }
+    function updateProg() {
+        let pb = document.getElementById('prog-bar'); pb.innerHTML = '';
+        for(let i=1; i<=TOTAL_LVL; i++) {
+            let isUnl = i <= maxUnlocked, isCur = i === curLvl;
+            let bg = isCur ? 'bg-indigo-600 ring-2 ring-indigo-300 transform scale-110 cursor-pointer shadow-md' : (isUnl ? 'bg-green-500 cursor-pointer hover:bg-green-400' : 'bg-slate-200 text-slate-400');
+            let txt = (isUnl && !isCur) ? '✓' : i;
+            let tc = (isUnl || isCur) ? 'text-white' : 'text-slate-500';
+            pb.innerHTML += `
+                <div onclick="if(${isUnl}) gotoLvl(${i})" class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0 transition-all ${bg} ${tc}">${txt}</div>
+                ${i<TOTAL_LVL ? `<div class="flex-1 h-1 mx-1 rounded ${i<maxUnlocked?'bg-green-500':'bg-slate-200'}"></div>` : ''}`;
+        }
+    }
+    function gotoLvl(l) {
+        if(l <= maxUnlocked) {
+            document.querySelectorAll('.level-panel').forEach(e => e.classList.remove('level-active'));
+            document.getElementById(`lvl-${l}`).classList.add('level-active');
+            curLvl = l; activeInputMeta = null;
+            updateProg(); applyLayoutForLevel(l);
+            document.getElementById('level-scroll').scrollTop = 0;
+            if(l>=2 && l<=5 && lData[l].step===1) {
+                focusFirstOpenCell(l);
+                clearScratch();
+            }
+            if(l===6 && l6Qs.length===0) genL6();
+            if(l===7 && l7Qs.length===0) genL7();
+        }
+    }
+    function nextLvl(l) {
+        if(l > maxUnlocked) maxUnlocked = l;
+        gotoLvl(l);
+    }
+
+    // Build Levels 2-5 HTML with Numeric Keypad
+    function buildLvlHTML() {
+        [2,3,4,5].forEach(l => {
+            let d = lData[l];
+            let xs = d.xs;
+            let titleTag = d.isChallenge ? '動手描點挑戰' : (l<4 ? '\\( a \\gt 1 \\) 圖形' : '\\( 0 \\lt a \\lt 1 \\) 圖形');
+            let expFormula = l === 2 ? 'y = 2^x' : 'y = (\\frac{1}{2})^x';
+
+            let symButtonsHTML = l === 2
+                ? `<button id="btn-exp-sym-2" onclick="toggleSym(2, 'exp')" disabled class="w-full opacity-50 cursor-not-allowed border border-emerald-300 bg-white text-emerald-800 font-bold py-2 px-2 rounded text-xs transition">🔒 疊合 \\( ${expFormula} \\) 與 \\( y=x \\)</button>`
+                : `<div class="grid grid-cols-2 gap-2">
+                       <button id="btn-exp-sym-4" onclick="toggleSym(4, 'exp')" disabled class="opacity-50 cursor-not-allowed border border-emerald-300 bg-white text-emerald-800 font-bold py-1.5 px-2 rounded text-xs transition">🔒 疊合 \\( ${expFormula} \\) 與 \\( y=x \\)</button>
+                       <button id="btn-x-sym-4" onclick="toggleSym(4, 'x')" disabled class="opacity-50 cursor-not-allowed border border-sky-300 bg-white text-sky-800 font-bold py-1.5 px-2 rounded text-xs transition">🔒 疊合 \\( y=\\log_2 x \\) (對稱 \\( x \\) 軸)</button>
+                   </div>`;
+
+            let html = `
+                <h2 class="text-lg font-bold mb-2 border-b pb-1.5 text-slate-800">第 ${l} 關：${titleTag}</h2>
+                <p class="font-bold mb-2 text-indigo-700 text-base">任務目標：\\( y = ${d.funcStr} \\)</p>
+                
+                <div class="mb-2.5">
+                    <p class="font-bold text-xs mb-1.5 text-slate-700">1. 點選空格，用下方數字鍵盤計算填表（右方附手寫區）</p>
+                    <div class="grid grid-cols-6 gap-1 text-center bg-slate-100 p-1.5 rounded border border-slate-200 shadow-sm text-xs">
+                        <div class="font-bold p-1 border-r border-b border-slate-300 flex items-center justify-center">\\( x \\)</div>
+                        ${d.xLabels.map(lbl=>`<div class="p-1 font-bold border-b border-slate-300 flex items-center justify-center">\\( ${lbl} \\)</div>`).join('')}
+                        <div class="font-bold p-1 border-r border-slate-300 flex items-center justify-center">\\( y \\)</div>
+                        ${xs.map((x,i)=>`<input type="text" readonly inputmode="none" id="l${l}i${i}" class="text-center border border-slate-300 rounded outline-none py-1.5 bg-white font-bold text-indigo-700 cursor-pointer" onclick="focusCell(${l}, ${i}, ${x})" placeholder="?">`).join('')}
+                    </div>
+                </div>
+
+                <!-- 內建數字鍵盤（含負號、分數、退格、清除、確定） -->
+                <div id="l${l}kp" class="mb-3 bg-slate-100 border border-slate-200 rounded-lg p-2">
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button type="button" class="kp-btn" onclick="kpPress(${l}, '7')">7</button>
+                        <button type="button" class="kp-btn" onclick="kpPress(${l}, '8')">8</button>
+                        <button type="button" class="kp-btn" onclick="kpPress(${l}, '9')">9</button>
+                        <button type="button" class="kp-btn fn" onclick="kpPress(${l}, 'BACK')">⌫</button>
+                        <button type="button" class="kp-btn" onclick="kpPress(${l}, '4')">4</button>
+                        <button type="button" class="kp-btn" onclick="kpPress(${l}, '5')">5</button>
+                        <button type="button" class="kp-btn" onclick="kpPress(${l}, '6')">6</button>
+                        <button type="button" class="kp-btn fn" onclick="kpPress(${l}, '-')">負 −</button>
+                        <button type="button" class="kp-btn" onclick="kpPress(${l}, '1')">1</button>
+                        <button type="button" class="kp-btn" onclick="kpPress(${l}, '2')">2</button>
+                        <button type="button" class="kp-btn" onclick="kpPress(${l}, '3')">3</button>
+                        <button type="button" class="kp-btn fn" onclick="kpPress(${l}, '/')">分數 /</button>
+                        <button type="button" class="kp-btn fn" onclick="kpPress(${l}, 'CLR')">清除</button>
+                        <button type="button" class="kp-btn" onclick="kpPress(${l}, '0')">0</button>
+                        <button type="button" class="kp-btn ok col-span-2" onclick="kpSubmit(${l})">✓ 確定</button>
+                    </div>
+                </div>
+
+                <div id="l${l}s2" class="hidden mb-3 p-3 bg-indigo-50 border border-indigo-200 shadow-sm rounded">
+                    <p class="font-bold text-indigo-900 text-sm mb-1">2. 座標點位繪製</p>
+                    <p class="text-indigo-700 text-xs">請在右側已放大的直角坐標平面中，點擊精準描出剛才計算出的 5 個點。</p>
+                    <p class="text-indigo-600 font-bold mt-2 text-xs bg-indigo-100 py-1 px-2.5 rounded inline-block">完成進度：<span id="l${l}cnt">0</span> / ${xs.length}</p>
+                </div>
+            `;
+            
+            if(d.isChallenge) {
+                html += `
+                <div id="l${l}s3" class="hidden mb-3 p-3 bg-amber-50 border border-amber-200 shadow-sm rounded">
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <p class="font-bold text-amber-900 text-sm">3. 手繪平滑曲線</p>
+                            <p class="text-amber-700 text-xs mt-1">請在右方坐標系由左至右拖曳手指，連貫畫出曲線，不可碰觸或跨過 \\( y \\) 軸。</p>
+                        </div>
+                        <button onclick="clearCurve(${l})" class="bg-amber-200 hover:bg-amber-300 text-amber-900 px-2.5 py-1.5 rounded text-xs font-bold transition shadow-sm shrink-0">清除重畫</button>
+                    </div>
+                </div>`;
+            } else {
+                html += `
+                <div id="l${l}s3" class="hidden mb-3 p-3 bg-slate-50 border border-slate-200 shadow-sm rounded">
+                    <p class="font-bold text-slate-800 text-sm mb-1">3. 拖曳滑桿觀察連續軌跡</p>
+                    <p class="text-xs text-slate-500 mb-1">拖曳滑桿從左端滑向右端，<strong>觀察完畢後才解鎖對稱性疊合</strong>：</p>
+                    <input type="range" min="-5" max="3.3" step="0.02" value="-5" oninput="doTrace(this.value, ${l})">
+                    <div id="trace-status-${l}" class="text-xs font-bold text-amber-700 mb-2">⏳ 請持續拖曳滑桿觀察曲線變化…</div>
+                    <div class="mb-2">${symButtonsHTML}</div>
+                    <button id="btn-finish-trace-${l}" onclick="finishTrace(${l})" disabled class="w-full opacity-50 cursor-not-allowed bg-slate-700 text-white font-bold rounded py-2 text-sm shadow-sm transition">軌跡觀察完畢</button>
+                </div>
+                <div id="l${l}s4" class="hidden mb-3">
+                    <p class="font-bold text-sm mb-2 text-indigo-900">4. 根據圖形勾選正確特徵 (複選)</p>
+                    <div id="l${l}opts" class="space-y-1.5 text-sm mb-2"></div>
+                    <button onclick="checkFeat(${l})" class="w-full bg-indigo-700 hover:bg-indigo-600 transition text-white font-bold rounded-lg py-2.5 text-base shadow-sm">驗證特徵</button>
+                </div>`;
+            }
+            html += `<div id="l${l}-msg" class="msg-box hidden text-center"></div>
+                     <button id="btn-next-${l}" onclick="nextLvl(${l+1})" class="hidden w-full bg-green-600 hover:bg-green-500 transition shadow-sm text-white font-bold py-2.5 rounded-lg text-base mt-2">進入下一關 →</button>`;
+            
+            document.getElementById(`lvl-${l}`).innerHTML = html;
+        });
+    }
+
+    // Numeric Keypad Logic
+    function focusCell(l, i, x) {
+        let el = document.getElementById(`l${l}i${i}`);
+        if (!el || el.disabled) return;
+        document.querySelectorAll(`#lvl-${l} input[type=text]`).forEach(inp => inp.classList.remove('active-cell'));
+        el.classList.add('active-cell');
+        activeInputMeta = { lvl: l, idx: i, x: x };
+    }
+
+    function focusFirstOpenCell(l) {
+        let d = lData[l];
+        for (let i = 0; i < d.xs.length; i++) {
+            let el = document.getElementById(`l${l}i${i}`);
+            if (el && !el.disabled) {
+                focusCell(l, i, d.xs[i]);
+                return;
+            }
+        }
+    }
+
+    function kpPress(l, key) {
+        if (!activeInputMeta || activeInputMeta.lvl !== l) focusFirstOpenCell(l);
+        if (!activeInputMeta || activeInputMeta.lvl !== l) return;
+        let el = document.getElementById(`l${l}i${activeInputMeta.idx}`);
+        if (!el || el.disabled) return;
+
+        let cur = el.value || '';
+        if (key === 'CLR') cur = '';
+        else if (key === 'BACK') cur = cur.slice(0, -1);
+        else if (key === '-') cur = cur.startsWith('-') ? cur.slice(1) : '-' + cur;
+        else if (key === '/') {
+            if (!cur.includes('/') && /\d/.test(cur)) cur += '/';
+        } else {
+            if (cur.length < 6) cur += key;
+        }
+        el.value = cur;
+    }
+
+    function kpSubmit(l) {
+        if (!activeInputMeta || activeInputMeta.lvl !== l) return;
+        checkCell(l, activeInputMeta.idx, activeInputMeta.x);
+    }
+
+    function parseVal(str) {
+        if (!str || str.trim() === '') return NaN;
+        if (str.includes('/')) {
+            let parts = str.split('/');
+            let n = parseFloat(parts[0]), d = parseFloat(parts[1]);
+            if (isNaN(n) || isNaN(d) || d === 0) return NaN;
+            return n / d;
+        }
+        return parseFloat(str);
+    }
+
+    // Graph Canvas Core
+    function initCvs() {
+        cvs = document.getElementById('cvs');
+        let rect = cvs.parentElement.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        dpr = window.devicePixelRatio || 1;
+        cvs.width = rect.width * dpr; cvs.height = rect.height * dpr;
+        ctx = cvs.getContext('2d'); ctx.scale(dpr, dpr);
+        cw = rect.width; ch = rect.height;
+        unit = Math.min(cw, ch) / 21.4;
+        ox = cw / 2; oy = ch / 2;
+        draw();
+    }
+    const px = x => ox + x * unit; const py = y => oy - y * unit;
+    const lx = x => (x - ox) / unit; const ly = y => (oy - y) / unit;
+
+    function draw() {
+        if (!ctx) return;
+        ctx.clearRect(0,0,cw,ch);
+
+        // Grid lines + ALL integer labels (-10..-1, 1..10 including 1, 3, 5, 7, 9)
+        ctx.lineWidth=1; ctx.strokeStyle='#e2e8f0'; ctx.fillStyle='#475569'; ctx.font='bold 10.5px sans-serif';
+        ctx.textAlign="center"; ctx.textBaseline="middle";
+        for(let i=-10; i<=10; i++) {
+            if(i!==0) {
+                ctx.beginPath(); ctx.moveTo(px(i), py(-10)); ctx.lineTo(px(i), py(10)); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(px(-10), py(i)); ctx.lineTo(px(10), py(i)); ctx.stroke();
+                ctx.fillText(i, px(i), py(0)+13);
+                ctx.fillText(i, px(0)-13, py(i));
+            }
+        }
+
+        // Axes & Arrows
+        ctx.lineWidth=2; ctx.strokeStyle='#0f172a'; ctx.fillStyle='#0f172a';
+        ctx.beginPath(); ctx.moveTo(px(-10.4), py(0)); ctx.lineTo(px(10.4), py(0)); ctx.stroke(); 
+        ctx.beginPath(); ctx.moveTo(px(10.4), py(0)); ctx.lineTo(px(10.4)-8, py(0)-4); ctx.lineTo(px(10.4)-8, py(0)+4); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(px(0), py(-10.4)); ctx.lineTo(px(0), py(10.4)); ctx.stroke(); 
+        ctx.beginPath(); ctx.moveTo(px(0), py(10.4)); ctx.lineTo(px(0)-4, py(10.4)+8); ctx.lineTo(px(0)+4, py(10.4)+8); ctx.fill();
+        ctx.font='italic bold 16px serif'; ctx.fillText('x', px(10.4)-8, py(0)+20); ctx.fillText('y', px(0)-20, py(10.4)+10); ctx.fillText('O', px(0)-12, py(0)+12);
+
+        let d = lData[curLvl];
+        if(!d) return;
+
+        // Optional Symmetry Guides (only unlocked after slider trace is completed)
+        if(d.showExpSym) {
+            ctx.save();
+            ctx.setLineDash([6, 5]);
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = '#64748b';
+            ctx.beginPath(); ctx.moveTo(px(-10), py(-10)); ctx.lineTo(px(10), py(10)); ctx.stroke();
+            ctx.restore();
+            ctx.fillStyle = '#475569'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('y = x', px(8.2), py(9.2));
+
+            let expPts = [];
+            for(let t=-10; t<=10; t+=0.05) {
+                let yv = Math.pow(d.base, t);
+                if(yv >= -10 && yv <= 10) expPts.push({x:t, y:yv});
+            }
+            drawLine(expPts, '#10b981', 2.2);
+            ctx.fillStyle = '#059669'; ctx.font = 'bold 12px sans-serif';
+            ctx.fillText(d.base === 2 ? 'y = 2ˣ' : 'y = (1/2)ˣ', d.base === 2 ? px(3.8) : px(-4.2), py(7.2));
+        }
+
+        if(d.showXSym && curLvl === 4) {
+            let symPts = [];
+            for(let yv=-10; yv<=10; yv+=0.05) {
+                let xv = Math.pow(2, yv);
+                if(xv > 0 && xv <= 10.2) symPts.push({x:xv, y:yv});
+            }
+            drawLine(symPts, '#0ea5e9', 2.2);
+            ctx.fillStyle = '#0284c7'; ctx.font = 'bold 12px sans-serif';
+            ctx.fillText('y = log₂ x', px(7.6), py(4.2));
+        }
+
+        if(d.trace) d.trace.forEach(p => drawPt(p.x, p.y, '#3b82f6', 1.6));
+        d.plotted.forEach(p => drawPt(p.x, p.y, '#ef4444', 4.2));
+        if(d.path && d.path.length) drawLine(d.path, '#8b5cf6', 2.8);
+        if(isDrawing && curPath.length) drawLine(curPath, '#8b5cf6', 2.8);
+    }
+
+    function drawPt(x, y, c, r) {
+        if(x<-10.5||x>10.5||y<-10.5||y>10.5) return;
+        ctx.beginPath(); ctx.arc(px(x), py(y), r, 0, Math.PI*2); ctx.fillStyle=c; ctx.fill();
+    }
+    function drawLine(pts, c, w) {
+        ctx.beginPath(); ctx.strokeStyle=c; ctx.lineWidth=w; ctx.lineJoin='round'; ctx.lineCap='round';
+        let started = false;
+        for(let i=0; i<pts.length; i++) {
+            if(pts[i].x<-10.5||pts[i].x>10.5||pts[i].y<-10.5||pts[i].y>10.5) continue;
+            if(!started) { ctx.moveTo(px(pts[i].x), py(pts[i].y)); started = true; } 
+            else ctx.lineTo(px(pts[i].x), py(pts[i].y));
+        }
+        ctx.stroke();
+    }
+
+    // Graph Pointer Events
+    function pDown(e) {
+        let d = lData[curLvl]; if(!d || d.step === 1) return;
+        let rect = cvs.getBoundingClientRect();
+        let cx = lx(e.clientX - rect.left), cy = ly(e.clientY - rect.top);
+
+        if(d.step === 2) {
+            let hit = d.targets.find(t => !d.plotted.some(p=>p.id===t.id) && Math.hypot(cx-t.x, cy-t.y) <= 0.42);
+            if(hit) {
+                d.plotted.push({...hit});
+                document.getElementById(`l${curLvl}cnt`).innerText = d.plotted.length;
+                draw();
+                if(d.plotted.length === d.targets.length) {
+                    d.step = 3; 
+                    document.getElementById(`l${curLvl}s3`).classList.remove('hidden');
+                    msg(`l${curLvl}-msg`, '座標描點完成！請進行下一步。', 'succ');
+                    document.getElementById('level-scroll').scrollTop = 9999;
+                }
+            } else {
+                showToast("點擊位置誤差過大，請對準正確座標！", "err");
+            }
+        } else if(d.step === 3 && d.isChallenge) {
+            isDrawing = true; curPath = [{x:cx, y:cy}];
+        }
+    }
+    function pMove(e) {
+        if(!isDrawing) return;
+        let rect = cvs.getBoundingClientRect();
+        curPath.push({x: lx(e.clientX - rect.left), y: ly(e.clientY - rect.top)});
+        draw();
+    }
+    function pUp() {
+        if(!isDrawing) return;
+        isDrawing = false;
+        if(curPath.length < 5) { curPath=[]; draw(); return; }
+        let fb = validateCurve(curLvl, curPath);
+        if(fb !== true) {
+            msg(`l${curLvl}-msg`, `❌ 繪製錯誤：${fb}<br><span class="text-xs font-normal text-red-700">請按「清除重畫」再試一次。</span>`, 'err');
+        } else {
+            msg(`l${curLvl}-msg`, '✅ 完美的平滑曲線！', 'succ');
+            lData[curLvl].path = [...curPath]; 
+            document.getElementById(`btn-next-${curLvl}`).classList.remove('hidden');
+        }
+        draw();
+    }
+
+    function validateCurve(lvl, path) {
+        let pts = lData[lvl].targets; 
+        let isInc = (lvl === 3);
+        for(let i = 1; i < path.length; i++) {
+            if(path[i].x < path[i-1].x - 0.14) return "不可往回畫！請由左至右平滑描繪。";
+        }
+        for(let i = 1; i < path.length; i++) {
+            if(isInc && path[i].y < path[i-1].y - 0.18) return "圖形過度扭曲！此為遞增函數，曲線應平滑上升。";
+            if(!isInc && path[i].y > path[i-1].y + 0.18) return "圖形過度扭曲！此為遞減函數，曲線應平滑下降。";
+        }
+        if(path.some(p => p.x <= 0.01)) return "圖形不可與 y 軸相交或跑到 y 軸左方（真數 x 必大於 0）！";
+        let maxTargetX = Math.max(...pts.map(p=>p.x)); 
+        let maxPathX = Math.max(...path.map(p=>p.x));
+        let minPathX = Math.min(...path.map(p=>p.x));
+        if(minPathX > 0.45 || maxPathX <= maxTargetX + 0.15) return "請將曲線向左貼近 y 軸、向右延伸超出最右邊的點！";
+        let passAll = pts.every(pt => path.some(p => Math.hypot(p.x - pt.x, p.y - pt.y) <= 0.45));
+        if(!passAll) return "未準確通過所有的指定點！請確保曲線貼合你描出的 5 個點。";
+        return true;
+    }
+
+    function clearCurve(l) {
+        lData[l].path = []; curPath = []; draw();
+        msg(`l${l}-msg`, '已清除畫布，請重新描繪圖形。', 'warn');
+        document.getElementById(`btn-next-${l}`).classList.add('hidden');
+    }
+
+    /* =========================================================
+       表格找點專屬手寫計算區（240Hz 流暢不斷線・黑藍紅・橡皮擦・返回・清除）
+       ========================================================= */
+    let spCvs, spCtx, spTool = 'dark', spHistory = [], spRect = null;
+
+    function initScratch() {
+        spCvs = document.getElementById('scratch-cvs');
+        if (!spCvs) return;
+        spCtx = spCvs.getContext('2d', { alpha: true });
+
+        const blockTouch = (e) => { if (e.cancelable) e.preventDefault(); };
+        spCvs.addEventListener('touchstart', blockTouch, { passive: false });
+        spCvs.addEventListener('touchmove', blockTouch, { passive: false });
+
+        let drawing = false, lastPt = null, lastMid = null, activeId = null;
+
+        function applyBrush() {
+            spCtx.lineCap = 'round';
+            spCtx.lineJoin = 'round';
+            if (spTool === 'eraser') {
+                spCtx.globalCompositeOperation = 'destination-out';
+                spCtx.strokeStyle = 'rgba(0,0,0,1)';
+                spCtx.lineWidth = 22;
+            } else {
+                spCtx.globalCompositeOperation = 'source-over';
+                spCtx.strokeStyle = spTool === 'red' ? '#dc2626' : (spTool === 'blue' ? '#1d4ed8' : '#1e293b');
+                spCtx.lineWidth = 2.6;
+            }
+        }
+
+        spCvs.onpointerdown = (e) => {
+            if (activeId !== null) return;
+            if (e.cancelable) e.preventDefault();
+            spRect = spCvs.getBoundingClientRect();
+            activeId = e.pointerId;
+            drawing = true;
+            // Save snapshot for Undo (返回)
+            try {
+                if (spHistory.length > 25) spHistory.shift();
+                spHistory.push(spCvs.toDataURL());
+            } catch (err) {}
+            try { spCvs.setPointerCapture(e.pointerId); } catch (err) {}
+
+            const pt = { x: e.clientX - spRect.left, y: e.clientY - spRect.top };
+            lastPt = pt; lastMid = pt;
+            applyBrush();
+            spCtx.beginPath();
+            spCtx.moveTo(pt.x, pt.y);
+            spCtx.lineTo(pt.x + 0.05, pt.y + 0.05);
+            spCtx.stroke();
+        };
+
+        spCvs.onpointermove = (e) => {
+            if (!drawing || e.pointerId !== activeId || !lastPt) return;
+            if (e.cancelable) e.preventDefault();
+            const list = (typeof e.getCoalescedEvents === 'function' && e.getCoalescedEvents().length > 0)
+                ? e.getCoalescedEvents() : [e];
+            applyBrush();
+            spCtx.beginPath();
+            spCtx.moveTo(lastMid.x, lastMid.y);
+            for (let i = 0; i < list.length; i++) {
+                const pt = { x: list[i].clientX - spRect.left, y: list[i].clientY - spRect.top };
+                const mid = { x: (lastPt.x + pt.x) * 0.5, y: (lastPt.y + pt.y) * 0.5 };
+                spCtx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y);
+                lastPt = pt; lastMid = mid;
+            }
+            spCtx.stroke();
+        };
+
+        const endStroke = (e) => {
+            if (e.pointerId !== activeId) return;
+            if (lastPt && lastMid) {
+                applyBrush();
+                spCtx.beginPath();
+                spCtx.moveTo(lastMid.x, lastMid.y);
+                spCtx.lineTo(lastPt.x, lastPt.y);
+                spCtx.stroke();
+            }
+            try { if (spCvs.hasPointerCapture(e.pointerId)) spCvs.releasePointerCapture(e.pointerId); } catch (err) {}
+            drawing = false; activeId = null; lastPt = null; lastMid = null;
+        };
+
+        spCvs.onpointerup = endStroke;
+        spCvs.onpointercancel = endStroke;
+    }
+
+    function resizeScratch(preserve = true) {
+        if (!spCvs || !spCtx) return;
+        const rect = spCvs.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const prev = (preserve && spCvs.width > 0) ? spCvs.toDataURL() : '';
+        const sdpr = Math.min(window.devicePixelRatio || 1, 2);
+        spCvs.width = Math.floor(rect.width * sdpr);
+        spCvs.height = Math.floor(rect.height * sdpr);
+        spCtx.setTransform(sdpr, 0, 0, sdpr, 0, 0);
+        spCtx.lineCap = 'round'; spCtx.lineJoin = 'round';
+        spRect = rect;
+        if (prev) {
+            const img = new Image();
+            img.onload = () => spCtx.drawImage(img, 0, 0, rect.width, rect.height);
+            img.src = prev;
+        }
+    }
+
+    function setScratchTool(tool) {
+        spTool = tool;
+        ['dark', 'blue', 'red', 'eraser'].forEach(t => {
+            const b = document.getElementById('sp-' + t);
+            if (!b) return;
+            if (t === tool) {
+                b.className = 'px-2.5 py-1 rounded-md text-xs font-bold border border-indigo-500 bg-indigo-50 text-indigo-700';
+            } else {
+                const extra = t === 'red' ? 'text-red-600' : (t === 'blue' ? 'text-blue-700' : 'text-slate-700');
+                b.className = `px-2.5 py-1 rounded-md text-xs font-bold border border-slate-300 bg-white ${extra}`;
+            }
+        });
+    }
+
+    function undoScratch() {
+        if (!spCvs || !spCtx || spHistory.length === 0) return;
+        const prevUrl = spHistory.pop();
+        const rect = spCvs.getBoundingClientRect();
+        spCtx.save();
+        spCtx.globalCompositeOperation = 'source-over';
+        spCtx.clearRect(0, 0, rect.width, rect.height);
+        const img = new Image();
+        img.onload = () => spCtx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = prevUrl;
+        spCtx.restore();
+    }
+
+    function clearScratch() {
+        if (!spCvs || !spCtx) return;
+        const rect = spCvs.getBoundingClientRect();
+        spHistory = [];
+        spCtx.save();
+        spCtx.globalCompositeOperation = 'source-over';
+        spCtx.clearRect(0, 0, rect.width, rect.height);
+        spCtx.restore();
+    }
+
+    // Level 1 Logic
+    function genL1() {
+        document.getElementById('l1-opts').innerHTML = shuf([...l1Opts]).map(o => `
+            <label class="custom-checkbox flex items-center p-4 border rounded bg-white shadow-sm cursor-pointer hover:bg-slate-50 transition">
+                <input type="checkbox" id="${o.id}" class="hidden" data-c="${o.c}" data-res="${o.isRes?'1':'0'}" data-exp="${o.isExpConfuse?'1':'0'}">
+                <div class="w-6 h-6 border-2 border-slate-300 mr-4 shrink-0 rounded flex items-center justify-center transition-colors"><svg class="hidden w-4 h-4 text-white font-bold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                <span class="text-lg">${o.t}</span>
+            </label>`).join('');
+    }
+    function checkL1() {
+        let allCorrect = true, pickedRes = false, pickedExp = false;
+        l1Opts.forEach(o => {
+            let el = document.getElementById(o.id);
+            if(el.checked !== (el.dataset.c === 'true')) allCorrect = false;
+            if(el.dataset.res === '1' && el.checked) pickedRes = true;
+            if(el.dataset.exp === '1' && el.checked) pickedExp = true;
+        });
+
+        if(allCorrect) { 
+            msg('l1-msg', '✅ 觀念完全正確！', 'succ'); 
+            document.getElementById('btn-next-1').classList.remove('hidden'); 
+        } else {
+            let fb = '❌ 選擇有誤或遺漏。';
+            if(pickedExp) fb += '<br><span class="text-sm mt-1 inline-block text-red-700">提示：\\( x \\in \\mathbb{R} \\) 是指數函數的條件；對數函數的真數 \\( x \\) 必須大於 0！</span>';
+            if(pickedRes) fb += '<br><span class="text-sm mt-1 inline-block text-red-700">提示：對數函數的值域 \\( y \\) 可為正、負或 0，並非限定 \\( y \\gt 0 \\)！</span>';
+            msg('l1-msg', fb, 'err');
+        }
+    }
+
+    // Levels 2-5 Table Check
+    function checkCell(l, i, x) {
+        let el = document.getElementById(`l${l}i${i}`);
+        if(el.disabled || el.value.trim()==='') return;
+        let v = parseVal(el.value);
+        let f = lData[l].func(x);
+        
+        if(!isNaN(v) && Math.abs(v - f) < 0.01) {
+            el.value = Math.round(f).toString();
+            el.disabled = true;
+            el.classList.remove('active-cell');
+            lData[l].targets.push({id:i, x:x, y:f});
+            showToast("計算正確！", "succ");
+
+            if(lData[l].targets.length === lData[l].xs.length) {
+                // Hide keypad AND remove scratchpad overlay so full giant coordinate plane appears!
+                document.getElementById(`l${l}kp`).classList.add('hidden');
+                lData[l].step = 2;
+                updateScratchVisibility();
+                setTimeout(initCvs, 60);
+                document.getElementById(`l${l}s2`).classList.remove('hidden');
+                msg(`l${l}-msg`, '✅ 表格全對！手寫計算區已收起，請在右側大坐標平面描點。', 'succ');
+                if(!lData[l].isChallenge) genFeat(l); 
+            } else {
+                focusFirstOpenCell(l);
+            }
+        } else {
+            el.value = '';
+            showToast("數值不正確，請再檢查一次！", "err");
+        }
+    }
+
+    // Slider Trace -> Unlock Symmetry Overlays AFTER sufficiently dragged!
+    function doTrace(t, l) {
+        let d = lData[l];
+        let yVal = parseFloat(t);
+        let xVal = Math.pow(d.base, yVal);
+        if(xVal > 0 && xVal <= 10.5 && yVal >= -10 && yVal <= 10) {
+            d.trace.push({x: xVal, y: yVal});
+            if (yVal < d.traceMinY) d.traceMinY = yVal;
+            if (yVal > d.traceMaxY) d.traceMaxY = yVal;
+            draw();
+        }
+        if (!d.traceDone && d.trace.length >= 16 && (d.traceMaxY - d.traceMinY) >= 4.0) {
+            d.traceDone = true;
+            const st = document.getElementById(`trace-status-${l}`);
+            if (st) {
+                st.className = 'text-xs font-bold text-green-700 mb-2';
+                st.innerText = '✅ 軌跡觀察完成！已解鎖對稱性疊合按鈕與「軌跡觀察完畢」。';
+            }
+            const btnExp = document.getElementById(`btn-exp-sym-${l}`);
+            if (btnExp) {
+                btnExp.disabled = false;
+                btnExp.classList.remove('opacity-50', 'cursor-not-allowed');
+                btnExp.innerHTML = btnExp.innerHTML.replace('🔒 ', '');
+                renderMath(btnExp);
+            }
+            const btnX = document.getElementById(`btn-x-sym-${l}`);
+            if (btnX) {
+                btnX.disabled = false;
+                btnX.classList.remove('opacity-50', 'cursor-not-allowed');
+                btnX.innerHTML = btnX.innerHTML.replace('🔒 ', '');
+                renderMath(btnX);
+            }
+            const btnFin = document.getElementById(`btn-finish-trace-${l}`);
+            if (btnFin) {
+                btnFin.disabled = false;
+                btnFin.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+            showToast("已解鎖對稱性疊合觀察！", "succ");
+        }
+    }
+
+    function toggleSym(l, kind) {
+        let d = lData[l];
+        if (!d.traceDone) return;
+        if(kind === 'exp') {
+            d.showExpSym = !d.showExpSym;
+            document.getElementById(`btn-exp-sym-${l}`).classList.toggle('bg-emerald-100', d.showExpSym);
+        } else if (kind === 'x' && l === 4) {
+            d.showXSym = !d.showXSym;
+            document.getElementById(`btn-x-sym-4`).classList.toggle('bg-sky-100', d.showXSym);
+        }
+        draw();
+    }
+
+    function finishTrace(l) {
+        if (!lData[l].traceDone) return;
+        document.getElementById(`l${l}s4`).classList.remove('hidden');
+        document.getElementById('level-scroll').scrollTop = 9999;
+    }
+
+    function genFeat(l) {
+        document.getElementById(`l${l}opts`).innerHTML = shuf([...featOpts[l]]).map((o,i) => `
+            <label class="custom-checkbox flex items-center p-2.5 border border-slate-200 rounded bg-white shadow-sm cursor-pointer hover:bg-slate-50 transition">
+                <input type="checkbox" id="f${l}i${i}" class="hidden" data-c="${o.c}">
+                <div class="w-5 h-5 border-2 border-slate-300 mr-2.5 shrink-0 rounded flex items-center justify-center transition-colors"><svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                <span class="text-sm text-slate-800">${o.t}</span>
+            </label>`).join('');
+        renderMath(document.getElementById(`l${l}opts`));
+    }
+    function checkFeat(l) {
+        let pass = true;
+        document.querySelectorAll(`#l${l}opts input`).forEach(el => { if(el.checked !== (el.dataset.c==='true')) pass=false; });
+        if(pass) { msg(`l${l}-msg`, '✅ 特徵觀察完全正確！', 'succ'); document.getElementById(`btn-next-${l}`).classList.remove('hidden'); }
+        else msg(`l${l}-msg`, '❌ 觀察有誤，請再仔細看看圖形與對稱線的特徵表現。', 'err');
+    }
+
+    /* =========================================================
+       共用 5 步蘇格拉底大小判斷生成器（第 6 關 & 第 7 關皆使用！）
+       1. 確認底數範圍 -> 2. 遞增/遞減 -> 3. 真數大小排序 -> 4. 套入對數(變號/不變號) -> 5. 確認對數值大小順序
+       ========================================================= */
+    function getSocraticStepConfig(q, step) {
+        if (step === 1) {
+            return {
+                badge: '蘇格拉底引導｜步驟 1 / 5（確認底數範圍）',
+                prompt: `觀察題目中的底數 \\( a = ${q.baseTex} \\)，它屬於哪一個範圍？`,
+                opts: [
+                    { t: '\\( a \\gt 1 \\)', c: q.baseRange === 'gt1' },
+                    { t: '\\( 0 \\lt a \\lt 1 \\)', c: q.baseRange === '0to1' }
+                ],
+                log: `步驟 1：底數 \\( ${q.baseTex} \\) 屬於 \\( ${q.baseRange === 'gt1' ? 'a \\gt 1' : '0 \\lt a \\lt 1'} \\)`
+            };
+        }
+        if (step === 2) {
+            return {
+                badge: '蘇格拉底引導｜步驟 2 / 5（遞增 / 遞減）',
+                prompt: `既然底數 \\( ${q.baseRange === 'gt1' ? 'a \\gt 1' : '0 \\lt a \\lt 1'} \\)，則對數函數 \\( y = \\log_{${q.baseTex}} x \\) 為？`,
+                opts: [
+                    { t: '遞增函數（真數越大，對數值越大）', c: q.mono === 'inc' },
+                    { t: '遞減函數（真數越大，對數值越小）', c: q.mono === 'dec' }
+                ],
+                log: `步驟 2：\\( y = \\log_{${q.baseTex}} x \\) 為<strong>${q.mono === 'inc' ? '遞增函數' : '遞減函數'}</strong>`
+            };
+        }
+        if (step === 3) {
+            const cArgs = `\\( ${q.argsSorted.join(' \\lt ')} \\)`;
+            const opts = shuf([
+                { t: cArgs, c: true },
+                { t: `\\( ${[q.argsSorted[2], q.argsSorted[1], q.argsSorted[0]].join(' \\lt ')} \\)`, c: false },
+                { t: `\\( ${[q.argsSorted[1], q.argsSorted[0], q.argsSorted[2]].join(' \\lt ')} \\)`, c: false }
+            ]);
+            return {
+                badge: '蘇格拉底引導｜步驟 3 / 5（真數大小排序）',
+                prompt: '先不看 log，請將三個<strong>真數</strong>由小到大排序：',
+                opts,
+                log: `步驟 3：真數由小到大排序為 ${cArgs}`
+            };
+        }
+        if (step === 4) {
+            const sameDir = `\\( \\log_{${q.baseTex}}(${q.argsSorted[0]}) \\lt \\log_{${q.baseTex}}(${q.argsSorted[1]}) \\lt \\log_{${q.baseTex}}(${q.argsSorted[2]}) \\)`;
+            const flipDir = `\\( \\log_{${q.baseTex}}(${q.argsSorted[0]}) \\gt \\log_{${q.baseTex}}(${q.argsSorted[1]}) \\gt \\log_{${q.baseTex}}(${q.argsSorted[2]}) \\)`;
+            return {
+                badge: '蘇格拉底引導｜步驟 4 / 5（真數套入對數）',
+                prompt: `把已排序的真數 ${q.argsSorted.join(' < ')} 套入 \\( \\log_{${q.baseTex}}(\\cdot) \\) 後，不等式方向會變成？`,
+                opts: shuf([
+                    { t: `不變號：${sameDir}`, c: q.mono === 'inc' },
+                    { t: `需要變號：${flipDir}`, c: q.mono === 'dec' }
+                ]),
+                log: `步驟 4：因${q.mono === 'inc' ? '遞增不變號' : '遞減需變號'}，得 ${q.mono === 'inc' ? sameDir : flipDir}`
+            };
+        }
+        // Step 5: Final smallest-to-largest order
+        const cStr = `\\( ${q.sorted.join(' \\lt ')} \\)`;
+        return {
+            badge: '蘇格拉底引導｜步驟 5 / 5（最終大小順序）',
+            prompt: '最後確認！這三個對數值<strong>由小到大</strong>的正確順序為何？',
+            opts: shuf([
+                { t: cStr, c: true },
+                { t: `\\( ${[q.sorted[2], q.sorted[1], q.sorted[0]].join(' \\lt ')} \\)`, c: false },
+                { t: `\\( ${[q.sorted[1], q.sorted[0], q.sorted[2]].join(' \\lt ')} \\)`, c: false }
+            ]),
+            log: `步驟 5：最終順序 ${cStr}`
+        };
+    }
+
+    // Level 6 (Socratic Size Comparison)
+    function genL6() {
+        let incs = shuf(l6Pool.filter(q=>q.type==='inc')).slice(0,2);
+        let decs = shuf(l6Pool.filter(q=>q.type==='dec')).slice(0,2);
+        l6Qs = shuf([...incs, ...decs]);
+        l6Idx = 0; l6Mistakes = 0;
+        showL6Q();
+    }
+    function showL6Q() {
+        l6Step = 1; l6Logs = [];
+        let q = l6Qs[l6Idx];
+        document.getElementById('l6-status').innerHTML = `<span>進度: ${l6Idx+1} / 4</span><span class="${l6Mistakes>0?'text-red-600':''}">剩餘容錯: ${1-l6Mistakes} 次</span>`;
+        let tStr = q.items.map(x => `\\( ${x} \\)`).join(' , ');
+        document.getElementById('l6-q-title').innerHTML = q.t + `<div class="mt-1.5 text-lg text-center tracking-wide">${tStr}</div>`;
+        document.getElementById('l6-soc-logs').innerHTML = '';
+        renderL6Step();
+        document.getElementById('l6-msg').classList.add('hidden');
+        document.getElementById('btn-l6-sub').classList.remove('hidden');
+        document.getElementById('btn-l6-nxt').classList.add('hidden');
+        renderMath(document.getElementById('lvl-6'));
+    }
+    function renderL6Step() {
+        let cfg = getSocraticStepConfig(l6Qs[l6Idx], l6Step);
+        document.getElementById('l6-step-badge').innerText = cfg.badge;
+        document.getElementById('l6-step-prompt').innerHTML = cfg.prompt;
+        document.getElementById('l6-opts').innerHTML = cfg.opts.map(o => `
+            <label class="custom-radio flex items-center p-2.5 border border-slate-200 rounded bg-white shadow-sm cursor-pointer hover:bg-slate-50 transition">
+                <input type="radio" name="l6o" value="${o.c}" class="hidden">
+                <div class="w-5 h-5 border-2 border-slate-300 rounded-full mr-3 shrink-0 flex items-center justify-center transition-colors"><div class="inner-dot hidden w-2.5 h-2.5 bg-white rounded-full"></div></div>
+                <span class="text-sm font-semibold text-slate-800">${o.t}</span>
+            </label>`).join('');
+        renderMath(document.getElementById('l6-step-box'));
+    }
+    function checkL6Step() {
+        let sel = document.querySelector('input[name="l6o"]:checked');
+        if(!sel) { msg('l6-msg', '請先選擇一個選項！', 'warn'); return; }
+        let q = l6Qs[l6Idx];
+        let cfg = getSocraticStepConfig(q, l6Step);
+
+        if (sel.value === 'true') {
+            l6Logs.push(cfg.log);
+            document.getElementById('l6-soc-logs').innerHTML = l6Logs.map(t => `<div class="soc-log">✓ ${t}</div>`).join('');
+            renderMath(document.getElementById('l6-soc-logs'));
+            if (l6Step < 5) {
+                l6Step++;
+                msg('l6-msg', '✅ 答對這一步了！請繼續下一步推演。', 'succ');
+                renderL6Step();
+            } else {
+                document.getElementById('btn-l6-sub').classList.add('hidden');
+                document.getElementById('btn-l6-nxt').classList.remove('hidden');
+                msg('l6-msg', `🎉 本題 5 步推演完成！<br><span class="text-xs font-normal">${q.exp}</span>`, 'succ');
+            }
+        } else {
+            l6Mistakes++;
+            document.getElementById('l6-status').innerHTML = `<span>進度: ${l6Idx+1} / 4</span><span class="text-red-600">剩餘容錯: ${Math.max(0, 1-l6Mistakes)} 次</span>`;
+            if (l6Mistakes > 1) {
+                document.getElementById('btn-l6-sub').classList.add('hidden');
+                msg('l6-msg', `❌ 錯誤超過 1 次，本關即將重新洗牌開始…`, 'err');
+                setTimeout(genL6, 3500);
+            } else {
+                msg('l6-msg', `❌ 這個步驟再想一下喔！（還剩 0 次容錯）`, 'err');
+            }
+        }
+    }
+    function nextL6Q() {
+        l6Idx++;
+        if(l6Idx < 4) showL6Q();
+        else {
+            document.getElementById('btn-l6-nxt').classList.add('hidden');
+            msg('l6-msg', '🎉 恭喜順利通過大小判斷關卡！', 'succ');
+            document.getElementById('btn-next-6').classList.remove('hidden');
+        }
+    }
+
+    // Level 7 (Comprehensive Review with Socratic Flow on comparison questions)
+    function genL7() {
+        let socs = shuf(l7Pool.filter(q => q.type === 'soc')).slice(0, 2);
+        let others = shuf(l7Pool.filter(q => q.type !== 'soc')).slice(0, 6);
+        l7Qs = shuf([...socs, ...others]);
+        l7Idx = 0; l7Score = 0;
+        showL7Q();
+    }
+    function showL7Q() {
+        let q = l7Qs[l7Idx];
+        document.getElementById('l7-status').innerHTML = `<span>題號: ${l7Idx+1} / 8</span><span class="text-indigo-700">目前答對: ${l7Score}</span>`;
+        let logsEl = document.getElementById('l7-soc-logs');
+        let badgeEl = document.getElementById('l7-step-badge');
+        let promptEl = document.getElementById('l7-step-prompt');
+        logsEl.innerHTML = '';
+
+        if (q.type === 'soc') {
+            l7SocStep = 1; l7SocLogs = []; l7SocFailed = false;
+            document.getElementById('l7-q-title').innerHTML = `<span class="text-emerald-700 text-xs font-black mr-2 bg-emerald-100 px-2 py-0.5 rounded">[蘇格拉底比較]</span> ${q.q}`;
+            badgeEl.classList.remove('hidden');
+            promptEl.classList.remove('hidden');
+            renderL7SocStep();
+        } else {
+            badgeEl.classList.add('hidden');
+            promptEl.classList.add('hidden');
+            let tag = q.type==='s' ? '<span class="text-blue-600 text-xs font-black mr-2 bg-blue-100 px-2 py-0.5 rounded">[單選]</span>' : '<span class="text-purple-600 text-xs font-black mr-2 bg-purple-100 px-2 py-0.5 rounded">[複選]</span>';
+            document.getElementById('l7-q-title').innerHTML = `${tag} ${q.q}`;
+            document.getElementById('l7-q-opts').innerHTML = shuf([...q.opts]).map(o => `
+                <label class="flex items-center p-2.5 border border-slate-200 rounded bg-white shadow-sm cursor-pointer hover:bg-slate-50 transition ${q.type==='s'?'custom-radio':'custom-checkbox'}">
+                    <input type="${q.type==='s'?'radio':'checkbox'}" name="l7o" value="${o.c}" data-txt="${o.t}" class="hidden">
+                    <div class="w-5 h-5 border-2 border-slate-300 ${q.type==='s'?'rounded-full':'rounded'} mr-3 shrink-0 flex items-center justify-center transition-colors">
+                        ${q.type==='m'?'<svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="3" d="M5 13l4 4L19 7"></path></svg>':'<div class="inner-dot hidden w-2.5 h-2.5 bg-white rounded-full"></div>'}
+                    </div>
+                    <span class="text-sm font-semibold text-slate-800">${o.t}</span>
+                </label>`).join('');
+        }
+        document.getElementById('l7-msg').classList.add('hidden');
+        document.getElementById('btn-l7-sub').classList.remove('hidden');
+        document.getElementById('btn-l7-nxt').classList.add('hidden');
+        renderMath(document.getElementById('lvl-7'));
+    }
+    function renderL7SocStep() {
+        let cfg = getSocraticStepConfig(l7Qs[l7Idx], l7SocStep);
+        document.getElementById('l7-step-badge').innerText = cfg.badge;
+        document.getElementById('l7-step-prompt').innerHTML = cfg.prompt;
+        document.getElementById('l7-q-opts').innerHTML = cfg.opts.map(o => `
+            <label class="custom-radio flex items-center p-2.5 border border-slate-200 rounded bg-white shadow-sm cursor-pointer hover:bg-slate-50 transition">
+                <input type="radio" name="l7o" value="${o.c}" class="hidden">
+                <div class="w-5 h-5 border-2 border-slate-300 rounded-full mr-3 shrink-0 flex items-center justify-center transition-colors"><div class="inner-dot hidden w-2.5 h-2.5 bg-white rounded-full"></div></div>
+                <span class="text-sm font-semibold text-slate-800">${o.t}</span>
+            </label>`).join('');
+        renderMath(document.getElementById('lvl-7'));
+    }
+    function checkL7() {
+        let q = l7Qs[l7Idx];
+        if (q.type === 'soc') {
+            let sel = document.querySelector('input[name="l7o"]:checked');
+            if (!sel) { msg('l7-msg', '請先選擇一個選項！', 'warn'); return; }
+            let cfg = getSocraticStepConfig(q, l7SocStep);
+            if (sel.value === 'true') {
+                l7SocLogs.push(cfg.log);
+                document.getElementById('l7-soc-logs').innerHTML = l7SocLogs.map(t => `<div class="soc-log">✓ ${t}</div>`).join('');
+                renderMath(document.getElementById('l7-soc-logs'));
+                if (l7SocStep < 5) {
+                    l7SocStep++;
+                    msg('l7-msg', '✅ 正確！請繼續下一步。', 'succ');
+                    renderL7SocStep();
+                } else {
+                    if (!l7SocFailed) l7Score++;
+                    document.getElementById('btn-l7-sub').classList.add('hidden');
+                    document.getElementById('btn-l7-nxt').classList.remove('hidden');
+                    msg('l7-msg', l7SocFailed ? '✅ 已完成全部推演步驟！（因過程曾答錯，本題不計分）' : '✅ 5 步一次全對！本題得分。', l7SocFailed ? 'warn' : 'succ');
+                }
+            } else {
+                l7SocFailed = true;
+                msg('l7-msg', '❌ 這個步驟不正確，請重新判斷後再試一次！', 'err');
+            }
+            return;
+        }
+
+        let ins = document.querySelectorAll('input[name="l7o"]'), missed = [], wrongSel = [], hasSelection = false;
+        ins.forEach(i => {
+            if(i.checked) hasSelection = true;
+            if(i.value === 'true' && !i.checked) missed.push(i.dataset.txt);
+            if(i.value === 'false' && i.checked) wrongSel.push(i.dataset.txt);
+        });
+        if(!hasSelection) { msg('l7-msg', '請作答後再送出驗證！', 'warn'); return; }
+        
+        ins.forEach(i=>i.disabled=true);
+        document.getElementById('btn-l7-sub').classList.add('hidden'); document.getElementById('btn-l7-nxt').classList.remove('hidden');
+        
+        if(!missed.length && !wrongSel.length) { l7Score++; msg('l7-msg', '✅ 答對了！', 'succ'); } 
+        else { 
+            let fb = "❌ 答錯了。<div class='text-left mt-2 pl-2 border-l-2 border-red-300 text-xs font-normal text-slate-700'>";
+            if(missed.length) fb += `<div class="mb-1"><span class="font-bold text-red-700">應選而未選：</span>${missed.join('、')}</div>`;
+            if(wrongSel.length) fb += `<div><span class="font-bold text-amber-700">不應選卻選：</span>${wrongSel.join('、')}</div>`;
+            msg('l7-msg', fb + "</div>", 'err');
+        }
+    }
+    function nextL7() {
+        l7Idx++;
+        if(l7Idx < 8) showL7Q();
+        else {
+            document.getElementById('btn-l7-nxt').classList.add('hidden');
+            let rate = l7Score / 8;
+            if(rate >= 0.875) {
+                document.getElementById('victory').classList.remove('hidden'); document.getElementById('victory').classList.add('flex');
+            } else {
+                msg('l7-msg', `最終答對率：${(rate*100).toFixed(0)}% (答對 ${l7Score} 題)。<br>未達 7 題的通關標準，系統即將重新洗牌測驗...`, 'warn');
+                setTimeout(genL7, 4500);
+            }
+        }
+    }
+</script>
+</body>
+</html>
