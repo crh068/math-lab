@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>等差中項與等差級數闖關學具</title>
+<style>
+:root{--o:#e0609a;--b:#1f5fa8;--g:#2e9e5b;--r:#d94040;--bg:#fdf1f7}
+*{box-sizing:border-box}html,body{height:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;margin:0;display:flex;flex-direction:column;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:#222;overflow:hidden;font-size:18px}
+header{background:var(--o);color:#fff;padding:6px 14px;display:flex;align-items:baseline;gap:12px}header h1{margin:0;font-size:19px}header small{font-size:13px;opacity:.95}
+nav{padding:4px 10px 0}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:3px 0}
+.tab{border:2px solid var(--b);background:#fff;color:var(--b);border-radius:18px;padding:3px 12px;font-size:15px;cursor:pointer}
+.tab.on{background:var(--b);color:#fff}.tab:disabled{border-color:#bbb;color:#999;cursor:not-allowed}
+.sub .tab{border-color:var(--o);color:#a8306a;font-size:14px}.sub .tab.on{background:var(--o);color:#fff}.sub .tab:disabled{border-color:#ccc;color:#aaa}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 10px 10px}main.wide{grid-template-columns:1fr}main.wide #R{display:none}
+section{background:#fff;border-radius:12px;padding:12px;box-shadow:0 2px 6px #0002;overflow:auto;min-height:0}
+#R{display:flex;flex-direction:column;gap:8px}#qa{flex:0 0 auto}#pb{flex:1;min-height:90px;display:flex;flex-direction:column}#pb[hidden]{display:none}
+#pad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;flex:1;width:100%;min-height:80px;border:2px dashed #aab;border-radius:10px;background:#fcfcff}
+.pl{font-size:13px;color:#667;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.tl{display:flex;gap:4px;flex-wrap:wrap}.tl button{font-size:14px;min-height:32px;padding:2px 9px;border:2px solid #aab;border-radius:8px;background:#fff;touch-action:manipulation}.tl button.on{background:#e6f0fb;border-color:var(--b)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.card{border:2px solid var(--o);border-radius:12px;padding:8px;min-height:84px;cursor:pointer;text-align:center;background:#fffafd}
+.card b{font-size:18px;color:var(--b);display:block;margin-bottom:4px}.card .bk{display:none;font-size:15px}.card.f .fr{display:none}.card.f .bk{display:block}.card small{color:#555;font-size:13px;display:block}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:8px 12px;font-size:17px;border:2px solid #ccc;border-radius:10px;background:#fff;cursor:pointer}
+.opt:hover{border-color:var(--b)}.ok{background:#dff5e7!important;border-color:var(--g)!important}.no{background:#fde3e3!important;border-color:var(--r)!important}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:8px 18px;font-size:16px;cursor:pointer;margin:8px 6px 0 0}.btn.alt{background:var(--b)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.m{padding:9px;border:2px solid #ccc;border-radius:10px;background:#fff;font-size:16px;text-align:center;cursor:pointer;margin:4px 0}.m.sel{border-color:var(--b);background:#e6f0fb}.m.dn{border-color:var(--g);background:#dff5e7;cursor:default}
+input{-webkit-user-select:text;user-select:text}input.num{font-size:20px;width:120px;padding:5px;border:2px solid #889;border-radius:8px;text-align:center}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:300px;margin:8px 0}.kp button{height:42px;font-size:20px;border:2px solid #889;border-radius:10px;background:#fff;touch-action:manipulation}.kp button:active{background:#dde}.kp .go{grid-column:span 3;background:var(--g);color:#fff;border-color:var(--g);font-size:18px}
+.q{margin:6px 0;font-size:18px}.prog{color:#667;font-size:14px}.hint{background:#fff6d6;border:1px solid #e8c84a;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:15px}
+.done{color:#2e7d4f;font-size:15px;margin:4px 0}.res{text-align:center;padding:8px}
+.ph{display:inline-block;border-radius:12px;padding:1px 10px;font-size:14px;color:#fff;margin-bottom:4px}.ph.W{background:#2a7fc4}.ph.S{background:#2e9e5b}.ph.Q{background:#d77a1d}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cp{border:2px solid var(--b);border-radius:8px;padding:2px 8px;text-align:center;min-width:48px}.cp b{display:block;font-size:19px}.cp i{font-size:13px;color:#557;font-style:normal}
+sub,sup{font-size:.7em;line-height:0}sub{vertical-align:sub}sup{vertical-align:super}
+.fq{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.15;margin:0 2px}.fq span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+</style></head><body>
+<header><h1>➕ 等差中項與等差級數闖關學具</h1><small>數學(Ⅰ) 4-1.3 等差中項～4-1.4 等差級數｜iPad 橫向單一畫面</small></header>
+<nav id="nav"></nav>
+<main id="main"><section id="L"></section><section id="R"><div id="qa"></div><div id="pb" hidden><div class="pl"><span>✍️ 手寫計算區</span><span class="tl"><button class="on" data-c="#111" style="color:#111" onclick="tool(this)">● 黑</button><button data-c="#d62828" style="color:#d62828" onclick="tool(this)">● 紅</button><button data-c="#1f5fc4" style="color:#1f5fc4" onclick="tool(this)">● 藍</button><button data-c="E" onclick="tool(this)">🧽 橡皮擦</button><button onclick="undo()">↶ 返回</button><button onclick="clr()">清除</button></span></div><canvas id="pad"></canvas></div></section></main>
+<script>
+const $=s=>document.querySelector(s);
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[ri(0,a.length-1)],ng=v=>v<0?'−'+(-v):''+v,uq=a=>[...new Set(a)];
+const M=t=>String(t).replace(/\[\[([^\/\]]+)\/([^\]]+)\]\]/g,'<span class="fq"><span>$1</span><span>$2</span></span>').replace(/_\{([^}]+)\}|_(\w)/g,(m,a,b)=>`<sub>${a||b}</sub>`).replace(/\^\{([^}]+)\}|\^(\w)/g,(m,a,b)=>`<sup>${a||b}</sup>`);
+const an=k=>`a_{${k}}`,ar=(a,d,n)=>Array.from({length:n},(_,i)=>a+i*d),SQ=(a,e)=>a.map(ng).join('，')+(e?'，…':'');
+const cpl=(v,l)=>`<div class="chips">${v.map((x,i)=>`<div class="cp"><b>${x}</b><i>${M(l[i]||'')}</i></div>`).join('')}</div>`;
+const mc=(q,a,w,h,x={})=>({t:'c',q,o:uq([a,...w]).slice(0,4),a:0,h,...x});
+const mn=(q,a,w,h,x={})=>{let o=uq([a,...w].map(ng));for(let k=1;o.length<4;k++)o=uq([...o,ng(a+k)]);return{t:'c',q,o:o.slice(0,4),a:0,h,calc:1,...x}};
+const nu=(q,a,h,x={})=>({t:'n',q,a,h,...x});
+const mx=(num,q,a,w,h,x={})=>num?nu(q,a,h,x):mn(q,a,w,h,x);
+const sumAP=(a1,d,n)=>n*(2*a1+(n-1)*d)/2;
+const P0=()=>{const a1=ri(1,12),d=pk([2,3,4,5,-2,-3]),n=ri(5,9);return{a1,d,n,an:a1+(n-1)*d,S:sumAP(a1,d,n)}};
+/* ---------- 示意圖 ---------- */
+const fgBox=(v,c)=>`<div style="font-size:14px;color:#667;margin-top:6px">${c}</div>${v}`;
+const fgStair=()=>{let s='<svg viewBox="0 0 270 205" style="width:100%;max-width:310px"><rect x="10" y="10" width="190" height="132" fill="none" stroke="#999" stroke-dasharray="4 3"/>';
+ for(let i=1;i<=5;i++){const x=10+(i-1)*38;s+=`<rect x="${x}" y="${10+132-i*22}" width="36" height="${i*22}" fill="#4a90d9" stroke="#fff"/><rect x="${x}" y="10" width="36" height="${(6-i)*22}" fill="#e8736c" stroke="#fff"/><text x="${x+18}" y="${10+132-i*11+4}" text-anchor="middle" fill="#fff" font-size="13">${i}</text><text x="${x+18}" y="${10+(6-i)*11+4}" text-anchor="middle" fill="#fff" font-size="13">${6-i}</text>`}
+ return s+'<rect x="10" y="156" width="12" height="12" fill="#4a90d9"/><text x="28" y="167" font-size="13">藍：1，2，3，4，5（這是 S）</text><rect x="10" y="176" width="12" height="12" fill="#e8736c"/><text x="28" y="187" font-size="13">紅：反過來 5，4，3，2，1（也是 S）</text></svg>'};
+const fgTrap=()=>{const u=22,cx=120,y0=24,a1=3,n=5;let s='<svg viewBox="0 0 330 170" style="width:100%;max-width:360px">';
+ for(let k=1;k<=n;k++){const w=(a1+k-1)*u;s+=`<rect x="${cx-w/2}" y="${y0+(k-1)*u}" width="${w}" height="${u-1}" fill="${k%2?'#7fb3e6':'#a6cdf0'}" stroke="#fff"/><text x="${cx}" y="${y0+(k-1)*u+15}" text-anchor="middle" font-size="12">${a1+k-1}</text>`}
+ const tw=a1*u,bw=(a1+n-1)*u;return s+`<polygon points="${cx-tw/2},${y0} ${cx+tw/2},${y0} ${cx+bw/2},${y0+n*u} ${cx-bw/2},${y0+n*u}" fill="none" stroke="#d94040" stroke-width="2" stroke-dasharray="5 3"/><text x="${cx}" y="16" text-anchor="middle" font-size="13" fill="#d94040">上底</text><text x="${cx}" y="${y0+n*u+16}" text-anchor="middle" font-size="13" fill="#d94040">下底</text><text x="${cx+bw/2+8}" y="${y0+n*u/2}" font-size="13" fill="#d94040">高（共 ${n} 列）</text></svg>`};
+const fgHouse=(a,b,cnt)=>{let s=`<svg viewBox="0 0 ${cnt*24+16} 80" style="width:100%;max-width:400px">`;for(let i=0;i<cnt;i++){const x=8+i*24;s+=`<polygon points="${x},30 ${x+10},20 ${x+20},30" fill="#d9534f"/><rect x="${x+1}" y="30" width="18" height="22" fill="#6db3e8" stroke="#2a6ca3"/><rect x="${x+7}" y="40" width="6" height="12" fill="#8b5a2b"/>`}
+ return s+`<text x="12" y="70" font-size="13" text-anchor="middle">${a}</text><text x="${8+(cnt-1)*24+10}" y="70" font-size="13" text-anchor="middle">${b}</text><text x="${8+(cnt-1)*12+10}" y="14" font-size="16" text-anchor="middle" fill="#d94040">？</text></svg>`};
+const fgBars=(v,l)=>{const m=Math.max(...v);let s='<svg viewBox="0 0 270 110" style="width:100%;max-width:320px">';v.forEach((x,i)=>{const h=x/m*60;s+=`<rect x="${10+i*46}" y="${74-h}" width="34" height="${h}" fill="#e0a02d"/><text x="${27+i*46}" y="${70-h}" text-anchor="middle" font-size="12">${x}</text><text x="${27+i*46}" y="92" text-anchor="middle" font-size="12">${l[i]}</text>`});return s+'<text x="244" y="52" font-size="20">…</text></svg>'};
+/* ---------- 題目產生器 ---------- */
+const sq3=a=>cpl(a.map(ng),a.map((_,i)=>an(i+1)));
+const isap=()=>{const a1=ri(-5,20),d=pk([2,3,4,5,6,7,-2,-3]),a=ar(a1,d,5),ty=pk([0,1,2]);let b=[...a],ok=ty==0;if(ty==1)b[ri(2,4)]+=pk([1,-1])*ri(1,3);if(ty==2){const g=pk([2,3]),s=ri(1,3);b=[s,s*g,s*g*g,s*g**3,s*g**4]}
+ return mc(`數列 ${SQ(b)} 是等差數列嗎？`,ok?'是等差數列':'不是等差數列',[ok?'不是等差數列':'是等差數列'],['算算每個「後一項減前一項」是不是都一樣','把四個差寫出來比一比，只要有一個不同，就不是等差數列'],{calc:1,m:{type:'isap',b,ok}})};
+const apq=(num)=>{const a1=ri(-5,20),d=pk([2,3,4,5,6,7,-2,-3,-4]),a=ar(a1,d,5);return mx(num,`等差數列 ${SQ(a)}，公差 d = ？`,d,[-d,Math.abs(d)+1,a[0]],['公差 = 後一項 − 前一項（不是前減後）','拿第 2 項減第 1 項試試看，注意正負號'],{m:{type:'apq',a,d}})};
+const aK=(num)=>{const a1=ri(-6,12),d=pk([2,3,4,5,-2,-3]),k=ri(6,15),v=a1+(k-1)*d;return mx(num,`等差數列首項 a_1 = ${ng(a1)}，公差 d = ${ng(d)}，則 ${an(k)} = ？`,v,[a1+k*d,a1+(k-2)*d,a1+(k-1)*Math.abs(d)],['用 a_n = a_1 ＋ (n−1)d：從第 1 項走到第 k 項，要加幾次公差？','先算 (k−1)×d，再加上首項 a_1'],{m:{type:'aK',a1,d,k,v}})};
+const amn=(num)=>{const d=pk([2,3,4,5,-2,-3]),m=ri(2,5),n=m+ri(3,7),am=ri(-5,15),v=am+(n-m)*d;return mx(num,`等差數列 ${an(m)} = ${ng(am)}，公差 d = ${ng(d)}，則 ${an(n)} = ？`,v,[am+n*d,am+(n-m+1)*d,am+(n-m)*Math.abs(d)],['用 a_n = a_m ＋ (n−m)d：從第 m 項走到第 n 項，要加幾次公差？','先算 (n−m)×d，再加上 a_m'],{m:{type:'amn',am,d,mm:m,n,v}})};
+const defmc=()=>mc('什麼是等差數列？','任意相鄰兩項的差（後一項減前一項）都相等',['任意相鄰兩項的商都相等','每一項都是偶數','每一項都比前一項大'],['想想「等差」：差是不是固定的？','把相鄰兩項相減，看結果']);
+const f1mc=()=>mc('已知首項 a_1 與公差 d，求第 n 項 a_n，應該用？','a_n = a_1 ＋ (n−1)d',['a_n = a_1 ＋ nd','a_n = a_1 × d^{n−1}','a_n = a_1 ＋ (n＋1)d'],['第 1 項走到第 n 項，只走了幾個間隔？']);
+const f2mc=()=>mc('已知第 m 項 a_m 與公差 d，求第 n 項 a_n，應該用？','a_n = a_m ＋ (n−m)d',['a_n = a_m ＋ (n＋m)d','a_n = a_m ＋ nd','a_n = a_m × d^{n−m}'],['從第 m 項走到第 n 項，要走幾個間隔？']);
+/* 等差中項 */
+const mid=(num)=>{const b=ri(-5,30),d=ri(2,9),a=b-d,c=b+d;return mx(num,`求 ${ng(a)} 和 ${ng(c)} 的等差中項。`,b,[a+c,c-a,b+d],['等差中項就是前後兩項「正中間」的數','等差中項 b = (前項 ＋ 後項) ÷ 2'],{m:{type:'mid',a,c,b}})};
+const hs=(num)=>{const mm=ri(3,8),cnt=2*mm-1,s=ri(5,40),last=s+2*(cnt-1),v=s+2*(mm-1),q=`同一側的門牌號碼成等差數列：一端是 ${s} 號，另一端是 ${last} 號，皮皮家剛好在正中間，門牌是幾號？`;
+ const x={L:fgBox(fgHouse(s,last,cnt),'示意圖：同一側的門牌（只標出兩端）'),m:{type:'mid',a:s,c:last,b:v}};return mx(num,q,v,[s+last,last-s,v+2],['正中間的那一戶，號碼是兩端的等差中項','(一端 ＋ 另一端) ÷ 2'],x)};
+const chkm=()=>{const d=ri(2,8),a=ri(1,20),ok=Math.random()<.55,b=a+d+(ok?0:pk([-1,1,2])),c=a+2*d;return mc(`${a}、${b}、${c} 三數中，${b} 是不是 ${a} 和 ${c} 的等差中項？`,ok?'是':'不是',[ok?'不是':'是'],['等差中項要滿足 b − a = c − b','也可檢查 2b 是否等於 a ＋ c'],{calc:1,m:{type:'chkm',a,b,c,ok}})};
+const rev=(num)=>{const a=ri(-5,15),d=ri(2,8),b=a+d,c=a+2*d;return mx(num,`已知 ${ng(b)} 是 ${ng(a)} 和 c 的等差中項，則 c = ？`,c,[b+d+1,a+b,b-d],['b 是 a 和 c 的等差中項，所以 b = (a ＋ c) ÷ 2','兩邊同乘 2 得 2b = a ＋ c，再解出 c'],{m:{type:'rev',a,b,c}})};
+const sum2=()=>{const a1=ri(1,10),d=ri(2,9),a=ar(a1,d,4);return nu(`若 ${a1}，a，${a[2]}，b 四數恰形成一等差數列，則 a ＋ b = ？`,a[1]+a[3],['先由第 1 項和第 3 項求公差（相差兩個間隔），再求 a 和 b','第 3 項 ＝ 第 1 項 ＋ 2d'],{m:{type:'sum2',a}})};
+/* 等差級數 */
+const s1=(num)=>{const p=P0();return mx(num,`等差級數首項 a_1 = ${p.a1}，末項 a_n = ${ng(p.an)}，項數 n = ${p.n}，則 S_n = ？`,p.S,[p.n*(p.a1+p.an),p.S+p.a1,p.S-p.n],['已知首項、末項、項數，用公式① S_n = [[n/2]](a_1 ＋ a_n)','先算 a_1 ＋ a_n，再乘 n，最後除以 2'],{m:{type:'S',a1:p.a1,d:p.d,n:p.n,v:p.S}})};
+const s100=(num)=>{const m=pk([10,20,30,50,100]);return mx(num,`1 ＋ 2 ＋ 3 ＋ … ＋ ${m} = ？`,m*(m+1)/2,[m*m,m*(m+1),m*(m+1)/2+m],['這是首項 1、末項 m 的等差級數，項數就是 m','S_n = [[n/2]](a_1 ＋ a_n)：n、a_1、a_n 各是多少？'],{m:{type:'S100',n:m}})};
+const sd=(num)=>{const p=P0();return mx(num,`首項 a_1 = ${p.a1}，公差 d = ${ng(p.d)}，項數 n = ${p.n}，則 S_n = ？`,p.S,[p.S+p.n,p.S-p.n,p.n*(p.a1+p.an)],['先用 a_n = a_1 ＋ (n−1)d 求出末項','再用公式① S_n = [[n/2]](a_1 ＋ a_n)'],{m:{type:'S',a1:p.a1,d:p.d,n:p.n,v:p.S}})};
+const rn=(num)=>{const a1=pk([60,50,40,30]),d=pk([-3,-2,-4,-5]),n=ri(6,12),an2=a1+(n-1)*d,S=sumAP(a1,d,n);return mx(num,`首項 ${a1}，末項 ${ng(an2)}，總和 ${ng(S)}，項數 n = ？`,n,[n+1,n-1,n+2],['S_n = [[n/2]](a_1 ＋ a_n) 中，只有 n 是未知數','先算 a_1 ＋ a_n，再想想 n 乘上它的一半要等於 S'],{m:{type:'rn',a1,d,n,an:an2,S}})};
+const trp=()=>mc('梯形面積 ＝（上底＋下底）× 高 ÷ 2。等差級數 S_n = [[n/2]](a_1 ＋ a_n) 中，(a_1 ＋ a_n) 對應梯形的？','上底 ＋ 下底',['高','面積','上底 × 下底'],['回想：a_1 是首項（最上面一列），a_n 是末項（最下面一列）']);
+const sdef=()=>mc('S_n 表示什麼？','等差數列前 n 項的和',['第 n 項','公差','項數'],['n 是項數，S 通常代表「和」']);
+const f1S=()=>mc('已知首項 a_1、末項 a_n 和項數 n，求前 n 項和 S_n，應該用？','S_n = [[n/2]](a_1 ＋ a_n)',['S_n = n(a_1 ＋ a_n)','S_n = [[n/2]](a_n − a_1)','S_n = [[a_1＋a_n/n]]'],['想想梯形面積：（上底＋下底）× 高 ÷ 2']);
+const f2S=()=>mc('已知首項 a_1、公差 d 和項數 n，求前 n 項和 S_n，應該用？','S_n = [[n/2]][2a_1 ＋ (n−1)d]',['S_n = [[n/2]][a_1 ＋ (n−1)d]','S_n = n[2a_1 ＋ (n−1)d]','S_n = [[1/2]][2a_1 ＋ (n−1)d]'],['公式② 是把 a_n = a_1 ＋ (n−1)d 代進公式① 得到的']);
+const s2=(num)=>{const p=P0();return mx(num,`首項 a_1 = ${p.a1}，公差 d = ${ng(p.d)}，項數 n = ${p.n}，用公式② 求 S_n = ？`,p.S,[p.S+p.n,p.S-p.n,2*p.a1+(p.n-1)*p.d],['公式② S_n = [[n/2]][2a_1 ＋ (n−1)d]','先算中括號內：2a_1 ＋ (n−1)d；再乘 n，最後除以 2'],{m:{type:'S',a1:p.a1,d:p.d,n:p.n,v:p.S}})};
+const sav=(num)=>{const p=pk([10,20,50]),n=ri(6,12),v=p*n*(n+1)/2,q=`小 P 存錢：第 1 週存 ${p} 元，第 2 週存 ${2*p} 元，第 3 週存 ${3*p} 元，…，每週都比前一週多存 ${p} 元。存 ${n} 週，共存多少元？`;
+ return mx(num,q,v,[v+p,v-p,p*n*n],['先找出首項 a_1 和公差 d，再決定用哪個公式','a_1 = 第 1 週存的錢，d = 每週多存的錢，n = 週數'],{L:fgBox(fgBars([p,2*p,3*p,4*p,5*p],['第1週','第2週','第3週','第4週','第5週']),'示意圖：每週存款（前 5 週）'),m:{type:'S',a1:p,d:p,n,v}})};
+const skp=(num)=>{const s=pk([10,20,30]),d=pk([2,4,5]),days=pk([9,11,13,15]),n=(days+1)/2,v=sumAP(s,d,n),q=`投手復健：第 1 天練習 ${s} 球，休息 1 天，第 3 天練習 ${s+d} 球，依這個規律（每隔 1 天增加 ${d} 球），復健 ${days} 天，共投多少球？`;
+ return mx(num,q,v,[sumAP(s,d,days),v+d,v-s],['哪幾天有練習？練習的天數構成幾項的等差數列？','先算項數 n（有練習的天數），再用公式②'],{L:fgBox(cpl([s,'休',s+d,'休',s+2*d,'休','…','？'],['第1天','第2天','第3天','第4天','第5天','第6天','…',`第${days}天`]),'示意圖：每天的投球數'),m:{type:'skp',s,d,days,n,v}})};
+const jj=(num)=>{const a1=pk([1,2,3,4]),d=pk([3,4,5,6]),n=ri(5,9),an2=a1+(n-1)*d,v=sumAP(a1,d,n),q=`JJ 騎單車特訓：第 1 天 ${a1} 公里，第 2 天 ${a1+d} 公里，第 3 天 ${a1+2*d} 公里，…，最後一天 ${an2} 公里。特訓期間共騎多少公里？`;
+ return mx(num,q,v,[v+n,v-n,n*an2],['先求出共幾天（項數 n）：a_n = a_1 ＋ (n−1)d','再用公式① S_n = [[n/2]](a_1 ＋ a_n)'],{L:fgBox(cpl([a1,a1+d,a1+2*d,'…',an2],['第1天','第2天','第3天','…','第n天']),'示意圖：每天里程數'),m:{type:'S',a1,d,n,v}})};
+const neg=(num)=>{const a1=pk([5,8,10]),d=pk([-3,-2,-4]),n=ri(6,10),an2=a1+(n-1)*d,v=sumAP(a1,d,n);return mx(num,`求 ${a1} ＋ (${ng(a1+d)}) ＋ (${ng(a1+2*d)}) ＋ … ＋ (${ng(an2)}) 的總和。`,v,[Math.abs(v),v+n,v-n],['先看公差：後一項減前一項是多少？','a_n = a_1 ＋ (n−1)d 解出項數 n，再用公式①'],{m:{type:'S',a1,d,n,v}})};
+/* ---------- WSQ 引導 ---------- */
+const W=(g,L,q)=>({t:'w',ph:'W',grp:g,L,q});
+const gdA=(g)=>{const G={grp:g},p=P0();
+ const T1=`<div class="q">S = 1 ＋ 2 ＋ 3 ＋ … ＋ 99 ＋ 100</div><div class="q">倒過來寫：<br>S = 100 ＋ 99 ＋ 98 ＋ … ＋ 2 ＋ 1</div>`+cpl(['1＋100','2＋99','3＋98','…','99＋2','100＋1'],['第1行','第2行','第3行','','第99行','第100行']);
+ const A=(q,a,h,ok,ph='S')=>nu(q,a,h,{...G,L:T1,ok,ph}),C=(q,a,w,h,ok,ph='S')=>mc(q,a,w,h,{...G,L:T1,ok,ph});
+ return[W(g,T1,'把兩個式子上下對齊，一行一行相加，你會發現什麼？先看看這六個算式。'),
+ A('第 1 行：1 ＋ 100 = ？',101,['上排的 1 加下排的 100'],'第 1 行 1＋100 = 101'),A('第 2 行：2 ＋ 99 = ？',101,['上排的 2 加下排的 99'],'第 2 行 2＋99 = 101'),
+ C('其他每一行（第 3 行、…、第 100 行）的和呢？','每一行的和都是 101',['每一行的和都不一樣','只有前幾行是 101','每一行的和都是 100'],['再多算兩三行試試看：3＋98、99＋2'],'每一行的和都是 101'),
+ A('上下兩式相加，共有幾行（幾個 101 相加）？',100,['數列有幾項，就有幾行'],'共有 100 行'),A('所以 2S = 101 × 100 = ？',10100,['101 乘以 100'],'2S = 101 × 100 = 10100'),A('S = ？（2S 是 S 的兩倍）',5050,['S 是 2S 的一半'],'S = [[101×100/2]] = 5050'),
+ C('❓ 提問：式子 S = [[101×100/2]] 中，101 是哪兩項的和？','首項 ＋ 末項（1 ＋ 100）',['首項 × 末項','項數','公差'],['101 是每一行相加的結果，每一行加的是哪兩個數？'],'101 = 首項 ＋ 末項','Q'),
+ C('❓ 提問：式子中的 100 代表什麼？','項數 n（共 100 項）',['末項 a_n 的下一項','公差 d','首項 a_1'],['100 也是「共有幾行」的數目'],'100 = 項數 n','Q'),
+ C('❓ 提問：為什麼最後要除以 2？','因為數列寫了兩遍，2S 是 S 的兩倍',['因為 100 是偶數','因為公差是 1','因為要把 101 變小'],['兩個式子相加得到的是 S 的幾倍？'],'除以 2 是因為相加後得到 2S','Q'),
+ W(g,fgBox(fgStair(),'藍色：1，2，3，4，5；紅色：反過來 5，4，3，2，1'),'👀 觀看：把藍色階梯和反過來的紅色階梯疊在一起，變成什麼形狀？'),
+ mc('藍色階梯 ＋ 紅色階梯疊起來是一個長方形。這個長方形的面積是 S 的幾倍？','2 倍',['1 倍','5 倍','6 倍'],['長方形包含了藍色（S）和紅色（也是 S）'],{...G,L:fgBox(fgStair(),'長方形：長 5 格、高 6 格'),ok:'長方形面積 = 2S',ph:'S'}),
+ nu('長方形面積 5 × 6 = ？',30,['長 × 寬'],{...G,L:fgBox(fgStair(),'長方形：長 5 格、高 6 格'),ok:'長方形面積 = 30',ph:'S'}),
+ nu('藍色階梯（1＋2＋3＋4＋5）= 長方形的一半 = ？',15,['藍色是長方形的一半'],{...G,L:fgBox(fgStair(),'長方形：長 5 格、高 6 格'),ok:'1＋2＋3＋4＋5 = 15',ph:'S'}),
+ W(g,fgBox(fgTrap(),'把 3，4，5，6，7 當作每一列的長度，由上往下疊'),'👀 觀看：外形像什麼？和梯形面積公式（上底＋下底）× 高 ÷ 2 比一比。'),
+ ...[['圖中的「上底」（最上面一列）對應等差數列的？','首項 a_1',['末項 a_n','項數 n','公差 d'],'上底 = 首項 a_1'],['「下底」（最下面一列）對應？','末項 a_n',['首項 a_1','項數 n','公差 d'],'下底 = 末項 a_n'],['「高」（共疊了幾列）對應？','項數 n',['首項 a_1','末項 a_n','公差 d'],'高 = 項數 n']].map(r=>mc(r[0],r[1],r[2],['對照圖中標示的位置'],{...G,L:fgBox(fgTrap(),'梯形：上底、下底、高'),ok:r[3],ph:'S'})),
+ mc('所以等差級數前 n 項和（公式①）S_n = ？','S_n = [[n/2]](a_1 ＋ a_n)',['S_n = n(a_1 ＋ a_n)','S_n = [[n/2]](a_n − a_1)','S_n = [[a_1＋a_n/n]]'],['梯形面積 =（上底＋下底）× 高 ÷ 2'],{...G,L:fgBox(fgTrap(),'梯形：上底、下底、高'),ok:'公式① S_n = [[n/2]](a_1 ＋ a_n)',ph:'S'}),
+ nu(`用公式① 試試看：a_1 = ${p.a1}，a_n = ${ng(p.an)}，n = ${p.n}，S_n = ？`,p.S,['先算 a_1 ＋ a_n，乘 n，再除以 2'],{...G,L:'<div class="q">套用公式①</div>',ok:`S_n = ${ng(p.S)}`,ph:'S'})]};
+const gdB=(g)=>{const G={grp:g},p=(()=>{const a1=ri(1,9),d=ri(2,5),n=ri(5,8);return{a1,d,n,an:a1+(n-1)*d,S:sumAP(a1,d,n),br:2*a1+(n-1)*d}})();
+ const T=`<div class="q">公式① S_n = [[n/2]](a_1 ＋ a_n)</div><div class="q">一般項 a_n = a_1 ＋ (n−1)d</div><div class="q">目標：只知道首項 a_1、公差 d、項數 n，也能求 S_n</div>`;
+ const C=(q,a,w,h,ok,ph='S')=>mc(q,a,w,h,{...G,L:T,ok,ph}),N=(q,a,h,ok,ph='S')=>nu(q,a,h,{...G,L:T,ok,ph});
+ return[W(g,T,'👀 觀看：公式①需要末項 a_n。如果題目沒有給 a_n，只給 a_1、d、n，可以怎麼辦？'),
+ C('把 a_n 換成 a_1 ＋ (n−1)d，則 a_1 ＋ a_n = a_1 ＋ [a_1 ＋ (n−1)d] = ？','2a_1 ＋ (n−1)d',['a_1 ＋ (n−1)d','2a_1 ＋ nd','a_1 ＋ (n＋1)d'],['兩個 a_1 加起來是幾個 a_1？'],'a_1 ＋ a_n = 2a_1 ＋ (n−1)d'),
+ C('代回公式①，S_n = ？','S_n = [[n/2]][2a_1 ＋ (n−1)d]',['S_n = [[n/2]][a_1 ＋ (n−1)d]','S_n = n[2a_1 ＋ (n−1)d]','S_n = [[1/2]][2a_1 ＋ (n−1)d]'],['公式①括號內的 (a_1 ＋ a_n) 換成上一步的結果'],'公式② S_n = [[n/2]][2a_1 ＋ (n−1)d]'),
+ C('❓ 提問：公式①和公式②，分別適合什麼時候用？','①：已知首項、末項、項數；②：已知首項、公差、項數',['①：已知公差；②：已知末項','兩個公式只能用在 n 是偶數時','兩個公式完全不能互換'],['比較兩個公式裡用到哪些已知數'],'①需要 a_n；②需要 d','Q'),
+ W(g,`<div class="q">驗證：a_1 = ${p.a1}，d = ${p.d}，n = ${p.n}</div>`,'👀 觀看：用同一組數字，分別用公式②和公式①算算看，答案會一樣嗎？'),
+ nu('公式②：先算中括號 2a_1 ＋ (n−1)d = ？',p.br,['2 × 首項 ＋ (n−1) × 公差'],{...G,L:`<div class="q">a_1 = ${p.a1}，d = ${p.d}，n = ${p.n}</div>`,ok:`2a_1 ＋ (n−1)d = ${p.br}`,ph:'S'}),
+ nu('S_n = [[n/2]] × (上一步的結果) = ？',p.S,['n 除以 2，再乘上一步的結果'],{...G,L:`<div class="q">a_1 = ${p.a1}，d = ${p.d}，n = ${p.n}</div>`,ok:`公式② S_n = ${ng(p.S)}`,ph:'S'}),
+ nu('換用公式①：先求 a_n = a_1 ＋ (n−1)d = ？',p.an,['首項加上 (n−1) 個公差'],{...G,L:`<div class="q">a_1 = ${p.a1}，d = ${p.d}，n = ${p.n}</div>`,ok:`a_n = ${ng(p.an)}`,ph:'S'}),
+ nu('公式① [[n/2]](a_1 ＋ a_n) = ？（和公式②比較）',p.S,['先算 a_1 ＋ a_n'],{...G,L:`<div class="q">a_1 = ${p.a1}，d = ${p.d}，n = ${p.n}</div>`,ok:`公式① S_n = ${ng(p.S)}，兩個公式答案相同`,ph:'S'})]};
+/* ---------- 關卡資料 ---------- */
+const V0=[['等差數列','任意相鄰兩項的差都相等'],['公差 d','後一項減前一項'],['首項 a_1','第 1 項'],['末項 a_n','最後一項'],['一般項 a_n','a_1 ＋ (n−1)d'],['項數 n','數列共有幾項']];
+const mpMid=()=>{const o=[],s=new Set;while(o.length<3){const b=ri(-3,30),d=ri(2,9);if(!s.has(b)){s.add(b);o.push([`${ng(b-d)} 和 ${ng(b+d)}`,`等差中項 ${ng(b)}`])}}return o};
+const mpS=()=>{const o=[],s=new Set;while(o.length<3){const p=P0();if(!s.has(p.S)){s.add(p.S);o.push([`a_1 = ${p.a1}，a_n = ${ng(p.an)}，n = ${p.n}`,`S_n = ${ng(p.S)}`])}}return o};
+const mpS2=()=>{const o=[],s=new Set;while(o.length<3){const p=P0();if(!s.has(p.S)){s.add(p.S);o.push([`a_1 = ${p.a1}，d = ${ng(p.d)}，n = ${p.n}`,`S_n = ${ng(p.S)}`])}}return o};
+const L=[
+{k:'等差數列複習',ic:'📘',sg:['ch','mp','fm'],c:[['等差數列','任意相鄰兩項的差（後一項減前一項）都相等','例：80，90，100，110，120，130'],['公差 d','相鄰兩項的差（定值）','a_2 − a_1 = a_3 − a_2 = … = d'],['一般項 ①','a_n = a_1 ＋ (n−1)d','已知首項 a_1 與公差 d'],['一般項 ②','a_n = a_m ＋ (n−m)d','已知任一項 a_m 與公差 d']],
+ ch:[[defmc],[isap],[()=>apq()]],mp:V0,fm:[[f1mc],[f2mc],[()=>aK()],[()=>amn(1)]]},
+{k:'等差中項',ic:'🎯',sg:['gd','ch','mp','fl'],cm:1,c:[['等差中項','a、b、c 成等差，則 b 稱為 a 和 c 的等差中項','例：92，95，98 中，95 是 92 與 98 的等差中項'],['為什麼？','成等差，所以 b − a = c − b','你會在引導中自己推出 b 的公式'],['生活例','同一側的門牌號碼成等差數列','一端 17 號、另一端 45 號，正中間是幾號？'],['學習方法','一步一步自己算、自己發現','答錯會給提示，不會直接給答案']],
+ gd:()=>{const b=ri(-3,30),d=ri(2,9),a=b-d,c=b+d,g=0,L=`<div class="q">a、b、c 三數成等差數列，a = ${ng(a)}，c = ${ng(c)}，b 在中間。</div>`+cpl([ng(a),'？',ng(c)],['a','b','c']),G={L,grp:g};
+  return[mc('三數成等差，那麼 b − a 與 c − b 的關係是？','相等（都等於公差 d）',['b − a 是 c − b 的兩倍','相加等於 0','沒有關係'],['等差數列相鄰兩項的差都一樣'],{...G,ok:'b − a = c − b'}),
+  nu('由 b − a = c − b 移項得 2b = a ＋ c。現在 a ＋ c = ？',a+c,['把 a 和 c 的數值相加，注意正負號'],{...G,ok:`2b = a ＋ c = ${ng(a+c)}`}),nu('所以 2b = 上一步的結果，b = ？',b,['2b 是 b 的兩倍，所以 b 是它的一半'],{...G,ok:`b = ${ng(b)}`}),
+  mc('歸納：等差中項 b 和 a、c 的關係是？','b = [[a ＋ c/2]]（前後兩項的平均）',['b = a × c','b = [[a × c/2]]','b = c − a'],['剛才的步驟：先把 a、c 相加，再除以 2'],{...G,ok:'b = [[a ＋ c/2]]'})]},
+ ch:[[()=>mc('a、b、c 成等差數列，b 稱為 a 和 c 的？','等差中項',['公差','首項','級數'],['b 在 a 和 c 的正中間'])],[()=>mid()],[()=>hs()]],
+ mp:mpMid,fl:[[()=>hs(1)],[()=>rev(1)],[sum2]]},
+{k:'等差級數與公式①',ic:'🔢',sg:['gd','ch','mp','fl'],cm:1,nm:{gd:'WSQ 推演'},c:[['等差級數','把等差數列各項依序用「＋」連接','a_1 ＋ a_2 ＋ a_3 ＋ … ＋ a_n'],['S_n','前 n 項的和','S_n = a_1 ＋ a_2 ＋ … ＋ a_n'],['引子','《張丘建算經》：初日織五尺，末日織一尺，共織三十日','共織多少尺？先不急著算，進入關卡一起發現規律'],['WSQ 學習法','W 觀看（Watch）→ S 摘要（Summarize）→ Q 提問（Question）','先觀看圖與算式，再自己摘要、提問，最後得到公式']],
+ gd:()=>gdA(0),ch:[[sdef],[f1S],[()=>s1()],[trp]],mp:mpS,fl:[[()=>s100(1)],[()=>sd(1)],[()=>rn(1)]]},
+{k:'公式②與應用',ic:'📈',sg:['gd','ch','mp','fl'],cm:1,nm:{gd:'WSQ 推演'},c:[['回想公式①','S_n = [[n/2]](a_1 ＋ a_n)','需要知道末項 a_n'],['一般項','a_n = a_1 ＋ (n−1)d','可以用首項與公差表示末項'],['目標','只需 a_1、d、n 就能求 S_n','在引導中自己代入推導公式②'],['應用題','存錢、里程、投球數','先判斷：已知什麼？用哪個公式？']],
+ gd:()=>gdB(0),ch:[[f2S],[()=>s2()],[()=>skp()]],mp:mpS2,fl:[[()=>sav(1)],[()=>jj(1)],[()=>neg(1)]]},
+{k:'綜合小測驗',ic:'🏆',sg:['qz'],c:[['等差中項','b = [[a ＋ c/2]]','前後兩項的平均'],['公式①','S_n = [[n/2]](a_1 ＋ a_n)','已知首項、末項、項數'],['公式②','S_n = [[n/2]][2a_1 ＋ (n−1)d]','已知首項、公差、項數'],['通關方式','每題立即回饋；答錯會給逐步加深的提示','答錯的題型要以同類型新題重測，第一次答對才算通過']]}];
+L[4].qz=()=>[[isap],[()=>mid()],[()=>s1()],[()=>sd(1)],[()=>s2()],[()=>jj(1)]];
+const NM={ch:'選擇題',mp:'配對',fl:'填充',fm:'一般項公式',gd:'引導推演',qz:'綜合小測'};
+let S0={lv:0,st:0,done:[0,0,0,0,0]},g={};
+try{const d=JSON.parse(localStorage.getItem('as43')||'null');if(d)S0.done=d}catch(e){}
+const save=()=>{try{localStorage.setItem('as43',JSON.stringify(S0.done))}catch(e){}};
+const need=i=>L[i].sg.length,lock=i=>i>0&&S0.done[i-1]<need(i-1);
+const go=(lv,st)=>{S0.lv=lv;S0.st=st;g={};render()};
+function render(){const lv=L[S0.lv];
+ $('#nav').innerHTML='<div class="tabs">'+L.map((l,i)=>`<button class="tab ${i==S0.lv?'on':''}" ${lock(i)?'disabled':''} onclick="go(${i},0)">${lock(i)?'🔒':l.ic} ${l.k}${S0.done[i]>=need(i)?' ✅':''}</button>`).join('')+'</div><div class="tabs sub">'+
+ ['📖 認識',...lv.sg.map((k,j)=>'①②③④'[j]+' '+((lv.nm||{})[k]||NM[k]))].map((t,j)=>`<button class="tab ${j==S0.st?'on':''}" ${j>0&&S0.done[S0.lv]<j-1?'disabled':''} onclick="go(${S0.lv},${j})">${j>0&&S0.done[S0.lv]<j-1?'🔒 ':''}${t}${j>0&&S0.done[S0.lv]>=j?' ✔':''}</button>`).join('')+'</div>';
+ const k=S0.st?lv.sg[S0.st-1]:'learn';
+ $('#main').className=k=='learn'||(k=='mp'&&!lv.cm)?'wide':'';
+ pad(false);({learn,mp:match}[k]||(()=>run(k)))()}
+const Lh=h=>$('#L').innerHTML=h,Qh=h=>$('#qa').innerHTML=h;
+function learn(){const lv=L[S0.lv];
+ Lh(`<div class="grid">`+lv.c.map(u=>`<div class="card" onclick="this.classList.toggle('f')"><div class="fr"><b>${M(u[0])}</b><small>（點一下翻面）</small></div><div class="bk"><b style="font-size:16px">${M(u[0])}</b>${M(u[1])}<small>${M(u[2])}</small></div></div>`).join('')+`</div><div class="prog" style="margin-top:8px">學習路徑：認識 → ${lv.sg.map(k=>(lv.nm||{})[k]||NM[k]).join(' → ')}</div><button class="btn" onclick="go(S0.lv,1)">我記好了，開始闖關 ▶</button>`)}
+function res(ok,txt){const st=S0.st;if(ok){S0.done[S0.lv]=Math.max(S0.done[S0.lv],st);save()}
+ let nx='';if(ok)nx=st<need(S0.lv)?`<button class="btn" onclick="go(S0.lv,${st+1})">下一關 ▶</button>`:S0.lv<4?`<button class="btn" onclick="go(${S0.lv+1},0)">解鎖下一單元：${L[S0.lv+1].k} ▶</button>`:'<h3>🏆 全部通關！</h3>';
+ $('#main').className='wide';pad(false);
+ Lh(`<div class="res"><h2>${ok?'✅ 通過':'❌ 未通過'}</h2><p>${txt}</p>${nx}<button class="btn alt" onclick="go(S0.lv,${st})">${ok?'再玩一次':'重新出題再挑戰'}</button>${ok?'':`<button class="btn alt" onclick="go(S0.lv,0)">回去複習</button>`}</div>`)}
+const mkI=t=>{const f=pk(t),x=typeof f=='function'?f():f;if(x.t=='c'){const a=x.o[x.a],o=sh(x.o);return{...x,o,a:o.indexOf(a),tier:t}}return{...x,tier:t}};
+function build(k){const lv=L[S0.lv];if(k=='gd')return lv.gd().map(x=>{if(x.t!='c')return x;const a=x.o[x.a],o=sh(x.o);return{...x,o,a:o.indexOf(a)}});
+ return (k=='qz'?lv.qz():lv[k]).map(mkI)}
+const GEN=['先把題目的已知條件一項一項寫出來','先寫出要用的公式，再代入數字，最後才計算'];
+const hintOf=(x,w)=>{const l=[...(Array.isArray(x.h)?x.h:[x.h||'再想想題目的條件']),...GEN];return l[Math.min(w-1,l.length-1)]};
+function run(k){
+ if(!g.it){g.it=build(k);g.i=0;g.err=0;g.w=0;g.wr=[];g.ok=false;g.hint='';g.rt=0;g.gd=k=='gd'}
+ const n=g.it.length;
+ if(g.i>=n)return res(true,g.gd?`完成引導推演（共 ${n} 步，過程中答錯 ${g.err} 次，已用提示修正）。`:`完成！答錯過的題型已用同類型新題重測 ${g.rt} 次，每個題型都第一次就答對了。`);
+ const x=g.it[g.i];
+ const dl=g.gd?g.it.filter((y,j)=>y.grp!==undefined&&y.grp===x.grp&&j<g.i+(g.ok?1:0)&&y.ok):[],dn=(dl.length>8?'<div class="done">⋮（前面的步驟已完成）</div>':'')+dl.slice(-8).map(y=>`<div class="done">✔ ${M(y.ok)}</div>`).join('');
+ $('#main').className='';
+ Lh(`<div class="prog">第 ${g.i+1} / ${n} ${g.gd?'步':'題'}　${g.gd?`答錯 ${g.err} 次`:(x.rt?'🔁 同類型新題':'')}</div>${M(x.L||'')}${dn}`);
+ let q=(x.ph?`<div class="ph ${x.ph}">${{W:'👀 觀看 Watch',S:'✍️ 摘要 Summarize',Q:'❓ 提問 Question'}[x.ph]}</div>`:'')+`<div class="q">${M(x.q)}</div>`;
+ if(x.t=='w'){Qh(q+`<button class="btn" onclick="nxt2()">我看完了，繼續 ▶</button>`);pad(false);return}
+ if(x.t=='c')q+=x.o.map((t,j)=>{let c='';if(g.ok&&j===x.a)c='ok';else if(g.wr.includes(j))c='no';return `<button class="opt ${c}" ${g.ok||g.wr.includes(j)?'disabled':''} onclick="pick(${j})">${M(t)}</button>`}).join('');
+ else q+=`<input id="in" class="num" inputmode="none" autocomplete="off" ${g.ok?'disabled':''} value="${g.v||''}" onkeydown="if(event.key=='Enter')chk()">`+(g.ok?'':`<div class="kp">${['7','8','9','⌫','4','5','6','清除','1','2','3','±','0','確定'].map(b=>`<button onclick="key('${b}')" class="${b=='確定'?'go':''}">${b}</button>`).join('')}</div>`);
+ if(g.hint&&!g.ok)q+=`<div class="hint">❌ 還不對。💡 提示：${M(g.hint)}</div>`;
+ if(g.ok)q+=`<div class="done">✅ 正確！${!g.gd&&g.w>0?'（這個題型稍後會再出一題新的）':''}</div><button class="btn" onclick="nxt2()">${g.i+1<n||(!g.gd&&g.w>0)?'下一題':'看結果'} ▶</button>`;
+ Qh(q);pad(x.t=='n'||!!x.calc)}
+function wrong(x){g.err++;g.w++;g.hint=hintOf(x,g.w)}
+function right(x){g.ok=true;if(!g.gd&&g.w>0){g.it.push({...mkI(x.tier),rt:1});g.rt++}}
+function pick(j){const x=g.it[g.i];if(j===x.a)right(x);else{g.wr.push(j);wrong(x)}run()}
+function chk(){const x=g.it[g.i],s=($('#in').value||'').trim().replace(/[−－]/g,'-');g.v=s;const v=/^-?\d+(\.\d+)?$/.test(s)?Number(s):NaN;if(v===x.a)right(x);else wrong(x);run()}
+function key(k){const e=$('#in');if(!e||g.ok)return;let v=e.value.replace('-','−');if(k=='⌫')v=v.slice(0,-1);else if(k=='清除')v='';else if(k=='±')v=v[0]=='−'?v.slice(1):'−'+v;else if(k=='確定'){g.v=v;chk();return}else if(v.length<8)v+=k;e.value=v;g.v=v}
+function nxt2(){g.i++;g.ok=false;g.wr=[];g.w=0;g.hint='';g.v='';clr();run()}
+function match(){const lv=L[S0.lv];
+ if(!g.p){g.p=typeof lv.mp=='function'?lv.mp():sh(lv.mp).slice(0,4);{let r;do{r=sh(g.p.map((_,i)=>i))}while(r.some((v,i)=>v===i));g.r=r}g.s=null;g.dn=[];g.e=0}
+ if(g.dn.length===g.p.length)return res(g.e<=1,`全部配對完成，錯誤 ${g.e} 次（需 1 次以內）`);
+ Lh(`<div class="q">左邊選一項，再點右邊配對。　<span class="prog">錯誤 ${g.e} 次</span></div><div class="cols"><div>`+g.p.map((u,i)=>`<div class="m ${g.dn.includes(i)?'dn':''} ${g.s===i?'sel':''}" onclick="ml(${i})">${M(u[0])}</div>`).join('')+'</div><div>'+g.r.map(i=>`<div class="m ${g.dn.includes(i)?'dn':''}" onclick="mr(${i})">${M(g.p[i][1])}</div>`).join('')+'</div></div>');
+ if(lv.cm){Qh('<div class="prog">這一關需要計算，可在下方手寫區演算</div>');pad(true)}}
+function ml(i){if(g.dn.includes(i))return;g.s=i;match()}
+function mr(i){if(g.s===null||g.dn.includes(i))return;if(g.s===i)g.dn.push(i);else g.e++;g.s=null;match()}
+let dr=false,pen=false,lx=0,ly=0,rc=null,cur='#111',SK=[],stk=null;const DPR=Math.min(window.devicePixelRatio||1,2);
+function sty(x,c){x.lineWidth=(c=='E'?16:2.5)*DPR;x.lineCap='round';x.lineJoin='round';x.globalCompositeOperation=c=='E'?'destination-out':'source-over';x.strokeStyle=x.fillStyle=c=='E'?'#000':c}
+function redraw(){const c=$('#pad'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);for(const k of SK){sty(x,k.c);const P=k.p.map(q=>[q[0]*c.width,q[1]*c.height]);if(P.length==1){x.beginPath();x.arc(P[0][0],P[0][1],x.lineWidth/2,0,6.3);x.fill()}else{x.beginPath();x.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++)x.lineTo(P[i][0],P[i][1]);x.stroke()}}x.globalCompositeOperation='source-over'}
+function pad(on){$('#pb').hidden=!on;if(on){const c=$('#pad'),w=c.clientWidth,h=c.clientHeight;if(c._w!==w||c._h!==h){c.width=Math.max(1,w*DPR);c.height=Math.max(1,h*DPR);c._w=w;c._h=h;redraw()}}}
+function clr(){SK=[];redraw()}
+function undo(){SK.pop();redraw()}
+function tool(b){cur=b.dataset.c;document.querySelectorAll('.tl button[data-c]').forEach(e=>e.classList.toggle('on',e===b))}
+(function(){const c=$('#pad'),x=c.getContext('2d'),pt=e=>[(e.clientX-rc.left)/rc.width,(e.clientY-rc.top)/rc.height];
+ c.addEventListener('pointerdown',e=>{if(e.pointerType=='pen')pen=true;if(e.pointerType=='touch'&&pen)return;e.preventDefault();dr=true;rc=c.getBoundingClientRect();try{c.setPointerCapture(e.pointerId)}catch(_){}
+  const q=pt(e);stk={c:cur,p:[q]};SK.push(stk);sty(x,cur);lx=q[0]*c.width;ly=q[1]*c.height;x.beginPath();x.arc(lx,ly,x.lineWidth/2,0,6.3);x.fill();x.globalCompositeOperation='source-over'});
+ c.addEventListener('pointermove',e=>{if(!dr)return;e.preventDefault();sty(x,stk.c);const ev=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const q0 of ev.length?ev:[e]){const q=pt(q0);stk.p.push(q);const a=q[0]*c.width,b=q[1]*c.height;x.beginPath();x.moveTo(lx,ly);x.lineTo(a,b);x.stroke();lx=a;ly=b}x.globalCompositeOperation='source-over'});
+ const u=()=>{dr=false};c.addEventListener('pointerup',u);c.addEventListener('pointercancel',u);
+ ['touchstart','touchmove','gesturestart','contextmenu','selectstart','dblclick'].forEach(n=>c.addEventListener(n,e=>e.preventDefault(),{passive:false}))})();
+render();
+</script></body></html>
