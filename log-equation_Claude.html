@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>2-2.4 對數方程式｜互動學具</title>
+<style>
+:root{color-scheme:light only;--bg:#EAF1F3;--ink:#15323B;--tl:#1F5A6B;--ac:#E8A317;--ac2:#FFF3D1;--ok:#2E8B6A;--okb:#DDF3EA;--er:#C8453B;--erb:#FBE3E0;--ln:#C9D8DC}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+html{font-size:clamp(14px,2.4vh,21px)}
+body{margin:0;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{height:2.5rem;background:var(--tl);color:#fff;display:flex;align-items:center;padding:0 1rem;font-weight:700;letter-spacing:.05em;flex:none}header span{margin-left:auto;font-weight:400;font-size:.8rem}
+#nav{display:flex;gap:.35rem;padding:.4rem .6rem;background:#DCE8EB;flex:none;overflow-x:auto}
+.nv{display:flex;align-items:center;gap:.4rem;border:2px solid transparent;background:#fff;border-radius:.6rem;padding:.25rem .5rem;font:inherit;font-size:.72rem;line-height:1.2;color:var(--ink);flex:1 0 auto;min-width:5.6rem;white-space:nowrap;cursor:pointer;text-align:left}
+.nv b{width:1.35rem;height:1.35rem;border-radius:50%;background:var(--ln);display:grid;place-items:center;font-size:.75rem;flex:none}.nv span{display:flex;flex-direction:column}.nv small{font-size:.62rem;opacity:.7}
+.nv.on{border-color:var(--ac);background:var(--ac2)}.nv.ok b{background:var(--ok);color:#fff}.nv:disabled{opacity:.45;cursor:default}
+#main{flex:1;min-height:0;display:flex;gap:.6rem;padding:.6rem}
+#lp{width:36%;flex:none;background:#fff;border-radius:.8rem;border-left:.4rem solid var(--ac);padding:.8rem 1rem;overflow:auto;min-height:0;font-size:.9rem;line-height:1.75}
+#rp{flex:1;min-width:0;min-height:0;background:#fff;border-radius:.8rem;padding:.7rem 1.1rem;display:flex;flex-direction:column}
+@media (orientation:portrait){#main{flex-direction:column}#lp{width:100%;max-height:34%}}
+h3{margin:.1rem 0 .4rem;font-size:1.05rem}.eq{background:var(--ac2);border-radius:.5rem;padding:.5rem .6rem;text-align:center;font-size:1.15rem;margin:.4rem 0}
+.log div{background:#F1F7F8;border-radius:.4rem;padding:.2rem .6rem;margin:.25rem 0;font-size:.85rem}
+.card{background:#EEF2FF;border:1px solid #C7D2FE;border-radius:.5rem;padding:.4rem .7rem;margin:.5rem 0;font-size:.82rem;line-height:1.7}
+.wb{display:inline-block;font-size:.7rem;font-weight:700;color:#fff;border-radius:.4rem;padding:.1rem .5rem;margin-right:.5rem;vertical-align:middle;background:#1F5A6B}.wb.S{background:#B47A00}.wb.Q{background:#8A3B7A}
+#qn{font-size:.75rem;color:#5c6773;flex:none}#qp{font-size:1.15rem;line-height:1.8;margin:.15rem 0 .4rem;flex:none}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;flex:none;margin-bottom:.4rem}
+.op{font:inherit;font-size:1.02rem;background:#F5F9FA;border:2px solid var(--ln);border-radius:.6rem;padding:.45rem;cursor:pointer;color:var(--ink);min-height:2.6rem;line-height:1.6}.op.sel{border-color:var(--tl);background:#DCEEF3}.op.g{border-color:var(--ok);background:var(--okb)}.op.r{border-color:var(--er);background:var(--erb)}
+.dsp{font-size:1.3rem;min-width:7rem;display:inline-block;border-bottom:3px solid var(--ink);text-align:center;margin:.1rem 0 .3rem;padding:0 .5rem}
+.kp{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;flex:none}.kp button{font:inherit;font-size:1rem;height:2.2rem;border:2px solid var(--ln);background:#F5F9FA;border-radius:.5rem;color:var(--ink)}.kp .ok{background:var(--tl);color:#fff;border-color:var(--tl);font-size:.85rem}
+.big{font:inherit;font-weight:700;background:var(--tl);color:#fff;border:0;border-radius:.6rem;padding:.45rem 1.1rem;cursor:pointer}.big:disabled{opacity:.4}
+#ft{display:flex;gap:.6rem;align-items:center;margin-top:.4rem;flex:none}#fb{flex:1;height:3.6rem;overflow:auto;border-radius:.5rem;padding:.3rem .7rem;font-size:.85rem;line-height:1.6}#fb.g{background:var(--okb);color:#175c43}#fb.r{background:var(--erb);color:#8d2a22}#fb.n{background:#EEE;color:#444}
+.pd{flex:1;min-height:4rem;position:relative;border:2px dashed var(--ln);border-radius:.6rem;background:#fff;margin-bottom:.1rem}.pd canvas{background:#fff;position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.pt{position:absolute;top:.3rem;right:.3rem;display:flex;gap:.3rem;z-index:1}.pt button{font:inherit;font-size:.72rem;padding:.25rem .45rem;border:1px solid var(--ln);background:#fff;border-radius:.4rem;color:var(--ink)}.pt button.on{background:var(--ac2);border-color:var(--ac)}.pt .pe{width:1.5rem;height:1.5rem;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px var(--ln);padding:0}.pt .pe.on{background:var(--c);box-shadow:0 0 0 3px var(--ac)}
+.ph{position:absolute;left:.6rem;bottom:.3rem;font-size:.7rem;color:#7d9aa2;pointer-events:none}
+textarea{-webkit-user-select:text;user-select:text;width:100%;height:5rem;font:inherit;font-size:1rem;border:2px solid var(--ln);border-radius:.6rem;padding:.5rem;resize:none;flex:none}
+.done{text-align:center;padding:1rem}.done h2{margin:.3rem 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.15;margin:0 .15em}.fr i{font-style:normal;padding:0 .2em}.fr i:first-child{border-bottom:.09em solid currentColor}
+sub,sup{line-height:0;font-size:.7em}
+</style>
+</head>
+<body>
+<header>2-2.4 對數方程式｜互動學具<span id="hs"></span></header>
+<div id="nav"></div>
+<div id="main"><div id="lp"></div><div id="rp"></div></div>
+<script>
+const $=id=>document.getElementById(id),R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)],SH=a=>[...a].sort(()=>Math.random()-.5);
+const FR=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`,fm=n=>n<0?'−'+(-n):''+n,E=(b,e)=>`${b}<sup>${e}</sup>`,L=(a,b)=>`log<sub>${a}</sub> ${b}`;
+const U=(n,lo,hi,ex=[])=>SH(Array.from({length:hi-lo+1},(_,i)=>lo+i).filter(x=>!ex.includes(x))).slice(0,n);
+const sx=v=>`x ${v<0?'−':'+'} ${Math.abs(v)}`,xp=v=>`(${sx(v)})`,fac=r=>`(x ${r<0?'+':'−'} ${Math.abs(r)})`;
+const poly=(b,c)=>`x<sup>2</sup>${b==0?'':b>0?` + ${b==1?'':b}x`:` − ${b==-1?'':-b}x`}${c==0?'':c>0?` + ${c}`:` − ${-c}`} = 0`;
+const mkC=(p,c,w,h,e,ph)=>{const o=SH([c,...[...new Set(w)].filter(x=>x!==c).slice(0,3)]);return{k:'c',p,o,a:o.indexOf(c),h,e,ph:ph||'W'}};
+const mkM=(p,cs,ws,h,e,ph)=>{const o=SH([...cs,...ws]);return{k:'m',p,o,a:cs.map(x=>o.indexOf(x)),h,e,ph:ph||'W'}};
+const mkN=(p,a,h,e,ph)=>({k:'n',p,a,h,e,ph:ph||'W'});
+const mkT=p=>({k:'t',p,ph:'Q'});
+const CARD=`<div class="card"><b>解對數方程式三步驟</b><br>① 先列限制：真數 &gt; 0；底數 &gt; 0 且 ≠ 1<br>② 兩邊化成同底：${L('a','A')} = ${L('a','B')} ⇒ A = B<br>③ 解出後代回限制檢查，不合的要剔除</div>`;
+/* ---------- 各關題目產生 ---------- */
+function d4(){let a,q,c,s,N,p;do{a=P([2,3,4,5]);q=P([2,3]);c=R(1,6);s=P([1,-1]);N=a**q;p=s*c}while(a==q||N>64||c==a||c==q||c>=N||(s<0&&false));return{a,q,p,N,x:N-p,eq:`${L(a,xp(p))} = ${q}`}}
+function d5(){let p,s;do{p=R(1,3);s=R(4,6)}while(p==s);return{p,s,N:s*s,x:s-p,xr:-s-p,eq:`${L(`(${sx(p)})`,s*s)} = 2`}}
+function d6(){for(let t=0;t<2000;t++){const a=P([2,3,5]),p=R(-5,4),q=R(-5,4),x0=R(3,8);if(!p||!q||p==q||p+q==0||x0+p<=0||x0+q<=0)continue;const N=(x0+p)*(x0+q),x1=-(p+q)-x0;if(N<2||N>48||x1==x0||Math.abs(x1)==Math.abs(x0)||!(x1+p<=0||x1+q<=0))continue;return{a,p,q,x0,x1,N,b:p+q,c:p*q-N,bd:Math.max(-p,-q),eq:`${L(a,xp(p))} + ${L(a,xp(q))} = ${L(a,N)}`}}}
+function d7(){return{M:P([4,6,8]),k:P([2,4])}}
+function g1(){const a=P([2,3,5]);let x;do{x=P([2,3,4])}while(a==x);const b=a**x;let a2,n2;do{a2=P([2,3,4,5]);n2=P([2,3])}while(a2==n2||(a2==a&&n2==x));const b2=a2**n2;
+ return{title:'第 1 關：對數定義快速複習',prob:`<div class="eq">${E('a','x')} = b ⇔ ${L('a','b')} = x</div>`,steps:[
+ mkM(`${L('a','b')} 有意義，需同時滿足哪些條件？（複選）`,['a &gt; 0','a ≠ 1','b &gt; 0'],['a ≥ 0','b ≥ 0','a &gt; 1'],['想想：a<sup>x</sup> = b 中，b 可以是 0 或負數嗎？','底數是 1 時，1 的任何次方都是 1，無法確定對數值；底數也不能是 0 或負數。','三個條件分別管：底數的範圍、底數不能是哪個數、真數的範圍。'],'有意義的三要件：a &gt; 0、a ≠ 1、b &gt; 0。'),
+ mkC(`指數式 ${E(a,x)} = ${b}，改寫成對數式為？`,`${L(a,b)} = ${x}`,[`${L(b,a)} = ${x}`,`${L(a,x)} = ${b}`,`${L(x,b)} = ${a}`],['a<sup>x</sup> = b ⇔ log<sub>a</sub> b = x，先對照底數、指數、結果各放在哪裡。','底數 '+a+' 仍然是底數；指數變成對數的值；結果是真數。'],`${E(a,x)} = ${b} ⇔ ${L(a,b)} = ${x}。`),
+ mkN(`${L(a2,b2)} = ？`,n2,[`令 ${L(a2,b2)} = x，改寫成指數式 ${E(a2,'x')} = ${b2}。`,`試著算 ${a2} 的 2 次方、3 次方……，哪一次等於 ${b2}？`],`${E(a2,n2)} = ${b2}，所以 ${L(a2,b2)} = ${n2}。`)]}}
+function g2(){const a=P([2,3,4,5,6,7]);let a3,q,M,N;do{a3=P([2,3,5]);q=P([2,3])}while(a3==q);const[m,n]=U(2,2,9,[a]);let n4,k,a4;do{n4=P([2,3,5]);k=R(2,4);a4=P([2,3,5,7])}while(a4==n4||a4==n4*k||a4==k);const m4=n4*k;
+ return{title:'第 2 關：性質複習（解方程式會用到）',prob:`<div class="eq">性質 1：${L('a','a')} = 1<br>性質 2：r = ${L('a',E('a','r'))}<br>性質 3：${L('a','M')} ± ${L('a','N')}</div>`,steps:[
+ mkC(`${L(a,a)} = ？`,'1',['0',''+a,'無意義'],[`令 ${L(a,a)} = x，改寫成 ${E(a,'x')} = ${a}。`,`${a} 的幾次方會等於 ${a} 本身？`],`${L(a,a)} = 1。`),
+ mkN(`把常數寫成對數：${q} = ${L(a3,'□')}，□ = ？`,a3**q,[`依定義：${L(a3,'□')} = ${q} ⇔ ${E(a3,q)} = □。`,`把 ${a3} 連乘 ${q} 次，自己算出 □。`],`${q} = ${L(a3,E(a3,q))} = ${L(a3,a3**q)}。`),
+ mkC(`${L(a,m)} + ${L(a,n)} = ${L(a,'□')}，□ = ？`,`${m}×${n}`,[`${m}+${n}`,`${Math.abs(m-n)}`,`${m*n+a}`],['同底對數相加，真數要做什麼運算？','性質 3：同底對數相加，真數相乘。'],`${L(a,m)} + ${L(a,n)} = ${L(a,`${m}×${n}`)} = ${L(a,m*n)}。`),
+ mkC(`${L(a4,m4)} − ${L(a4,n4)} = ${L(a4,'□')}，□ = ？`,''+k,[`${m4-n4}`,`${m4*n4}`,FR(n4,m4)],['同底對數相減，真數要相除還是相減？','先把兩個真數寫成「'+m4+' ÷ '+n4+'」，再算出商。'],`${L(a4,m4)} − ${L(a4,n4)} = ${L(a4,`${m4}÷${n4}`)} = ${L(a4,k)}。`),
+ mkC(`若 ${L('a','A')} = ${L('a','B')}（a &gt; 0、a ≠ 1、A、B &gt; 0），則？`,'A = B',['A + B = 1','A × B = 1','A 與 B 沒有關係'],['對數函數是遞增函數或遞減函數，同一個函數值只會對應到一個真數。','函數值相同時，真數必然相同。'],`同底對數相等 ⇒ 真數相等。`)]}}
+function g3(){let a,q,p;do{a=P([2,3,4,5]);q=P([2,3]);p=P([1,2,4,5])}while(a==q||p==a||p==q||a**q>64);const N=a**q,x=N-p,eq=`${L(a,xp(p))} = ${q}`;
+ const wrong=P([0,1]);
+ return{title:'第 3 關：解對數方程式的技巧與觀念',prob:`<div class="eq">${eq}</div>`,steps:[
+ mkC(`方程式 ${eq} 中，未知數 x 在對數的哪個位置？`,'真數',['底數','對數的值','指數'],['對數式 log<sub>a</sub> b 中，a 是底數，b 是真數。','看看 '+xp(p)+' 寫在 log 後面，還是寫在右下角？'],`x 在「真數」的位置。`),
+ mkC(`x 在真數，真數必須滿足什麼條件？`,`${sx(p)} &gt; 0`,[`${sx(p)} ≥ 0`,`${sx(p)} ≠ 1`,`x &gt; 0`],['回想有意義的三要件，哪一個和真數有關？','真數可以是 0 或負數嗎？'],`限制：真數 ${sx(p)} &gt; 0。`),
+ mkN(`由 ${sx(p)} &gt; 0，可得 x &gt; ？`,-p,[`不等式兩邊同時${p>0?'減去':'加上'} ${Math.abs(p)}。`,`移項後 x 要比哪個數大？（可用手寫區）`],`x &gt; ${fm(-p)}。`),
+ mkC(`右邊的 ${q} 要變成「以 ${a} 為底」的對數，應寫成？`,L(a,E(a,q)),[L(a,q),L(q,a),L(a,`${a}×${q}`)],['性質 2：log<sub>a</sub> a<sup>r</sup> = r，反過來想：r 可以寫成 log<sub>a</sub> a<sup>r</sup>。',`${q} 要寫成 log 的形式，底數 ${a} 不變，真數是 ${a} 的 ${q} 次方。`],`${q} = ${L(a,E(a,q))}，所以原式為 ${L(a,xp(p))} = ${L(a,E(a,q))}。`),
+ mkC(`${L('a','A')} = ${L('a','B')} 時，為什麼可以讓真數相等（A = B）？`,'因為對數函數是遞增或遞減函數，函數值相同時，真數也相同',['因為底數相同，所以真數可以任意相加','因為 A、B 都是正數','因為 log 可以直接消掉'],['想想對數函數的圖形：由左而右是上升還是下降？','一條遞增（或遞減）的曲線，同一個高度只會對應到一個 x。'],`對數函數單調，函數值相同 ⇒ 真數相同。`),
+ mkN(`因此 ${sx(p)} = ${E(a,q)}。先算出 ${E(a,q)}，再解出 x，x = ？`,x,[`先把 ${a} 連乘 ${q} 次，得到等號右邊的數。`,`再把等式兩邊同時${p>0?'減去':'加上'} ${Math.abs(p)}。`],`${sx(p)} = ${N}，得 x = ${x}。`),
+ mkC(`x = ${x} 與限制 x &gt; ${fm(-p)} 比較，結論是？`,`符合限制，保留 x = ${x}`,['不符合限制，要剔除','不需要檢查','無法判斷'],['把 x 的值放在數線上，和限制的界線比大小。',`x = ${x} 比 ${fm(-p)} 大還是小？`],`${x} &gt; ${fm(-p)}，符合限制。`),
+ mkC('整理：解對數方程式的合理順序是？',`① 列限制 → ② 化成同底對數 → ③ 令真數相等並解出 x → ④ 代回檢查，不合者剔除`,['① 令真數相等並解出 x → ② 化成同底對數 → ③ 列限制 → ④ 完成','① 列限制 → ② 直接令真數等於右邊的數 → ③ 解出 x → ④ 不必檢查','① 把 log 消掉 → ② 解出 x → ③ 列限制 → ④ 完成'],['先想：沒有限制就解出來的值，能保證有意義嗎？','限制要最先寫；檢查要最後做。'],`三步驟：先列限制、化成同底對數、解出後檢查。`,'S'),
+ mkC(`某生解 ${eq}：他寫 ${sx(p)} = ${q}，得 x = ${q-p}。他錯在哪裡？`,'把右邊的 '+q+' 直接當成真數，沒有先寫成 '+L(a,E(a,q)),['忘了寫限制條件','移項計算錯誤','答案是正確的'],['對照步驟 ②：右邊的常數要先變成什麼形式？',`log<sub>${a}</sub> ${xp(p)} = ${q}，右邊的 ${q} 是「對數的值」，不是真數。`],`常數必須先化為對數：${q} = ${L(a,E(a,q))}。`,'Q'),
+ mkT('提問：寫下一個你還想問老師或同學的問題（可留白）。')],type:null}}
+function g4(){const d=d4(),{a,q,p,N,x,eq}=d;const wr=P([0,1]);
+ return{type:'eq1',title:'第 4 關：真數含 x 的方程式（例題 12(1) 同類）',prob:`<div class="eq">${eq}</div><p>求 x 的值。</p>`,steps:[
+ mkN(`第一步：列限制。真數 ${sx(p)} &gt; 0，即 x &gt; ？`,-p,[`真數必須大於 0：${sx(p)} &gt; 0。`,`不等式兩邊同時${p>0?'減去':'加上'} ${Math.abs(p)}。`],`限制：x &gt; ${fm(-p)}。`),
+ mkN(`第二步：把右邊的 ${q} 寫成 ${L(a,'□')}，□ = ？`,N,[`性質 2：${q} = ${L(a,E(a,q))}。`,`□ 是 ${a} 的 ${q} 次方，請自己算出它的值。`],`${q} = ${L(a,N)}。`),
+ mkC('第三步：兩邊同底對數相等，得到的方程式是？',`${sx(p)} = ${N}`,[`${sx(p)} = ${q}`,`x = ${N}`,`x = ${q}`],['同底對數相等，哪兩個數要相等？','等號兩邊的「真數」相等。'],`真數相等：${sx(p)} = ${N}。`),
+ mkN(`第四步：解出 x，x = ？`,x,[`把 ${sx(p)} = ${N} 兩邊同時${p>0?'減去':'加上'} ${Math.abs(p)}。`,`${N} ${p>0?'−':'+'} ${Math.abs(p)} = ？（可用手寫區）`],`x = ${x}。`),
+ mkC(`第五步：驗算。x = ${x} 與限制 x &gt; ${fm(-p)} 比較？`,`符合，答案 x = ${x}`,['不符合，要剔除','不需要驗算','無法判斷'],[`比較 ${x} 與 ${fm(-p)} 的大小。`,'若大於界線，就符合限制。'],`${x} &gt; ${fm(-p)}，符合，故 x = ${x}。`),
+ mkC('整理：本題型的關鍵步驟是？',`限制 → 常數化成 ${L('a','□')} → 真數相等 → 解 x → 驗算`,['常數直接當真數 → 解 x','解 x → 列限制 → 完成','限制 → 解 x → 不用驗算'],['回想第三關的三步驟。','哪一步讓右邊的數字變成「同底對數」？'],`流程：限制 → 化同底 → 真數相等 → 解 x → 驗算。`,'S'),
+ wr?mkC(`某生解 ${eq}，得 ${sx(p)} = ${q}，x = ${q-p}。哪裡不對？`,`右邊的 ${q} 沒有先化成 ${L(a,E(a,q))}`,['不需要列限制','移項錯誤','他的答案正確'],['右邊的 '+q+' 是對數的值。','要先把它寫成同底對數，才能令真數相等。'],`常數要化成 ${L(a,N)}，再令真數相等。`,'Q'):mkC(`某生解出 x = ${x} 後沒有檢查就直接寫答案。這樣的風險是？`,'可能出現不符合限制的增根，必須剔除',['一定會算錯','不影響答案','只要答案是整數就沒問題'],['想想：沒有檢查限制時，解出的值一定使真數大於 0 嗎？','後面的題目會看到：有些解不符合限制。'],`解出後要代回限制檢查。`,'Q'),
+ mkT('提問：寫下你的疑問或心得（可留白）。')]}}
+function g5(){const d=d5(),{p,s,N,x,xr,eq}=d;
+ return{type:'eq2',title:'第 5 關：底數含 x 的方程式（例題 12(2) 同類）',prob:`<div class="eq">${eq}</div><p>求 x 的值。</p>`,steps:[
+ mkC(`方程式中，未知數 x 在對數的哪個位置？`,'底數',['真數','對數的值','指數'],['x 寫在 log 的右下角還是後面？','右下角的小字是底數。'],`x 在底數的位置。`),
+ mkM(`底數 ${sx(p)} 必須滿足哪些條件？（複選）`,[`${sx(p)} &gt; 0`,`${sx(p)} ≠ 1`],[`${sx(p)} ≥ 0`,`${sx(p)} &gt; 1`,`x &gt; 0`],['回想有意義的三要件，哪些是底數的條件？','底數要大於 0，而且不能等於 1。'],`限制：底數 ${sx(p)} &gt; 0 且 ${sx(p)} ≠ 1。`),
+ mkC(`把右邊的 2 寫成以 ${sx(p)} 為底的對數，應為？`,`log<sub>(${sx(p)})</sub> (${sx(p)})<sup>2</sup>`,[`log<sub>(${sx(p)})</sub> 2`,`log<sub>2</sub> (${sx(p)})`,`log<sub>(${sx(p)})</sub> (2${sx(p)})`],['性質 2：r = log<sub>a</sub> a<sup>r</sup>，這裡的 a 就是底數。','底數是 '+xp(p)+'，所以真數要寫成它的 2 次方。'],`2 = log<sub>(${sx(p)})</sub> (${sx(p)})<sup>2</sup>。`),
+ mkC('同底對數相等，真數相等，得到？',`(${sx(p)})<sup>2</sup> = ${N}`,[`${sx(p)} = ${N}`,`2${sx(p)} = ${N}`,`(${sx(p)})<sup>2</sup> = 2`],['等號左邊的真數是 '+N+'，右邊的真數是什麼？','右邊真數是底數的平方。'],`(${sx(p)})<sup>2</sup> = ${N}。`),
+ mkN(`${xp(p)}<sup>2</sup> = ${N}，所以 ${sx(p)} = ±□，□ = ？`,s,[`哪個正數的平方等於 ${N}？`,`試試 ${s-1}、${s}、${s+1} 的平方。`],`${sx(p)} = ±${s}。`),
+ mkM('x 可能是哪些值？（複選）',[fm(x),fm(xr)],[fm(s+p),fm(p-s)],[`分兩種情況：${sx(p)} = ${s} 與 ${sx(p)} = −${s}。`,`分別解出 x（${p>0?'減去':'加上'} ${p>0?p:-p} ）。`],`x = ${x} 或 x = ${xr}。`),
+ mkC('代回限制後，哪一個要剔除？',`x = ${xr}（底數 ${sx(p)} = ${xr+p} 為負數）`.replace('x = ','x = '),[`x = ${x}`,'兩個都要剔除','兩個都保留'],[`把 x 代入底數 ${sx(p)}，看結果是否大於 0。`,`哪一個 x 使底數 ${sx(p)} 變成負數？`],`x = ${xr} 使底數為負，剔除。`),
+ mkN('最後的解：x = ？',x,['剩下的那一個值就是答案。','它使底數為正數，且不等於 1。'],`故 x = ${x}。`),
+ mkC('整理：底數含 x 的題型，關鍵是？','先列底數限制，求出的值要檢查，底數為負的要剔除',['不用列限制','兩個解都保留','只要底數是整數就可以'],['第 5 步中有一個解被剔除了，為什麼？','底數必須大於 0，且不等於 1。'],`底數含 x：列限制、化同底、解、檢查剔除。`,'S'),
+ mkC(`某生算出 x = ${x} 與 x = ${xr} 後，兩個都寫成答案。錯在哪裡？`,`x = ${xr} 使底數為負，不符合底數 &gt; 0`,['x = '+x+' 不符合限制','兩個答案都正確','平方根不能取負'],['代回底數，檢查 x + '+p+' 是否大於 0。',`x = ${xr} 代入後，底數的值是多少？`],`兩個解都要檢查限制。`,'Q'),
+ mkT('提問：寫下你的疑問或心得（可留白）。')]}}
+function g6(){const d=d6(),{a,p,q,x0,x1,N,b,c,bd,eq}=d;const w=(x)=>fm(x);
+ return{type:'eq3',title:'第 6 關：對數相加的方程式（例題 13 同類）',prob:`<div class="eq">${eq}</div><p>求 x 的值。</p>`,steps:[
+ mkN(`第一步：真數都要 &gt; 0：${sx(p)} &gt; 0 且 ${sx(q)} &gt; 0。兩個限制要同時成立，x &gt; ？`,bd,[`分別求出：x &gt; ${fm(-p)}，x &gt; ${fm(-q)}。`,'同時成立，要取比較大的那一個。'],`限制：x &gt; ${fm(bd)}。`),
+ mkC('第二步：左邊兩個同底對數相加，合併成？',`${L(a,`[${sx(p)}][${sx(q)}]`)}`.replace(/\[/g,'(').replace(/\]/g,')'),[L(a,`(${sx(p)}) + (${sx(q)})`),`${L(a,xp(p))} × ${L(a,xp(q))}`,L(a,`(${sx(p)}) ÷ (${sx(q)})`)],['性質 3：同底對數相加，真數要怎麼運算？','相加 ⇒ 真數相乘。'],`左邊 = ${L(a,`(${sx(p)})(${sx(q)})`)}。`),
+ mkC('第三步：同底對數相等，真數相等：',`(${sx(p)})(${sx(q)}) = ${N}`,[`(${sx(p)}) + (${sx(q)}) = ${N}`,`(${sx(p)})(${sx(q)}) = ${L('',N)}`.replace('log<sub></sub> ',''),`${sx(p)} = ${N}，${sx(q)} = ${N}`],['左邊的真數是兩個式子的乘積。','右邊的真數是 '+N+'。'],`(${sx(p)})(${sx(q)}) = ${N}。`),
+ mkC('第四步：展開整理成一元二次方程式：',poly(b,c),[poly(b,p*q+N),poly(-b,c),poly(b,p*q)],['先展開 (x + p)(x + q) = x² + (p + q)x + pq。','再把右邊的 '+N+' 移到左邊（變號）。'],`展開並移項：${poly(b,c)}。`),
+ mkC('第五步：因式分解：',`${fac(x0)}${fac(x1)} = 0`,[`${fac(-x0)}${fac(x1)} = 0`,`${fac(x0)}${fac(-x1)} = 0`,`${fac(-x0)}${fac(-x1)} = 0`],[`找兩個數，相加得 ${fm(-b)}、相乘得 ${c}。`,'兩數若為 m、n，則因式為 (x − m)(x − n)。'],`${fac(x0)}${fac(x1)} = 0。`),
+ mkM('解出 x 的可能值：（複選）',[w(x0),w(x1)],[w(-x0),w(-x1)],['每個因式等於 0：x − m = 0 ⇒ x = m。','注意括號裡的符號。'],`x = ${x0} 或 x = ${x1}。`),
+ mkC(`第六步：與限制 x &gt; ${fm(bd)} 比較，應剔除哪一個？`,`x = ${x1}`,[`x = ${x0}`,'兩個都要剔除','兩個都保留'],[`比較 ${x0}、${x1} 與 ${fm(bd)} 的大小。`,'哪一個不大於界線？'],`x = ${x1} 不符合限制，剔除。`),
+ mkN('最後的解：x = ？',x0,['留下的那一個。','它大於限制的界線。'],`故 x = ${x0}。`),
+ mkC('整理：對數相加的方程式，順序是？','限制 → 相加變相乘 → 真數相等 → 整理成一元二次 → 因式分解 → 檢查剔除',['相加變真數相加 → 解 x → 完成','因式分解 → 限制 → 完成','限制 → 解 x → 不檢查'],['哪一步使用了性質 3？','解出兩個值後，還要做什麼？'],`流程：限制 → 合併 → 真數相等 → 二次方程式 → 檢查剔除。`,'S'),
+ mkC(`某生把 ${eq} 寫成 (${sx(p)}) + (${sx(q)}) = ${N}。錯在哪裡？`,'同底對數相加，真數應該相乘，不是相加',['限制條件寫錯','右邊應該是 log N','這個寫法正確'],['性質 3：log<sub>a</sub> M + log<sub>a</sub> N = ？','相加 ⇒ 真數相乘。'],`相加 ⇒ 真數相乘。`,'Q'),
+ mkT('提問：寫下你的疑問或心得（可留白）。')]}}
+function g7(){const d=d7(),{M,k}=d,A=11.8,v=+(A+1.5*M).toFixed(1),dv=1.5*k,r=Math.pow(10,dv);
+ return{type:'app',title:'第 7 關：對數的應用（例題 14 同類）',prob:`<div class="eq">地震規模 M 與能量 E（爾格）：<br>log E = 11.8 + 1.5M</div><p>(1) 規模 ${M} 的地震，log E 等於多少？<br>(2) 規模多 ${k} 級時，能量為原來的幾倍？</p>`,steps:[
+ mkN(`(1) 代入 M = ${M}：log E = 11.8 + 1.5 × ${M} = ？`,v,[`先算 1.5 × ${M}（可用手寫區）。`,`再加上 11.8。`],`log E = 11.8 + 1.5×${M} = ${v}。`),
+ mkC(`log E = ${v}，表示 E = ？`,E(10,v),[`${v}<sup>10</sup>`,`10 × ${v}`,`log ${v}`],['常用對數：log E = v ⇔ E = 10<sup>v</sup>。','底數是 10。'],`E = 10<sup>${v}</sup> 爾格。`),
+ mkC(`(2) 規模變成 M + ${k} 時，能量為 G，則 log G = ？`,`11.8 + 1.5(M + ${k})`,[`11.8 + 1.5M + ${k}`,`11.8 + 1.5 + ${k}`,`1.5(11.8 + M + ${k})`],['把 M 換成 M + '+k+'，再代入公式。','要整個 (M + '+k+') 一起乘 1.5。'],`log G = 11.8 + 1.5(M + ${k})。`),
+ mkN(`log G − log E = 1.5(M + ${k}) − 1.5M = 1.5 × ${k} = ？`,dv,[`先算 1.5 × ${k}。`,'兩邊的 11.8 與 1.5M 相消。'],`log G − log E = ${dv}。`),
+ mkC(`log G − log E 可以化成單一對數：`,'log (G ÷ E)',['log (G − E)','log (G × E)','log G ÷ log E'],['性質 3：同底對數相減，真數要怎麼運算？','相減 ⇒ 真數相除。'],`log G − log E = log(G ÷ E)。`),
+ mkN(`log(G ÷ E) = ${dv}，所以 G ÷ E = 10<sup>${dv}</sup>。這個數等於多少？（能量是原來的幾倍）`,r,[`10<sup>${dv}</sup> 就是 10 連乘 ${dv} 次。`,`1 後面接幾個 0？`],`G ÷ E = 10<sup>${dv}</sup> = ${r}，是原來的 ${r} 倍。`),
+ mkC('整理：規模每增加 1 級，log E 增加 1.5，表示？','E 變成原來的 10<sup>1.5</sup> 倍',['E 增加 1.5','E 變成原來的 1.5 倍','E 增加 10<sup>1.5</sup>'],['log E 增加 1.5，E 本身怎麼變？','常用對數增加 m，真數變成 10<sup>m</sup> 倍。'],`相差 m 個單位的常用對數 ⇒ 相差 10<sup>m</sup> 倍。`,'S'),
+ mkC('某生說：「規模多 1 級，能量就多 1.5 倍。」錯在哪裡？','log E 增加 1.5，E 是變成 10<sup>1.5</sup> 倍，不是增加 1.5',['公式用錯了','1.5 應該改成 15','這個說法正確'],['log E 與 E 不是同一個量。','log E = v ⇔ E = 10<sup>v</sup>。'],`對數值增加 ⇒ 真數相乘。`,'Q'),
+ mkT('提問：寫下你的疑問或心得（可留白）。')]}}
+const GEN={1:g1,2:g2,3:g3,4:g4,5:g5,6:g6,7:g7};
+const NAMES=['定義複習','性質複習','技巧引導','真數含 x','底數含 x','和的方程式','應用','綜合測驗'];
+/* ---------- 綜合測驗 ---------- */
+const FQ={
+ eq1(){const d=d4();return{k:'n',final:1,ph:'Q',a:d.x,p:`解方程式 ${d.eq}，x = ？`,h:['先寫出真數的限制，再把右邊的常數寫成同底對數。',`右邊 ${d.q} = ${L(d.a,E(d.a,d.q))}，令兩邊真數相等。`,`先算出 ${d.a} 的 ${d.q} 次方，再${d.p>0?'減去':'加上'} ${Math.abs(d.p)}。`],bad:[],e:`x = ${d.x}`,gen:FQ.eq1}},
+ eq2(){const d=d5();return{k:'n',final:1,ph:'Q',a:d.x,p:`解方程式 ${d.eq}，x = ？（只填符合限制的解）`,h:['先列底數的限制：底數 &gt; 0 且 ≠ 1。','把 2 寫成以底數為底的對數，令真數相等，得到平方等於某數。','平方根有正負兩個；代回底數檢查，底數為負的要剔除。'],bad:[[d.xr,'這個值代入後會使底數為負數，不符合限制。']],e:`x = ${d.x}`,gen:FQ.eq2}},
+ eq3(){const d=d6();return{k:'n',final:1,ph:'Q',a:d.x0,p:`解方程式 ${d.eq}，x = ？（只填符合限制的解）`,h:['先寫出兩個真數的限制，取共同範圍。','左邊相加變成真數相乘，令它等於右邊的真數，整理成一元二次方程式。','因式分解得到兩個值，與限制比較，不合者剔除。'],bad:[[d.x1,'這個值不符合真數的限制，請再檢查。']],e:`x = ${d.x0}`,gen:FQ.eq3}},
+ app(){const d=d7();return{k:'n',final:1,ph:'Q',a:Math.pow(10,1.5*d.k),p:`若 log E = 11.8 + 1.5M，規模多 ${d.k} 級時，能量為原來的幾倍？`,h:['寫出 M 與 M + '+d.k+' 兩個式子，相減。','相減後得 log G − log E = ？，再化成 log(G ÷ E)。','log(G ÷ E) = v ⇒ G ÷ E = 10<sup>v</sup>。'],bad:[],e:'',gen:FQ.app}}};
+function g8(){const ts=Object.entries(ERR).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]);
+ const nm={eq1:'真數含 x',eq2:'底數含 x',eq3:'對數相加',app:'對數應用'};
+ return{title:'第 8 關：綜合測驗',prob:ts.length?`<p>針對你在前面答錯過的題型，各給 1 題新題：</p><div class="eq" style="font-size:1rem">${ts.map(t=>nm[t]).join('、')}</div><p>第一次就答對才算通過；答錯會給逐步加深的提示，之後再以新數據重測。</p>`:`<p>前面的方程式題型都一次答對，不需要重測。</p>`,steps:ts.map(t=>{const s=FQ[t]();s.type=t;return s})}}
+GEN[8]=g8;
+/* ---------- 引擎 ---------- */
+const ERR={eq1:0,eq2:0,eq3:0,app:0},LS={},INK={};let CUR=1,UNL=1,PADS=[];
+function lvl(n){if(!LS[n])LS[n]={...GEN[n](),i:0,log:[],done:false};return LS[n]}
+function nav(){$('nav').innerHTML=NAMES.map((n,i)=>{const k=i+1,st=LS[k],pg=st&&!st.done&&k!=8?`<small>${Math.min(st.i,st.steps.length)}/${st.steps.length}</small>`:'';return`<button class="nv ${k==CUR?'on':''} ${st&&st.done?'ok':''}" ${k>UNL?'disabled':''} onclick="go(${k})"><b>${st&&st.done?'✓':k>UNL?'🔒':k}</b><span>${n}${pg}</span></button>`}).join('');$('hs').textContent=`已完成 ${Object.values(LS).filter(x=>x.done).length}/8`}
+function go(n){if(n>UNL)return;CUR=n;render()}
+function freePads(){PADS.forEach(x=>{x.ro.disconnect();x.cv.width=x.cv.height=0});PADS=[]}
+function render(){freePads();nav();const L=lvl(CUR);$('lp').innerHTML=`<h3>${L.title}</h3>${L.prob}${CUR>=4&&LS[3]&&LS[3].done||CUR>=4?CARD:''}<div class="log" id="log">${L.log.map(x=>`<div>✓ ${x}</div>`).join('')}</div>`;
+ if(CUR==8&&!L.steps.length&&!L.done){fin(L);return}
+ if(L.done)return doneView(L);showStep(L)}
+function doneView(L){$('rp').innerHTML=`<div class="done"><div style="font-size:3rem">✅</div><h2>本關已完成</h2><p>左側保留了本關的推導紀錄。</p>${CUR<8?`<button class="big" onclick="go(${CUR+1})">進入下一關 ›</button> `:''}${CUR<8?`<button class="big" style="background:#6b8a94" onclick="redo()">重做本關（新數據）</button>`:`<p>測驗全部完成，恭喜通關。</p>`}</div>`}
+function redo(){const n=CUR;LS[n]={...GEN[n](),i:0,log:[],done:false};render()}
+function fin(L){L.done=true;if(CUR<8)UNL=Math.max(UNL,CUR+1);nav();if(CUR==8&&!L.steps.length){$('rp').innerHTML=`<div class="done"><div style="font-size:3rem">🏆</div><h2>全部通關</h2><p>方程式題型都一次答對，不需要重測。</p></div>`;return}doneView(L)}
+function showStep(L){const s=L.steps[L.i],k=`${CUR}_${L.i}`;INK[k]=INK[k]||[];s.ok=false;
+ const tag=s.ph?`<span class="wb ${s.ph}">${{W:'W 觀看',S:'S 摘要',Q:'Q 提問'}[s.ph]}</span>`:'';
+ let h=`<div id="qn">${CUR==8?'測驗':'步驟'} ${L.i+1} / ${L.steps.length}</div><div id="qp">${tag}${s.p}</div>`;
+ if(s.k=='c'||s.k=='m')h+=`<div class="opts">${s.o.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}</div>`;
+ if(s.k=='n')h+=`<div><span class="dsp" id="dsp">&nbsp;</span></div>`;
+ if(s.k=='t')h+=`<textarea placeholder="例如：我不懂為什麼……"></textarea>`;
+ if(s.k!='t')h+=`<div class="pd" id="pdbox"></div>`;else h+=`<div style="flex:1"></div>`;
+ if(s.k=='n')h+=`<div class="kp">${['1','2','3','4','5','6','⌫','7','8','9','0','−','.','確認'].map(x=>`<button class="${x=='確認'?'ok':''}">${x}</button>`).join('')}</div>`;
+ if(s.k=='m')h+=`<div><button class="big" id="cf">確認答案</button></div>`;
+ h+=`<div id="ft"><div id="fb" class="n">${s.k=='n'?'請用數字鍵輸入答案；手寫區可用來計算。':s.k=='m'?'可複選，選好後按「確認答案」。':s.k=='t'?'此欄僅供自己整理想法，不計分。':'請選出你認為正確的選項。'}</div><div id="act"></div></div>`;
+ $('rp').innerHTML=h;fixAll();
+ if(s.k!='t')pad($('pdbox'),INK[k]);
+ if(s.k=='c')$('rp').querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>{if(s.ok)return;const j=+b.dataset.j;if(j==s.a){b.classList.add('g');good(L,s)}else{b.classList.add('r');bad(L,s)}}));
+ if(s.k=='m'){$('rp').querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>{if(!s.ok)b.classList.toggle('sel')}));$('cf').onclick=()=>{if(s.ok)return;const sel=[...$('rp').querySelectorAll('.op.sel')].map(b=>+b.dataset.j);if(sel.length==s.a.length&&s.a.every(j=>sel.includes(j)))good(L,s);else bad(L,s)}}
+ if(s.k=='n'){let buf='';$('rp').querySelectorAll('.kp button').forEach(b=>b.addEventListener('click',()=>{if(s.ok)return;const x=b.textContent;if(x=='⌫')buf=buf.slice(0,-1);else if(x=='確認'){const v=parseFloat(buf.replace('−','-'));if(isNaN(v)){fb('請先輸入數字。','n');return}const bd=(s.bad||[]).find(z=>Math.abs(z[0]-v)<1e-9);if(Math.abs(v-s.a)<1e-9){good(L,s)}else bad(L,s,bd&&bd[1]);return}else if(x=='−'){if(!buf)buf='−'}else if(x=='.'){if(!buf.includes('.'))buf+=buf?'.':'0.'}else if(buf.replace(/[−.]/g,'').length<8)buf+=x;$('dsp').innerHTML=buf||'&nbsp;'}))}
+ if(s.k=='t'){const ta=$('rp').querySelector('textarea');ta.oninput=()=>{L.note=ta.value};s.ok=true;next(L,true)}}
+function fb(t,c){const e=$('fb');if(e){e.className=c;e.innerHTML=t;fixAll()}}
+function bad(L,s,sp){if(L.type&&CUR<8)ERR[L.type]++;s.lv=(s.lv||0)+1;const n=s.h.length,i=Math.min(s.lv,n);fb(`不正確。${sp?sp+'<br>':''}<b>提示 ${i}/${n}：</b>${s.h[i-1]}`,'r')}
+function good(L,s){s.ok=true;if(s.final&&s.lv>0){fb('答對了。但此題型曾答錯，需以新數據重測；第一次就答對才算通過。','g');$('act').innerHTML='<button class="big" id="rt">重測此題型 ›</button>';$('rt').onclick=()=>{const t=s.type,ns=FQ[t]();ns.type=t;ns.lv=s.lv;ns.retest=1;L.steps[L.i]=ns;showStep(L);fb('這是新數據的同類型題目，請再試一次。','n')};return}
+ if(s.e&&!s.final)L.log.push(s.e);else if(s.final)L.log.push(`${s.p.replace(/<[^>]+>/g,'')} ✔`);const lg=$('log');if(lg)lg.innerHTML=L.log.map(x=>`<div>✓ ${x}</div>`).join('');
+ fb(L.i==L.steps.length-1?'正確。本關所有步驟完成。':'正確。請按「下一步」繼續。','g');$('act').innerHTML=`<button class="big" id="nx">${L.i==L.steps.length-1?'完成本關 ›':'下一步 ›'}</button>`;$('nx').onclick=()=>next(L)}
+function next(L,note){if(note){const a=$('act');a.innerHTML=`<button class="big" id="nx">${L.i==L.steps.length-1?'完成本關 ›':'下一步 ›'}</button>`;$('nx').onclick=()=>next(L);return}
+ L.i++;if(L.i>=L.steps.length){fin(L)}else showStep(L)}
+function fixAll(){document.querySelectorAll('sup:not(.se)').forEach(x=>{if(x.querySelector('.fr'))x.classList.add('se')})}
+function pad(box,st){box.innerHTML='<canvas></canvas><div class="pt"><button class="pe on" data-a="k0" style="--c:#111"></button><button class="pe" data-a="k1" style="--c:#d6232a"></button><button class="pe" data-a="k2" style="--c:#1f5fd1"></button><button data-a="u">復原</button><button data-a="e">橡皮擦</button><button data-a="c">清除</button></div><span class="ph">手寫計算區</span>';
+ const cv=box.querySelector('canvas'),cx=cv.getContext('2d');let lw=0,lh=0,cur=null,er=false,pen=false,d=1,rc=null,pid=0,col='#111';const CL=['#111','#d6232a','#1f5fd1'];
+ const sty=s=>{cx.lineWidth=s.e?26:2.6;cx.lineCap=cx.lineJoin='round';cx.strokeStyle=cx.fillStyle=s.e?'#fff':s.c};
+ const seg=(s,i)=>{const p=s.p;cx.beginPath();if(p.length==1){cx.arc(p[0][0],p[0][1],s.e?13:1.3,0,7);cx.fill();return}if(i<2){cx.moveTo(p[0][0],p[0][1]);cx.lineTo(p[1][0],p[1][1])}else{const a=p[i-2],b=p[i-1],c=p[i];cx.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);cx.quadraticCurveTo(b[0],b[1],(b[0]+c[0])/2,(b[1]+c[1])/2)}cx.stroke()};
+ const tail=s=>{const p=s.p;if(p.length>2){const a=p[p.length-2],b=p[p.length-1];cx.beginPath();cx.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);cx.lineTo(b[0],b[1]);cx.stroke()}};
+ const dr=()=>{cx.setTransform(d,0,0,d,0,0);cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);st.forEach(s=>{sty(s);if(s.p.length==1)seg(s,0);else{for(let i=1;i<s.p.length;i++)seg(s,i);tail(s)}})};
+ const fit=()=>{const r=box.getBoundingClientRect();d=Math.min(devicePixelRatio||1,2);lw=r.width;lh=r.height;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);dr()};
+ const ro=new ResizeObserver(()=>{const r=box.getBoundingClientRect();if(Math.abs(r.width-lw)>1||Math.abs(r.height-lh)>1)fit()});ro.observe(box);fit();PADS.push({cv,ro});
+ const q=e=>[e.clientX-rc.left,e.clientY-rc.top];cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+ cv.onpointerdown=e=>{e.preventDefault();if(e.pointerType=='pen')pen=true;if(e.pointerType=='touch'&&pen)return;rc=cv.getBoundingClientRect();pid=e.pointerId;cv.setPointerCapture(pid);cur={e:er,c:col,p:[q(e)]};st.push(cur);sty(cur);seg(cur,0)};
+ cv.onpointermove=e=>{if(!cur||e.pointerId!=pid)return;e.preventDefault();(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(x=>{cur.p.push(q(x));seg(cur,cur.p.length-1)})};
+ cv.onpointerup=cv.onpointercancel=()=>{if(cur){tail(cur);cur=null}};
+ box.querySelectorAll('.pt button').forEach(b=>b.onclick=()=>{const k=b.dataset.a;if(k=='u')st.pop();else if(k=='c')st.length=0;else if(k=='e'){er=!er;b.classList.toggle('on',er)}else{col=CL[+k[1]];er=false;box.querySelectorAll('.pt button').forEach(x=>{if(x.dataset.a=='e')x.classList.remove('on');if(x.dataset.a[0]=='k')x.classList.toggle('on',x==b)})}dr()})}
+window.addEventListener('error',e=>{const h=$('hs');if(h)h.textContent='錯誤：'+e.message});
+document.addEventListener('selectstart',e=>{if(e.target.tagName!='TEXTAREA')e.preventDefault()});document.addEventListener('contextmenu',e=>e.preventDefault());
+render();
+</script>
+</body>
+</html>

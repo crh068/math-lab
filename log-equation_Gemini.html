@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>對數方程式工坊 Studio LogEq｜2-2.4 對數方程式（蘇格拉底 × WSQ）</title>
+<style>
+  :root {
+    --bg-cream: #FAF6F0;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F3ECE1;
+    --ink-main: #2F3344;
+    --ink-muted: #6C7085;
+    --terracotta: #D96B4F;
+    --terracotta-light: #FBEAE5;
+    --sage: #52917A;
+    --sage-light: #E4F3EC;
+    --mustard: #DF9E32;
+    --mustard-light: #FDF3DF;
+    --lavender: #76689E;
+    --lavender-light: #EFEBF7;
+    --danger: #D1495B;
+    --danger-light: #FCEBEC;
+    --border: #E3DBD0;
+    --shadow-sm: 0 3px 10px rgba(47, 51, 68, 0.06);
+    --radius-lg: 16px;
+    --c-base: #C84B31;
+    --c-arg:  #1B7F5C;
+    --c-exp:  #6C4AB6;
+    --c-warn: #B26E12;
+  }
+
+  .cb { color: var(--c-base) !important; font-weight: 800; }
+  .ca { color: var(--c-arg) !important; font-weight: 800; }
+  .ce { color: var(--c-exp) !important; font-weight: 800; }
+  .cw { color: var(--c-warn) !important; font-weight: 800; }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input, textarea {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: "PingFang TC", "Noto Sans TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--ink-main);
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .top-header {
+    height: 54px;
+    padding: 0 14px;
+    background: linear-gradient(90deg, #F3ECE0 0%, #EAE1D2 100%);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .brand-box { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .brand-badge {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--terracotta), var(--mustard));
+    color: #fff; font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-title { font-size: 15px; font-weight: 800; line-height: 1.15; }
+  .brand-sub { font-size: 11px; color: var(--ink-muted); }
+
+  .level-pills {
+    display: flex; align-items: center; gap: 5px;
+    overflow-x: auto; padding: 2px; scrollbar-width: none;
+  }
+  .level-pills::-webkit-scrollbar { display: none; }
+  .lv-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 9px; border-radius: 99px;
+    border: 1.5px solid transparent;
+    background: rgba(255,255,255,0.72);
+    color: var(--ink-main); font-size: 12.5px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; font-family: inherit;
+    transition: 0.15s;
+  }
+  .lv-pill.active { background: var(--bg-card); border-color: var(--terracotta); color: var(--terracotta); box-shadow: var(--shadow-sm); }
+  .lv-pill.active .lv-num { background: var(--terracotta); color: #fff; }
+  .lv-pill.completed .lv-num { background: var(--sage); color: #fff; }
+  .lv-pill.active.completed { border-color: var(--sage); color: #1E5742; }
+  .lv-pill.locked { opacity: 0.42; cursor: not-allowed; }
+  .lv-num {
+    width: 19px; height: 19px; border-radius: 50%;
+    background: var(--bg-soft); color: var(--ink-muted);
+    font-size: 11px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .mini-btn {
+    border: 1px solid var(--border); background: var(--bg-card);
+    border-radius: 99px; padding: 5px 11px;
+    font-size: 12.5px; font-weight: 700; color: var(--ink-main);
+    cursor: pointer; font-family: inherit; white-space: nowrap;
+  }
+  .mini-btn:active { transform: scale(0.96); }
+
+  /* 左右雙欄主舞台 */
+  .stage-grid {
+    flex: 1; min-height: 0;
+    display: grid; grid-template-columns: 46.5% 53.5%;
+    gap: 12px; padding: 10px 14px 12px; overflow: hidden;
+  }
+  @media (orientation: portrait), (max-width: 820px) {
+    html, body, .app-shell { height: auto; min-height: 100dvh; overflow-y: auto; }
+    .top-header { height: auto; flex-wrap: wrap; padding: 8px 12px; }
+    .stage-grid { display: flex; flex-direction: column; overflow: visible; height: auto; }
+  }
+
+  .left-pane, .right-pane {
+    display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden;
+  }
+  @media (orientation: portrait), (max-width: 820px) {
+    .left-pane, .right-pane { overflow: visible; }
+  }
+
+  .panel-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 12px 15px;
+    box-shadow: var(--shadow-sm); display: flex; flex-direction: column; min-height: 0;
+  }
+  .problem-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; margin-bottom: 6px; flex-shrink: 0; flex-wrap: wrap;
+  }
+  .tag-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 800;
+    background: var(--lavender-light); color: var(--lavender);
+  }
+  .wsq-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+  .sub-pill {
+    border: 1.5px solid var(--border); background: var(--bg-soft); color: var(--ink-muted);
+    font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 99px;
+    cursor: pointer; font-family: inherit;
+  }
+  .sub-pill.active { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+  .sub-pill.done { border-color: var(--sage); color: #1E5742; background: var(--sage-light); }
+  .sub-pill.active.done { background: var(--sage); color: #fff; border-color: var(--sage); }
+  .sub-pill.locked-sub { opacity: 0.45; cursor: not-allowed; }
+
+  .problem-stem {
+    font-size: 17px; font-weight: 700; line-height: 1.7; color: var(--ink-main); flex-shrink: 0;
+  }
+
+  .diagram-box {
+    margin-top: 8px; background: #FCF9F4; border: 1px solid #EAE2D3;
+    border-radius: 12px; padding: 9px 11px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 146px; flex-shrink: 0;
+  }
+  .diag-caption { font-size: 13px; font-weight: 800; color: var(--ink-muted); margin-bottom: 6px; }
+  .diag-grid { display: grid; gap: 8px; flex: 1; align-items: stretch; }
+  .diag-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .diag-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .diag-card {
+    border-radius: 10px; padding: 8px 6px; border: 1.6px solid var(--border);
+    background: var(--bg-card); display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between; text-align: center;
+  }
+  .diag-card.unlocked { background: #F2FAF6 !important; border-color: var(--sage) !important; }
+  .dc-title { font-size: 13px; font-weight: 800; color: var(--ink-main); }
+  .dc-formula {
+    font-size: 16.5px; font-weight: 700; padding: 4px 0; min-height: 44px;
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  }
+  .dc-note { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+
+  /* 推演紀錄板 */
+  .deduction-board {
+    flex: 1; min-height: 0; margin-top: 8px;
+    background: var(--bg-soft); border: 1px dashed #D3C8B6;
+    border-radius: 12px; padding: 9px 11px;
+    display: flex; flex-direction: column; overflow-y: auto;
+    touch-action: pan-y; -webkit-overflow-scrolling: touch;
+  }
+  .deduction-title {
+    font-size: 13px; font-weight: 800; color: #635847;
+    margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+  }
+  .deduction-list { display: flex; flex-direction: column; gap: 6px; }
+  .deduction-item {
+    background: var(--bg-card); border-left: 4px solid var(--sage);
+    border-radius: 8px; padding: 7px 10px; font-size: 15px; font-weight: 700;
+    color: var(--ink-main); display: flex; align-items: center; gap: 6px;
+    flex-wrap: wrap; line-height: 1.65;
+  }
+  .deduction-item.wsq-note { border-left-color: var(--lavender); background: #FAF8FE; }
+  .deduction-empty { font-size: 14px; color: var(--ink-muted); padding: 5px; line-height: 1.6; }
+
+  /* 右欄作答卡 */
+  .answer-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 12px 14px;
+    box-shadow: var(--shadow-sm); flex-shrink: 0; display: flex; flex-direction: column;
+  }
+  .step-progress-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 7px; gap: 6px; flex-wrap: wrap;
+  }
+  .step-badge {
+    font-size: 13px; font-weight: 800; color: var(--terracotta);
+    background: var(--terracotta-light); padding: 4px 11px; border-radius: 99px;
+  }
+  .step-badge.wsq-s { background: var(--lavender-light); color: var(--lavender); }
+  .step-badge.wsq-q { background: var(--mustard-light); color: #8A5D0B; }
+
+  .interact-split { display: grid; grid-template-columns: 1fr 224px; gap: 12px; align-items: center; }
+  .interact-split.choice-mode { grid-template-columns: 1fr; }
+  .socratic-prompt { font-size: 16.5px; font-weight: 700; line-height: 1.72; margin-bottom: 8px; }
+  .fill-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 18.5px; font-weight: 700; margin-bottom: 8px; }
+
+  .slot-box {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 74px; min-height: 44px; padding: 3px 12px;
+    border-radius: 10px; border: 2px solid var(--terracotta);
+    background: var(--terracotta-light); font-size: 19px; font-weight: 800;
+    color: var(--terracotta); cursor: pointer;
+    box-shadow: 0 0 0 2px rgba(217,107,79,0.16);
+  }
+
+  .compact-keypad {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: 12px; padding: 7px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  }
+  .k-btn {
+    height: 40px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg-card); font-size: 16px; font-weight: 800;
+    color: var(--ink-main); cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .k-btn:active { transform: scale(0.93); background: var(--terracotta-light); }
+  .k-btn.fn { background: #EAE1D2; font-size: 13px; }
+  .k-btn.submit { background: var(--terracotta); color: #fff; border-color: var(--terracotta); font-size: 13.5px; }
+
+  .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 4px; }
+  .choice-btn {
+    padding: 9px 11px; border-radius: 10px; border: 1.8px solid var(--border);
+    background: var(--bg-soft); text-align: left; font-size: 15px; font-weight: 700;
+    color: var(--ink-main); cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; gap: 8px; line-height: 1.55;
+  }
+  .choice-btn.selected { border-color: var(--terracotta); background: var(--terracotta-light); }
+
+  .wsq-reflect-box {
+    margin-top: 7px; padding: 7px 10px; background: #F9F6F0;
+    border: 1px solid var(--border); border-radius: 9px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .wsq-input {
+    flex: 1; min-width: 140px; padding: 6px 10px; border-radius: 7px;
+    border: 1px solid #D3C8B6; font-size: 13.5px; font-family: inherit;
+    background: #FFF; color: var(--ink-main);
+  }
+
+  .feedback-strip {
+    margin-top: 7px; padding: 7px 11px; border-radius: 9px;
+    font-size: 14px; font-weight: 600; line-height: 1.58; display: none;
+  }
+  .feedback-strip.show { display: block; }
+  .feedback-strip.hint { background: var(--mustard-light); border: 1px solid var(--mustard); color: #6B4C10; }
+  .feedback-strip.hint2 { background: #FDEBD0; border: 1.5px solid #D97706; color: #7C2D12; }
+  .feedback-strip.success { background: var(--sage-light); border: 1px solid var(--sage); color: #1F523E; }
+  .feedback-strip.error { background: var(--danger-light); border: 1px solid var(--danger); color: #7D1F2C; }
+
+  .btn-action {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 8px 15px; border-radius: 10px; border: none;
+    font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .btn-action.primary { background: var(--terracotta); color: #fff; }
+  .btn-action.sage { background: var(--sage); color: #fff; }
+  .btn-action.lavender { background: var(--lavender); color: #fff; }
+  .btn-action.outline { background: var(--bg-card); color: var(--ink-main); border: 1.5px solid var(--border); }
+
+  .review-summary-list { display: flex; flex-direction: column; gap: 6px; margin: 5px 0 9px; max-height: 135px; overflow-y: auto; }
+  .review-step-row {
+    font-size: 14.5px; background: #F6FAF8; border: 1px solid #CBE5D8;
+    border-radius: 8px; padding: 6px 10px; color: var(--ink-main); font-weight: 700;
+  }
+
+  /* 手寫計算區 */
+  .scratchpad-card {
+    flex: 1; min-height: 138px; background: #FFFEFA;
+    border: 1.5px solid #DCD2C2; border-radius: var(--radius-lg);
+    display: flex; flex-direction: column; overflow: hidden;
+    touch-action: none; box-shadow: var(--shadow-sm);
+  }
+  .scratchpad-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 11px; background: #F4EDE2; border-bottom: 1px solid #E2D9C8;
+    flex-shrink: 0; gap: 6px; flex-wrap: wrap;
+  }
+  .scratchpad-title { font-size: 12.8px; font-weight: 800; color: #5A5347; }
+  .pad-tools { display: flex; align-items: center; gap: 5px; }
+  .pad-btn {
+    border: 1px solid var(--border); background: var(--bg-card);
+    border-radius: 7px; padding: 4px 9px; font-size: 12px; font-weight: 700;
+    color: var(--ink-main); cursor: pointer; display: inline-flex;
+    align-items: center; gap: 4px; font-family: inherit;
+  }
+  .pad-btn.active { border-color: var(--terracotta); background: var(--terracotta-light); color: var(--terracotta); }
+  .dot-ink { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .scratchpad-stage {
+    flex: 1; min-height: 110px; position: relative; width: 100%;
+    background-color: #FFFEFA;
+    background-image: radial-gradient(#D7CDBD 1.15px, transparent 1.15px);
+    background-size: 18px 18px;
+  }
+  .scratchpad-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    display: block; background: transparent !important;
+    touch-action: none !important; cursor: crosshair;
+  }
+
+  /* 數學排版（全面放大上標、負號、分數線與 log 下標） */
+  .math {
+    font-family: "Times New Roman", "Georgia", serif;
+    font-size: 1.24em; font-weight: 700;
+    display: inline-flex; align-items: center; vertical-align: middle; line-height: 1.2;
+  }
+  .math-italic { font-style: italic; }
+  .math-frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; font-size: 0.94em; line-height: 1.1;
+  }
+  .math-frac > .num { border-bottom: 1.7px solid currentColor; padding: 0 4px 2px; width: 100%; text-align: center; }
+  .math-frac > .den { padding: 2px 4px 0; width: 100%; text-align: center; }
+  .math-pow-group { display: inline-flex; align-items: flex-start; vertical-align: middle; margin: 0.12em 2px 0; }
+  .math-sup {
+    font-size: 0.78em; font-weight: 800; line-height: 1;
+    margin-left: 1.5px; transform: translateY(-34%);
+    letter-spacing: 0.4px;
+  }
+  .math-log-group { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 2px; }
+  .math-log-word { font-family: "Times New Roman", Georgia, serif; font-weight: 700; line-height: 1; }
+  .math-log-base {
+    font-family: "Times New Roman", Georgia, serif; font-size: 0.7em; font-weight: 800;
+    line-height: 1; position: relative; top: 0.52em; margin-left: 1px; margin-right: 4px;
+    color: var(--c-base); display: inline-flex; align-items: center;
+  }
+  .math-log-arg { font-family: "Times New Roman", Georgia, serif; line-height: 1.05; display: inline-flex; align-items: center; }
+  .common-log .math-log-arg { margin-left: 3px; }
+
+  .modal-mask {
+    display: none; position: fixed; inset: 0; background: rgba(47,51,68,0.6);
+    z-index: 9000; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-box {
+    background: var(--bg-card); border-radius: 18px; max-width: 650px; width: 100%;
+    max-height: 84dvh; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-head {
+    padding: 13px 18px; background: var(--bg-soft); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 15px;
+  }
+  .modal-body { padding: 16px 18px; overflow-y: auto; font-size: 15px; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="top-header">
+    <div class="brand-box">
+      <div class="brand-badge">log=</div>
+      <div>
+        <div class="brand-title">對數方程式工坊</div>
+        <div class="brand-sub">先備複習 ➔ 2-2.4 蘇格拉底 × WSQ</div>
+      </div>
+    </div>
+    <nav class="level-pills" id="level-pills"></nav>
+    <div class="header-actions">
+      <button class="mini-btn" onclick="openWsqModal()">📝 WSQ 筆記</button>
+      <button class="mini-btn" onclick="rerollCurrentLevel()">🎲 隨機換題</button>
+      <button class="mini-btn" id="sound-btn" onclick="toggleSound()">🔊 音效</button>
+    </div>
+  </header>
+
+  <main class="stage-grid">
+    <section class="left-pane">
+      <div class="panel-card" style="flex:1;">
+        <div class="problem-header">
+          <span class="tag-chip" id="left-tag">載入中</span>
+          <div class="wsq-pills" id="sub-pills"></div>
+        </div>
+        <div class="problem-stem" id="problem-stem">若畫面未自動顯示題目，請點選右上角「分享 ➔ 在 Safari 中打開」。</div>
+        <div class="diagram-box" id="diagram-box"></div>
+        <div class="deduction-board">
+          <div class="deduction-title">
+            <span id="deduction-header-text">📋 蘇格拉底推演紀錄（算對一步自動列於此處）</span>
+            <span id="deduction-count" style="color:var(--sage);">0 / 0</span>
+          </div>
+          <div class="deduction-list" id="deduction-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="right-pane">
+      <div class="answer-card" id="answer-card"></div>
+      <div class="scratchpad-card">
+        <div class="scratchpad-bar">
+          <span class="scratchpad-title" id="pad-title">✏️ 手寫計算區（各小關卡筆跡皆自動保留）</span>
+          <div class="pad-tools">
+            <button type="button" class="pad-btn active" id="ptool-dark" onclick="setPadTool('dark')"><span class="dot-ink" style="background:#1E2230;"></span>黑筆</button>
+            <button type="button" class="pad-btn" id="ptool-blue" onclick="setPadTool('blue')"><span class="dot-ink" style="background:#1D63B8;"></span>藍筆</button>
+            <button type="button" class="pad-btn" id="ptool-red" onclick="setPadTool('red')"><span class="dot-ink" style="background:#D95338;"></span>紅筆</button>
+            <button type="button" class="pad-btn" id="ptool-eraser" onclick="setPadTool('eraser')">橡皮擦</button>
+            <button type="button" class="pad-btn" onclick="undoScratchpad()">↩ 返回</button>
+            <button type="button" class="pad-btn" onclick="clearScratchpad()">清除</button>
+          </div>
+        </div>
+        <div class="scratchpad-stage">
+          <canvas id="scratchpad-canvas" class="scratchpad-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-mask" id="wsq-modal" onclick="if(event.target===this)closeWsqModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>📝 我的 2-2.4 對數方程式 WSQ 學習筆記</span>
+      <button class="mini-btn" onclick="closeWsqModal()">✕ 關閉</button>
+    </div>
+    <div class="modal-body" id="wsq-modal-body"></div>
+  </div>
+</div>
+
+<script>
+const LEVELS = [
+  { id: 1, title: "複習1：對數定義" },
+  { id: 2, title: "複習2：必備性質" },
+  { id: 3, title: "技巧與觀念(WSQ)" },
+  { id: 4, title: "例12：基本方程式" },
+  { id: 5, title: "例13：合併與驗算" },
+  { id: 6, title: "例14：地震能量" },
+  { id: 7, title: "綜合測驗(錯題重測)" }
+];
+
+const state = {
+  currentLevel: 1,
+  unlockedLevel: 1,
+  completedLevels: { 1:false, 2:false, 3:false, 4:false, 5:false, 6:false, 7:false },
+  levelStore: {},
+  wsqJournal: {},
+  soundOn: true,
+  padTool: "dark",
+  padHistory: [],
+  quizAttempt: 0,
+  quizActiveTypes: ["ex12", "ex13", "ex14"],
+  quizQuestions: [],
+  quizIdx: 0,
+  quizLocked: false,
+  quizFeedbackHtml: "",
+  quizMissedTypes: []
+};
+
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function fmtSigned(n) { return String(n).replace("-", "&minus;"); }
+function mVar(v) { return `<span class="math-italic">${v}</span>`; }
+function mFrac(n, d) { return `<span class="math-frac"><span class="num">${n}</span><span class="den">${d}</span></span>`; }
+function mPow(b, e) { return `<span class="math math-pow-group"><span class="math-pow-base">${b}</span><span class="math-sup">${e}</span></span>`; }
+function mLog(b, a) {
+  if (b === "" || b === null) return `<span class="math math-log-group common-log"><span class="math-log-word">log</span><span class="math-log-arg">${a}</span></span>`;
+  return `<span class="math math-log-group"><span class="math-log-word">log</span><span class="math-log-base">${b}</span><span class="math-log-arg">${a}</span></span>`;
+}
+function formatSlotValue(str) {
+  if (!str) return `<span style="color:#C2B8A8;font-size:14px;">點擊輸入</span>`;
+  if (str.includes("/")) {
+    const neg = str.startsWith("-");
+    const clean = neg ? str.slice(1) : str;
+    const [n, d] = clean.split("/");
+    return `<span class="math">${neg ? "&minus;" : ""}${mFrac(n || "?", d || "?")}</span>`;
+  }
+  return `<span class="math">${str.replace("-", "&minus;")}</span>`;
+}
+function parseMathInput(str) {
+  if (!str) return { valid: false };
+  const s = str.trim();
+  if (!/^-?\d+(\/\d+)?$/.test(s)) return { valid: false };
+  if (s.includes("/")) {
+    const [nS, dS] = s.split("/");
+    const n = parseInt(nS, 10), d = parseInt(dS, 10);
+    if (d === 0) return { valid: false };
+    const gcd = (a, b) => (b === 0 ? Math.abs(a) : gcd(b, a % b));
+    const g = gcd(n, d);
+    return { valid: true, value: n / d, simplified: g === 1 && d !== 1 };
+  }
+  return { valid: true, value: parseInt(s, 10), simplified: true };
+}
+
+let audioCtx = null;
+function playTone(type) {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const play = (freq, delay, dur, vol, wave) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = wave || "triangle"; o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(freq, now + delay);
+      g.gain.setValueAtTime(vol, now + delay);
+      g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+      o.start(now + delay); o.stop(now + delay + dur);
+    };
+    if (type === "tap") play(540, 0, 0.06, 0.04, "sine");
+    else if (type === "step") { play(587, 0, 0.16, 0.09); play(784, 0.07, 0.2, 0.09); }
+    else if (type === "success") { [523, 659, 784, 1046].forEach((f, i) => play(f, i * 0.08, 0.24, 0.1)); }
+    else if (type === "hint") play(280, 0, 0.18, 0.08, "sine");
+  } catch (e) {}
+}
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  document.getElementById("sound-btn").textContent = state.soundOn ? "🔊 音效" : "🔇 靜音";
+}
+
+function diagThreeCards(caption, cards, unlockedCount = 0) {
+  return `
+    <div class="diag-caption">${caption}</div>
+    <div class="diag-grid cols-3">
+      ${cards.map((c, idx) => `
+        <div class="diag-card ${idx < unlockedCount ? 'unlocked' : ''}">
+          <div class="dc-title">${c.t}</div>
+          <div class="dc-formula">${c.f}</div>
+          <div class="dc-note">${c.n}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function createLevelRecord(lv) {
+  const phases = generatePhases(lv);
+  phases.forEach(ph => {
+    ph.stepIdx = 0;
+    ph.done = false;
+    ph.logs = [];
+    ph.answeredSteps = [];
+    ph.slotVal = "";
+    ph.selectedChoice = null;
+    ph.padData = "";
+    ph.qNote = "";
+    ph.wrongCount = 0;
+  });
+  return { phaseIdx: 0, phases };
+}
+
+function generatePhases(lv) {
+  if (lv === 1) {
+    const p1 = pick([[2, 3, 8], [3, 2, 9], [4, 2, 16], [5, 2, 25], [2, 4, 16]]);
+    const kC = pick([2, 3, 4]);
+    return [{
+      pillName: "複習：定義與限制",
+      tag: "先備複習 1｜對數定義與有意義條件",
+      stem: `解對數方程式的第一步，必須牢記「指對數互換」與「有意義三要件」：`,
+      renderDiag: (s) => diagThreeCards("🔑 對數方程式兩大前置基石", [
+        { t: "指對數互換", f: `${mPow(mVar("a"), mVar("x"))} <span class="math">= ${mVar("b")}</span>`, n: `⇔ x = logₐ b` },
+        { t: "底數限制", f: `<span class="cb">${mVar("a")} &gt; 0, ${mVar("a")} &ne; 1</span>`, n: "底數正且不為 1" },
+        { t: "真數限制", f: `<span class="ca">${mVar("b")} &gt; 0</span>`, n: "真數必嚴格大於 0" }
+      ], s),
+      steps: [
+        {
+          type: "choice",
+          prompt: `步驟 1：對數式 ${mLog(p1[0], p1[2])} <span class="math">= ${p1[1]}</span> 改寫成指數式後，下列何者正確？`,
+          options: [
+            `${mPow(p1[0], p1[1])} <span class="math">= ${p1[2]}</span>`,
+            `${mPow(p1[0], p1[2])} <span class="math">= ${p1[1]}</span>`,
+            `${mPow(p1[1], p1[0])} <span class="math">= ${p1[2]}</span>`
+          ],
+          ans: `${mPow(p1[0], p1[1])} <span class="math">= ${p1[2]}</span>`,
+          hint1: "觀察誰在 log 的右下角（底數），對數值則是次方。",
+          hint2: `底數 ${p1[0]} 放在底下，等號右邊的 ${p1[1]} 是次方，真數 ${p1[2]} 放在等號另一側！`,
+          logHtml: `指對數互換：${mLog(p1[0], p1[2])} <span class="math">= ${p1[1]} &hArr;</span> ${mPow(p1[0], p1[1])} <span class="math">= ${p1[2]}</span>`
+        },
+        {
+          type: "choice",
+          prompt: `步驟 2：下列哪一個條件是「底數 ${mVar("a")}」與「真數 ${mVar("b")}」同時必須滿足的？`,
+          options: [
+            `<span class="math">${mVar("a")} &gt; 0, ${mVar("a")} &ne; 1, ${mVar("b")} &gt; 0</span>`,
+            `<span class="math">${mVar("a")} &gt; 0, ${mVar("b")} &ge; 0</span>`,
+            `<span class="math">${mVar("a")} &ne; 0, ${mVar("b")} &gt; 0</span>`
+          ],
+          ans: `<span class="math">${mVar("a")} &gt; 0, ${mVar("a")} &ne; 1, ${mVar("b")} &gt; 0</span>`,
+          hint1: "真數可以是 0 嗎？底數可以是 1 嗎？",
+          hint2: "底數必須大於 0 且「不等於 1」；真數必須「嚴格大於 0」（不能為 0）。",
+          logHtml: `有意義三要件：<span class="cb">${mVar("a")} &gt; 0, ${mVar("a")} &ne; 1</span>，<span class="ca">${mVar("b")} &gt; 0</span>`
+        },
+        {
+          type: "choice",
+          prompt: `步驟 3：若 ${mLog(3, `(${mVar("x")} &minus; ${kC})`)} 有意義，則 <span class="math">${mVar("x")}</span> 的範圍為何？`,
+          options: [
+            `<span class="math">${mVar("x")} &gt; ${kC}</span>`,
+            `<span class="math">${mVar("x")} &ge; ${kC}</span>`,
+            `<span class="math">${mVar("x")} &lt; ${kC}</span>`
+          ],
+          ans: `<span class="math">${mVar("x")} &gt; ${kC}</span>`,
+          hint1: "把真數抓出來，列成大於 0 的不等式。",
+          hint2: `真數為 (${mVar("x")} &minus; ${kC}) &gt; 0，把 &minus;${kC} 移項到右邊看看！`,
+          logHtml: `真數限制：<span class="math">${mVar("x")} &minus; ${kC} &gt; 0 &rArr; ${mVar("x")} &gt; ${kC}</span>`
+        }
+      ]
+    }];
+  }
+
+  if (lv === 2) {
+    const b1 = pick([2, 3, 5]);
+    const r1 = pick([2, 3]);
+    const m2 = pick([3, 4]), n2 = pick([2, 5]);
+    return [{
+      pillName: "複習：解題常用性質",
+      tag: "先備複習 2｜解方程式必備對數性質",
+      stem: `解 2-2.4 對數方程式最常使用這三個關鍵性質：`,
+      renderDiag: (s) => diagThreeCards("⚙️ 解對數方程式常用三大工具", [
+        { t: "常數轉對數", f: `<span class="math">${mVar("r")} =</span> ${mLog(mVar("a"), mPow(mVar("a"), mVar("r")))}`, n: "把右邊數字化同底" },
+        { t: "同底加減合併", f: `${mLog(mVar("a"), mVar("M"))}<span class="math">&plusmn;</span>${mLog(mVar("a"), mVar("N"))}`, n: "真數相乘或相除" },
+        { t: "一對一消 log", f: `${mLog(mVar("a"), mVar("x₁"))}<span class="math">=</span>${mLog(mVar("a"), mVar("x₂"))}`, n: "⇒ x₁ = x₂" }
+      ], s),
+      steps: [
+        {
+          type: "fill",
+          prompt: `步驟 1：為了讓等號兩邊同底，常數 ${r1} 可以改寫為 ${mLog(b1, "?")}，請問真數 ? 是多少？`,
+          prefix: `<span class="math">${r1} =</span> ${mLog(b1, "?")}`,
+          ans: Math.pow(b1, r1),
+          hint1: `把底數 ${b1} 加上次方 ${r1}。`,
+          hint2: `計算 ${mPow(b1, r1)}，也就是將 ${b1} 連乘 ${r1} 次！`,
+          logHtml: `常數化同底：<span class="math">${r1} =</span> ${mLog(b1, mPow(b1, r1))} <span class="math">=</span> ${mLog(b1, Math.pow(b1, r1))}`
+        },
+        {
+          type: "fill",
+          prompt: `步驟 2：合併同底對數 ${mLog(6, m2)} <span class="math">+</span> ${mLog(6, n2)} <span class="math">=</span> ${mLog(6, "?")}，請問合併後的真數 ? 是多少？`,
+          prefix: `合併後真數 <span class="math">=</span>`,
+          ans: m2 * n2,
+          hint1: "同底對數相加時，真數要怎麼運算？",
+          hint2: `同底相加 ⇒ 真數「相乘」：請計算 ${m2} × ${n2}！`,
+          logHtml: `同底相加合併：${mLog(6, m2)} <span class="math">+</span> ${mLog(6, n2)} <span class="math">=</span> ${mLog(6, m2 * n2)}`
+        },
+        {
+          type: "choice",
+          prompt: `步驟 3：由對數函數圖形的遞增／遞減特性，若 ${mLog(5, mVar("x₁"))} <span class="math">=</span> ${mLog(5, mVar("x₂"))}（且 <span class="math">${mVar("x₁")}, ${mVar("x₂")} &gt; 0</span>），可推得？`,
+          options: [
+            `<span class="math">${mVar("x₁")} = ${mVar("x₂")}</span>`,
+            `<span class="math">${mVar("x₁")} + ${mVar("x₂")} = 5</span>`,
+            `<span class="math">${mVar("x₁")} = 5${mVar("x₂")}</span>`
+          ],
+          ans: `<span class="math">${mVar("x₁")} = ${mVar("x₂")}</span>`,
+          hint1: "當兩個同底數對數的值完全相同時，它們的真數一定有何關係？",
+          hint2: "因為圖形一對一，函數值相同 ⇒ 對應的真數必定相等（去掉兩邊同底 log）！",
+          logHtml: `一對一性質：${mLog(5, mVar("x₁"))} <span class="math">=</span> ${mLog(5, mVar("x₂"))} <span class="math">&rArr; ${mVar("x₁")} = ${mVar("x₂")}</span>`
+        }
+      ]
+    }];
+  }
+
+  if (lv === 3) {
+    return [
+      {
+        wsqType: "W",
+        pillName: "W 三步SOP",
+        tag: "2-2.4 W｜解對數方程式三步驟",
+        stem: `解對數方程式時，最容易因為「忘記檢查限制」而把不合的解也當成答案！請認識解題黃金三步驟：`,
+        renderDiag: (s) => diagThreeCards("🧭 解對數方程式黃金 SOP", [
+          { t: "1. 列限制條件", f: `<span class="cb">底&gt;0,&ne;1</span>；<span class="ca">真&gt;0</span>`, n: "一開始先寫限制" },
+          { t: "2. 化同底解 x", f: `${mLog(mVar("a"),"A")} = ${mLog(mVar("a"),"B")}`, n: "轉 A=B 求解" },
+          { t: "3. 驗算剔除", f: `<span class="cw">不合者捨去</span>`, n: "檢查是否符合限制" }
+        ], s),
+        steps: [
+          {
+            type: "choice",
+            prompt: "解出對數方程式的候選解 x 之後，最後一定要做的關鍵動作是什麼？",
+            options: [
+              "代回原式檢查底數與真數限制，剔除不合的解",
+              "把所有負數答案直接改成正數",
+              "不需要檢查，解出幾個就是幾個答案"
+            ],
+            ans: "代回原式檢查底數與真數限制，剔除不合的解",
+            hint1: "若某個解讓原式的真數變成負數，這個解還算數嗎？",
+            hint2: "必須把解代回「原式」的底數與真數檢查（底&gt;0且&ne;1、真&gt;0），不合的要剔除！",
+            logHtml: "黃金步驟：列限制 ➔ 化同底/轉指數求解 ➔ 驗算剔除不合解"
+          }
+        ]
+      },
+      {
+        wsqType: "S",
+        pillName: "S 重點摘要",
+        tag: "2-2.4 S｜常見迷思辨析",
+        stem: `判斷解題後「負數解」是不是一定不合？`,
+        renderDiag: () => diagThreeCards("🧭 解對數方程式黃金 SOP", [
+          { t: "1. 列限制條件", f: `<span class="cb">底&gt;0,&ne;1</span>；<span class="ca">真&gt;0</span>`, n: "一開始先寫限制" },
+          { t: "2. 化同底解 x", f: `${mLog(mVar("a"),"A")} = ${mLog(mVar("a"),"B")}`, n: "轉 A=B 求解" },
+          { t: "3. 驗算剔除", f: `<span class="cw">不合者捨去</span>`, n: "檢查是否符合限制" }
+        ], 3),
+        steps: [
+          {
+            type: "choice",
+            prompt: `【S 觀念摘要】若方程式為 ${mLog(2, `(${mVar("x")} + 5)`)} <span class="math">= 2</span>，解得 <span class="math">${mVar("x")} = &minus;1</span>，請問此解合法嗎？`,
+            options: [
+              "合法！因為代入後真數 (−1+5)=4 > 0",
+              "不合法！因為 x 只要是負數就一定錯",
+              "無法判斷"
+            ],
+            ans: "合法！因為代入後真數 (−1+5)=4 > 0",
+            hint1: "限制規定的是「整個真數」大於 0，還是只有「x」大於 0？",
+            hint2: `把 x = −1 代入真數 (x + 5) 算算看，得到 4 是大於 0 的！`,
+            logHtml: "【S 摘要】重點是「整個真數 &gt; 0、整個底數 &gt; 0 且 &ne; 1」，而非單純看 x 是否為負",
+            isWsqSummary: true
+          }
+        ]
+      },
+      {
+        wsqType: "Q",
+        pillName: "Q 提問反思",
+        tag: "2-2.4 Q｜驗算實戰",
+        stem: `用一個超快驗算題確認自己真的掌握了限制檢查：`,
+        renderDiag: () => diagThreeCards("🧭 解對數方程式黃金 SOP", [
+          { t: "1. 列限制條件", f: `<span class="cb">底&gt;0,&ne;1</span>；<span class="ca">真&gt;0</span>`, n: "一開始先寫限制" },
+          { t: "2. 化同底解 x", f: `${mLog(mVar("a"),"A")} = ${mLog(mVar("a"),"B")}`, n: "轉 A=B 求解" },
+          { t: "3. 驗算剔除", f: `<span class="cw">不合者捨去</span>`, n: "檢查是否符合限制" }
+        ], 3),
+        steps: [
+          {
+            type: "choice",
+            prompt: `解 ${mLog(mVar("x"), 16)} <span class="math">= 2</span> 得 <span class="math">${mVar("x")} = 4</span> 或 <span class="math">&minus;4</span>，下列何者為正確的解？`,
+            options: [
+              `<span class="math">只有 ${mVar("x")} = 4</span>（&minus;4 不合）`,
+              `<span class="math">${mVar("x")} = 4 或 &minus;4</span>`,
+              `<span class="math">無解</span>`
+            ],
+            ans: `<span class="math">只有 ${mVar("x")} = 4</span>（&minus;4 不合）`,
+            hint1: "這裡的 x 是在「底數」的位置喔！",
+            hint2: "底數必須滿足 x > 0 且 x ≠ 1，所以負數 −4 不合法，應剔除！",
+            logHtml: `【Q 驗算】${mLog(mVar("x"), 16)} <span class="math">= 2</span> 僅取 <span class="math">${mVar("x")} = 4</span>`,
+            hasQuestionInput: true,
+            qPlaceholder: "選填提問：例如「如果方程式有兩個 log，限制要怎麼取交集？」"
+          }
+        ]
+      }
+    ];
+  }
+
+  if (lv === 4) {
+    const a1 = pick([2, 3, 4]), k1 = a1 === 2 ? 3 : 2, p1 = randInt(2, 6);
+    const rhs1 = Math.pow(a1, k1);
+    const ans1 = rhs1 - p1;
+
+    const r2 = pick([4, 5, 6]), p2 = randInt(1, 3);
+    const sq2 = r2 * r2;
+    const ans2 = r2 - p2;
+
+    return [
+      {
+        wsqType: "W",
+        pillName: "W 例12(1) 真數未知",
+        tag: "例題12(1) 變體｜未知數在真數",
+        stem: `解對數方程式：${mLog(a1, `(${mVar("x")} + ${p1})`)} <span class="math">= ${k1}</span>`,
+        renderDiag: (s) => diagThreeCards("例題 12(1) 推演進度", [
+          { t: "1. 真數限制", f: `<span class="math">${mVar("x")} &gt; ${fmtSigned(-p1)}</span>`, n: "x + p > 0" },
+          { t: "2. 化同底數", f: `${mLog(a1, mPow(a1, k1))}`, n: `右側 ${k1} 轉對數` },
+          { t: "3. 求解驗算", f: `<span class="math">${s >= 3 ? mVar("x") + '=' + ans1 : '?'}</span>`, n: "核對是否合限制" }
+        ], s),
+        steps: [
+          {
+            type: "fill",
+            prompt: `步驟 1【限制條件】：真數 <span class="math">${mVar("x")} + ${p1} &gt; 0</span>，移項得 <span class="math">${mVar("x")} &gt;</span> ?`,
+            prefix: `<span class="math">${mVar("x")} &gt;</span>`,
+            ans: -p1,
+            hint1: `將 +${p1} 移到不等號右邊，記得變號。`,
+            hint2: `x + ${p1} > 0 ⇒ x > −${p1}（請按負號鍵輸入）。`,
+            logHtml: `限制條件：<span class="math">${mVar("x")} + ${p1} &gt; 0 &rArr; ${mVar("x")} &gt; ${fmtSigned(-p1)}</span>`
+          },
+          {
+            type: "fill",
+            prompt: `步驟 2【化同底去掉 log】：右側 ${k1} = ${mLog(a1, mPow(a1, k1))}，故 <span class="math">${mVar("x")} + ${p1} =</span> ?`,
+            prefix: `<span class="math">${mVar("x")} + ${p1} =</span>`,
+            ans: rhs1,
+            hint1: `計算 ${mPow(a1, k1)} 的數值。`,
+            hint2: `將底數 ${a1} 連乘 ${k1} 次即可得到等號右邊的數字！`,
+            logHtml: `去 log：<span class="math">${mVar("x")} + ${p1} =</span> ${mPow(a1, k1)} <span class="math">= ${rhs1}</span>`
+          },
+          {
+            type: "fill",
+            prompt: `步驟 3【解出 x 並驗算】：由 <span class="math">${mVar("x")} + ${p1} = ${rhs1}</span> 求出 <span class="math">${mVar("x")}</span>（確認是否符合 <span class="math">${mVar("x")} &gt; ${fmtSigned(-p1)}</span>）：`,
+            prefix: `<span class="math">${mVar("x")} =</span>`,
+            ans: ans1,
+            hint1: `將 +${p1} 移到等號右邊相減。`,
+            hint2: `計算 ${rhs1} − ${p1}！`,
+            logHtml: `解得 <span class="math">${mVar("x")} = ${ans1}</span>（符合 ${ans1} &gt; ${fmtSigned(-p1)} ✓）`
+          }
+        ]
+      },
+      {
+        wsqType: "S",
+        pillName: "S 例12(2) 底數未知",
+        tag: "例題12(2) 變體｜未知數在底數",
+        stem: `解對數方程式：${mLog(`(${mVar("x")} + ${p2})`, sq2)} <span class="math">= 2</span>`,
+        renderDiag: (s) => diagThreeCards("例題 12(2) 推演進度", [
+          { t: "1. 底數限制", f: `<span class="math">${mVar("x")}&gt;${fmtSigned(-p2)}, ${mVar("x")}&ne;${fmtSigned(1-p2)}</span>`, n: "底>0 且 底≠1" },
+          { t: "2. 平方還原", f: `${mPow(`(${mVar("x")}+${p2})`, 2)}<span class="math">=${sq2}</span>`, n: "開根號有 ±" },
+          { t: "3. 剔除不合", f: `<span class="math">${s >= 3 ? mVar("x") + '=' + ans2 : '?'}</span>`, n: "負底數不合" }
+        ], s),
+        steps: [
+          {
+            type: "choice",
+            prompt: `步驟 1【底數限制】：底數 <span class="math">${mVar("x")} + ${p2}</span> 須滿足「大於 0 且不等於 1」，即 <span class="math">${mVar("x")}</span> 須符合？`,
+            options: [
+              `<span class="math">${mVar("x")} &gt; ${fmtSigned(-p2)}</span> 且 <span class="math">${mVar("x")} &ne; ${fmtSigned(1 - p2)}</span>`,
+              `<span class="math">${mVar("x")} &gt; ${fmtSigned(-p2)}</span>`,
+              `<span class="math">${mVar("x")} &gt; ${p2}</span> 且 <span class="math">${mVar("x")} &ne; ${p2 + 1}</span>`
+            ],
+            ans: `<span class="math">${mVar("x")} &gt; ${fmtSigned(-p2)}</span> 且 <span class="math">${mVar("x")} &ne; ${fmtSigned(1 - p2)}</span>`,
+            hint1: "別忘了底數有兩個條件：x+p > 0 和 x+p ≠ 1。",
+            hint2: `x + ${p2} > 0 ⇒ x > −${p2}；x + ${p2} ≠ 1 ⇒ x ≠ ${1 - p2}！`,
+            logHtml: `【S 摘要】底數限制：<span class="math">${mVar("x")} &gt; ${fmtSigned(-p2)}</span> 且 <span class="math">${mVar("x")} &ne; ${fmtSigned(1 - p2)}</span>`,
+            isWsqSummary: true
+          },
+          {
+            type: "choice",
+            prompt: `步驟 2【轉指數求解】：${mPow(`(${mVar("x")}+${p2})`, 2)} <span class="math">= ${sq2}</span>，得 <span class="math">${mVar("x")} + ${p2} = &plusmn;${r2}</span>，兩個候選解為何？`,
+            options: [
+              `<span class="math">${mVar("x")} = ${ans2}</span> 或 <span class="math">${fmtSigned(-r2 - p2)}</span>`,
+              `<span class="math">${mVar("x")} = ${r2 + p2}</span> 或 <span class="math">${fmtSigned(-r2 + p2)}</span>`,
+              `<span class="math">只有 ${mVar("x")} = ${ans2}</span>`
+            ],
+            ans: `<span class="math">${mVar("x")} = ${ans2}</span> 或 <span class="math">${fmtSigned(-r2 - p2)}</span>`,
+            hint1: `分別解 x + ${p2} = ${r2} 與 x + ${p2} = −${r2}。`,
+            hint2: `正根：${r2} − ${p2} = ${ans2}；負根：−${r2} − ${p2} = ${-r2 - p2}！`,
+            logHtml: `候選解：<span class="math">${mVar("x")} = ${ans2}</span> 或 <span class="math">${fmtSigned(-r2 - p2)}</span>`
+          },
+          {
+            type: "fill",
+            prompt: `步驟 3【驗算剔除】：根據步驟 1 限制，剔除不合的解後，唯一正解 <span class="math">${mVar("x")} =</span> ?`,
+            prefix: `正解 <span class="math">${mVar("x")} =</span>`,
+            ans: ans2,
+            hint1: "哪一個候選解代回 (x + p) 後會變成負數？",
+            hint2: `${-r2 - p2} 小於 −${p2}（使底數為 −${r2} 不合），只留下符合限制的正根 ${ans2}！`,
+            logHtml: `剔除 <span class="math">${fmtSigned(-r2 - p2)}</span>（不合），得唯一解 <span class="math">${mVar("x")} = ${ans2}</span> ✓`
+          }
+        ]
+      },
+      {
+        wsqType: "Q",
+        pillName: "Q 提問反思",
+        tag: "例題12 Q｜隨堂練習觀念確認",
+        stem: `隨堂練習 12 觀念：解 ${mLog(mVar("x"), mFrac(1, 8))} <span class="math">= 3</span>`,
+        renderDiag: () => diagThreeCards("隨堂 12(2) 關鍵轉換", [
+          { t: "底數限制", f: `<span class="math">${mVar("x")}&gt;0, ${mVar("x")}&ne;1</span>`, n: "底數為正不為 1" },
+          { t: "轉指數式", f: `${mPow(mVar("x"), 3)}<span class="math"> = ${mFrac(1, 8)}</span>`, n: "找誰的 3 次方是 1/8" },
+          { t: "按分數輸入", f: `<span class="math">${mFrac("a","b")}</span>`, n: "右側鍵盤分數鍵" }
+        ], 3),
+        steps: [
+          {
+            type: "fill",
+            prompt: `由 ${mPow(mVar("x"), 3)} <span class="math">= ${mFrac(1, 8)}</span>，請問 <span class="math">${mVar("x")} =</span> ?（請用分數鍵輸入）`,
+            prefix: `<span class="math">${mVar("x")} =</span>`,
+            ans: 0.5,
+            hint1: "想一想，哪一個分數自己連乘 3 次會等於 1/8？",
+            hint2: "分子 1 = 1³、分母 8 = 2³，所以 x = 1/2（輸入 1/2）！",
+            logHtml: `【Q 通過】由 ${mPow(mVar("x"), 3)} <span class="math">= ${mFrac(1, 8)}</span> 解得 <span class="math">${mVar("x")} = ${mFrac(1, 2)}</span>`,
+            hasQuestionInput: true,
+            qPlaceholder: "選填提問：例如「底數為分數 1/2 時，為什麼合法？」"
+          }
+        ]
+      }
+    ];
+  }
+
+  if (lv === 5) {
+    const case13 = pick([
+      { a: 3, p: 2, q: 5, R: 8, bCoef: -3, cCoef: -18, rGood: 6, rBad: -3 },
+      { a: 2, p: 1, q: 3, R: 12, bCoef: -2, cCoef: -15, rGood: 5, rBad: -3 },
+      { a: 5, p: 3, q: 4, R: 18, bCoef: -1, cCoef: -30, rGood: 6, rBad: -5 },
+      { a: 3, p: 1, q: 2, R: 10, bCoef: -1, cCoef: -12, rGood: 4, rBad: -3 }
+    ]);
+
+    return [
+      {
+        wsqType: "W",
+        pillName: "W 逐步解題",
+        tag: "例題13 變體｜合併對數解二次方程式",
+        stem: `解對數方程式：${mLog(case13.a, `(${mVar("x")} + ${case13.p})`)} <span class="math">+</span> ${mLog(case13.a, `(${mVar("x")} &minus; ${case13.q})`)} <span class="math">=</span> ${mLog(case13.a, case13.R)}`,
+        renderDiag: (s) => diagThreeCards("例題 13 推演進度", [
+          { t: "1. 真數交集", f: `<span class="math">${mVar("x")} &gt; ${case13.q}</span>`, n: "兩真數皆大於 0" },
+          { t: "2. 展開化簡", f: `${mPow(mVar("x"), 2)}<span class="math">${fmtSigned(case13.bCoef)}${mVar("x")}${fmtSigned(case13.cCoef)}=0</span>`, n: "合併相乘移項" },
+          { t: "3. 剔除不合", f: `<span class="math">${s >= 3 ? mVar("x") + '=' + case13.rGood : '?'}</span>`, n: "負根使真數為負" }
+        ], s),
+        steps: [
+          {
+            type: "fill",
+            prompt: `步驟 1【真數限制】：由 <span class="math">${mVar("x")} + ${case13.p} &gt; 0</span> 且 <span class="math">${mVar("x")} &minus; ${case13.q} &gt; 0</span>，取共同交集得 <span class="math">${mVar("x")} &gt;</span> ?`,
+            prefix: `<span class="math">${mVar("x")} &gt;</span>`,
+            ans: case13.q,
+            hint1: `x > −${case13.p} 與 x > ${case13.q} 兩者必須同時成立，取比較大還是比較小的？`,
+            hint2: `取交集要選「較嚴格（較大）」的邊界：x > ${case13.q}！`,
+            logHtml: `真數限制交集：<span class="math">${mVar("x")} &gt; ${fmtSigned(-case13.p)}</span> 且 <span class="math">${mVar("x")} &gt; ${case13.q} &rArr; ${mVar("x")} &gt; ${case13.q}</span>`
+          },
+          {
+            type: "choice",
+            prompt: `步驟 2【合併去 log 並展開】：將左邊合併成 ${mLog(case13.a, `[(x+${case13.p})(x−${case13.q})]`)} = ${mLog(case13.a, case13.R)}，展開移項後得哪個一元二次方程式？`,
+            options: [
+              `${mPow(mVar("x"), 2)}<span class="math"> ${fmtSigned(case13.bCoef)}${mVar("x")} ${fmtSigned(case13.cCoef)} = 0</span>`,
+              `${mPow(mVar("x"), 2)}<span class="math"> ${fmtSigned(case13.bCoef)}${mVar("x")} + ${case13.R} = 0</span>`,
+              `<span class="math">2${mVar("x")} + ${case13.p - case13.q} = ${case13.R}</span>`
+            ],
+            ans: `${mPow(mVar("x"), 2)}<span class="math"> ${fmtSigned(case13.bCoef)}${mVar("x")} ${fmtSigned(case13.cCoef)} = 0</span>`,
+            hint1: `先在手寫區展開 (x + ${case13.p})(x − ${case13.q})。`,
+            hint2: `展開得 x² + (${case13.p}−${case13.q})x − ${case13.p * case13.q} = ${case13.R}，再把 ${case13.R} 移到左邊減掉！`,
+            logHtml: `展開化簡：${mPow(mVar("x"), 2)}<span class="math"> ${fmtSigned(case13.bCoef)}${mVar("x")} ${fmtSigned(case13.cCoef)} = 0</span>`
+          },
+          {
+            type: "fill",
+            prompt: `步驟 3【因式分解與驗算】：解上述二次方程式（得一正根 ${case13.rGood} 與一負根 ${case13.rBad}），依步驟 1 限制 <span class="math">${mVar("x")} &gt; ${case13.q}</span>，唯一正解為何？`,
+            prefix: `正解 <span class="math">${mVar("x")} =</span>`,
+            ans: case13.rGood,
+            hint1: `把兩根分別代入步驟 1 的限制 x > ${case13.q} 檢查。`,
+            hint2: `負根 ${case13.rBad} 代入 (x − ${case13.q}) 會小於 0（不合），只留下 ${case13.rGood}！`,
+            logHtml: `【W 結果】因式分解剔除 ${case13.rBad}，正解為 <span class="math">${mVar("x")} = ${case13.rGood}</span> ✓`
+          }
+        ]
+      },
+      {
+        wsqType: "S",
+        pillName: "S 摘要歸納",
+        tag: "例題13 S｜合併對數解題摘要",
+        stem: `整理「多個同底對數相加」解方程式的標準策略：`,
+        renderDiag: () => diagThreeCards("例題 13 關鍵流程", [
+          { t: "① 分別寫限制", f: "每個真數皆 &gt; 0", n: "不可只看合併後" },
+          { t: "② 真數相乘合併", f: "logₐ(MN) = logₐ R", n: "利用性質 3(1)" },
+          { t: "③ 驗算剔除", f: "捨去不合的根", n: "防止增根誤判" }
+        ], 3),
+        steps: [
+          {
+            type: "choice",
+            prompt: "【S 摘要】為什麼真數限制一定要看「原式」中的每一個真數，而不是只看合併後的相乘結果？",
+            options: [
+              "因為負數乘負數會變成正數，會掩蓋原本無意義的解",
+              "合併後與合併前完全一樣，看哪個都可以",
+              "為了讓計算過程變長"
+            ],
+            ans: "因為負數乘負數會變成正數，會掩蓋原本無意義的解",
+            hint1: "想一想：(−3) × (−10) = +30 是正數，但單獨的 −3 和 −10 能當真數嗎？",
+            hint2: "負負得正會讓合併後的真數看似為正，其實原本兩個 log 都無意義了！",
+            logHtml: "【S 摘要】必先檢查「原式」每個獨立真數皆 &gt; 0，避免負負得正造成增根",
+            isWsqSummary: true
+          }
+        ]
+      },
+      {
+        wsqType: "Q",
+        pillName: "Q 提問反思",
+        tag: "例題13 Q｜增根檢驗小題",
+        stem: `確認你不會被增根騙到：`,
+        renderDiag: () => diagThreeCards("例題 13 關鍵流程", [
+          { t: "① 分別寫限制", f: "每個真數皆 &gt; 0", n: "不可只看合併後" },
+          { t: "② 真數相乘合併", f: "logₐ(MN) = logₐ R", n: "利用性質 3(1)" },
+          { t: "③ 驗算剔除", f: "捨去不合的根", n: "防止增根誤判" }
+        ], 3),
+        steps: [
+          {
+            type: "choice",
+            prompt: `解 ${mLog(2, `(${mVar("x")}&minus;1)`)} <span class="math">+</span> ${mLog(2, `(${mVar("x")}&minus;3)`)} <span class="math">= 3</span> 得 <span class="math">${mVar("x")} = 5</span> 或 <span class="math">&minus;1</span>，請問合法解為何？`,
+            options: [
+              `只有 <span class="math">${mVar("x")} = 5</span>`,
+              `<span class="math">${mVar("x")} = 5 或 &minus;1</span>`,
+              `只有 <span class="math">${mVar("x")} = &minus;1</span>`
+            ],
+            ans: `只有 <span class="math">${mVar("x")} = 5</span>`,
+            hint1: "分別代入 x − 1 > 0 與 x − 3 > 0 檢驗。",
+            hint2: "x = −1 代入後兩個真數都是負數，不合，僅取 x = 5！",
+            logHtml: "【Q 通過】剔除 x = −1，僅保留 x = 5",
+            hasQuestionInput: true,
+            qPlaceholder: "選填提問：寫下你在因式分解或驗算時曾卡住的地方..."
+          }
+        ]
+      }
+    ];
+  }
+
+  if (lv === 6) {
+    const kDiff = pick([2, 4]);
+    const expInc = 1.5 * kDiff;
+    const ratioAns = Math.pow(10, expInc);
+    const baseM = pick([5.0, 5.4, 6.0]);
+    const sumLogE = (11.8 + 1.5 * baseM).toFixed(1);
+
+    return [
+      {
+        wsqType: "W",
+        pillName: "W 地震能量推演",
+        tag: "例題14 變體｜地震規模與對數性質應用",
+        stem: `地震芮氏規模 <span class="math">${mVar("M")}</span> 與能量 <span class="math">${mVar("E")}</span>（爾格）關係為：${mLog(10, mVar("E"))} <span class="math">= 11.8 + 1.5${mVar("M")}</span>。若規模<strong>增加 ${kDiff} 級</strong>（從 <span class="math">${mVar("M")}</span> 增為 <span class="math">${mVar("M")} + ${kDiff}</span>），釋放能量變為原來的幾倍？`,
+        renderDiag: (s) => diagThreeCards("例題 14 能量比推演", [
+          { t: "原規模 M", f: `log E = 11.8+1.5M`, n: "原釋放能量 E" },
+          { t: "多 ${kDiff} 級後", f: `log G = 11.8+1.5(M+${kDiff})`, n: "新釋放能量 G" },
+          { t: "相減取比值", f: `<span class="math">${s >= 2 ? mFrac('G','E') + '=' + mPow(10, expInc) : 'log(G/E)=?'}</span>`, n: "性質 3(2) 相除" }
+        ], s),
+        steps: [
+          {
+            type: "fill",
+            prompt: `步驟 1【兩式相減】：將 <span class="math">log G = 11.8 + 1.5(M+${kDiff})</span> 減去 <span class="math">log E = 11.8 + 1.5M</span>，得 <span class="math">log G &minus; log E =</span> ?`,
+            prefix: `<span class="math">log G &minus; log E =</span>`,
+            ans: expInc,
+            hint1: "11.8 和 1.5M 會互消，只剩下 1.5 乘以增加的級數。",
+            hint2: `請計算 1.5 × ${kDiff} = ${expInc}！`,
+            logHtml: `兩式相減：<span class="math">log G &minus; log E = 1.5 &times; ${kDiff} = ${expInc}</span>`
+          },
+          {
+            type: "choice",
+            prompt: `步驟 2【合併真數轉指數】：由性質 3(2) 得 ${mLog("", mFrac("G", "E"))} <span class="math">= ${expInc}</span>，轉回指數式得能量比值 <span class="math">${mFrac("G", "E")}</span> 為何？`,
+            options: [
+              `${mPow(10, expInc)}`,
+              `<span class="math">10 &times; ${expInc}</span>`,
+              `${mPow(expInc, 10)}`
+            ],
+            ans: `${mPow(10, expInc)}`,
+            hint1: "常用對數省略的底數是 10，把對數式轉回指數式。",
+            hint2: `log₁₀(G/E) = ${expInc} ⇔ G/E = 10 的 ${expInc} 次方！`,
+            logHtml: `轉回指數式：<span class="math">${mFrac("G", "E")} =</span> ${mPow(10, expInc)}`
+          },
+          {
+            type: "fill",
+            prompt: `步驟 3【算出實際倍數】：請問 ${mPow(10, expInc)} 等於多少倍？`,
+            prefix: `能量變為原來的`,
+            suffix: `倍`,
+            ans: ratioAns,
+            hint1: `10 的 ${expInc} 次方就是在 1 後面補幾個 0？`,
+            hint2: `在 1 後面補 ${expInc} 個 0 即可！`,
+            logHtml: `規模多 ${kDiff} 級，釋放能量為原來的 <strong>${ratioAns.toLocaleString()} 倍</strong> ✓`
+          }
+        ]
+      },
+      {
+        wsqType: "S",
+        pillName: "S 重點摘要",
+        tag: "例題14 S｜規模與能量倍數關係",
+        stem: `用一句話記住「地震規模增加」與「釋放能量倍數」的對數意義：`,
+        renderDiag: () => diagThreeCards("例題 14 關鍵概念", [
+          { t: "規模 +1 級", f: `${mPow(10, "1.5")} &approx; 31.6倍`, n: "並非只多 1.5 倍" },
+          { t: "規模 +2 級", f: `${mPow(10, 3)} = 1000倍`, n: "能量暴增千倍" },
+          { t: "常用對數差", f: `log(G/E) = 1.5k`, n: "差 k 級即 10^(1.5k)" }
+        ], 3),
+        steps: [
+          {
+            type: "choice",
+            prompt: "【S 摘要】為什麼地震規模差 2 級，能量不是差 2 倍，而是差 1000 倍？",
+            options: [
+              `因為公式裡能量位於常用對數內，規模每增 2 級代表 log E 增加 3，即能量乘上 ${mPow(10, 3)}`,
+              "因為規模 2 級就是能量直接加 1000 爾格",
+              "因為 1.5 × 2 = 3，再把 3 隨便寫成 1000"
+            ],
+            ans: `因為公式裡能量位於常用對數內，規模每增 2 級代表 log E 增加 3，即能量乘上 ${mPow(10, 3)}`,
+            hint1: "對數的加 3，在真數（能量）上代表乘上多少？",
+            hint2: "log₁₀ E 每增加 3，真實的能量 E 就會放大 10³ = 1000 倍！",
+            logHtml: `【S 摘要】${mLog(10, mVar("E"))} 每增 1.5k，能量即放大為 ${mPow(10, "1.5k")} 倍`,
+            isWsqSummary: true
+          }
+        ]
+      },
+      {
+        wsqType: "Q",
+        pillName: "Q 提問反思",
+        tag: "例題14 Q｜代入規模算 log E",
+        stem: `練習直接代入規模 <span class="math">M = ${baseM}</span> 求 ${mLog(10, mVar("E"))}：`,
+        renderDiag: () => diagThreeCards("代入計算提醒", [
+          { t: "公式", f: `11.8 + 1.5M`, n: "先乘後加" },
+          { t: "代入值", f: `M = ${baseM}`, n: "計算 1.5 × M" },
+          { t: "能量表示", f: `E = ${mPow(10, "log E")}`, n: "轉回指數形式" }
+        ], 3),
+        steps: [
+          {
+            type: "choice",
+            prompt: `當地震規模 <span class="math">M = ${baseM}</span> 時，${mLog(10, mVar("E"))} <span class="math">= 11.8 + 1.5 &times; ${baseM}</span> 的值是？`,
+            options: [
+              `<span class="math">${sumLogE}</span>（即 <span class="math">E =</span> ${mPow(10, sumLogE)} 爾格）`,
+              `<span class="math">${(11.8 + baseM).toFixed(1)}</span>`,
+              `<span class="math">${(1.5 * baseM).toFixed(1)}</span>`
+            ],
+            ans: `<span class="math">${sumLogE}</span>（即 <span class="math">E =</span> ${mPow(10, sumLogE)} 爾格）`,
+            hint1: `在右側手寫區先算 1.5 × ${baseM}，再加上 11.8。`,
+            hint2: `1.5 × ${baseM} = ${(1.5 * baseM).toFixed(1)}，再加上 11.8 即可！`,
+            logHtml: `【Q 通過】規模 ${baseM} 時，<span class="math">E =</span> ${mPow(10, sumLogE)} 爾格`,
+            hasQuestionInput: true,
+            qPlaceholder: "選填提問：例如「聲音分貝公式是不是也用同樣的對數概念？」"
+          }
+        ]
+      }
+    ];
+  }
+  return [];
+}
+
+function makeQuizQuestionByType(type, num) {
+  if (type === "ex12") {
+    const r = pick([4, 5, 6]), p = pick([1, 2, 3]);
+    const ans = r - p;
+    return {
+      num, type: "ex12", tag: "例12 題型｜底數未知對數方程式",
+      stem: `解對數方程式：${mLog(`(${mVar("x")} + ${p})`, r * r)} <span class="math">= 2</span>，請問符合限制的唯一正解 <span class="math">${mVar("x")}</span> 為多少？`,
+      prefix: `<span class="math">${mVar("x")} =</span>`, suffix: "",
+      ans, userStr: "",
+      hint1: `轉為指數式 (${mVar("x")} + ${p})² = ${r * r}，並檢查底數需大於 0 且不等於 1。`,
+      hint2: `x + ${p} = ±${r}，負數 −${r} 不合，只解 x + ${p} = ${r}！`,
+      padData: ""
+    };
+  }
+  if (type === "ex13") {
+    const c = pick([
+      { a: 3, p: 2, q: 5, R: 8, ans: 6 },
+      { a: 2, p: 1, q: 3, R: 12, ans: 5 },
+      { a: 3, p: 1, q: 2, R: 10, ans: 4 }
+    ]);
+    return {
+      num, type: "ex13", tag: "例13 題型｜合併對數與驗算剔除",
+      stem: `解對數方程式：${mLog(c.a, `(${mVar("x")} + ${c.p})`)} <span class="math">+</span> ${mLog(c.a, `(${mVar("x")} &minus; ${c.q})`)} <span class="math">=</span> ${mLog(c.a, c.R)}，剔除不合解後 <span class="math">${mVar("x")} =</span> ?`,
+      prefix: `<span class="math">${mVar("x")} =</span>`, suffix: "",
+      ans: c.ans, userStr: "",
+      hint1: `先合併左邊真數相乘，去掉同底 log 後展開解一元二次方程式，記得剔除使真數為負的解。`,
+      hint2: `真數限制為 x > ${c.q}；展開 (x+${c.p})(x−${c.q}) = ${c.R}，分解後只取大於 ${c.q} 的正根！`,
+      padData: ""
+    };
+  }
+  const k = pick([2, 4]);
+  const eInc = 1.5 * k;
+  return {
+    num, type: "ex14", tag: "例14 題型｜地震規模與能量倍數",
+    stem: `地震公式 ${mLog(10, mVar("E"))} <span class="math">= 11.8 + 1.5${mVar("M")}</span>。若規模增加 <strong>${k} 級</strong>，釋放能量為原來的幾倍？`,
+    prefix: `變為`, suffix: `倍`,
+    ans: Math.pow(10, eInc), userStr: "",
+    hint1: "將新舊兩式相減，利用 log G − log E = log(G/E) 求出對數差。",
+    hint2: `log(G/E) = 1.5 × ${k} = ${eInc}，轉回指數得 10 的 ${eInc} 次方（1 後面補 ${eInc} 個 0）！`,
+    padData: ""
+  };
+}
+
+function buildQuizForTypes(types) {
+  state.quizAttempt += 1;
+  state.quizActiveTypes = types.slice();
+  state.quizQuestions = types.map((t, i) => makeQuizQuestionByType(t, i + 1));
+  state.quizIdx = 0;
+  state.quizLocked = false;
+  state.quizFeedbackHtml = "";
+  state.quizMissedTypes = [];
+}
+
+let padCanvas, padCtx, padRect;
+
+function saveCurrentPad() {
+  if (!padCanvas) return;
+  let url = "";
+  try { url = padCanvas.toDataURL(); } catch (e) {}
+  if (state.currentLevel < 7) {
+    const rec = state.levelStore[state.currentLevel];
+    if (rec && rec.phases[rec.phaseIdx]) {
+      rec.phases[rec.phaseIdx].padData = url;
+      const qInp = document.getElementById("wsq-q-input");
+      if (qInp) {
+        rec.phases[rec.phaseIdx].qNote = qInp.value;
+        state.wsqJournal["L" + state.currentLevel + "_Q"] = qInp.value;
+      }
+    }
+  } else {
+    const q = state.quizQuestions[state.quizIdx];
+    if (q) q.padData = url;
+  }
+}
+
+function renderTopNav() {
+  document.getElementById("level-pills").innerHTML = LEVELS.map(lv => {
+    const locked = lv.id > state.unlockedLevel;
+    const active = lv.id === state.currentLevel;
+    const done = Boolean(state.completedLevels[lv.id]);
+    const cls = ["lv-pill", active ? "active" : "", locked ? "locked" : "", done ? "completed" : ""].filter(Boolean).join(" ");
+    return `<button class="${cls}" onclick="switchLevel(${lv.id})"><span class="lv-num">${locked ? "🔒" : (done ? "✓" : lv.id)}</span><span>${lv.title}</span></button>`;
+  }).join("");
+}
+
+function switchLevel(lvId) {
+  if (lvId > state.unlockedLevel) { playTone("hint"); return; }
+  saveCurrentPad();
+  playTone("tap");
+  state.currentLevel = lvId;
+  if (lvId < 7) {
+    if (!state.levelStore[lvId]) state.levelStore[lvId] = createLevelRecord(lvId);
+  } else {
+    if (state.quizQuestions.length === 0) buildQuizForTypes(["ex12", "ex13", "ex14"]);
+  }
+  renderStage(true);
+}
+
+function rerollCurrentLevel() {
+  playTone("tap");
+  if (state.currentLevel < 7) {
+    state.levelStore[state.currentLevel] = createLevelRecord(state.currentLevel);
+    state.completedLevels[state.currentLevel] = false;
+  } else {
+    buildQuizForTypes(["ex12", "ex13", "ex14"]);
+  }
+  clearScratchpad();
+  renderStage(true);
+}
+
+function switchPhase(idx) {
+  const rec = state.levelStore[state.currentLevel];
+  if (!rec || (idx > 0 && !rec.phases[idx - 1].done)) { playTone("hint"); return; }
+  saveCurrentPad();
+  playTone("tap");
+  rec.phaseIdx = idx;
+  renderStage(true);
+}
+
+function renderStage(restorePad = false) {
+  renderTopNav();
+  requestAnimationFrame(refreshPadSize);
+  if (state.currentLevel < 7) renderGuidedStage(restorePad);
+  else renderQuizStage(restorePad);
+}
+
+function renderKeypad() {
+  return `
+    <div class="compact-keypad">
+      <button class="k-btn" onclick="pressKey('7')">7</button>
+      <button class="k-btn" onclick="pressKey('8')">8</button>
+      <button class="k-btn" onclick="pressKey('9')">9</button>
+      <button class="k-btn fn" onclick="pressKey('BACK')">⌫</button>
+      <button class="k-btn" onclick="pressKey('4')">4</button>
+      <button class="k-btn" onclick="pressKey('5')">5</button>
+      <button class="k-btn" onclick="pressKey('6')">6</button>
+      <button class="k-btn fn" onclick="pressKey('-')">負 &minus;</button>
+      <button class="k-btn" onclick="pressKey('1')">1</button>
+      <button class="k-btn" onclick="pressKey('2')">2</button>
+      <button class="k-btn" onclick="pressKey('3')">3</button>
+      <button class="k-btn fn" onclick="pressKey('/')">${mFrac("a","b")}</button>
+      <button class="k-btn fn" onclick="pressKey('CLR')">清除</button>
+      <button class="k-btn" onclick="pressKey('0')">0</button>
+      <button class="k-btn submit" style="grid-column: span 2;" onclick="submitStep()">✓ 確認送出</button>
+    </div>
+  `;
+}
+
+function renderGuidedStage(restorePad) {
+  const rec = state.levelStore[state.currentLevel];
+  const p = rec.phases[rec.phaseIdx];
+  document.getElementById("left-tag").textContent = `第 ${state.currentLevel} 關｜${p.tag}`;
+
+  document.getElementById("sub-pills").innerHTML = rec.phases.map((ph, idx) => {
+    const locked = idx > 0 && !rec.phases[idx - 1].done;
+    const cls = ["sub-pill", idx === rec.phaseIdx ? "active" : "", ph.done ? "done" : "", locked ? "locked-sub" : ""].filter(Boolean).join(" ");
+    return `<button class="${cls}" onclick="switchPhase(${idx})">${ph.pillName}${ph.done ? ' ✓' : ''}</button>`;
+  }).join("");
+
+  document.getElementById("problem-stem").innerHTML = p.stem;
+  document.getElementById("diagram-box").innerHTML = p.renderDiag(p.stepIdx);
+
+  let allLogs = [];
+  rec.phases.forEach(ph => ph.logs.forEach(x => allLogs.push(x)));
+  document.getElementById("deduction-header-text").textContent = "📋 蘇格拉底推演紀錄（算對自動保留）";
+  document.getElementById("deduction-count").textContent = `此小關 ${Math.min(p.stepIdx, p.steps.length)} / ${p.steps.length}`;
+  const dList = document.getElementById("deduction-list");
+  dList.innerHTML = allLogs.length === 0
+    ? `<div class="deduction-empty">💡 在右側依序完成每一步，答對後系統會自動記錄於此。</div>`
+    : allLogs.map(t => `<div class="deduction-item ${t.includes('【S ')||t.includes('【Q ')?'wsq-note':''}"><span>✓</span><span>${t}</span></div>`).join("");
+
+  document.getElementById("pad-title").textContent = `✏️ ${p.pillName} 專屬手寫計算區（自動保留筆跡）`;
+  const ansCard = document.getElementById("answer-card");
+
+  if (p.stepIdx >= p.steps.length) {
+    const hasNext = rec.phaseIdx < rec.phases.length - 1;
+    const allDone = rec.phases.every(ph => ph.done);
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="step-badge" style="background:var(--sage-light);color:#1E5742;">✓ ${p.pillName} 已完成</span>
+      </div>
+      <div class="review-summary-list">
+        ${p.answeredSteps.map((s, i) => `<div class="review-step-row"><span style="color:var(--sage);">✓ 步${i+1}：</span>${s}</div>`).join("")}
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+        ${hasNext ? `<button class="btn-action lavender" onclick="switchPhase(${rec.phaseIdx + 1})">進入 ${rec.phases[rec.phaseIdx + 1].pillName} →</button>` : ""}
+        ${allDone ? `<button class="btn-action sage" onclick="switchLevel(${state.currentLevel + 1})">🏆 前往第 ${state.currentLevel + 1} 關 →</button>` : ""}
+        <button class="btn-action outline" onclick="rerollCurrentLevel()">🎲 換新數據重練</button>
+      </div>
+    `;
+    if (restorePad) requestAnimationFrame(() => loadCanvasData(p.padData || ""));
+    return;
+  }
+
+  const cur = p.steps[p.stepIdx];
+  const badgeCls = p.wsqType === "S" ? "step-badge wsq-s" : (p.wsqType === "Q" ? "step-badge wsq-q" : "step-badge");
+  const badgeText = p.wsqType ? `WSQ [${p.wsqType}]｜步驟 ${p.stepIdx+1}/${p.steps.length}` : `蘇格拉底引導｜步驟 ${p.stepIdx+1}/${p.steps.length}`;
+  const qInput = cur.hasQuestionInput ? `<div class="wsq-reflect-box"><span style="font-size:13px;font-weight:800;color:#635847;">💬 提問筆記：</span><input type="text" id="wsq-q-input" class="wsq-input" placeholder="${cur.qPlaceholder||''}" value="${(p.qNote||'').replace(/"/g,'&quot;')}"></div>` : "";
+
+  if (cur.type === "fill") {
+    ansCard.innerHTML = `
+      <div class="step-progress-bar"><span class="${badgeCls}">${badgeText}</span><span style="font-size:12px;color:var(--ink-muted);">答錯會給予逐步提示</span></div>
+      <div class="interact-split">
+        <div>
+          <div class="socratic-prompt">${cur.prompt}</div>
+          <div class="fill-row"><span>${cur.prefix||""}</span><span class="slot-box" id="slot-ans">${formatSlotValue(p.slotVal)}</span><span>${cur.suffix||""}</span></div>
+          ${qInput}
+          <div class="feedback-strip" id="step-fb"></div>
+        </div>
+        ${renderKeypad()}
+      </div>
+    `;
+  } else {
+    if (!cur._opts) cur._opts = shuffle(cur.options);
+    const singleCol = cur._opts.some(o => o.replace(/<[^>]*>/g,"").length > 16);
+    ansCard.innerHTML = `
+      <div class="step-progress-bar"><span class="${badgeCls}">${badgeText}</span><span style="font-size:12px;color:var(--ink-muted);">下方附手寫區可驗算</span></div>
+      <div class="interact-split choice-mode">
+        <div>
+          <div class="socratic-prompt">${cur.prompt}</div>
+          <div class="choice-grid" style="${singleCol?'grid-template-columns:1fr;':''}">
+            ${cur._opts.map((o, i) => `<button class="choice-btn ${p.selectedChoice===o?'selected':''}" onclick="pickChoice(${i})"><span style="width:24px;height:24px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;flex-shrink:0;">${String.fromCharCode(65+i)}</span><span>${o}</span></button>`).join("")}
+          </div>
+          ${qInput}
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px;">
+            <div class="feedback-strip" id="step-fb" style="margin-top:0;flex:1;"></div>
+            <button class="btn-action primary" onclick="submitStep()">✓ 確認送出</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  if (restorePad) requestAnimationFrame(() => loadCanvasData(p.padData || ""));
+}
+
+function pickChoice(i) {
+  playTone("tap");
+  const rec = state.levelStore[state.currentLevel];
+  const p = rec.phases[rec.phaseIdx];
+  p.selectedChoice = p.steps[p.stepIdx]._opts[i];
+  renderGuidedStage(false);
+}
+
+function pressKey(k) {
+  playTone("tap");
+  const edit = (cur) => {
+    if (k === "CLR") return "";
+    if (k === "BACK") return cur.slice(0, -1);
+    if (k === "-") return cur.startsWith("-") ? cur.slice(1) : "-" + cur;
+    if (k === "/") return (!cur.includes("/") && /\d/.test(cur)) ? cur + "/" : cur;
+    return cur.length < 8 ? cur + k : cur;
+  };
+  if (state.currentLevel === 7) {
+    if (state.quizLocked) return;
+    const q = state.quizQuestions[state.quizIdx];
+    q.userStr = edit(q.userStr || "");
+    const el = document.getElementById("slot-quiz");
+    if (el) el.innerHTML = formatSlotValue(q.userStr);
+    const pill = document.getElementById(`qz-pill-${state.quizIdx}`);
+    if (pill) pill.classList.toggle("done", Boolean(q.userStr));
+  } else {
+    const rec = state.levelStore[state.currentLevel];
+    const p = rec.phases[rec.phaseIdx];
+    p.slotVal = edit(p.slotVal || "");
+    const el = document.getElementById("slot-ans");
+    if (el) el.innerHTML = formatSlotValue(p.slotVal);
+  }
+}
+
+function submitStep() {
+  if (state.currentLevel === 7) {
+    if (state.quizIdx < state.quizQuestions.length - 1) jumpQuiz(state.quizIdx + 1);
+    return;
+  }
+  saveCurrentPad();
+  const rec = state.levelStore[state.currentLevel];
+  const p = rec.phases[rec.phaseIdx];
+  const cur = p.steps[p.stepIdx];
+  const fb = document.getElementById("step-fb");
+  const qInp = document.getElementById("wsq-q-input");
+  const note = qInp ? qInp.value.trim() : "";
+
+  let isOk = false, ansDisp = "";
+  if (cur.type === "fill") {
+    if (!p.slotVal) {
+      playTone("hint"); fb.className = "feedback-strip show hint"; fb.innerHTML = "💡 請先使用數字鍵盤輸入答案！"; return;
+    }
+    const parsed = parseMathInput(p.slotVal);
+    isOk = parsed.valid && parsed.simplified && Math.abs(parsed.value - cur.ans) < 1e-6;
+    if (parsed.valid && !parsed.simplified && Math.abs(parsed.value - cur.ans) < 1e-6) {
+      playTone("hint"); fb.className = "feedback-strip show hint"; fb.innerHTML = "💡 方向正確，請約分為最簡分數喔！"; return;
+    }
+    ansDisp = `${cur.prefix||""} <strong style="color:var(--terracotta);">${formatSlotValue(p.slotVal)}</strong> ${cur.suffix||""}`;
+  } else {
+    if (!p.selectedChoice) {
+      playTone("hint"); fb.className = "feedback-strip show hint"; fb.innerHTML = "💡 請先點選一個選項！"; return;
+    }
+    isOk = p.selectedChoice === cur.ans;
+    ansDisp = p.selectedChoice;
+  }
+
+  if (!isOk) {
+    p.wrongCount += 1;
+    playTone("hint");
+    if (p.wrongCount === 1) {
+      fb.className = "feedback-strip show hint";
+      fb.innerHTML = `💡 提示 1：${cur.hint1}`;
+    } else {
+      fb.className = "feedback-strip show hint2";
+      fb.innerHTML = `💡 進階提示：${cur.hint2}`;
+    }
+    return;
+  }
+
+  p.logs.push(cur.logHtml);
+  p.answeredSteps.push(ansDisp);
+  if (cur.isWsqSummary) state.wsqJournal["L" + state.currentLevel + "_S"] = cur.logHtml;
+  if (cur.hasQuestionInput && note) {
+    const clean = note.replace(/</g, "&lt;");
+    p.logs.push(`【Q 我的提問】${clean}`);
+    p.answeredSteps.push(`提問：${clean}`);
+  }
+  p.stepIdx += 1;
+  p.wrongCount = 0;
+  p.slotVal = "";
+  p.selectedChoice = null;
+
+  if (p.stepIdx >= p.steps.length) {
+    p.done = true;
+    if (rec.phases.every(ph => ph.done)) {
+      state.completedLevels[state.currentLevel] = true;
+      if (state.unlockedLevel < state.currentLevel + 1) state.unlockedLevel = state.currentLevel + 1;
+      playTone("success");
+    } else playTone("step");
+  } else playTone("step");
+
+  renderStage(false);
+}
+
+function jumpQuiz(idx) {
+  saveCurrentPad(); playTone("tap"); state.quizIdx = idx; renderQuizStage(true);
+}
+function renderQuizStage(restorePad) {
+  const tot = state.quizQuestions.length;
+  const q = state.quizQuestions[state.quizIdx];
+  document.getElementById("left-tag").textContent = `第 ${state.quizAttempt} 次測驗｜${q.tag}`;
+  document.getElementById("sub-pills").innerHTML = state.quizQuestions.map((it, i) => {
+    const cls = ["sub-pill", i === state.quizIdx ? "active" : "", it.userStr ? "done" : ""].join(" ");
+    return `<button class="${cls}" id="qz-pill-${i}" onclick="jumpQuiz(${i})">Q${it.num}${it.userStr ? '·已填' : ''}</button>`;
+  }).join("");
+
+  document.getElementById("problem-stem").innerHTML = q.stem;
+  document.getElementById("diagram-box").innerHTML = diagThreeCards("綜合測驗提醒", [
+    { t: "① 寫限制", f: "底&gt;0,&ne;1; 真&gt;0", n: "檢查原式" },
+    { t: "② 化同底", f: "合併/轉指數", n: "解出候選 x" },
+    { t: "③ 針對重測", f: `本次 ${tot} 題`, n: "僅錯題重出新題" }
+  ], tot);
+
+  const dList = document.getElementById("deduction-list");
+  document.getElementById("deduction-header-text").textContent = "📋 綜合測驗狀態與回饋";
+  document.getElementById("deduction-count").textContent = `已填 ${state.quizQuestions.filter(x=>x.userStr).length} / ${tot}`;
+  dList.innerHTML = state.quizFeedbackHtml || `<div class="deduction-empty">🎯 全部答對即通關！若有答錯，下次測驗將<strong>只針對答錯的題型重新出新數據</strong>再挑戰。</div>`;
+
+  document.getElementById("pad-title").textContent = `✏️ Q${q.num} 專屬手寫計算區（自動保留筆跡）`;
+  document.getElementById("answer-card").innerHTML = `
+    <div class="step-progress-bar">
+      <span class="step-badge">第 ${q.num} / ${tot} 題</span>
+      <div style="display:flex;gap:6px;">
+        <button class="mini-btn" onclick="jumpQuiz(${Math.max(0, state.quizIdx-1)})" ${state.quizIdx===0?'disabled':''}>← 上題</button>
+        <button class="mini-btn" onclick="jumpQuiz(${Math.min(tot-1, state.quizIdx+1)})" ${state.quizIdx===tot-1?'disabled':''}>下題 →</button>
+        ${state.quizLocked
+          ? `<button class="btn-action primary" onclick="retryMissedOnly()">🔄 只針對錯題出新題重測 (${state.quizMissedTypes.length} 題)</button>`
+          : `<button class="btn-action sage" onclick="submitQuiz()">🏆 交卷批改</button>`}
+      </div>
+    </div>
+    <div class="interact-split">
+      <div>
+        <div class="socratic-prompt">請於下方手寫區演算並輸入答案：</div>
+        <div class="fill-row"><span>${q.prefix}</span><span class="slot-box" id="slot-quiz">${formatSlotValue(q.userStr)}</span><span>${q.suffix}</span></div>
+        <div class="feedback-strip" id="quiz-warn"></div>
+      </div>
+      ${renderKeypad()}
+    </div>
+  `;
+  if (restorePad) requestAnimationFrame(() => loadCanvasData(q.padData || ""));
+}
+
+function submitQuiz() {
+  saveCurrentPad();
+  const unans = state.quizQuestions.filter(q => !q.userStr);
+  if (unans.length > 0) {
+    playTone("hint");
+    const w = document.getElementById("quiz-warn");
+    w.className = "feedback-strip show hint";
+    w.innerHTML = `💡 還有 Q${unans.map(q=>q.num).join("、Q")} 尚未作答喔！`;
+    return;
+  }
+  const wrongs = state.quizQuestions.filter(q => {
+    const p = parseMathInput(q.userStr);
+    return !(p.valid && p.simplified && Math.abs(p.value - q.ans) < 1e-6);
+  });
+  if (wrongs.length === 0) {
+    state.completedLevels[7] = true;
+    playTone("success");
+    state.quizFeedbackHtml = `<div class="deduction-item" style="border-left-color:var(--sage);">🎓 <strong>恭喜全部通過【2-2.4 對數方程式大師認證】！</strong>第 7 關已正式打勾通關。</div>`;
+    renderStage(false);
+  } else {
+    playTone("hint");
+    state.quizLocked = true;
+    state.quizMissedTypes = wrongs.map(w => w.type);
+    state.quizFeedbackHtml = `<div style="font-size:14px;font-weight:800;color:var(--danger);margin-bottom:4px;">📋 本次錯 ${wrongs.length} 題（點擊右上方按鈕，系統將<strong>只針對答錯的 ${wrongs.length} 種題型</strong>重新出新題）：</div>` +
+      wrongs.map(w => `<div class="deduction-item" style="border-left-color:var(--mustard);">💡 <strong>Q${w.num}（${w.tag}）：</strong>${w.hint1}</div>`).join("");
+    renderQuizStage(false);
+  }
+}
+
+function retryMissedOnly() {
+  playTone("tap");
+  buildQuizForTypes(state.quizMissedTypes);
+  clearScratchpad();
+  renderStage(true);
+}
+
+function openWsqModal() {
+  saveCurrentPad(); playTone("tap");
+  const list = [
+    { lv: 3, n: "解題技巧與觀念引導" },
+    { lv: 4, n: "例題 12：基本對數方程式" },
+    { lv: 5, n: "例題 13：合併對數與驗算" },
+    { lv: 6, n: "例題 14：地震規模與能量" }
+  ];
+  document.getElementById("wsq-modal-body").innerHTML = list.map(it => `
+    <div style="background:var(--bg-soft);border-radius:12px;padding:12px 14px;margin-bottom:10px;border:1px solid var(--border);">
+      <div style="font-weight:800;color:var(--terracotta);margin-bottom:4px;">第 ${it.lv} 關｜${it.n} ${state.completedLevels[it.lv]?'<span style="color:var(--sage);">✓ 完成</span>':''}</div>
+      <div style="font-size:14px;margin-bottom:3px;"><strong>📌 S 摘要：</strong>${state.wsqJournal['L'+it.lv+'_S'] || '<span style="color:var(--ink-muted);">完成本關 S 階段後收錄</span>'}</div>
+      <div style="font-size:14px;"><strong>💬 Q 提問：</strong>${state.wsqJournal['L'+it.lv+'_Q'] ? state.wsqJournal['L'+it.lv+'_Q'].replace(/</g,'&lt;') : '<span style="color:var(--ink-muted);">（未填寫）</span>'}</div>
+    </div>
+  `).join("");
+  document.getElementById("wsq-modal").classList.add("show");
+}
+function closeWsqModal() { document.getElementById("wsq-modal").classList.remove("show"); }
+
+function refreshPadSize() {
+  if (!padCanvas || !padCtx) return;
+  const r = padCanvas.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const tw = Math.floor(r.width * dpr), th = Math.floor(r.height * dpr);
+  if (Math.abs(padCanvas.width - tw) > 2 || Math.abs(padCanvas.height - th) > 2) {
+    const prev = padCanvas.width > 0 ? padCanvas.toDataURL() : "";
+    padCanvas.width = tw; padCanvas.height = th;
+    padCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    padCtx.lineCap = "round"; padCtx.lineJoin = "round";
+    padRect = r;
+    if (prev) loadCanvasData(prev);
+  } else padRect = r;
+}
+
+function initPad() {
+  padCanvas = document.getElementById("scratchpad-canvas");
+  padCtx = padCanvas.getContext("2d", { alpha: true });
+  refreshPadSize();
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => requestAnimationFrame(refreshPadSize)).observe(padCanvas.parentElement);
+  }
+  window.addEventListener("resize", refreshPadSize);
+
+  const block = (e) => { if (e.cancelable) e.preventDefault(); };
+  padCanvas.addEventListener("touchstart", block, { passive: false });
+  padCanvas.addEventListener("touchmove", block, { passive: false });
+
+  let activeId = null, lastPt = null, lastMid = null;
+  const style = () => {
+    padCtx.lineCap = "round"; padCtx.lineJoin = "round";
+    if (state.padTool === "eraser") {
+      padCtx.globalCompositeOperation = "destination-out";
+      padCtx.strokeStyle = "rgba(0,0,0,1)"; padCtx.lineWidth = 22;
+    } else {
+      padCtx.globalCompositeOperation = "source-over";
+      padCtx.strokeStyle = state.padTool === "red" ? "#D95338" : (state.padTool === "blue" ? "#1D63B8" : "#1E2230");
+      padCtx.lineWidth = 2.5;
+    }
+  };
+
+  padCanvas.onpointerdown = (e) => {
+    if (activeId !== null) return;
+    if (e.cancelable) e.preventDefault();
+    refreshPadSize();
+    try { if (state.padHistory.length > 20) state.padHistory.shift(); state.padHistory.push(padCanvas.toDataURL()); } catch (err) {}
+    activeId = e.pointerId;
+    try { padCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+    const pt = { x: e.clientX - padRect.left, y: e.clientY - padRect.top };
+    lastPt = pt; lastMid = pt;
+    style(); padCtx.beginPath(); padCtx.moveTo(pt.x, pt.y); padCtx.lineTo(pt.x + 0.05, pt.y + 0.05); padCtx.stroke();
+  };
+  padCanvas.onpointermove = (e) => {
+    if (e.pointerId !== activeId || !lastPt) return;
+    if (e.cancelable) e.preventDefault();
+    const list = (typeof e.getCoalescedEvents === "function" && e.getCoalescedEvents().length > 0) ? e.getCoalescedEvents() : [e];
+    style(); padCtx.beginPath(); padCtx.moveTo(lastMid.x, lastMid.y);
+    for (let i = 0; i < list.length; i++) {
+      const pt = { x: list[i].clientX - padRect.left, y: list[i].clientY - padRect.top };
+      const mid = { x: (lastPt.x + pt.x) * 0.5, y: (lastPt.y + pt.y) * 0.5 };
+      padCtx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y);
+      lastPt = pt; lastMid = mid;
+    }
+    padCtx.stroke();
+  };
+  const end = (e) => {
+    if (e.pointerId !== activeId) return;
+    if (lastPt && lastMid) { style(); padCtx.beginPath(); padCtx.moveTo(lastMid.x, lastMid.y); padCtx.lineTo(lastPt.x, lastPt.y); padCtx.stroke(); }
+    try { if (padCanvas.hasPointerCapture(e.pointerId)) padCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+    activeId = null; lastPt = null; lastMid = null;
+    saveCurrentPad();
+  };
+  padCanvas.onpointerup = end;
+  padCanvas.onpointercancel = end;
+}
+
+function loadCanvasData(url) {
+  if (!padCanvas || !padCtx) return;
+  refreshPadSize();
+  const r = padCanvas.getBoundingClientRect();
+  padCtx.save(); padCtx.globalCompositeOperation = "source-over";
+  padCtx.clearRect(0, 0, r.width, r.height); padCtx.restore();
+  if (!url) return;
+  const img = new Image();
+  img.onload = () => { padCtx.save(); padCtx.globalCompositeOperation = "source-over"; padCtx.drawImage(img, 0, 0, r.width, r.height); padCtx.restore(); };
+  img.src = url;
+}
+function setPadTool(t) {
+  state.padTool = t;
+  ["dark", "blue", "red", "eraser"].forEach(k => {
+    const b = document.getElementById("ptool-" + k);
+    if (b) b.classList.toggle("active", k === t);
+  });
+}
+function undoScratchpad() {
+  if (state.padHistory.length === 0) return;
+  loadCanvasData(state.padHistory.pop());
+  saveCurrentPad();
+}
+function clearScratchpad() {
+  state.padHistory = [];
+  loadCanvasData("");
+  saveCurrentPad();
+}
+
+function bootstrap() {
+  initPad();
+  switchLevel(1);
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootstrap);
+else bootstrap();
+</script>
+</body>
+</html>
