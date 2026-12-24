@@ -402,6 +402,7 @@
     <div class="header-actions">
       <button class="mini-btn" onclick="openWsqModal()">📝 WSQ 筆記</button>
       <button class="mini-btn" onclick="rerollCurrentLevel()">🎲 隨機換題</button>
+      <button class="mini-btn" onclick="resetAllProgress()">↺ 全部重來</button>
       <button class="mini-btn" id="sound-btn" onclick="toggleSound()">🔊 音效</button>
     </div>
   </header>
@@ -429,7 +430,7 @@
       <div class="answer-card" id="answer-card"></div>
       <div class="scratchpad-card">
         <div class="scratchpad-bar">
-          <span class="scratchpad-title" id="pad-title">✏️ 手寫計算區（各小關卡筆跡皆自動保留）</span>
+          <span class="scratchpad-title" id="pad-title">✏️ 手寫計算區（向量筆跡・低記憶體・自動保留）</span>
           <div class="pad-tools">
             <button type="button" class="pad-btn active" id="ptool-dark" onclick="setPadTool('dark')"><span class="dot-ink" style="background:#1E2230;"></span>黑筆</button>
             <button type="button" class="pad-btn" id="ptool-blue" onclick="setPadTool('blue')"><span class="dot-ink" style="background:#1D63B8;"></span>藍筆</button>
@@ -458,6 +459,7 @@
 </div>
 
 <script>
+const STORAGE_KEY = "log_eq_studio_2_2_4_v2";
 const LEVELS = [
   { id: 1, title: "複習1：對數定義" },
   { id: 2, title: "複習2：必備性質" },
@@ -476,7 +478,6 @@ const state = {
   wsqJournal: {},
   soundOn: true,
   padTool: "dark",
-  padHistory: [],
   quizAttempt: 0,
   quizActiveTypes: ["ex12", "ex13", "ex14"],
   quizQuestions: [],
@@ -485,6 +486,54 @@ const state = {
   quizFeedbackHtml: "",
   quizMissedTypes: []
 };
+
+/* 輕量級進度持久化（防止 iPad Safari 背景重整遺失進度回到第 1 關） */
+function saveProgress() {
+  try {
+    const payload = {
+      currentLevel: state.currentLevel,
+      unlockedLevel: state.unlockedLevel,
+      completedLevels: state.completedLevels,
+      wsqJournal: state.wsqJournal
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  } catch (e) {}
+}
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved && typeof saved.unlockedLevel === "number") {
+      state.unlockedLevel = Math.min(7, Math.max(1, saved.unlockedLevel));
+    }
+    if (saved && typeof saved.currentLevel === "number") {
+      state.currentLevel = Math.min(state.unlockedLevel, Math.max(1, saved.currentLevel));
+    }
+    if (saved && saved.completedLevels) {
+      state.completedLevels = { ...state.completedLevels, ...saved.completedLevels };
+    }
+    if (saved && saved.wsqJournal) {
+      state.wsqJournal = saved.wsqJournal;
+    }
+  } catch (e) {}
+}
+function resetAllProgress() {
+  if (!window.confirm("確定要清除全部關卡進度與筆記，從第 1 關重新開始嗎？")) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  state.currentLevel = 1;
+  state.unlockedLevel = 1;
+  state.completedLevels = { 1:false, 2:false, 3:false, 4:false, 5:false, 6:false, 7:false };
+  state.levelStore = {};
+  state.wsqJournal = {};
+  state.quizAttempt = 0;
+  state.quizQuestions = [];
+  state.quizIdx = 0;
+  state.quizLocked = false;
+  state.quizFeedbackHtml = "";
+  state.quizMissedTypes = [];
+  switchLevel(1);
+}
 
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
@@ -579,7 +628,7 @@ function createLevelRecord(lv) {
     ph.answeredSteps = [];
     ph.slotVal = "";
     ph.selectedChoice = null;
-    ph.padData = "";
+    ph.padStrokes = [];
     ph.qNote = "";
     ph.wrongCount = 0;
   });
@@ -1139,7 +1188,7 @@ function makeQuizQuestionByType(type, num) {
       ans, userStr: "",
       hint1: `轉為指數式 (${mVar("x")} + ${p})² = ${r * r}，並檢查底數需大於 0 且不等於 1。`,
       hint2: `x + ${p} = ±${r}，負數 −${r} 不合，只解 x + ${p} = ${r}！`,
-      padData: ""
+      padStrokes: []
     };
   }
   if (type === "ex13") {
@@ -1155,7 +1204,7 @@ function makeQuizQuestionByType(type, num) {
       ans: c.ans, userStr: "",
       hint1: `先合併左邊真數相乘，去掉同底 log 後展開解一元二次方程式，記得剔除使真數為負的解。`,
       hint2: `真數限制為 x > ${c.q}；展開 (x+${c.p})(x−${c.q}) = ${c.R}，分解後只取大於 ${c.q} 的正根！`,
-      padData: ""
+      padStrokes: []
     };
   }
   const k = pick([2, 4]);
@@ -1167,7 +1216,7 @@ function makeQuizQuestionByType(type, num) {
     ans: Math.pow(10, eInc), userStr: "",
     hint1: "將新舊兩式相減，利用 log G − log E = log(G/E) 求出對數差。",
     hint2: `log(G/E) = 1.5 × ${k} = ${eInc}，轉回指數得 10 的 ${eInc} 次方（1 後面補 ${eInc} 個 0）！`,
-    padData: ""
+    padStrokes: []
   };
 }
 
@@ -1181,25 +1230,34 @@ function buildQuizForTypes(types) {
   state.quizMissedTypes = [];
 }
 
-let padCanvas, padCtx, padRect;
-
-function saveCurrentPad() {
-  if (!padCanvas) return;
-  let url = "";
-  try { url = padCanvas.toDataURL(); } catch (e) {}
+function getCurrentStrokes() {
   if (state.currentLevel < 7) {
     const rec = state.levelStore[state.currentLevel];
     if (rec && rec.phases[rec.phaseIdx]) {
-      rec.phases[rec.phaseIdx].padData = url;
+      if (!rec.phases[rec.phaseIdx].padStrokes) rec.phases[rec.phaseIdx].padStrokes = [];
+      return rec.phases[rec.phaseIdx].padStrokes;
+    }
+    return [];
+  }
+  const q = state.quizQuestions[state.quizIdx];
+  if (q) {
+    if (!q.padStrokes) q.padStrokes = [];
+    return q.padStrokes;
+  }
+  return [];
+}
+
+function saveCurrentNote() {
+  if (state.currentLevel < 7) {
+    const rec = state.levelStore[state.currentLevel];
+    if (rec && rec.phases[rec.phaseIdx]) {
       const qInp = document.getElementById("wsq-q-input");
       if (qInp) {
         rec.phases[rec.phaseIdx].qNote = qInp.value;
         state.wsqJournal["L" + state.currentLevel + "_Q"] = qInp.value;
+        saveProgress();
       }
     }
-  } else {
-    const q = state.quizQuestions[state.quizIdx];
-    if (q) q.padData = url;
   }
 }
 
@@ -1215,7 +1273,7 @@ function renderTopNav() {
 
 function switchLevel(lvId) {
   if (lvId > state.unlockedLevel) { playTone("hint"); return; }
-  saveCurrentPad();
+  saveCurrentNote();
   playTone("tap");
   state.currentLevel = lvId;
   if (lvId < 7) {
@@ -1223,7 +1281,8 @@ function switchLevel(lvId) {
   } else {
     if (state.quizQuestions.length === 0) buildQuizForTypes(["ex12", "ex13", "ex14"]);
   }
-  renderStage(true);
+  saveProgress();
+  renderStage();
 }
 
 function rerollCurrentLevel() {
@@ -1234,24 +1293,24 @@ function rerollCurrentLevel() {
   } else {
     buildQuizForTypes(["ex12", "ex13", "ex14"]);
   }
-  clearScratchpad();
-  renderStage(true);
+  saveProgress();
+  renderStage();
 }
 
 function switchPhase(idx) {
   const rec = state.levelStore[state.currentLevel];
   if (!rec || (idx > 0 && !rec.phases[idx - 1].done)) { playTone("hint"); return; }
-  saveCurrentPad();
+  saveCurrentNote();
   playTone("tap");
   rec.phaseIdx = idx;
-  renderStage(true);
+  renderStage();
 }
 
-function renderStage(restorePad = false) {
+function renderStage() {
   renderTopNav();
-  requestAnimationFrame(refreshPadSize);
-  if (state.currentLevel < 7) renderGuidedStage(restorePad);
-  else renderQuizStage(restorePad);
+  if (state.currentLevel < 7) renderGuidedStage();
+  else renderQuizStage();
+  requestAnimationFrame(redrawPad);
 }
 
 function renderKeypad() {
@@ -1276,7 +1335,7 @@ function renderKeypad() {
   `;
 }
 
-function renderGuidedStage(restorePad) {
+function renderGuidedStage() {
   const rec = state.levelStore[state.currentLevel];
   const p = rec.phases[rec.phaseIdx];
   document.getElementById("left-tag").textContent = `第 ${state.currentLevel} 關｜${p.tag}`;
@@ -1299,7 +1358,7 @@ function renderGuidedStage(restorePad) {
     ? `<div class="deduction-empty">💡 在右側依序完成每一步，答對後系統會自動記錄於此。</div>`
     : allLogs.map(t => `<div class="deduction-item ${t.includes('【S ')||t.includes('【Q ')?'wsq-note':''}"><span>✓</span><span>${t}</span></div>`).join("");
 
-  document.getElementById("pad-title").textContent = `✏️ ${p.pillName} 專屬手寫計算區（自動保留筆跡）`;
+  document.getElementById("pad-title").textContent = `✏️ ${p.pillName} 專屬手寫計算區（向量筆跡・自動保留）`;
   const ansCard = document.getElementById("answer-card");
 
   if (p.stepIdx >= p.steps.length) {
@@ -1318,7 +1377,6 @@ function renderGuidedStage(restorePad) {
         <button class="btn-action outline" onclick="rerollCurrentLevel()">🎲 換新數據重練</button>
       </div>
     `;
-    if (restorePad) requestAnimationFrame(() => loadCanvasData(p.padData || ""));
     return;
   }
 
@@ -1360,7 +1418,6 @@ function renderGuidedStage(restorePad) {
       </div>
     `;
   }
-  if (restorePad) requestAnimationFrame(() => loadCanvasData(p.padData || ""));
 }
 
 function pickChoice(i) {
@@ -1368,7 +1425,7 @@ function pickChoice(i) {
   const rec = state.levelStore[state.currentLevel];
   const p = rec.phases[rec.phaseIdx];
   p.selectedChoice = p.steps[p.stepIdx]._opts[i];
-  renderGuidedStage(false);
+  renderGuidedStage();
 }
 
 function pressKey(k) {
@@ -1402,7 +1459,7 @@ function submitStep() {
     if (state.quizIdx < state.quizQuestions.length - 1) jumpQuiz(state.quizIdx + 1);
     return;
   }
-  saveCurrentPad();
+  saveCurrentNote();
   const rec = state.levelStore[state.currentLevel];
   const p = rec.phases[rec.phaseIdx];
   const cur = p.steps[p.stepIdx];
@@ -1464,13 +1521,15 @@ function submitStep() {
     } else playTone("step");
   } else playTone("step");
 
-  renderStage(false);
+  saveProgress();
+  renderStage();
 }
 
 function jumpQuiz(idx) {
-  saveCurrentPad(); playTone("tap"); state.quizIdx = idx; renderQuizStage(true);
+  saveCurrentNote(); playTone("tap"); state.quizIdx = idx; renderQuizStage();
+  requestAnimationFrame(redrawPad);
 }
-function renderQuizStage(restorePad) {
+function renderQuizStage() {
   const tot = state.quizQuestions.length;
   const q = state.quizQuestions[state.quizIdx];
   document.getElementById("left-tag").textContent = `第 ${state.quizAttempt} 次測驗｜${q.tag}`;
@@ -1491,7 +1550,7 @@ function renderQuizStage(restorePad) {
   document.getElementById("deduction-count").textContent = `已填 ${state.quizQuestions.filter(x=>x.userStr).length} / ${tot}`;
   dList.innerHTML = state.quizFeedbackHtml || `<div class="deduction-empty">🎯 全部答對即通關！若有答錯，下次測驗將<strong>只針對答錯的題型重新出新數據</strong>再挑戰。</div>`;
 
-  document.getElementById("pad-title").textContent = `✏️ Q${q.num} 專屬手寫計算區（自動保留筆跡）`;
+  document.getElementById("pad-title").textContent = `✏️ Q${q.num} 專屬手寫計算區（向量筆跡・自動保留）`;
   document.getElementById("answer-card").innerHTML = `
     <div class="step-progress-bar">
       <span class="step-badge">第 ${q.num} / ${tot} 題</span>
@@ -1512,11 +1571,10 @@ function renderQuizStage(restorePad) {
       ${renderKeypad()}
     </div>
   `;
-  if (restorePad) requestAnimationFrame(() => loadCanvasData(q.padData || ""));
 }
 
 function submitQuiz() {
-  saveCurrentPad();
+  saveCurrentNote();
   const unans = state.quizQuestions.filter(q => !q.userStr);
   if (unans.length > 0) {
     playTone("hint");
@@ -1533,26 +1591,26 @@ function submitQuiz() {
     state.completedLevels[7] = true;
     playTone("success");
     state.quizFeedbackHtml = `<div class="deduction-item" style="border-left-color:var(--sage);">🎓 <strong>恭喜全部通過【2-2.4 對數方程式大師認證】！</strong>第 7 關已正式打勾通關。</div>`;
-    renderStage(false);
+    saveProgress();
+    renderStage();
   } else {
     playTone("hint");
     state.quizLocked = true;
     state.quizMissedTypes = wrongs.map(w => w.type);
     state.quizFeedbackHtml = `<div style="font-size:14px;font-weight:800;color:var(--danger);margin-bottom:4px;">📋 本次錯 ${wrongs.length} 題（點擊右上方按鈕，系統將<strong>只針對答錯的 ${wrongs.length} 種題型</strong>重新出新題）：</div>` +
       wrongs.map(w => `<div class="deduction-item" style="border-left-color:var(--mustard);">💡 <strong>Q${w.num}（${w.tag}）：</strong>${w.hint1}</div>`).join("");
-    renderQuizStage(false);
+    renderQuizStage();
   }
 }
 
 function retryMissedOnly() {
   playTone("tap");
   buildQuizForTypes(state.quizMissedTypes);
-  clearScratchpad();
-  renderStage(true);
+  renderStage();
 }
 
 function openWsqModal() {
-  saveCurrentPad(); playTone("tap");
+  saveCurrentNote(); playTone("tap");
   const list = [
     { lv: 3, n: "解題技巧與觀念引導" },
     { lv: 4, n: "例題 12：基本對數方程式" },
@@ -1570,20 +1628,74 @@ function openWsqModal() {
 }
 function closeWsqModal() { document.getElementById("wsq-modal").classList.remove("show"); }
 
+/* =========================================================
+   低記憶體向量手寫計算區（取代高記憶體 PNG toDataURL，徹底解決 iPad Safari 閃退重整）
+   ========================================================= */
+let padCanvas, padCtx, padRect, padW = 0, padH = 0;
+
+function applyStrokeStyle(tool) {
+  padCtx.lineCap = "round";
+  padCtx.lineJoin = "round";
+  if (tool === "eraser") {
+    padCtx.globalCompositeOperation = "destination-out";
+    padCtx.strokeStyle = "rgba(0,0,0,1)";
+    padCtx.lineWidth = 22;
+  } else {
+    padCtx.globalCompositeOperation = "source-over";
+    padCtx.strokeStyle = tool === "red" ? "#D95338" : (tool === "blue" ? "#1D63B8" : "#1E2230");
+    padCtx.lineWidth = 2.5;
+  }
+}
+
+function redrawPad() {
+  if (!padCanvas || !padCtx) return;
+  refreshPadSize();
+  if (!padW || !padH) return;
+  padCtx.save();
+  padCtx.globalCompositeOperation = "source-over";
+  padCtx.clearRect(0, 0, padW, padH);
+  const strokes = getCurrentStrokes();
+  for (let s = 0; s < strokes.length; s++) {
+    const st = strokes[s];
+    if (!st.pts || st.pts.length === 0) continue;
+    applyStrokeStyle(st.t);
+    padCtx.beginPath();
+    if (st.pts.length === 1) {
+      const x = st.pts[0][0] * padW, y = st.pts[0][1] * padH;
+      padCtx.moveTo(x, y);
+      padCtx.lineTo(x + 0.1, y + 0.1);
+    } else {
+      let prevX = st.pts[0][0] * padW, prevY = st.pts[0][1] * padH;
+      padCtx.moveTo(prevX, prevY);
+      for (let i = 1; i < st.pts.length; i++) {
+        const curX = st.pts[i][0] * padW, curY = st.pts[i][1] * padH;
+        const midX = (prevX + curX) * 0.5, midY = (prevY + curY) * 0.5;
+        padCtx.quadraticCurveTo(prevX, prevY, midX, midY);
+        prevX = curX; prevY = curY;
+      }
+      padCtx.lineTo(prevX, prevY);
+    }
+    padCtx.stroke();
+  }
+  padCtx.restore();
+}
+
 function refreshPadSize() {
   if (!padCanvas || !padCtx) return;
   const r = padCanvas.getBoundingClientRect();
   if (!r.width || !r.height) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const tw = Math.floor(r.width * dpr), th = Math.floor(r.height * dpr);
+  padRect = r;
+  padW = r.width;
+  padH = r.height;
   if (Math.abs(padCanvas.width - tw) > 2 || Math.abs(padCanvas.height - th) > 2) {
-    const prev = padCanvas.width > 0 ? padCanvas.toDataURL() : "";
-    padCanvas.width = tw; padCanvas.height = th;
+    padCanvas.width = tw;
+    padCanvas.height = th;
     padCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    padCtx.lineCap = "round"; padCtx.lineJoin = "round";
-    padRect = r;
-    if (prev) loadCanvasData(prev);
-  } else padRect = r;
+    padCtx.lineCap = "round";
+    padCtx.lineJoin = "round";
+  }
 }
 
 function initPad() {
@@ -1591,73 +1703,70 @@ function initPad() {
   padCtx = padCanvas.getContext("2d", { alpha: true });
   refreshPadSize();
   if (window.ResizeObserver) {
-    new ResizeObserver(() => requestAnimationFrame(refreshPadSize)).observe(padCanvas.parentElement);
+    new ResizeObserver(() => requestAnimationFrame(redrawPad)).observe(padCanvas.parentElement);
   }
-  window.addEventListener("resize", refreshPadSize);
+  window.addEventListener("resize", () => requestAnimationFrame(redrawPad));
 
   const block = (e) => { if (e.cancelable) e.preventDefault(); };
   padCanvas.addEventListener("touchstart", block, { passive: false });
   padCanvas.addEventListener("touchmove", block, { passive: false });
 
-  let activeId = null, lastPt = null, lastMid = null;
-  const style = () => {
-    padCtx.lineCap = "round"; padCtx.lineJoin = "round";
-    if (state.padTool === "eraser") {
-      padCtx.globalCompositeOperation = "destination-out";
-      padCtx.strokeStyle = "rgba(0,0,0,1)"; padCtx.lineWidth = 22;
-    } else {
-      padCtx.globalCompositeOperation = "source-over";
-      padCtx.strokeStyle = state.padTool === "red" ? "#D95338" : (state.padTool === "blue" ? "#1D63B8" : "#1E2230");
-      padCtx.lineWidth = 2.5;
-    }
-  };
+  let activeId = null, curStroke = null, lastPt = null, lastMid = null;
 
   padCanvas.onpointerdown = (e) => {
     if (activeId !== null) return;
     if (e.cancelable) e.preventDefault();
     refreshPadSize();
-    try { if (state.padHistory.length > 20) state.padHistory.shift(); state.padHistory.push(padCanvas.toDataURL()); } catch (err) {}
+    if (!padW || !padH) return;
     activeId = e.pointerId;
     try { padCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+
     const pt = { x: e.clientX - padRect.left, y: e.clientY - padRect.top };
+    curStroke = { t: state.padTool, pts: [[+(pt.x / padW).toFixed(4), +(pt.y / padH).toFixed(4)]] };
+    getCurrentStrokes().push(curStroke);
     lastPt = pt; lastMid = pt;
-    style(); padCtx.beginPath(); padCtx.moveTo(pt.x, pt.y); padCtx.lineTo(pt.x + 0.05, pt.y + 0.05); padCtx.stroke();
+
+    applyStrokeStyle(curStroke.t);
+    padCtx.beginPath();
+    padCtx.moveTo(pt.x, pt.y);
+    padCtx.lineTo(pt.x + 0.1, pt.y + 0.1);
+    padCtx.stroke();
   };
+
   padCanvas.onpointermove = (e) => {
-    if (e.pointerId !== activeId || !lastPt) return;
+    if (e.pointerId !== activeId || !curStroke || !lastPt) return;
     if (e.cancelable) e.preventDefault();
     const list = (typeof e.getCoalescedEvents === "function" && e.getCoalescedEvents().length > 0) ? e.getCoalescedEvents() : [e];
-    style(); padCtx.beginPath(); padCtx.moveTo(lastMid.x, lastMid.y);
+    applyStrokeStyle(curStroke.t);
+    padCtx.beginPath();
+    padCtx.moveTo(lastMid.x, lastMid.y);
     for (let i = 0; i < list.length; i++) {
       const pt = { x: list[i].clientX - padRect.left, y: list[i].clientY - padRect.top };
       const mid = { x: (lastPt.x + pt.x) * 0.5, y: (lastPt.y + pt.y) * 0.5 };
       padCtx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y);
+      curStroke.pts.push([+(pt.x / padW).toFixed(4), +(pt.y / padH).toFixed(4)]);
       lastPt = pt; lastMid = mid;
     }
     padCtx.stroke();
   };
+
   const end = (e) => {
     if (e.pointerId !== activeId) return;
-    if (lastPt && lastMid) { style(); padCtx.beginPath(); padCtx.moveTo(lastMid.x, lastMid.y); padCtx.lineTo(lastPt.x, lastPt.y); padCtx.stroke(); }
+    if (lastPt && lastMid && curStroke) {
+      applyStrokeStyle(curStroke.t);
+      padCtx.beginPath();
+      padCtx.moveTo(lastMid.x, lastMid.y);
+      padCtx.lineTo(lastPt.x, lastPt.y);
+      padCtx.stroke();
+    }
     try { if (padCanvas.hasPointerCapture(e.pointerId)) padCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
-    activeId = null; lastPt = null; lastMid = null;
-    saveCurrentPad();
+    activeId = null; curStroke = null; lastPt = null; lastMid = null;
   };
+
   padCanvas.onpointerup = end;
   padCanvas.onpointercancel = end;
 }
 
-function loadCanvasData(url) {
-  if (!padCanvas || !padCtx) return;
-  refreshPadSize();
-  const r = padCanvas.getBoundingClientRect();
-  padCtx.save(); padCtx.globalCompositeOperation = "source-over";
-  padCtx.clearRect(0, 0, r.width, r.height); padCtx.restore();
-  if (!url) return;
-  const img = new Image();
-  img.onload = () => { padCtx.save(); padCtx.globalCompositeOperation = "source-over"; padCtx.drawImage(img, 0, 0, r.width, r.height); padCtx.restore(); };
-  img.src = url;
-}
 function setPadTool(t) {
   state.padTool = t;
   ["dark", "blue", "red", "eraser"].forEach(k => {
@@ -1666,19 +1775,27 @@ function setPadTool(t) {
   });
 }
 function undoScratchpad() {
-  if (state.padHistory.length === 0) return;
-  loadCanvasData(state.padHistory.pop());
-  saveCurrentPad();
+  const strokes = getCurrentStrokes();
+  if (strokes.length === 0) return;
+  strokes.pop();
+  redrawPad();
 }
 function clearScratchpad() {
-  state.padHistory = [];
-  loadCanvasData("");
-  saveCurrentPad();
+  const strokes = getCurrentStrokes();
+  strokes.length = 0;
+  redrawPad();
 }
 
 function bootstrap() {
+  loadProgress();
   initPad();
-  switchLevel(1);
+  const target = state.currentLevel;
+  if (target < 7 && !state.levelStore[target]) {
+    state.levelStore[target] = createLevelRecord(target);
+  } else if (target === 7 && state.quizQuestions.length === 0) {
+    buildQuizForTypes(["ex12", "ex13", "ex14"]);
+  }
+  renderStage();
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootstrap);
 else bootstrap();
