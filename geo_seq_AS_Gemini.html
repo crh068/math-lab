@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>等比級數與複利美學工坊 Studio Series｜4-2.2～4-2.4</title>
+<style>
+  :root {
+    --bg-cream: #FAF6F0;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F3ECE1;
+    --ink-main: #2F3344;
+    --ink-muted: #6C7085;
+    --terracotta: #D96B4F;
+    --terracotta-light: #FBEAE5;
+    --sage: #52917A;
+    --sage-light: #E4F3EC;
+    --mustard: #DF9E32;
+    --mustard-light: #FDF3DF;
+    --lavender: #76689E;
+    --lavender-light: #EFEBF7;
+    --danger: #D1495B;
+    --danger-light: #FCEBEC;
+    --border: #E3DBD0;
+    --shadow-sm: 0 3px 10px rgba(47, 51, 68, 0.06);
+    --radius-lg: 16px;
+    --radius-md: 12px;
+
+    /* 角色專屬視覺記憶色彩 */
+    --c-a1: #C84B31;   /* 首項 a1 / 本金 P：赤陶橘紅 */
+    --c-an: #1B7F5C;   /* 等比中項 G / 總和 S / 本利和 A：翡翠森林綠 */
+    --c-n:  #6C4AB6;   /* 項數 n / 期數 t：皇家紫羅蘭 */
+    --c-r:  #B26E12;   /* 公比 r / 利率 i：琥珀金棕 */
+  }
+
+  .ca1 { color: var(--c-a1) !important; font-weight: 800; }
+  .can { color: var(--c-an) !important; font-weight: 800; }
+  .cn  { color: var(--c-n)  !important; font-weight: 800; }
+  .cr  { color: var(--c-r)  !important; font-weight: 800; }
+
+  .color-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: #FFFDF9;
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1px solid #E5DDD0;
+  }
+  .legend-dot { display: inline-flex; align-items: center; gap: 3px; }
+  .legend-dot i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input, textarea { user-select: text !important; -webkit-user-select: text !important; }
+
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "PingFang TC", "Noto Sans TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg-cream); color: var(--ink-main);
+  }
+  .app-shell { display: flex; flex-direction: column; width: 100%; height: 100dvh; overflow: hidden; }
+  .safari-tip-banner {
+    background: #FFF3CD; color: #664D03; border-bottom: 1px solid #FFECB5;
+    padding: 8px 14px; font-size: 13px; font-weight: 700; text-align: center;
+  }
+
+  /* 頂部 7 關導覽列 */
+  .top-header {
+    height: 52px; padding: 0 12px;
+    background: linear-gradient(90deg, #F3ECE0 0%, #EAE1D2 100%);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
+  }
+  .brand-box { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .brand-badge {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--sage), var(--mustard));
+    color: #fff; font-weight: 800; font-size: 12.5px;
+    display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);
+  }
+  .brand-title { font-size: 13.5px; font-weight: 800; line-height: 1.15; }
+  .brand-sub { font-size: 10px; color: var(--ink-muted); }
+
+  .level-pills { display: flex; align-items: center; gap: 4px; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+  .level-pills::-webkit-scrollbar { display: none; }
+  .lv-pill {
+    display: inline-flex; align-items: center; gap: 4px; padding: 5px 8px;
+    border-radius: 99px; border: 1.5px solid transparent; background: rgba(255,255,255,0.68);
+    color: var(--ink-main); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; font-family: inherit; transition: 0.15s;
+  }
+  .lv-pill:active { transform: scale(0.97); }
+  .lv-pill.active { background: var(--bg-card); border-color: var(--terracotta); color: var(--terracotta); box-shadow: var(--shadow-sm); }
+  .lv-pill.active .lv-num { background: var(--terracotta); color: #fff; }
+  .lv-pill.completed .lv-num { background: var(--sage); color: #fff; }
+  .lv-pill.active.completed { border-color: var(--sage); color: #1E5742; }
+  .lv-pill.locked { opacity: 0.42; cursor: not-allowed; }
+  .lv-num {
+    width: 18px; height: 18px; border-radius: 50%; background: var(--bg-soft); color: var(--ink-muted);
+    font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .mini-btn {
+    border: 1px solid var(--border); background: var(--bg-card); border-radius: 99px;
+    padding: 4px 10px; font-size: 11.5px; font-weight: 700; color: var(--ink-main);
+    cursor: pointer; font-family: inherit; white-space: nowrap;
+  }
+  .mini-btn:active { transform: scale(0.96); }
+
+  /* 左右雙欄主舞台 */
+  .stage-grid {
+    flex: 1; min-height: 0; display: grid; grid-template-columns: 46.5% 53.5%;
+    gap: 12px; padding: 9px 13px 11px; overflow: hidden;
+  }
+  @media (orientation: portrait), (max-width: 820px) {
+    html, body, .app-shell { height: auto; min-height: 100dvh; overflow-y: auto; }
+    .top-header { height: auto; flex-wrap: wrap; padding: 8px 12px; }
+    .stage-grid { display: flex; flex-direction: column; overflow: visible; height: auto; }
+  }
+  .left-pane, .right-pane { display: flex; flex-direction: column; gap: 9px; min-height: 0; overflow: hidden; }
+  @media (orientation: portrait), (max-width: 820px) { .left-pane, .right-pane { overflow: visible; } }
+
+  .panel-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 11px 14px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; min-height: 0;
+  }
+  .problem-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 5px; flex-shrink: 0; flex-wrap: wrap;
+  }
+  .tag-chip {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+    border-radius: 7px; font-size: 11.5px; font-weight: 800;
+    background: var(--lavender-light); color: var(--lavender);
+  }
+  .wsq-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+  .sub-pill {
+    border: 1.5px solid var(--border); background: var(--bg-soft); color: var(--ink-muted);
+    font-size: 11.2px; font-weight: 800; padding: 3px 9px; border-radius: 99px;
+    cursor: pointer; font-family: inherit; transition: 0.15s;
+  }
+  .sub-pill.active { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+  .sub-pill.done { border-color: var(--sage); color: #1E5742; background: var(--sage-light); }
+  .sub-pill.active.done { background: var(--sage); color: #fff; border-color: var(--sage); }
+  .sub-pill.retest { border-color: var(--mustard); color: #8A5D0B; background: var(--mustard-light); }
+  .sub-pill.active.retest { background: var(--mustard); color: #fff; border-color: var(--mustard); }
+  .sub-pill.locked-sub { opacity: 0.45; cursor: not-allowed; }
+
+  .problem-stem { font-size: 13.8px; font-weight: 700; line-height: 1.6; color: var(--ink-main); flex-shrink: 0; }
+
+  .diagram-box {
+    margin-top: 7px; background: #FCF9F4; border: 1px solid #EAE2D3; border-radius: 12px;
+    padding: 7px 10px; display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 162px; flex-shrink: 0; overflow: hidden;
+  }
+  .diagram-box svg { width: 100%; height: 146px; }
+  .diag-caption {
+    font-size: 11.3px; font-weight: 800; color: var(--ink-muted); margin-bottom: 5px;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px;
+  }
+  .diag-grid { display: grid; gap: 7px; flex: 1; align-items: stretch; }
+  .diag-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .diag-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .diag-card {
+    border-radius: 10px; padding: 6px 6px 5px; border: 1.8px solid var(--border);
+    background: var(--bg-card); display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between; text-align: center; transition: 0.2s;
+  }
+  .diag-card.theme-terra { background: #FFF7F5; border-color: #E8B4A6; }
+  .diag-card.theme-mustard { background: #FFFCF2; border-color: #E6CB93; }
+  .diag-card.theme-lav { background: #FAF8FE; border-color: #C5BCE0; }
+  .diag-card.unlocked {
+    background: #F2FAF6 !important; border-color: var(--sage) !important;
+    box-shadow: 0 2px 6px rgba(82, 145, 122, 0.12);
+  }
+  .dc-title { font-size: 11px; font-weight: 800; color: var(--ink-main); line-height: 1.2; }
+  .diag-card.unlocked .dc-title { color: #1E5742; }
+  .dc-formula {
+    font-size: 13.6px; font-weight: 700; color: var(--ink-main);
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; min-height: 46px; padding: 2px 0;
+  }
+  .dc-note { font-size: 10px; font-weight: 700; color: var(--ink-muted); line-height: 1.25; }
+
+  .deduction-board {
+    flex: 1; min-height: 0; margin-top: 7px; background: var(--bg-soft);
+    border: 1px dashed #D3C8B6; border-radius: 12px; padding: 7px 10px;
+    display: flex; flex-direction: column; overflow-y: auto;
+  }
+  .deduction-title {
+    font-size: 11.8px; font-weight: 800; color: #635847; margin-bottom: 5px;
+    display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+  }
+  .deduction-list { display: flex; flex-direction: column; gap: 5px; }
+  .deduction-item {
+    background: var(--bg-card); border-left: 3.5px solid var(--sage); border-radius: 8px;
+    padding: 5px 9px; font-size: 12.5px; font-weight: 700; color: var(--ink-main);
+    display: flex; align-items: center; gap: 6px; animation: slideIn 0.22s ease; flex-wrap: wrap; line-height: 1.55;
+  }
+  .deduction-item.wsq-note { border-left-color: var(--lavender); background: #FAF8FE; }
+  .deduction-empty { font-size: 12px; color: var(--ink-muted); padding: 5px 3px; line-height: 1.48; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
+
+  /* 右欄作答區 */
+  .answer-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 10px 13px; box-shadow: var(--shadow-sm); flex-shrink: 0; display: flex; flex-direction: column;
+  }
+  .step-progress-bar {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; gap: 6px; flex-wrap: wrap;
+  }
+  .step-badge {
+    font-size: 11.8px; font-weight: 800; color: var(--terracotta);
+    background: var(--terracotta-light); padding: 3px 10px; border-radius: 99px;
+  }
+  .step-badge.wsq-s { background: var(--lavender-light); color: var(--lavender); }
+  .step-badge.wsq-q { background: var(--mustard-light); color: #8A5D0B; }
+  .step-badge.retest-badge { background: #FFF0D1; color: #8A5D0B; border: 1px solid var(--mustard); }
+  .step-badge.passed-badge { background: var(--sage-light); color: #1E5742; }
+
+  .interact-split { display: grid; grid-template-columns: 1fr 204px; gap: 10px; align-items: center; }
+  .interact-split.choice-mode { grid-template-columns: 1fr; }
+  .socratic-prompt { font-size: 13.8px; font-weight: 700; line-height: 1.62; margin-bottom: 6px; }
+  .fill-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+
+  .slot-box {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 58px; min-height: 38px; padding: 2px 10px; border-radius: 9px;
+    border: 2px dashed #B5AC9E; background: #FFFDF9; font-size: 16.5px; font-weight: 800;
+    color: var(--terracotta); cursor: pointer; transition: 0.15s;
+  }
+  .slot-box.active { border-style: solid; border-color: var(--terracotta); background: var(--terracotta-light); box-shadow: 0 0 0 3px rgba(217, 107, 79, 0.18); }
+  .slot-box.locked-slot { border-style: solid; border-color: var(--sage); background: var(--sage-light); color: #1E5742; cursor: default; }
+
+  /* 連連看 */
+  .connect-wrap { position: relative; display: grid; grid-template-columns: 158px 1fr 224px; align-items: center; gap: 6px; padding: 2px; }
+  .connect-col { display: flex; flex-direction: column; gap: 6px; z-index: 2; }
+  .c-node {
+    padding: 6px 9px; border-radius: 9px; background: var(--bg-soft); border: 1.8px solid var(--border);
+    font-size: 12.2px; font-weight: 700; cursor: pointer; display: flex; align-items: center;
+    justify-content: space-between; gap: 6px; min-height: 38px; line-height: 1.25; transition: 0.14s;
+  }
+  .c-node.selected { border-color: var(--terracotta); background: var(--terracotta-light); }
+  .c-node.paired { border-color: var(--lavender); background: var(--lavender-light); }
+  .c-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-muted); flex-shrink: 0; }
+  .c-node.selected .c-dot { background: var(--terracotta); }
+  .c-node.paired .c-dot { background: var(--lavender); }
+  .connect-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+  .review-summary-list { display: flex; flex-direction: column; gap: 5px; margin: 4px 0 8px; max-height: 122px; overflow-y: auto; }
+  .review-step-row { font-size: 12.4px; background: #F6FAF8; border: 1px solid #CBE5D8; border-radius: 8px; padding: 5px 9px; color: var(--ink-main); font-weight: 700; line-height: 1.5; }
+
+  .compact-keypad {
+    background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px;
+    padding: 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+  }
+  .k-btn {
+    height: 35px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-card);
+    font-size: 14.5px; font-weight: 800; color: var(--ink-main); cursor: pointer;
+    font-family: inherit; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .k-btn:active { transform: scale(0.93); background: var(--terracotta-light); }
+  .k-btn.fn { background: #EAE1D2; font-size: 11.5px; }
+  .k-btn.submit { background: var(--terracotta); color: #fff; border-color: var(--terracotta); font-size: 12.5px; }
+
+  .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 3px; }
+  .choice-btn {
+    padding: 7px 10px; border-radius: 9px; border: 1.8px solid var(--border); background: var(--bg-soft);
+    text-align: left; font-size: 12.8px; font-weight: 700; color: var(--ink-main); cursor: pointer;
+    font-family: inherit; display: flex; align-items: center; gap: 7px; line-height: 1.5; transition: 0.14s;
+  }
+  .choice-btn:active { transform: scale(0.98); }
+  .choice-btn.selected { border-color: var(--terracotta); background: var(--terracotta-light); }
+
+  .wsq-reflect-box {
+    margin-top: 6px; padding: 6px 10px; background: #F9F6F0; border: 1px solid var(--border);
+    border-radius: 9px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .wsq-input {
+    flex: 1; min-width: 160px; padding: 5px 9px; border-radius: 7px;
+    border: 1px solid #D3C8B6; font-size: 12.5px; font-family: inherit; background: #FFF; color: var(--ink-main);
+  }
+
+  .feedback-strip {
+    margin-top: 6px; padding: 6px 10px; border-radius: 8px; font-size: 12.3px;
+    font-weight: 600; line-height: 1.5; display: none;
+  }
+  .feedback-strip.show { display: block; }
+  .feedback-strip.hint { background: var(--mustard-light); border: 1px solid var(--mustard); color: #6B4C10; }
+  .feedback-strip.success { background: var(--sage-light); border: 1px solid var(--sage); color: #1F523E; }
+  .feedback-strip.error { background: var(--danger-light); border: 1px solid var(--danger); color: #7D1F2C; }
+
+  .btn-action {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 6px 13px; border-radius: 9px; border: none; font-size: 12.6px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .btn-action.primary { background: var(--terracotta); color: #fff; }
+  .btn-action.sage { background: var(--sage); color: #fff; }
+  .btn-action.lavender { background: var(--lavender); color: #fff; }
+  .btn-action.outline { background: var(--bg-card); color: var(--ink-main); border: 1.5px solid var(--border); }
+
+  /* 白底點陣手寫區 */
+  .scratchpad-card {
+    flex: 1; min-height: 136px; background: #FFFEFA; border: 1.5px solid #DCD2C2;
+    border-radius: var(--radius-lg); display: flex; flex-direction: column;
+    overflow: hidden; touch-action: none; box-shadow: var(--shadow-sm);
+  }
+  .scratchpad-bar {
+    display: flex; align-items: center; justify-content: space-between; padding: 5px 10px;
+    background: #F4EDE2; border-bottom: 1px solid #E2D9C8; flex-shrink: 0; gap: 6px; flex-wrap: wrap; touch-action: manipulation;
+  }
+  .scratchpad-title { font-size: 11.8px; font-weight: 800; color: #5A5347; }
+  .pad-tools { display: flex; align-items: center; gap: 5px; }
+  .pad-btn {
+    border: 1px solid var(--border); background: var(--bg-card); border-radius: 7px; padding: 3px 8px;
+    font-size: 11px; font-weight: 700; color: var(--ink-main); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px; font-family: inherit;
+  }
+  .pad-btn.active { border-color: var(--terracotta); background: var(--terracotta-light); color: var(--terracotta); }
+  .dot-ink { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .scratchpad-stage {
+    flex: 1; min-height: 110px; position: relative; width: 100%;
+    background-color: #FFFEFA;
+    background-image: radial-gradient(#D7CDBD 1.15px, transparent 1.15px);
+    background-size: 18px 18px;
+  }
+  .scratchpad-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    display: block; background: transparent !important; touch-action: none !important; cursor: crosshair;
+  }
+
+  /* 數學排版 */
+  .math {
+    font-family: "Times New Roman", "Georgia", serif; font-size: 1.14em; font-weight: 600;
+    display: inline-flex; align-items: center; vertical-align: middle; letter-spacing: 0.2px; line-height: 1.2;
+  }
+  .math-italic { font-style: italic; }
+  .math-sub-group { display: inline-flex; align-items: baseline; margin: 0 1px; }
+  .math-sub { font-size: 0.66em; position: relative; top: 0.32em; margin-left: 1px; font-weight: 700; }
+  .math-sup { font-size: 0.66em; position: relative; top: -0.46em; margin-left: 1px; font-weight: 700; line-height: 1; }
+
+  .math-frac {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    vertical-align: middle; margin: 0 3px; font-size: 0.86em; line-height: 1.08;
+  }
+  .math-frac > .num { border-bottom: 1.45px solid currentColor; padding: 0 3.5px 1.5px; width: 100%; text-align: center; }
+  .math-frac > .den { padding: 1.5px 3.5px 0; width: 100%; text-align: center; }
+  .k-btn .math-frac { font-size: 0.78em; line-height: 1; margin: 0 2px; }
+
+  /* 彈窗 */
+  .modal-mask {
+    display: none; position: fixed; inset: 0; background: rgba(47, 51, 68, 0.6);
+    z-index: 9000; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-box {
+    background: var(--bg-card); border-radius: 18px; max-width: 650px; width: 100%; max-height: 84dvh;
+    display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(0,0,0,0.18); overflow: hidden;
+  }
+  .modal-head {
+    padding: 12px 18px; background: var(--bg-soft); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; font-weight: 800;
+  }
+  .modal-body { padding: 16px 18px; overflow-y: auto; font-size: 13.5px; line-height: 1.65; }
+</style>
+</head>
+<body>
+
+<noscript>
+  <div class="safari-tip-banner">
+    ⚠️ 偵測到目前檢視器未啟用互動程式（例如 iPad「檔案」App 的快速查看預覽），請點擊右上角「分享」按鈕並選擇「在 Safari 中打開」即可開始使用！
+  </div>
+</noscript>
+
+<div class="app-shell">
+  <header class="top-header">
+    <div class="brand-box">
+      <div class="brand-badge">G·Sₙ</div>
+      <div>
+        <div class="brand-title">等比級數與複利美學工坊</div>
+        <div class="brand-sub">4-2.2 等比中項 ➔ 4-2.3 等比級數 ➔ 4-2.4 複利應用</div>
+      </div>
+    </div>
+
+    <nav class="level-pills" id="level-pills"></nav>
+
+    <div class="header-actions">
+      <button class="mini-btn" onclick="openWsqModal()" title="查看我的 WSQ 學習摘要與提問">📝 WSQ 筆記</button>
+      <button class="mini-btn" onclick="rerollCurrentLevel()" title="重新隨機抽取本關新題目">🎲 隨機換題</button>
+      <button class="mini-btn" id="sound-btn" onclick="toggleSound()">🔊 音效</button>
+    </div>
+  </header>
+
+  <main class="stage-grid">
+    <section class="left-pane">
+      <div class="panel-card" style="flex:1;">
+        <div class="problem-header">
+          <span class="tag-chip" id="left-tag">準備中</span>
+          <div class="wsq-pills" id="sub-pills"></div>
+        </div>
+        <div class="problem-stem" id="problem-stem">若畫面未自動顯示題目，請點選右上角「分享 ➔ 在 Safari 中打開」。</div>
+        <div class="diagram-box" id="diagram-box"></div>
+        <div class="deduction-board">
+          <div class="deduction-title">
+            <span id="deduction-header-text">📋 蘇格拉底推演紀錄（算對一步才解鎖列出）</span>
+            <span id="deduction-count" style="color:var(--sage);">0 / 0</span>
+          </div>
+          <div class="deduction-list" id="deduction-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="right-pane">
+      <div class="answer-card" id="answer-card"></div>
+      <div class="scratchpad-card" id="scratchpad-card">
+        <div class="scratchpad-bar">
+          <span class="scratchpad-title" id="pad-title">✏️ 手寫計算區（各小關卡筆跡皆自動保留・可清除）</span>
+          <div class="pad-tools">
+            <button type="button" class="pad-btn active" id="ptool-dark" onclick="setPadTool('dark')"><span class="dot-ink" style="background:#1E2230;"></span>黑筆</button>
+            <button type="button" class="pad-btn" id="ptool-red" onclick="setPadTool('red')"><span class="dot-ink" style="background:#D95338;"></span>紅筆</button>
+            <button type="button" class="pad-btn" id="ptool-eraser" onclick="setPadTool('eraser')">🧽 橡皮擦</button>
+            <button type="button" class="pad-btn" id="ptool-penonly" onclick="togglePenOnly()">👆 筆/手皆可</button>
+            <button type="button" class="pad-btn" onclick="clearScratchpad()">🗑️ 清除</button>
+          </div>
+        </div>
+        <div class="scratchpad-stage">
+          <canvas id="scratchpad-canvas" class="scratchpad-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-mask" id="wsq-modal" onclick="if(event.target===this)closeWsqModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>📝 我的 4-2.2 ～ 4-2.4 WSQ 學習歷程筆記</span>
+      <button class="mini-btn" onclick="closeWsqModal()">✕ 關閉</button>
+    </div>
+    <div class="modal-body" id="wsq-modal-body"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   7 關循序架構定義（4-2.2 等比中項 ～ 4-2.4 複利應用）
+   ========================================================= */
+const LEVELS = [
+  { id: 1, title: "複習：中項與指數", mode: "prereq" },
+  { id: 2, title: "4-2.2 等比中項", mode: "wsq" },
+  { id: 3, title: "4-2.3 級數公式推導", mode: "wsq" },
+  { id: 4, title: "4-2.3 級數求和實戰", mode: "apply" },
+  { id: 5, title: "4-2.4 複利公式推導", mode: "wsq" },
+  { id: 6, title: "4-2.4 複利與倍增應用", mode: "apply" },
+  { id: 7, title: "大師認證總測驗", mode: "quiz" }
+];
+
+const state = {
+  currentLevel: 1,
+  unlockedLevel: 1,
+  completedLevels: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false },
+  levelStore: {},
+  soundOn: true,
+  padTool: "dark",
+  penOnly: false,
+  wsqJournal: {},
+  quizInitialized: false,
+  quizAttempt: 0,
+  quizIdx: 0,
+  quizQuestions: [],
+  quizFeedbackHtml: ""
+};
+
+/* =========================================================
+   工具與數學排版函式
+   ========================================================= */
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function pickDiff(arr, excludeFn) {
+  const filtered = arr.filter(x => !excludeFn(x));
+  return filtered.length > 0 ? pick(filtered) : pick(arr);
+}
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function fmtSigned(n) { return String(n).replace("-", "&minus;"); }
+function mVar(v) { return `<span class="math-italic">${v}</span>`; }
+function cA1(t) { return `<span class="ca1">${t}</span>`; }
+function cAn(t) { return `<span class="can">${t}</span>`; }
+function cN(t)  { return `<span class="cn">${t}</span>`; }
+function cR(t)  { return `<span class="cr">${t}</span>`; }
+
+function renderLegend(items) {
+  return `<span class="color-legend">${items.map(([col, txt]) => `<span class="legend-dot"><i style="background:${col}"></i>${txt}</span>`).join("")}</span>`;
+}
+function mSub(sym, sub, colorCls = "") {
+  const inner = `<span class="math math-sub-group"><span class="math-italic">${sym}</span><span class="math-sub">${sub}</span></span>`;
+  return colorCls ? `<span class="${colorCls}">${inner}</span>` : inner;
+}
+function mPow(baseHtml, expHtml, colorCls = "") {
+  const inner = `<span class="math math-sub-group">${baseHtml}<span class="math-sup">${expHtml}</span></span>`;
+  return colorCls ? `<span class="${colorCls}">${inner}</span>` : inner;
+}
+function mFrac(num, den) {
+  return `<span class="math-frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+}
+function formatSlotValue(str) {
+  if (!str) return `<span style="color:#C2B8A8;font-size:12px;">點擊輸入</span>`;
+  if (str.includes("/")) {
+    const neg = str.startsWith("-");
+    const clean = neg ? str.slice(1) : str;
+    const [n, d] = clean.split("/");
+    return `<span class="math">${neg ? "&minus;" : ""}${mFrac(n || "?", d || "?")}</span>`;
+  }
+  return `<span class="math">${str.replace("-", "&minus;")}</span>`;
+}
+function parseMathInput(str) {
+  if (!str || typeof str !== "string") return { valid: false };
+  const s = str.trim();
+  if (!/^-?\d+(\/\d+)?$/.test(s)) return { valid: false };
+  if (s.includes("/")) {
+    const [nStr, dStr] = s.split("/");
+    const n = parseInt(nStr, 10), d = parseInt(dStr, 10);
+    if (d === 0) return { valid: false };
+    const gcd = (a, b) => (b === 0 ? Math.abs(a) : gcd(b, a % b));
+    const g = gcd(n, d);
+    return { valid: true, value: n / d, simplified: g === 1 && d !== 1 };
+  }
+  return { valid: true, value: parseInt(s, 10), simplified: true };
+}
+
+/* 音效引擎 */
+let audioCtx = null;
+function playTone(type) {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    if (type === "tap") {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.connect(g); g.connect(audioCtx.destination); o.frequency.setValueAtTime(540, now);
+      g.gain.setValueAtTime(0.04, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      o.start(now); o.stop(now + 0.06);
+    } else if (type === "step") {
+      [587.33, 783.99].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "triangle"; o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(f, now + i * 0.07);
+        g.gain.setValueAtTime(0.1, now + i * 0.07); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.18);
+        o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.18);
+      });
+    } else if (type === "success") {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "triangle"; o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(f, now + i * 0.08);
+        g.gain.setValueAtTime(0.11, now + i * 0.08); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.24);
+        o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.24);
+      });
+    } else if (type === "hint") {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(310, now); o.frequency.linearRampToValueAtTime(245, now + 0.18);
+      g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      o.start(now); o.stop(now + 0.2);
+    }
+  } catch (e) {}
+}
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  document.getElementById("sound-btn").textContent = state.soundOn ? "🔊 音效" : "🔇 靜音";
+}
+
+/* =========================================================
+   視覺圖解卡片與動態 SVG 示意圖生成器
+   ========================================================= */
+function diagL1Compare(step = 0) {
+  return `
+    <div class="diag-caption">
+      <span>🧭 先備對照：等差中項（算術平均）vs 等比中項（幾何平均）</span>
+      ${renderLegend([['#C84B31', 'a'], ['#1B7F5C', '中項'], ['#6C4AB6', 'c'], ['#B26E12', '關係']])}
+    </div>
+    <div class="diag-grid cols-2">
+      <div class="diag-card theme-terra">
+        <div class="dc-title">4-1.3 等差中項（加法平均）</div>
+        <div class="dc-formula"><span class="math">2</span>${cAn(mVar("b"))} <span class="math">=</span> ${cA1(mVar("a"))} <span class="math">+</span> ${cN(mVar("c"))}</div>
+        <div class="dc-note">中項平方？不，是中項的 2 倍＝前後和</div>
+      </div>
+      <div class="diag-card theme-mustard ${step >= 1 ? 'unlocked' : ''}">
+        <div class="dc-title">4-2.2 等比中項（乘法平均）</div>
+        <div class="dc-formula">${mPow(cAn(mVar("G")), cN("2"))} <span class="math">=</span> ${cA1(mVar("a"))} <span class="math">&times;</span> ${cN(mVar("c"))}</div>
+        <div class="dc-note">中項的平方＝前後兩項的乘積（可正可負）</div>
+      </div>
+    </div>
+  `;
+}
+
+function svgGeomMean(a, c, gAns, step = 0) {
+  const prod = a * c;
+  return `
+    <svg viewBox="0 0 520 144">
+      <text x="12" y="19" font-size="12" font-weight="800" fill="#6C7085">⚖️ 等比中項比例天平：b ÷ a = c ÷ b ➔ b² = a · c</text>
+      <rect x="28" y="42" width="110" height="58" rx="10" fill="#FBEAE5" stroke="#D96B4F" stroke-width="2"/>
+      <text x="83" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C84B31">前項 a</text>
+      <text x="83" y="88" text-anchor="middle" font-size="16" font-weight="800" fill="#2F3344">${a}</text>
+
+      <rect x="176" y="34" width="168" height="74" rx="12" fill="${step >= 2 ? '#E4F3EC' : '#EFEBF7'}" stroke="#52917A" stroke-width="2.4"/>
+      <text x="260" y="56" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1B7F5C">等比中項 G（b² = ${prod}）</text>
+      <text x="260" y="88" text-anchor="middle" font-size="15.5" font-weight="800" fill="#204F3E">${step >= 2 ? `±${gAns} ✓` : 'G = ?'}</text>
+
+      <rect x="382" y="42" width="110" height="58" rx="10" fill="#FDF3DF" stroke="#DF9E32" stroke-width="2"/>
+      <text x="437" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B26E12">後項 c</text>
+      <text x="437" y="88" text-anchor="middle" font-size="16" font-weight="800" fill="#2F3344">${c}</text>
+
+      <text x="260" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C84B31">⚠️ 提醒：若 a, c 同號，等比中項通常有「正、負」兩個值！</text>
+    </svg>
+  `;
+}
+
+function svgSeriesDerive(step = 0) {
+  return `
+    <svg viewBox="0 0 520 144">
+      <text x="12" y="19" font-size="12" font-weight="800" fill="#6C7085">✨ 錯位相減魔法：Sₙ 減去 r·Sₙ，中間項全部消掉！</text>
+      <rect x="18" y="30" width="484" height="32" rx="8" fill="#FBEAE5"/>
+      <text x="30" y="51" font-size="13" font-weight="800" fill="#C84B31">Sₙ     =  a₁  +  a₁r  +  a₁r²  +  ⋯  +  a₁rⁿ⁻¹</text>
+
+      <rect x="18" y="66" width="484" height="32" rx="8" fill="#FDF3DF"/>
+      <text x="30" y="87" font-size="13" font-weight="800" fill="#B26E12">r·Sₙ   =         a₁r  +  a₁r²  +  ⋯  +  a₁rⁿ⁻¹  +  a₁rⁿ</text>
+
+      <rect x="18" y="103" width="484" height="33" rx="8" fill="#E4F3EC" stroke="#52917A" stroke-width="1.6"/>
+      <text x="30" y="124" font-size="13" font-weight="800" fill="#1B7F5C">相減： (1 − r) Sₙ = ${step >= 1 ? 'a₁ − a₁rⁿ = a₁(1 − rⁿ) ✓' : 'a₁ − ( ? )'}</text>
+    </svg>
+  `;
+}
+
+function diagSeriesFormulas(step = 0) {
+  return `
+    <div class="diag-caption">
+      <span>📐 4-2.3 等比級數求和公式（當 r ≠ 1 時）</span>
+      ${renderLegend([['#C84B31', '首項 a₁'], ['#1B7F5C', '總和 Sₙ'], ['#6C4AB6', '項數 n'], ['#B26E12', '公比 r']])}
+    </div>
+    <div class="diag-grid cols-2">
+      <div class="diag-card theme-terra unlocked">
+        <div class="dc-title">公式 (1)：r &lt; 1 時較好算</div>
+        <div class="dc-formula">${mSub("S",mVar("n"),"can")} <span class="math">=</span> ${mFrac(`${cA1(mSub("a",1,"ca1"))}(1 &minus; ${mPow(cR(mVar("r")),cN(mVar("n")))})`, `1 &minus; ${cR(mVar("r"))}`)}</div>
+        <div class="dc-note">避免分母出現負數</div>
+      </div>
+      <div class="diag-card theme-lav ${step >= 1 ? 'unlocked' : ''}">
+        <div class="dc-title">公式 (2)：r &gt; 1 時較好算</div>
+        <div class="dc-formula">${mSub("S",mVar("n"),"can")} <span class="math">=</span> ${mFrac(`${cA1(mSub("a",1,"ca1"))}(${mPow(cR(mVar("r")),cN(mVar("n")))} &minus; 1)`, `${cR(mVar("r"))} &minus; 1`)}</div>
+        <div class="dc-note">當 r = 1 時，Sₙ = n · a₁</div>
+      </div>
+    </div>
+  `;
+}
+
+function svgCompoundDerive(P, ratePct, n, step = 0) {
+  const rateDec = (ratePct / 100).toFixed(2);
+  const base = (1 + ratePct / 100).toFixed(2);
+  return `
+    <svg viewBox="0 0 520 144">
+      <text x="12" y="19" font-size="12" font-weight="800" fill="#6C7085">🏦 複利＝「利滾利」等比數列：每期乘以 (1 + i) = ${base}</text>
+      <rect x="20" y="42" width="106" height="62" rx="10" fill="#FBEAE5" stroke="#D96B4F" stroke-width="2"/>
+      <text x="73" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#C84B31">期初本金 P</text>
+      <text x="73" y="89" text-anchor="middle" font-size="14" font-weight="800" fill="#2F3344">$${P}</text>
+
+      <text x="150" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#B26E12">×${base}</text>
+
+      <rect x="174" y="42" width="114" height="62" rx="10" fill="#FDF3DF" stroke="#DF9E32" stroke-width="2"/>
+      <text x="231" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#B26E12">第 1 期本利和</text>
+      <text x="231" y="89" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2F3344">P(1+i)</text>
+
+      <text x="312" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#6C7085">⋯ ×${base}</text>
+
+      <rect x="338" y="42" width="162" height="62" rx="10" fill="${step >= 2 ? '#E4F3EC' : '#EFEBF7'}" stroke="#52917A" stroke-width="2.2"/>
+      <text x="419" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#1B7F5C">第 ${n} 期本利和 A</text>
+      <text x="419" y="89" text-anchor="middle" font-size="13" font-weight="800" fill="#204F3E">P(1 + ${rateDec})^${n}</text>
+
+      <text x="260" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6C4AB6">複利公式：S = P(1 + i)ⁿ（注意期數是 n，不是 n − 1！）</text>
+    </svg>
+  `;
+}
+
+/* =========================================================
+   漸進提示 + 單步題目產生器
+   ========================================================= */
+function makeStepObj(cfg) {
+  return {
+    ...cfg,
+    wrongCount: 0,
+    needsRetest: false,
+    isRetest: Boolean(cfg.isRetest),
+    _shuffledOpts: cfg.options ? shuffle(cfg.options) : null
+  };
+}
+
+// 第 1 關
+function buildL1PowStep(isRetest = false, excludeAns = null) {
+  const bank = [
+    { b: 2, e: 4, ans: 16 },
+    { b: 3, e: 3, ans: 27 },
+    { b: 5, e: 2, ans: 25 },
+    { b: 2, e: 5, ans: 32 }
+  ];
+  const p = pickDiff(bank, x => x.ans === excludeAns);
+  return makeStepObj({
+    isRetest,
+    prompt: `步驟 2【指數暖身】：等比中項與複利都會用到次方運算，請先計算 <span class="math">${mPow(cR(p.b), cN(p.e))}</span> 的值：`,
+    type: "fill", prefix: `<span class="math">${mPow(cR(p.b), cN(p.e))} =</span>`,
+    ans: p.ans,
+    hint: `次方代表把底數 ${p.b} 連續相乘 ${p.e} 次，不是 ${p.b} × ${p.e} 喔！`,
+    hint2: `在手寫區連乘：${Array(p.e).fill(p.b).join(" × ")}，再確認一次結果。`,
+    logHtml: `指數暖身：<span class="math">${mPow(cR(p.b), cN(p.e))} = ${p.ans}</span>`,
+    retestFactory: (prev) => buildL1PowStep(true, prev)
+  });
+}
+
+// 第 2 關（4-2.2 等比中項）
+function makeGeomCase(excludeAns = null) {
+  const bank = [
+    { a: 4, c: 9, g: 6 },
+    { a: 2, c: 18, g: 6 },
+    { a: 3, c: 27, g: 9 },
+    { a: 5, c: 20, g: 10 },
+    { a: 8, c: 18, g: 12 }
+  ];
+  return pickDiff(bank, x => x.g === excludeAns);
+}
+function buildL2ProdStep(gc, isRetest = false) {
+  const prod = gc.a * gc.c;
+  return makeStepObj({
+    isRetest,
+    prompt: `步驟 1【算前後乘積】：已知 ${cA1(gc.a)}, ${cAn(mVar("G"))}, ${cN(gc.c)} 成等比數列，由 <span class="math">${mPow(cAn(mVar("G")), cN("2"))} = ${cA1(mVar("a"))} &times; ${cN(mVar("c"))}</span>，先算 ${cA1(gc.a)} &times; ${cN(gc.c)}：`,
+    type: "fill", prefix: `${mPow(cAn(mVar("G")), cN("2"))} <span class="math">=</span>`,
+    ans: prod,
+    hint: `等比中項公式是「相乘」不是「相加」，把前後兩數乘起來。`,
+    hint2: `在手寫區計算 <span class="math">${gc.a} &times; ${gc.c}</span>，得到 ${cAn(mVar("G"))} 的平方。`,
+    logHtml: `前後乘積：<span class="math">${mPow(cAn(mVar("G")), cN("2"))} = ${gc.a} &times; ${gc.c} = ${prod}</span>`,
+    retestFactory: () => buildL2ProdStep(makeGeomCase(gc.g), true)
+  });
+}
+function buildL2GStep(gc, isRetest = false) {
+  const prod = gc.a * gc.c;
+  return makeStepObj({
+    isRetest,
+    prompt: `步驟 2【求正等比中項】：已知 ${mPow(cAn(mVar("G")), cN("2"))} = ${prod}，請問它的<strong>正數</strong>等比中項是多少？`,
+    type: "fill", prefix: `正等比中項 <span class="math">=</span>`,
+    ans: gc.g,
+    hint: `想想看：哪一個正整數自己乘自己會等於 ${prod}？`,
+    hint2: `試著用平方數檢查：${gc.g - 1}² = ${(gc.g - 1) ** 2}，${gc.g}² = ${prod}！`,
+    logHtml: `等比中項：${mPow(cAn(mVar("G")), cN("2"))} = ${prod} ➔ ${cAn(mVar("G"))} = &plusmn;${gc.g}（正數為 ${gc.g}）`,
+    retestFactory: () => buildL2GStep(makeGeomCase(gc.g), true)
+  });
+}
+function buildL2QStep(isRetest = false, excludeAns = null) {
+  const bank = [
+    { a: 3, c: 48, g: 12 },
+    { a: 2, c: 32, g: 8 },
+    { a: 6, c: 24, g: 12 },
+    { a: 4, c: 36, g: 12 }
+  ];
+  const p = pickDiff(bank, x => x.g === excludeAns);
+  return makeStepObj({
+    isRetest,
+    prompt: `【Q 實戰應用】若 ${cA1(p.a)}, ${cAn(mVar("G"))}, ${cN(p.c)} 成等比數列，求其<strong>正等比中項</strong>：`,
+    type: "fill", prefix: `正等比中項 <span class="math">=</span>`,
+    ans: p.g,
+    hint: `先算 ${p.a} × ${p.c}，再找平方等於該數的正數。`,
+    hint2: `乘積為 ${p.a * p.c}，因為 ${p.g}² = ${p.a * p.c}，別忘了同號兩數的等比中項其實有正負兩個！`,
+    logHtml: `【Q 挑戰通過】${cA1(p.a)} 與 ${cN(p.c)} 的正等比中項為 <span class="math">${cAn(p.g)}</span>`,
+    hasQuestionInput: true,
+    qPlaceholder: "選填提問：例如「為什麼等比中項常有正負兩個值，而等差中項只有一個？」",
+    retestFactory: (prev) => buildL2QStep(true, prev)
+  });
+}
+
+// 第 3 關（4-2.3 等比級數公式推導）
+function buildL3WStep0(isRetest = false, excludeAns = null) {
+  const r = pickDiff([2, 3, 4], x => x === excludeAns);
+  return makeStepObj({
+    isRetest,
+    prompt: `步驟 1【錯位相減消項】：當公比 ${cR(mVar("r"))} = ${r} 時，計算 <span class="math">${mSub("S",mVar("n"),"can")} &minus; ${r}${mSub("S",mVar("n"),"can")}</span>，會得到 <span class="math">(1 &minus; ${r})${mSub("S",mVar("n"),"can")}</span>。若改用 <span class="math">${r}${mSub("S",mVar("n"),"can")} &minus; ${mSub("S",mVar("n"),"can")}</span>，係數是多少？`,
+    type: "fill", prefix: `係數 <span class="math">=</span>`,
+    ans: r - 1,
+    hint: `把 ${r} 個 Sₙ 減去 1 個 Sₙ，係數就是 ${r} − 1。`,
+    hint2: `直接算 <span class="math">${r} &minus; 1</span> 即可（當 r > 1 時這樣寫可避免負號）。`,
+    logHtml: `錯位相減：當 r = ${r} 時，${r}Sₙ − Sₙ = ${r - 1}Sₙ`,
+    retestFactory: (prev) => buildL3WStep0(true, prev)
+  });
+}
+function buildL3QStep(isRetest = false, excludeAns = null) {
+  const bank = [
+    { a1: 2, r: 2, n: 5, ans: 62 },
+    { a1: 1, r: 2, n: 6, ans: 63 },
+    { a1: 3, r: 2, n: 4, ans: 45 },
+    { a1: 2, r: 3, n: 4, ans: 80 }
+  ];
+  const p = pickDiff(bank, x => x.ans === excludeAns);
+  return makeStepObj({
+    isRetest,
+    prompt: `【Q 公式實戰】已知等比級數首項 ${cA1(p.a1)}、公比 ${cR(p.r)}、項數 ${cN(p.n)}，用 <span class="math">${mFrac(`${p.a1}(${p.r}ⁿ &minus; 1)`, `${p.r} &minus; 1`)}</span> 求總和 ${mSub("S",p.n,"can")}：`,
+    type: "fill", prefix: `${mSub("S",p.n,"can")} <span class="math">=</span>`,
+    ans: p.ans,
+    hint: `先算 ${p.r} 的 ${p.n} 次方，減 1 後乘以 ${p.a1}，再除以 (${p.r} − 1)。`,
+    hint2: `${p.r}^${p.n} = ${Math.pow(p.r, p.n)}，代入 <span class="math">${p.a1} &times; (${Math.pow(p.r, p.n)} &minus; 1) &divide; ${p.r - 1}</span>！`,
+    logHtml: `【Q 挑戰通過】${mSub("S",p.n,"can")} = ${p.ans}`,
+    hasQuestionInput: true,
+    qPlaceholder: "選填提問：例如「如果公比 r = 1，為什麼不能用分母 (r − 1) 的公式？」",
+    retestFactory: (prev) => buildL3QStep(true, prev)
+  });
+}
+
+// 第 4 關（4-2.3 級數求和實戰：r > 1 與 0 < r < 1 分數公比）
+function makeSeriesCase(excludeAns = null) {
+  const bank = [
+    { a1: 3, r: 2, n: 5, ans: 93 },
+    { a1: 1, r: 3, n: 4, ans: 40 },
+    { a1: 4, r: 2, n: 4, ans: 60 },
+    { a1: 2, r: 2, n: 6, ans: 126 }
+  ];
+  return pickDiff(bank, x => x.ans === excludeAns);
+}
+function buildL4Step0(sc, isRetest = false) {
+  const rn = Math.pow(sc.r, sc.n);
+  return makeStepObj({
+    isRetest,
+    prompt: `步驟 1【算 rⁿ】：首項 ${cA1(sc.a1)}、公比 ${cR(sc.r)}、項數 ${cN(sc.n)}，先算 <span class="math">${mPow(cR(sc.r), cN(sc.n))}</span>：`,
+    type: "fill", prefix: `<span class="math">${mPow(cR(sc.r), cN(sc.n))} =</span>`,
+    ans: rn,
+    hint: `把 ${sc.r} 連乘 ${sc.n} 次。`,
+    hint2: `在手寫區計算 ${Array(sc.n).fill(sc.r).join(" × ")}。`,
+    logHtml: `求得 <span class="math">${mPow(cR(sc.r), cN(sc.n))} = ${rn}</span>`,
+    retestFactory: () => buildL4Step0(makeSeriesCase(sc.ans), true)
+  });
+}
+function buildL4Step1(sc, isRetest = false) {
+  return makeStepObj({
+    isRetest,
+    prompt: `步驟 2【求級數和】：代入 <span class="math">${mSub("S",sc.n,"can")} = ${mFrac(`${sc.a1}(${sc.r}ⁿ &minus; 1)`, `${sc.r} &minus; 1`)}</span>，求出前 ${sc.n} 項總和：`,
+    type: "fill", prefix: `${mSub("S",sc.n,"can")} <span class="math">=</span>`,
+    ans: sc.ans,
+    hint: `用剛算出的 rⁿ 減 1，乘以 ${sc.a1}，再除以 ${sc.r - 1}。`,
+    hint2: `計算 <span class="math">${sc.a1} &times; (${Math.pow(sc.r, sc.n) - 1}) &divide; ${sc.r - 1}</span>。`,
+    logHtml: `級數和 ${mSub("S",sc.n,"can")} = ${cAn(sc.ans)}`,
+    retestFactory: () => buildL4Step1(makeSeriesCase(sc.ans), true)
+  });
+}
+
+// 第 5 關（4-2.4 複利公式推導）
+function buildL5QStep(isRetest = false, excludeAns = null) {
+  const bank = [
+    { P: 10000, ratePct: 10, n: 2, base: 1.21, ans: 12100 },
+    { P: 20000, ratePct: 10, n: 2, base: 1.21, ans: 24200 },
+    { P: 10000, ratePct: 20, n: 2, base: 1.44, ans: 14400 },
+    { P: 50000, ratePct: 10, n: 2, base: 1.21, ans: 60500 }
+  ];
+  const p = pickDiff(bank, x => x.ans === excludeAns);
+  return makeStepObj({
+    isRetest,
+    prompt: `【Q 複利實戰】本金 ${cA1(p.P)} 元，年利率 ${cR(p.ratePct + "%")}（複利計算），存 <strong>${cN(p.n)} 年</strong>後的本利和為多少元？（已知 1.${p.ratePct < 10 ? "0" + p.ratePct : p.ratePct}² = ${p.base}）`,
+    type: "fill", prefix: `本利和 <span class="math">=</span>`, suffix: `元`,
+    ans: p.ans,
+    hint: `套用複利公式 S = P(1 + i)ⁿ，把本金乘以 (1 + i)ⁿ。`,
+    hint2: `直接計算 <span class="math">${p.P} &times; ${p.base}</span> 即可得到本利和。`,
+    logHtml: `【Q 挑戰通過】${p.n} 年後本利和為 <span class="math">${cAn(p.ans)}</span> 元`,
+    hasQuestionInput: true,
+    qPlaceholder: "選填提問：例如「單利與複利在長期投資時，為什麼差距會越來越大？」",
+    retestFactory: (prev) => buildL5QStep(true, prev)
+  });
+}
+
+// 第 6 關（4-2.4 複利與倍增應用）
+function makeCompoundCase(excludeAns = null) {
+  const bank = [
+    { P: 10000, ratePct: 10, n: 3, mult: 1.331, ans: 13310 },
+    { P: 20000, ratePct: 10, n: 3, mult: 1.331, ans: 26620 },
+    { P: 10000, ratePct: 20, n: 2, mult: 1.44, ans: 14400 },
+    { P: 30000, ratePct: 10, n: 2, mult: 1.21, ans: 36300 }
+  ];
+  return pickDiff(bank, x => x.ans === excludeAns);
+}
+function buildL6Step0(cc, isRetest = false) {
+  const interest = cc.ans - cc.P;
+  return makeStepObj({
+    isRetest,
+    prompt: `步驟 1【求本利和】：本金 ${cA1(cc.P)} 元，年利率 ${cR(cc.ratePct + "%")} 複利 ${cN(cc.n)} 年，已知 (1 + i)ⁿ = ${cc.mult}，本利和是多少元？`,
+    type: "fill", prefix: `本利和 <span class="math">=</span>`, suffix: `元`,
+    ans: cc.ans,
+    hint: `用本金乘上複利因子 ${cc.mult}。`,
+    hint2: `計算 <span class="math">${cc.P} &times; ${cc.mult}</span>。`,
+    logHtml: `本利和 <span class="math">= ${cc.P} &times; ${cc.mult} = ${cAn(cc.ans)}</span> 元`,
+    retestFactory: () => buildL6Step0(makeCompoundCase(cc.ans), true)
+  });
+}
+function buildL6Step1(cc, isRetest = false) {
+  const interest = cc.ans - cc.P;
+  return makeStepObj({
+    isRetest,
+    prompt: `步驟 2【求複利利息】：已知本利和為 ${cc.ans} 元、本金為 ${cc.P} 元，請問這 ${cc.n} 年共賺得多少「複利利息」？`,
+    type: "fill", prefix: `複利利息 <span class="math">=</span>`, suffix: `元`,
+    ans: interest,
+    hint: `利息＝本利和 − 本金。`,
+    hint2: `計算 <span class="math">${cc.ans} &minus; ${cc.P}</span>。`,
+    logHtml: `複利利息 <span class="math">= ${cc.ans} &minus; ${cc.P} = ${cAn(interest)}</span> 元`,
+    retestFactory: () => buildL6Step1(makeCompoundCase(cc.ans), true)
+  });
+}
+
+/* =========================================================
+   產生 1～6 關完整結構
+   ========================================================= */
+function createLevelRecord(lv) {
+  const phases = generatePhasesForLevel(lv);
+  phases.forEach(ph => {
+    ph.stepIdx = 0; ph.done = false; ph.logs = []; ph.slotVal = ""; ph.selectedChoice = null;
+    ph.padData = ""; ph.qNote = ""; ph.answeredSteps = []; ph.stepFeedbackHtml = ""; ph.stepFeedbackClass = "";
+    if (ph.isConnect) { ph.connSelectedLeft = null; ph.connPairs = {}; }
+  });
+  return { phaseIdx: 0, phases };
+}
+
+function generatePhasesForLevel(lv) {
+  if (lv === 1) {
+    const connBank = [
+      { key: "am", left: "等差中項", right: "2b = a + c（前後和除以 2）", log: "等差中項：2b = a + c" },
+      { key: "gm", left: "等比中項", right: "G² = a · c（同號兩數可正可負）", log: "等比中項：G² = a · c" },
+      { key: "gs", left: "等比級數", right: "等比數列各項相加的總和 Sₙ", log: "等比級數：等比數列之和" },
+      { key: "ci", left: "複利計算", right: "利滾利：S = P(1 + i)ⁿ", log: "複利公式：S = P(1 + i)ⁿ" }
+    ];
+    return [
+      {
+        pillName: "任務 1：核心觀念配對",
+        tag: "先備對照｜4-2.2～4-2.4 核心概念",
+        stem: `進入 4-2.2～4-2.4 前，先將左側核心觀念與右側數學結構連線配對：`,
+        renderDiag: (s) => diagL1Compare(s),
+        isConnect: true, connBank, connLeft: shuffle(connBank), connRight: shuffle(connBank),
+        steps: [
+          makeStepObj({
+            prompt: "請點選左排觀念，再點選右排對應式子完成 4 條連線：",
+            type: "connect",
+            hint: "等差看「加」、等比看「乘」、級數看「總和」、複利看「(1 + i)ⁿ」。",
+            hint2: "G² = a·c 是等比中項；S = P(1 + i)ⁿ 是複利本利和公式。",
+            logHtml: "完成 4-2.2～4-2.4 核心觀念配對！"
+          })
+        ]
+      },
+      {
+        pillName: "任務 2：指數運算暖身",
+        tag: "先備暖身｜次方計算",
+        stem: `熟練次方運算，為等比中項開方與複利計算暖身：`,
+        renderDiag: () => diagL1Compare(1),
+        steps: [ buildL1PowStep() ]
+      }
+    ];
+  }
+
+  if (lv === 2) {
+    const gc = makeGeomCase();
+    const sAns = `若 a, G, c 成等比數列，則 <span class="math">G² = a·c</span>；當 a, c 同號時，等比中項有正、負兩個值`;
+    return [
+      {
+        wsqType: "W", pillName: "W 觀察推演", tag: "4-2.2 W｜等比中項公式推導",
+        stem: `由比例式 <span class="math">G ÷ a = c ÷ G</span> 交叉相乘，得到等比中項關係 <span class="math">G² = a·c</span>：`,
+        renderDiag: (s) => svgGeomMean(gc.a, gc.c, gc.g, s),
+        steps: [ buildL2ProdStep(gc), buildL2GStep(gc) ]
+      },
+      {
+        wsqType: "S", pillName: "S 重點摘要", tag: "4-2.2 S｜Summarize 等比中項摘要",
+        stem: `整理等比中項的正負號規則：`,
+        renderDiag: () => svgGeomMean(gc.a, gc.c, gc.g, 2),
+        steps: [
+          makeStepObj({
+            prompt: "【S 摘要歸納】下列關於等比中項的敘述，何者最正確？",
+            type: "choice",
+            options: [
+              sAns,
+              `等比中項一定是正數，不可能有負數`,
+              `等比中項等於 (a + c) ÷ 2`,
+              `G² = a + c`
+            ],
+            ans: sAns,
+            hint: "思考：(-6)² 和 6² 都等於 36。",
+            hint2: "當 a, c 同號時，平方根有正負兩個，所以等比中項通常有兩個值。",
+            logHtml: `【S 摘要】${sAns}`,
+            isWsqSummary: true
+          })
+        ]
+      },
+      {
+        wsqType: "Q", pillName: "Q 反思提問", tag: "4-2.2 Q｜Question 等比中項實戰",
+        stem: `計算指定數對的正等比中項，並記錄你的反思：`,
+        renderDiag: () => svgGeomMean(3, 48, 12, 0),
+        steps: [ buildL2QStep() ]
+      }
+    ];
+  }
+
+  if (lv === 3) {
+    const sAns = `錯位相減後除以 (1 − r) 或 (r − 1)：${mSub("S",mVar("n"),"can")} = ${mFrac(`${cA1(mSub("a",1,"ca1"))}(${cR(mVar("r"))}ⁿ &minus; 1)`, `${cR(mVar("r"))} &minus; 1`)}（r ≠ 1）`;
+    return [
+      {
+        wsqType: "W", pillName: "W 觀察推演", tag: "4-2.3 W｜錯位相減推導等比級數",
+        stem: `觀察錯位相減如何把中間項消去，推導出等比級數求和公式：`,
+        renderDiag: (s) => svgSeriesDerive(s),
+        steps: [
+          buildL3WStep0(),
+          makeStepObj({
+            prompt: `步驟 2【辨認求和公式】：當公比 r &gt; 1 時，下列哪一個是正確的等比級數總和公式？`,
+            type: "choice",
+            options: [
+              `${mSub("S",mVar("n"),"can")} = ${mFrac(`${cA1(mSub("a",1,"ca1"))}(${cR(mVar("r"))}ⁿ &minus; 1)`, `${cR(mVar("r"))} &minus; 1`)}`,
+              `${mSub("S",mVar("n"),"can")} = ${mFrac(`${cA1(mSub("a",1,"ca1"))}(${cR(mVar("r"))}ⁿ + 1)`, `${cR(mVar("r"))} &minus; 1`)}`,
+              `${mSub("S",mVar("n"),"can")} = ${mFrac(`${cA1(mSub("a",1,"ca1"))}(${cR(mVar("r"))}ⁿ &minus; 1)`, `n`)}`,
+              `${mSub("S",mVar("n"),"can")} = ${cA1(mSub("a",1,"ca1"))} &times; ${cR(mVar("r"))}ⁿ`
+            ],
+            ans: `${mSub("S",mVar("n"),"can")} = ${mFrac(`${cA1(mSub("a",1,"ca1"))}(${cR(mVar("r"))}ⁿ &minus; 1)`, `${cR(mVar("r"))} &minus; 1`)}`,
+            hint: "分子是「首項 × (rⁿ − 1)」，分母是「r − 1」。",
+            hint2: "檢查分子與分母的符號方向是否一致（r > 1 時皆為減 1）。",
+            logHtml: `推導完成：Sₙ = a₁(rⁿ − 1) / (r − 1)`
+          })
+        ]
+      },
+      {
+        wsqType: "S", pillName: "S 重點摘要", tag: "4-2.3 S｜Summarize 求和公式摘要",
+        stem: `歸納等比級數求和公式的關鍵條件：`,
+        renderDiag: () => diagSeriesFormulas(1),
+        steps: [
+          makeStepObj({
+            prompt: "【S 摘要歸納】下列哪一項最能概括等比級數求和公式？",
+            type: "choice",
+            options: [
+              sAns,
+              `r = 1 時也能直接代入分母 (r − 1)`,
+              `Sₙ = a₁(rⁿ⁻¹ − 1) / (r − 1)`,
+              `等比級數不需要知道項數 n`
+            ],
+            ans: sAns,
+            hint: "注意次方是 n，且 r ≠ 1。",
+            hint2: "分母不能為 0，所以 r = 1 時需改用 n · a₁。",
+            logHtml: `【S 摘要】${sAns}`,
+            isWsqSummary: true
+          })
+        ]
+      },
+      {
+        wsqType: "Q", pillName: "Q 反思提問", tag: "4-2.3 Q｜Question 求和實戰",
+        stem: `套用等比級數求和公式計算總和：`,
+        renderDiag: () => diagSeriesFormulas(1),
+        steps: [ buildL3QStep() ]
+      }
+    ];
+  }
+
+  if (lv === 4) {
+    const sc = makeSeriesCase();
+    return [
+      {
+        pillName: "任務 1：級數求和實戰",
+        tag: "4-2.3 應用｜分步計算 Sₙ",
+        stem: `首項 ${cA1(sc.a1)}、公比 ${cR(sc.r)}、項數 ${cN(sc.n)}，先算 rⁿ 再求總和：`,
+        renderDiag: (s) => diagSeriesFormulas(s >= 1 ? 1 : 0),
+        steps: [ buildL4Step0(sc), buildL4Step1(sc) ]
+      }
+    ];
+  }
+
+  if (lv === 5) {
+    const sAns = `複利是「利滾利」：本利和公式為 <span class="math">S = P(1 + i)ⁿ</span>，期數 n 越大成長越快`;
+    return [
+      {
+        wsqType: "W", pillName: "W 觀察推演", tag: "4-2.4 W｜複利公式推導",
+        stem: `每期結算利息後併入本金，下一期一起生息，形成等比數列：`,
+        renderDiag: (s) => svgCompoundDerive(10000, 10, 2, s),
+        steps: [
+          makeStepObj({
+            prompt: `步驟 1【認出複利公比】：年利率 i = 10%（0.1）採複利計算時，每經過 1 年，本利和會乘以多少？`,
+            type: "choice",
+            options: ["1.1", "0.1", "1.1²", "0.9"],
+            ans: "1.1",
+            hint: "原本的 1 倍加上利率 0.1。",
+            hint2: "1 + 0.1 = 1.1。",
+            logHtml: `複利公比：1 + i = 1.1`
+          }),
+          makeStepObj({
+            prompt: `步驟 2【複利公式】：本金 P、每期利率 i、經過 n 期後的本利和 S 為何？`,
+            type: "choice",
+            options: [
+              "S = P(1 + i)ⁿ",
+              "S = P(1 + ni)",
+              "S = P(1 + i)ⁿ⁻¹",
+              "S = P · iⁿ"
+            ],
+            ans: "S = P(1 + i)ⁿ",
+            hint: "期初為 P，經過 n 期乘 n 次 (1 + i)。",
+            hint2: "複利本利和公式是 S = P(1 + i)ⁿ。",
+            logHtml: `複利公式：S = P(1 + i)ⁿ`
+          })
+        ]
+      },
+      {
+        wsqType: "S", pillName: "S 重點摘要", tag: "4-2.4 S｜Summarize 複利摘要",
+        stem: `歸納複利的核心概念：`,
+        renderDiag: () => svgCompoundDerive(10000, 10, 2, 2),
+        steps: [
+          makeStepObj({
+            prompt: "【S 摘要歸納】下列哪一項最符合複利的特性？",
+            type: "choice",
+            options: [
+              sAns,
+              "複利與單利在任何期數都完全相同",
+              "複利公式是 S = P(1 + i)ⁿ⁻¹",
+              "利息不會併入下一期的本金"
+            ],
+            ans: sAns,
+            hint: "關鍵字是「利滾利」與次方 n。",
+            hint2: "複利每期本金都會更新，因此是 S = P(1 + i)ⁿ。",
+            logHtml: `【S 摘要】${sAns}`,
+            isWsqSummary: true
+          })
+        ]
+      },
+      {
+        wsqType: "Q", pillName: "Q 反思提問", tag: "4-2.4 Q｜Question 複利計算",
+        stem: `計算複利本利和，並記錄你的反思：`,
+        renderDiag: () => svgCompoundDerive(10000, 10, 2, 2),
+        steps: [ buildL5QStep() ]
+      }
+    ];
+  }
+
+  if (lv === 6) {
+    const cc = makeCompoundCase();
+    return [
+      {
+        pillName: "任務 1：本利和與利息",
+        tag: "4-2.4 應用｜複利兩步驟計算",
+        stem: `先求複利本利和，再減去本金求得複利利息：`,
+        renderDiag: (s) => svgCompoundDerive(cc.P, cc.ratePct, cc.n, s >= 1 ? 2 : 0),
+        steps: [ buildL6Step0(cc), buildL6Step1(cc) ]
+      }
+    ];
+  }
+  return [];
+}
+
+/* =========================================================
+   第 7 關：大師認證總測驗（6 題全隨機）
+   ========================================================= */
+function buildQuizQuestion(num, excludeAns = null, isRetest = false) {
+  if (num === 1) {
+    const p = pickDiff([
+      { a: 4, c: 9, g: 6 },
+      { a: 2, c: 18, g: 6 },
+      { a: 3, c: 27, g: 9 },
+      { a: 5, c: 20, g: 10 }
+    ], x => x.g === excludeAns);
+    return {
+      num: 1, tag: "題型 1｜4-2.2 正等比中項", type: "fill",
+      stem: `若 ${p.a}, G, ${p.c} 成等比數列，求正等比中項 G：`,
+      diagHtml: svgGeomMean(p.a, p.c, p.g, 0),
+      prefix: `G =`, suffix: ``, ans: p.g, userStr: "", padData: "",
+      hint: `先算 G² = a · c，再找正平方根。`,
+      hint2: `${p.a} × ${p.c} = ${p.a * p.c}，哪個正數平方等於它？`,
+      wrongCount: 0, needsRetest: false, passed: false, isRetest, lastStatus: "", lastMsg: ""
+    };
+  }
+  if (num === 2) {
+    const p = pickDiff([
+      { a: 3, c: 48, g: 12 },
+      { a: 2, c: 32, g: 8 },
+      { a: 6, c: 24, g: 12 }
+    ], x => x.g === excludeAns);
+    return {
+      num: 2, tag: "題型 2｜4-2.2 等比中項進階", type: "fill",
+      stem: `已知 ${p.a}, G, ${p.c} 成等比數列，求正等比中項 G：`,
+      diagHtml: svgGeomMean(p.a, p.c, p.g, 0),
+      prefix: `G =`, suffix: ``, ans: p.g, userStr: "", padData: "",
+      hint: `用 G² = ${p.a} × ${p.c} 反推。`,
+      hint2: `乘積為 ${p.a * p.c}，檢查 ${p.g}²。`,
+      wrongCount: 0, needsRetest: false, passed: false, isRetest, lastStatus: "", lastMsg: ""
+    };
+  }
+  if (num === 3) {
+    const p = pickDiff([
+      { a1: 2, r: 2, n: 5, ans: 62 },
+      { a1: 1, r: 2, n: 6, ans: 63 },
+      { a1: 3, r: 2, n: 4, ans: 45 }
+    ], x => x.ans === excludeAns);
+    return {
+      num: 3, tag: "題型 3｜4-2.3 等比級數求和", type: "fill",
+      stem: `等比級數首項 ${p.a1}、公比 ${p.r}、項數 ${p.n}，求總和 Sₙ：`,
+      diagHtml: diagSeriesFormulas(1),
+      prefix: `Sₙ =`, suffix: ``, ans: p.ans, userStr: "", padData: "",
+      hint: `套用 Sₙ = a₁(rⁿ − 1) / (r − 1)。`,
+      hint2: `${p.r}^${p.n} = ${Math.pow(p.r, p.n)}，代入計算。`,
+      wrongCount: 0, needsRetest: false, passed: false, isRetest, lastStatus: "", lastMsg: ""
+    };
+  }
+  if (num === 4) {
+    const p = pickDiff([
+      { a1: 2, r: 3, n: 4, ans: 80 },
+      { a1: 1, r: 3, n: 4, ans: 40 },
+      { a1: 4, r: 2, n: 4, ans: 60 }
+    ], x => x.ans === excludeAns);
+    return {
+      num: 4, tag: "題型 4｜4-2.3 級數公式實戰", type: "fill",
+      stem: `等比級數首項 ${p.a1}、公比 ${p.r}、項數 ${p.n}，求總和 Sₙ：`,
+      diagHtml: svgSeriesDerive(1),
+      prefix: `Sₙ =`, suffix: ``, ans: p.ans, userStr: "", padData: "",
+      hint: `注意分母是 r − 1。`,
+      hint2: `先算 ${p.a1} × (${Math.pow(p.r, p.n)} − 1) 再除以 ${p.r - 1}。`,
+      wrongCount: 0, needsRetest: false, passed: false, isRetest, lastStatus: "", lastMsg: ""
+    };
+  }
+  if (num === 5) {
+    const p = pickDiff([
+      { P: 10000, ratePct: 10, n: 2, base: 1.21, ans: 12100 },
+      { P: 20000, ratePct: 10, n: 2, base: 1.21, ans: 24200 },
+      { P: 10000, ratePct: 20, n: 2, base: 1.44, ans: 14400 }
+    ], x => x.ans === excludeAns);
+    return {
+      num: 5, tag: "題型 5｜4-2.4 複利本利和", type: "fill",
+      stem: `本金 ${p.P} 元，年利率 ${p.ratePct}% 複利 ${p.n} 年（(1+i)² = ${p.base}），本利和為多少元？`,
+      diagHtml: svgCompoundDerive(p.P, p.ratePct, p.n, 2),
+      prefix: `本利和 =`, suffix: `元`, ans: p.ans, userStr: "", padData: "",
+      hint: `本利和 S = P(1 + i)ⁿ。`,
+      hint2: `計算 ${p.P} × ${p.base}。`,
+      wrongCount: 0, needsRetest: false, passed: false, isRetest, lastStatus: "", lastMsg: ""
+    };
+  }
+  const p = pickDiff([
+    { P: 10000, ratePct: 10, n: 2, mult: 1.21, interest: 2100 },
+    { P: 20000, ratePct: 10, n: 2, mult: 1.21, interest: 4200 },
+    { P: 10000, ratePct: 20, n: 2, mult: 1.44, interest: 4400 }
+  ], x => x.interest === excludeAns);
+  return {
+    num: 6, tag: "題型 6｜4-2.4 複利利息", type: "fill",
+    stem: `本金 ${p.P} 元，年利率 ${p.ratePct}% 複利 ${p.n} 年（(1+i)² = ${p.mult}），共賺得多少複利利息？`,
+    diagHtml: svgCompoundDerive(p.P, p.ratePct, p.n, 2),
+    prefix: `利息 =`, suffix: `元`, ans: p.interest, userStr: "", padData: "",
+    hint: `先求本利和，再減去本金。`,
+    hint2: `本利和為 ${p.P * p.mult}，減去 ${p.P} 即為利息。`,
+    wrongCount: 0, needsRetest: false, passed: false, isRetest, lastStatus: "", lastMsg: ""
+  };
+}
+
+function buildLevel7Quiz() {
+  state.quizInitialized = true;
+  state.quizAttempt += 1;
+  state.quizIdx = 0;
+  state.quizFeedbackHtml = "";
+  state.quizQuestions = [1, 2, 3, 4, 5, 6].map(n => buildQuizQuestion(n));
+}
+
+/* =========================================================
+   渲染、作答、漸進提示與單題型重測邏輯
+   ========================================================= */
+function saveCurrentScratchpad() {
+  if (!padCanvas) return;
+  let dataUrl = "";
+  try { dataUrl = padCanvas.toDataURL(); } catch (e) {}
+  if (state.currentLevel < 7) {
+    const rec = state.levelStore[state.currentLevel];
+    if (rec && rec.phases[rec.phaseIdx]) {
+      rec.phases[rec.phaseIdx].padData = dataUrl;
+      const qInp = document.getElementById("wsq-q-input");
+      if (qInp) { rec.phases[rec.phaseIdx].qNote = qInp.value; state.wsqJournal["L" + state.currentLevel + "_Q"] = qInp.value; }
+    }
+  } else {
+    const curQ = state.quizQuestions[state.quizIdx];
+    if (curQ) curQ.padData = dataUrl;
+  }
+}
+
+function renderTopNav() {
+  const nav = document.getElementById("level-pills");
+  nav.innerHTML = LEVELS.map(lv => {
+    const locked = lv.id > state.unlockedLevel, active = lv.id === state.currentLevel, isCompleted = Boolean(state.completedLevels[lv.id]);
+    const cls = ["lv-pill", active ? "active" : "", locked ? "locked" : "", isCompleted ? "completed" : ""].filter(Boolean).join(" ");
+    const badge = locked ? "🔒" : (isCompleted ? "✓" : lv.id);
+    return `<button class="${cls}" onclick="switchLevel(${lv.id})"><span class="lv-num">${badge}</span><span>${lv.title}</span></button>`;
+  }).join("");
+}
+
+function switchLevel(lvId) {
+  if (lvId > state.unlockedLevel) { playTone("hint"); return; }
+  saveCurrentScratchpad(); playTone("tap"); state.currentLevel = lvId;
+  if (lvId < 7) { if (!state.levelStore[lvId]) state.levelStore[lvId] = createLevelRecord(lvId); }
+  else { if (!state.quizInitialized) buildLevel7Quiz(); }
+  renderStage(true);
+}
+
+function rerollCurrentLevel() {
+  playTone("tap");
+  const lv = state.currentLevel;
+  if (lv < 7) { state.levelStore[lv] = createLevelRecord(lv); state.completedLevels[lv] = false; }
+  else { buildLevel7Quiz(); }
+  clearScratchpad(); renderStage(true);
+}
+
+function switchPhase(idx) {
+  const rec = state.levelStore[state.currentLevel];
+  if (!rec) return;
+  if (idx > 0 && !rec.phases[idx - 1].done) { playTone("hint"); return; }
+  saveCurrentScratchpad(); playTone("tap"); rec.phaseIdx = idx; renderStage(true);
+}
+
+function renderStage(restorePad = false) {
+  renderTopNav(); requestAnimationFrame(refreshScratchpadSize);
+  if (state.currentLevel < 7) renderGuidedStage(restorePad);
+  else renderQuizStage(restorePad);
+}
+
+function renderCompactKeypad() {
+  return `
+    <div class="compact-keypad">
+      <button class="k-btn" onclick="pressKey('7')">7</button>
+      <button class="k-btn" onclick="pressKey('8')">8</button>
+      <button class="k-btn" onclick="pressKey('9')">9</button>
+      <button class="k-btn fn" onclick="pressKey('BACK')">⌫</button>
+      <button class="k-btn" onclick="pressKey('4')">4</button>
+      <button class="k-btn" onclick="pressKey('5')">5</button>
+      <button class="k-btn" onclick="pressKey('6')">6</button>
+      <button class="k-btn fn" onclick="pressKey('-')">負 &minus;</button>
+      <button class="k-btn" onclick="pressKey('1')">1</button>
+      <button class="k-btn" onclick="pressKey('2')">2</button>
+      <button class="k-btn" onclick="pressKey('3')">3</button>
+      <button class="k-btn fn" onclick="pressKey('/')" title="輸入直式分數">${mFrac(mVar("a"), mVar("b"))}</button>
+      <button class="k-btn fn" onclick="pressKey('CLR')">清除</button>
+      <button class="k-btn" onclick="pressKey('0')">0</button>
+      <button class="k-btn submit" style="grid-column: span 2;" onclick="submitStepAction()">✓ 確認送出</button>
+    </div>
+  `;
+}
+
+function renderGuidedStage(restorePad = false) {
+  const rec = state.levelStore[state.currentLevel], p = rec.phases[rec.phaseIdx];
+  document.getElementById("left-tag").textContent = `第 ${state.currentLevel} 關｜${p.tag}`;
+  const subPills = document.getElementById("sub-pills");
+  subPills.innerHTML = rec.phases.map((ph, idx) => {
+    const locked = idx > 0 && !rec.phases[idx - 1].done, isCurrent = idx === rec.phaseIdx;
+    const cls = ["sub-pill", isCurrent ? "active" : "", ph.done ? "done" : "", locked ? "locked-sub" : ""].filter(Boolean).join(" ");
+    return `<button class="${cls}" onclick="switchPhase(${idx})">${ph.pillName}${ph.done ? ' ✓' : ''}</button>`;
+  }).join("");
+
+  document.getElementById("problem-stem").innerHTML = p.stem;
+  document.getElementById("diagram-box").innerHTML = p.renderDiag(p.stepIdx);
+
+  let allLogs = [];
+  rec.phases.forEach(ph => ph.logs.forEach(item => allLogs.push(item)));
+  const totalSteps = p.steps.length;
+  document.getElementById("deduction-header-text").textContent = [2, 3, 5].includes(state.currentLevel)
+    ? "📋 本關推演 & WSQ 學習紀錄（切換關卡自動保留）"
+    : "📋 本關蘇格拉底推演紀錄（切換關卡自動保留）";
+  document.getElementById("deduction-count").textContent = `此小關 ${Math.min(p.stepIdx, totalSteps)} / ${totalSteps} 步`;
+
+  const dList = document.getElementById("deduction-list");
+  dList.innerHTML = allLogs.length === 0
+    ? `<div class="deduction-empty">💡 答錯會有漸進式提示（不直接給答案），訂正答對後僅該題型換不同數據重測，免重做整個小關卡！</div>`
+    : allLogs.map(entry => `<div class="deduction-item ${entry.includes("【S 摘要】") || entry.includes("【Q ") ? 'wsq-note' : ''}"><span>✓</span><span>${entry}</span></div>`).join("");
+  dList.parentElement.scrollTop = dList.parentElement.scrollHeight;
+
+  document.getElementById("pad-title").textContent = `✏️ ${p.pillName} 專屬手寫計算區（返回查看時自動保留筆跡）`;
+  const ansCard = document.getElementById("answer-card");
+
+  if (p.stepIdx >= totalSteps) {
+    const hasNextPhase = rec.phaseIdx < rec.phases.length - 1, allPhasesDone = rec.phases.every(ph => ph.done);
+    const nextPhaseName = hasNextPhase ? rec.phases[rec.phaseIdx + 1].pillName : "";
+    const reviewRows = p.answeredSteps.map((recStep, i) => `<div class="review-step-row"><span style="color:var(--sage);">✓ 步驟 ${i + 1} 作答紀錄：</span>${recStep}</div>`).join("");
+    ansCard.innerHTML = `
+      <div class="step-progress-bar"><span class="step-badge passed-badge">✓ ${p.pillName} 已完成（可點上方小關卡自由回顧）</span></div>
+      <div class="review-summary-list">${reviewRows}</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+        <span style="font-size:12px; font-weight:700; color:var(--ink-muted);">${allPhasesDone ? "🌟 本關所有小關卡皆已完成打勾！" : `尚有小關卡未完成，請繼續進入「${nextPhaseName}」`}</span>
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          ${hasNextPhase ? `<button class="btn-action lavender" onclick="switchPhase(${rec.phaseIdx + 1})">進入 ${nextPhaseName} →</button>` : ""}
+          ${allPhasesDone ? `<button class="btn-action sage" onclick="switchLevel(${state.currentLevel + 1})">🏆 前往第 ${state.currentLevel + 1} 關 →</button>` : ""}
+          <button class="btn-action outline" onclick="rerollCurrentLevel()">🎲 抽新題重練本關</button>
+        </div>
+      </div>
+    `;
+    if (restorePad) requestAnimationFrame(() => loadCanvasData(p.padData || ""));
+    return;
+  }
+
+  const curStep = p.steps[p.stepIdx];
+  const fbShowCls = p.stepFeedbackHtml ? `feedback-strip show ${p.stepFeedbackClass || 'hint'}` : "feedback-strip";
+  const badgeCls = curStep.isRetest ? "step-badge retest-badge" : (p.wsqType === "S" ? "step-badge wsq-s" : (p.wsqType === "Q" ? "step-badge wsq-q" : "step-badge"));
+  const badgeLabel = curStep.isRetest ? `🔁 同題型換數據重測｜步驟 ${p.stepIdx + 1} / ${totalSteps}` : (p.wsqType ? `WSQ [${p.wsqType}]｜步驟 ${p.stepIdx + 1} / ${totalSteps}` : `蘇格拉底引導｜步驟 ${p.stepIdx + 1} / ${totalSteps}`);
+
+  if (curStep.type === "connect") {
+    const pairedRight = new Set(Object.values(p.connPairs));
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="${badgeCls}">${curStep.isRetest ? '🔁 連連看重測（重新洗牌）' : '🔗 觸控連連看（點左排觀念 → 點右排式子）'}</span>
+        <button class="btn-action primary" style="padding:4px 12px;font-size:12px;" onclick="submitStepAction()">✓ 檢查連線</button>
+      </div>
+      <div class="socratic-prompt" style="margin-bottom:4px;">${curStep.prompt}</div>
+      <div class="connect-wrap" id="conn-board">
+        <svg class="connect-svg" id="conn-svg"></svg>
+        <div class="connect-col">${p.connLeft.map(it => `<div class="c-node ${p.connSelectedLeft === it.key ? 'selected' : ''} ${p.connPairs[it.key] ? 'paired' : ''}" id="c-L-${it.key}" onclick="clickConnLeft('${it.key}')"><span>${it.left}</span><span class="c-dot"></span></div>`).join("")}</div>
+        <div></div>
+        <div class="connect-col">${p.connRight.map(it => `<div class="c-node ${pairedRight.has(it.key) ? 'paired' : ''}" id="c-R-${it.key}" onclick="clickConnRight('${it.key}')"><span class="c-dot"></span><span style="flex:1;">${it.right}</span></div>`).join("")}</div>
+      </div>
+      <div class="${fbShowCls}" id="step-feedback">${p.stepFeedbackHtml || ""}</div>
+    `;
+    requestAnimationFrame(() => { drawConnLines(p.connPairs); if (restorePad) loadCanvasData(p.padData || ""); });
+    return;
+  }
+
+  const savedQVal = p.qNote || state.wsqJournal["L" + state.currentLevel + "_Q"] || "";
+  const qInputHtml = curStep.hasQuestionInput ? `
+    <div class="wsq-reflect-box">
+      <span style="font-size:11.8px;font-weight:800;color:#635847;">💬 WSQ 提問筆記：</span>
+      <input type="text" id="wsq-q-input" class="wsq-input" placeholder="${curStep.qPlaceholder || '寫下你的學習心得或疑問（選填）...'}" value="${savedQVal.replace(/"/g, '&quot;')}">
+    </div>
+  ` : "";
+
+  if (curStep.type === "fill") {
+    ansCard.innerHTML = `
+      <div class="step-progress-bar"><span class="${badgeCls}">${badgeLabel}</span><span style="font-size:11.2px; color:var(--ink-muted);">一次答對即前進下一題</span></div>
+      <div class="interact-split">
+        <div>
+          <div class="socratic-prompt">${curStep.prompt}</div>
+          <div class="fill-row"><span>${curStep.prefix || ""}</span><span class="slot-box active" id="slot-ans">${formatSlotValue(p.slotVal)}</span><span>${curStep.suffix || ""}</span></div>
+          ${qInputHtml}
+          <div class="${fbShowCls}" id="step-feedback">${p.stepFeedbackHtml || ""}</div>
+        </div>
+        ${renderCompactKeypad()}
+      </div>
+    `;
+  } else {
+    if (!curStep._shuffledOpts) curStep._shuffledOpts = shuffle(curStep.options);
+    const singleCol = curStep._shuffledOpts.some(t => t.replace(/<[^>]*>/g, "").length > 18);
+    ansCard.innerHTML = `
+      <div class="step-progress-bar"><span class="${badgeCls}">${badgeLabel}</span><span style="font-size:11.2px; color:var(--ink-muted);">下方附手寫區可輔助推演</span></div>
+      <div class="interact-split choice-mode">
+        <div>
+          <div class="socratic-prompt">${curStep.prompt}</div>
+          <div class="choice-grid" style="${singleCol ? 'grid-template-columns: 1fr;' : ''}">
+            ${curStep._shuffledOpts.map((opt, idx) => `<button class="choice-btn ${p.selectedChoice === opt ? 'selected' : ''}" onclick="pickChoice(${idx})"><span style="width:21px;height:21px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">${String.fromCharCode(65 + idx)}</span><span>${opt}</span></button>`).join("")}
+          </div>
+          ${qInputHtml}
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:7px; gap:8px;">
+            <div class="${fbShowCls}" id="step-feedback" style="margin-top:0; flex:1;">${p.stepFeedbackHtml || ""}</div>
+            <button class="btn-action primary" onclick="submitStepAction()">✓ 確認送出</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  if (restorePad) requestAnimationFrame(() => loadCanvasData(p.padData || ""));
+}
+
+function clickConnLeft(key) { playTone("tap"); const rec = state.levelStore[state.currentLevel], p = rec.phases[rec.phaseIdx]; if (p.connPairs[key]) delete p.connPairs[key]; p.connSelectedLeft = (p.connSelectedLeft === key) ? null : key; renderGuidedStage(false); }
+function clickConnRight(rKey) { playTone("tap"); const rec = state.levelStore[state.currentLevel], p = rec.phases[rec.phaseIdx]; Object.keys(p.connPairs).forEach(lk => { if (p.connPairs[lk] === rKey) delete p.connPairs[lk]; }); if (p.connSelectedLeft) { p.connPairs[p.connSelectedLeft] = rKey; p.connSelectedLeft = null; } renderGuidedStage(false); }
+function drawConnLines(pairs) {
+  const svg = document.getElementById("conn-svg"), board = document.getElementById("conn-board");
+  if (!svg || !board) return;
+  const bRect = board.getBoundingClientRect(); let paths = "";
+  Object.entries(pairs).forEach(([lk, rk]) => {
+    const lDot = document.querySelector(`#c-L-${lk} .c-dot`), rDot = document.querySelector(`#c-R-${rk} .c-dot`);
+    if (!lDot || !rDot) return;
+    const lr = lDot.getBoundingClientRect(), rr = rDot.getBoundingClientRect();
+    const x1 = lr.left + lr.width / 2 - bRect.left, y1 = lr.top + lr.height / 2 - bRect.top, x2 = rr.left + rr.width / 2 - bRect.left, y2 = rr.top + rr.height / 2 - bRect.top;
+    const cx = (x1 + x2) / 2;
+    paths += `<path d="M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}" stroke="#76689E" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  });
+  svg.innerHTML = paths;
+}
+window.addEventListener("resize", () => { const rec = state.levelStore[state.currentLevel]; if (rec && rec.phases[rec.phaseIdx] && rec.phases[rec.phaseIdx].isConnect) drawConnLines(rec.phases[rec.phaseIdx].connPairs); });
+
+function pickChoice(idx) { playTone("tap"); saveCurrentScratchpad(); const rec = state.levelStore[state.currentLevel], p = rec.phases[rec.phaseIdx], curStep = p.steps[p.stepIdx]; p.selectedChoice = curStep._shuffledOpts[idx]; renderGuidedStage(false); }
+
+function pressKey(k) {
+  playTone("tap");
+  if (state.currentLevel === 7) {
+    const q = state.quizQuestions[state.quizIdx]; if (q.passed) return;
+    q.userStr = applyKeyEdit(q.userStr || "", k);
+    const el = document.getElementById("slot-quiz"); if (el) el.innerHTML = formatSlotValue(q.userStr);
+    const pill = document.getElementById(`qz-pill-${state.quizIdx}`); if (pill && !q.passed) pill.classList.toggle("done", Boolean(q.userStr));
+  } else {
+    const rec = state.levelStore[state.currentLevel], p = rec.phases[rec.phaseIdx], qInp = document.getElementById("wsq-q-input");
+    if (qInp) { p.qNote = qInp.value; state.wsqJournal["L" + state.currentLevel + "_Q"] = qInp.value; }
+    p.slotVal = applyKeyEdit(p.slotVal || "", k);
+    const el = document.getElementById("slot-ans"); if (el) el.innerHTML = formatSlotValue(p.slotVal);
+  }
+}
+
+function applyKeyEdit(cur, k) {
+  if (k === "CLR") return ""; if (k === "BACK") return cur.slice(0, -1);
+  if (k === "-") return cur.startsWith("-") ? cur.slice(1) : "-" + cur;
+  if (k === "/") { if (!cur.includes("/") && /\d/.test(cur)) return cur + "/"; return cur; }
+  return cur.length < 7 ? cur + k : cur;
+}
+
+function getProgressiveHint(step) {
+  if (step.wrongCount <= 1) return `💡 思考提示（第 1 次）：${step.hint}`;
+  return `🔎 進一步提示（第 ${step.wrongCount} 次，不直接給答案）：${step.hint2 || step.hint}`;
+}
+
+function submitStepAction() {
+  if (state.currentLevel === 7) { if (state.quizIdx < state.quizQuestions.length - 1) jumpQuiz(state.quizIdx + 1); return; }
+  saveCurrentScratchpad();
+  const rec = state.levelStore[state.currentLevel], p = rec.phases[rec.phaseIdx], curStep = p.steps[p.stepIdx];
+  const fb = document.getElementById("step-feedback"), qInp = document.getElementById("wsq-q-input"), userNote = qInp ? qInp.value.trim() : "";
+  if (qInp) { p.qNote = userNote; state.wsqJournal["L" + state.currentLevel + "_Q"] = userNote; }
+
+  let studentAnswerDisplay = "", isWrong = false, customMsg = "";
+  if (curStep.type === "connect") {
+    const pairs = p.connPairs;
+    if (Object.keys(pairs).length < 4) { playTone("hint"); p.stepFeedbackClass = "hint"; p.stepFeedbackHtml = "💡 還有項目未完成連線喔！請將 4 條線都連好再檢查。"; fb.className = "feedback-strip show hint"; fb.innerHTML = p.stepFeedbackHtml; return; }
+    const wrongs = Object.keys(pairs).filter(k => pairs[k] !== k);
+    if (wrongs.length > 0) { isWrong = true; curStep.wrongCount += 1; curStep.needsRetest = true; customMsg = `目前有 ${wrongs.length} 條連線配對有誤。${getProgressiveHint(curStep)}`; }
+    else { studentAnswerDisplay = "4 組核心觀念全數配對正確！"; }
+  } else if (curStep.type === "fill") {
+    if (!p.slotVal) { playTone("hint"); p.stepFeedbackClass = "hint"; p.stepFeedbackHtml = "💡 請先使用右側數字鍵盤輸入你的計算結果喔！"; fb.className = "feedback-strip show hint"; fb.innerHTML = p.stepFeedbackHtml; return; }
+    const parsed = parseMathInput(p.slotVal);
+    if (!parsed.valid || Math.abs(parsed.value - curStep.ans) > 1e-9) { isWrong = true; curStep.wrongCount += 1; curStep.needsRetest = true; customMsg = getProgressiveHint(curStep); }
+    else if (!parsed.simplified) { playTone("hint"); p.stepFeedbackClass = "hint"; p.stepFeedbackHtml = "💡 數值方向正確，但請約分化簡為最簡分數或整數喔！"; fb.className = "feedback-strip show hint"; fb.innerHTML = p.stepFeedbackHtml; return; }
+    else { studentAnswerDisplay = `${curStep.prefix || ""} <strong style="color:var(--terracotta);">${formatSlotValue(p.slotVal)}</strong> ${curStep.suffix || ""}`; }
+  } else {
+    if (!p.selectedChoice) { playTone("hint"); p.stepFeedbackClass = "hint"; p.stepFeedbackHtml = "💡 請先點選一個選項再確認送出！"; fb.className = "feedback-strip show hint"; fb.innerHTML = p.stepFeedbackHtml; return; }
+    if (p.selectedChoice !== curStep.ans) { isWrong = true; curStep.wrongCount += 1; curStep.needsRetest = true; customMsg = getProgressiveHint(curStep); }
+    else { studentAnswerDisplay = p.selectedChoice; }
+  }
+
+  if (isWrong) { playTone("hint"); p.stepFeedbackClass = curStep.wrongCount >= 2 ? "error" : "hint"; p.stepFeedbackHtml = customMsg; fb.className = `feedback-strip show ${p.stepFeedbackClass}`; fb.innerHTML = customMsg; return; }
+
+  if (curStep.needsRetest) {
+    playTone("step");
+    let freshStep;
+    if (curStep.type === "connect") {
+      p.connLeft = shuffle(p.connBank); p.connRight = shuffle(p.connBank); p.connPairs = {}; p.connSelectedLeft = null;
+      freshStep = makeStepObj({ isRetest: true, prompt: "【重測】請重新將左排觀念與右排對應式子完成 4 條連線：", type: "connect", hint: curStep.hint, hint2: curStep.hint2, logHtml: curStep.logHtml });
+    } else if (typeof curStep.retestFactory === "function") {
+      freshStep = curStep.retestFactory(curStep.ans);
+    } else {
+      freshStep = makeStepObj({ ...curStep, isRetest: true, _shuffledOpts: curStep.options ? shuffle(curStep.options) : null });
+    }
+    p.steps[p.stepIdx] = freshStep; p.slotVal = ""; p.selectedChoice = null;
+    p.stepFeedbackClass = "success";
+    p.stepFeedbackHtml = `✓ 答對了！因為剛才這題曾答錯，已為你換上<strong>不同數據／排列的同題型</strong>重測（免重做整個小關卡），一次答對即可過關！`;
+    renderGuidedStage(false); return;
+  }
+
+  p.stepFeedbackHtml = ""; p.stepFeedbackClass = "";
+  if (curStep.type === "connect") p.connLeft.forEach(it => p.logs.push(it.log));
+  else p.logs.push(curStep.logHtml);
+  p.answeredSteps.push(studentAnswerDisplay);
+
+  if (curStep.isWsqSummary) state.wsqJournal["L" + state.currentLevel + "_S"] = curStep.logHtml;
+  if (curStep.hasQuestionInput && userNote) {
+    const cleanNote = userNote.replace(/</g, "&lt;");
+    p.logs.push(`【Q 我的提問筆記】${cleanNote}`);
+    p.answeredSteps.push(`提問筆記：${cleanNote}`);
+  }
+
+  p.stepIdx += 1; p.slotVal = ""; p.selectedChoice = null;
+  if (p.stepIdx >= p.steps.length) {
+    p.done = true;
+    if (rec.phases.every(ph => ph.done)) {
+      state.completedLevels[state.currentLevel] = true;
+      if (state.unlockedLevel < state.currentLevel + 1) state.unlockedLevel = state.currentLevel + 1;
+      playTone("success");
+    } else { playTone("step"); }
+  } else { playTone("step"); }
+  renderStage(false);
+}
+
+/* WSQ 筆記視窗 */
+function openWsqModal() {
+  saveCurrentScratchpad(); playTone("tap");
+  const body = document.getElementById("wsq-modal-body");
+  const wsqLevels = [
+    { lv: 2, name: "4-2.2 等比中項" },
+    { lv: 3, name: "4-2.3 等比級數公式推導" },
+    { lv: 5, name: "4-2.4 複利公式推導" }
+  ];
+  body.innerHTML = wsqLevels.map(item => {
+    const sNote = state.wsqJournal[`L${item.lv}_S`], qNote = state.wsqJournal[`L${item.lv}_Q`], done = state.completedLevels[item.lv];
+    return `
+      <div style="background:var(--bg-soft); border-radius:12px; padding:12px 14px; margin-bottom:10px; border:1px solid var(--border);">
+        <div style="font-weight:800; color:var(--terracotta); margin-bottom:5px;">第 ${item.lv} 關｜${item.name} ${done ? '<span style="color:var(--sage);">✓ 已完成</span>' : '<span style="color:var(--ink-muted);">（進行中）</span>'}</div>
+        <div style="font-size:13px; margin-bottom:4px;"><strong>📌 S 規律摘要：</strong>${sNote ? sNote : '<span style="color:var(--ink-muted);">完成 S 階段後自動收錄</span>'}</div>
+        <div style="font-size:13px;"><strong>💬 Q 我的提問／反思：</strong>${qNote ? qNote.replace(/</g, "&lt;") : '<span style="color:var(--ink-muted);">（未填寫）</span>'}</div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("wsq-modal").classList.add("show");
+}
+function closeWsqModal() { document.getElementById("wsq-modal").classList.remove("show"); }
+
+/* 第 7 關：大師認證總測驗 */
+function jumpQuiz(idx) { saveCurrentScratchpad(); playTone("tap"); state.quizIdx = idx; renderQuizStage(true); }
+function renderQuizStage(restorePad = true) {
+  const totalQ = state.quizQuestions.length, q = state.quizQuestions[state.quizIdx];
+  document.getElementById("left-tag").textContent = `第 ${state.quizAttempt} 次測驗｜${q.tag}`;
+  const subPills = document.getElementById("sub-pills");
+  subPills.innerHTML = state.quizQuestions.map((item, i) => {
+    let cls = "sub-pill";
+    if (i === state.quizIdx) cls += " active";
+    if (item.passed) cls += " done";
+    else if (item.isRetest || item.wrongCount > 0) cls += " retest";
+    else if (item.userStr) cls += " done";
+    const label = item.passed ? `Q${item.num} ✓` : (item.isRetest ? `Q${item.num} 重測` : (item.wrongCount > 0 ? `Q${item.num} 訂正` : `Q${item.num}${item.userStr ? ' · 已填' : ''}`));
+    return `<button class="${cls}" id="qz-pill-${i}" onclick="jumpQuiz(${i})">${label}</button>`;
+  }).join("");
+
+  document.getElementById("problem-stem").innerHTML = q.stem;
+  document.getElementById("diagram-box").innerHTML = q.diagHtml;
+  const passedCnt = state.quizQuestions.filter(x => x.passed).length;
+  document.getElementById("deduction-header-text").textContent = "📋 大師認證測驗狀態與思考提示";
+  document.getElementById("deduction-count").textContent = `已通過 ${passedCnt} / ${totalQ} 題`;
+  document.getElementById("deduction-list").innerHTML = state.quizFeedbackHtml || `<div class="deduction-empty">🎯 <strong>通關規則：</strong>6 題全部填妥後按「交卷批改」。答對立即鎖定；答錯給漸進式提示（不直接給答案），訂正答對後僅該題換數據重測！</div>`;
+  document.getElementById("pad-title").textContent = `✏️ Q${q.num} 專屬手寫計算區（切換題號或關卡自動保留筆跡）`;
+
+  const ansCard = document.getElementById("answer-card"), allPassed = passedCnt === totalQ;
+  const navBtns = `
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button class="mini-btn" onclick="jumpQuiz(${Math.max(0, state.quizIdx - 1)})" ${state.quizIdx === 0 ? 'disabled style="opacity:0.4"' : ''}>← 上題</button>
+      <button class="mini-btn" onclick="jumpQuiz(${Math.min(totalQ - 1, state.quizIdx + 1)})" ${state.quizIdx === totalQ - 1 ? 'disabled style="opacity:0.4"' : ''}>下題 →</button>
+      ${allPassed ? `<button class="btn-action outline" onclick="retryNewQuiz()">🎲 重新抽整份新題</button>` : `<button class="btn-action sage" onclick="submitFullQuiz()">🏆 交卷批改</button>`}
+    </div>
+  `;
+  const qBadgeCls = q.passed ? "step-badge passed-badge" : (q.isRetest ? "step-badge retest-badge" : "step-badge");
+  const qBadgeTxt = q.passed ? `✓ Q${q.num} 已通過鎖定` : (q.isRetest ? `🔁 Q${q.num} 同題型換數據重測` : `第 ${q.num} / ${totalQ} 題（計算求值）`);
+  const fbCls = q.lastMsg ? `feedback-strip show ${q.lastStatus || 'hint'}` : "feedback-strip";
+
+  ansCard.innerHTML = `
+    <div class="step-progress-bar"><span class="${qBadgeCls}">${qBadgeTxt}</span>${navBtns}</div>
+    <div class="interact-split">
+      <div>
+        <div class="socratic-prompt">${q.passed ? "本題已通過，可點選其他題號繼續完成測驗。" : "請在下方手寫區列式演算，並輸入最終答案："}</div>
+        <div class="fill-row"><span>${q.prefix || ""}</span><span class="slot-box ${q.passed ? 'locked-slot' : 'active'}" id="slot-quiz">${formatSlotValue(q.userStr)}</span><span>${q.suffix || ""}</span></div>
+        <div class="${fbCls}" id="quiz-warn">${q.lastMsg || ""}</div>
+      </div>
+      ${q.passed ? `<div style="text-align:center;font-size:13px;font-weight:800;color:var(--sage);padding:14px;background:var(--sage-light);border-radius:12px;">✓ 本題已過關</div>` : renderCompactKeypad()}
+    </div>
+  `;
+  if (restorePad) requestAnimationFrame(() => loadCanvasData(q.padData || ""));
+}
+
+function retryNewQuiz() { playTone("tap"); buildLevel7Quiz(); clearScratchpad(); renderStage(true); }
+function checkQuizItem(q) { const p = parseMathInput(q.userStr); return p.valid && p.simplified && Math.abs(p.value - q.ans) < 1e-9; }
+
+function submitFullQuiz() {
+  saveCurrentScratchpad();
+  const totalQ = state.quizQuestions.length, unans = state.quizQuestions.filter(q => !q.passed && !q.userStr);
+  if (unans.length > 0) { playTone("hint"); const warn = document.getElementById("quiz-warn"); if (warn) { warn.className = "feedback-strip show hint"; warn.innerHTML = `💡 還有 Q${unans.map(q => q.num).join("、Q")} 尚未作答喔！請完成後再交卷批改。`; } return; }
+  let logs = [], retestedNums = [], wrongNums = [];
+  for (let i = 0; i < totalQ; i++) {
+    const q = state.quizQuestions[i]; if (q.passed) continue;
+    if (checkQuizItem(q)) {
+      if (q.needsRetest) {
+        const fresh = buildQuizQuestion(q.num, q.ans, true);
+        fresh.lastStatus = "success"; fresh.lastMsg = `✓ Q${q.num} 訂正答對！已為你換上不同數據重測，請一次答對以通過本題。`;
+        state.quizQuestions[i] = fresh; retestedNums.push(q.num);
+        logs.push(`<div class="deduction-item" style="border-left-color:var(--mustard); font-size:12px;"><span>🔁 <strong>Q${q.num}：</strong>訂正答對，已換不同數據重測。</span></div>`);
+      } else { q.passed = true; q.lastStatus = "success"; q.lastMsg = `✓ 恭喜！Q${q.num} 已正式通過並鎖定。`; }
+    } else {
+      q.wrongCount += 1; q.needsRetest = true; q.lastStatus = q.wrongCount >= 2 ? "error" : "hint"; q.lastMsg = getProgressiveHint(q);
+      wrongNums.push(q.num);
+      logs.push(`<div class="deduction-item" style="border-left-color:${q.wrongCount >= 2 ? 'var(--danger)' : 'var(--mustard)'}; color:#6B4C10; font-size:12px;"><span><strong>Q${q.num}：</strong>${q.lastMsg}</span></div>`);
+    }
+  }
+  const passedCnt = state.quizQuestions.filter(x => x.passed).length;
+  if (passedCnt === totalQ) {
+    state.completedLevels[7] = true; playTone("success");
+    state.quizFeedbackHtml = `<div class="deduction-item" style="border-left-color:var(--sage); flex-direction:column; align-items:flex-start; gap:4px;"><div style="font-size:14.2px;">🎓 <strong>恭喜 ${totalQ} / ${totalQ} 全數通過，榮獲【4-2.2～4-2.4 大師認證】！</strong></div><div style="font-size:12.2px; color:#2F3344; font-weight:600;">第 7 關已正式打勾通關！</div></div>`;
+    renderStage(false);
+  } else {
+    playTone(wrongNums.length > 0 ? "hint" : "step");
+    state.quizFeedbackHtml = `<div style="font-size:12.5px; font-weight:800; color:var(--ink-main); margin-bottom:4px;">📋 目前已通過 ${passedCnt} / ${totalQ} 題${wrongNums.length ? `｜待訂正：Q${wrongNums.join("、Q")}` : ""}${retestedNums.length ? `｜待重測：Q${retestedNums.join("、Q")}` : ""}</div>${logs.join("")}`;
+    const firstPending = state.quizQuestions.findIndex(x => !x.passed);
+    if (firstPending >= 0) state.quizIdx = firstPending;
+    renderQuizStage(true);
+  }
+}
+
+/* 手寫計算紙引擎 */
+let padCtx = null, padCanvas = null, padRect = null;
+function refreshScratchpadSize() {
+  if (!padCanvas || !padCtx) return;
+  const newRect = padCanvas.getBoundingClientRect();
+  if (!newRect || newRect.width === 0 || newRect.height === 0) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), targetW = Math.floor(newRect.width * dpr), targetH = Math.floor(newRect.height * dpr);
+  if (Math.abs(padCanvas.width - targetW) > 2 || Math.abs(padCanvas.height - targetH) > 2) {
+    const prevUrl = padCanvas.width > 0 ? padCanvas.toDataURL() : "";
+    padRect = newRect; padCanvas.width = targetW; padCanvas.height = targetH;
+    padCtx.setTransform(dpr, 0, 0, dpr, 0, 0); padCtx.lineCap = "round"; padCtx.lineJoin = "round";
+    if (prevUrl) loadCanvasData(prevUrl);
+  } else { padRect = newRect; }
+}
+function initScratchpadEngine() {
+  padCanvas = document.getElementById("scratchpad-canvas"); if (!padCanvas) return;
+  padCtx = padCanvas.getContext("2d", { alpha: true }); refreshScratchpadSize(); window.addEventListener("resize", refreshScratchpadSize);
+  const blockTouch = (te) => { if (state.penOnly && te.touches && te.touches[0] && te.touches[0].touchType !== "stylus") return; if (te.cancelable) te.preventDefault(); };
+  padCanvas.addEventListener("touchstart", blockTouch, { passive: false }); padCanvas.addEventListener("touchmove", blockTouch, { passive: false });
+  let activeId = null, lastPt = null, lastMid = null;
+  function applyStyle() { padCtx.lineCap = "round"; padCtx.lineJoin = "round"; if (state.padTool === "eraser") { padCtx.globalCompositeOperation = "destination-out"; padCtx.strokeStyle = "rgba(0,0,0,1)"; padCtx.lineWidth = 22; } else { padCtx.globalCompositeOperation = "source-over"; padCtx.strokeStyle = state.padTool === "red" ? "#D95338" : "#1E2230"; padCtx.lineWidth = 2.5; } }
+  function ptOf(ev) { return { x: ev.clientX - padRect.left, y: ev.clientY - padRect.top }; }
+  padCanvas.onpointerdown = (e) => { if (state.penOnly && e.pointerType !== "pen") return; if (activeId !== null) return; if (e.cancelable) e.preventDefault(); refreshScratchpadSize(); activeId = e.pointerId; try { padCanvas.setPointerCapture(e.pointerId); } catch (err) {} const pt = ptOf(e); lastPt = pt; lastMid = pt; applyStyle(); padCtx.beginPath(); padCtx.moveTo(pt.x, pt.y); padCtx.lineTo(pt.x + 0.05, pt.y + 0.05); padCtx.stroke(); };
+  padCanvas.onpointermove = (e) => { if (e.pointerId !== activeId || !lastPt) return; if (e.cancelable) e.preventDefault(); const list = (typeof e.getCoalescedEvents === "function" && e.getCoalescedEvents().length > 0) ? e.getCoalescedEvents() : [e]; applyStyle(); padCtx.beginPath(); padCtx.moveTo(lastMid.x, lastMid.y); for (let i = 0; i < list.length; i++) { const pt = ptOf(list[i]); const mid = { x: (lastPt.x + pt.x) * 0.5, y: (lastPt.y + pt.y) * 0.5 }; padCtx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y); lastPt = pt; lastMid = mid; } padCtx.stroke(); };
+  const endStroke = (e) => { if (e.pointerId !== activeId) return; if (lastPt && lastMid) { applyStyle(); padCtx.beginPath(); padCtx.moveTo(lastMid.x, lastMid.y); padCtx.lineTo(lastPt.x, lastPt.y); padCtx.stroke(); } try { if (padCanvas.hasPointerCapture(e.pointerId)) padCanvas.releasePointerCapture(e.pointerId); } catch (err) {} activeId = null; lastPt = null; lastMid = null; saveCurrentScratchpad(); };
+  padCanvas.onpointerup = endStroke; padCanvas.onpointercancel = endStroke;
+}
+function loadCanvasData(dataUrl) { if (!padCanvas || !padCtx) return; refreshScratchpadSize(); const r = padCanvas.getBoundingClientRect(); padCtx.save(); padCtx.globalCompositeOperation = "source-over"; padCtx.clearRect(0, 0, r.width, r.height); padCtx.restore(); if (!dataUrl) return; const img = new Image(); img.onload = () => { padCtx.save(); padCtx.globalCompositeOperation = "source-over"; padCtx.drawImage(img, 0, 0, r.width, r.height); padCtx.restore(); }; img.src = dataUrl; }
+function setPadTool(tool) { state.padTool = tool; ["dark", "red", "eraser"].forEach(t => { const btn = document.getElementById("ptool-" + t); if (btn) btn.classList.toggle("active", t === tool); }); }
+function togglePenOnly() { state.penOnly = !state.penOnly; const btn = document.getElementById("ptool-penonly"); if (btn) { btn.classList.toggle("active", state.penOnly); btn.textContent = state.penOnly ? "🖊️ 僅觸控筆" : "👆 筆/手皆可"; } }
+function clearScratchpad() { if (!padCanvas || !padCtx) return; const r = padCanvas.getBoundingClientRect(); padCtx.save(); padCtx.globalCompositeOperation = "source-over"; padCtx.clearRect(0, 0, r.width, r.height); padCtx.restore(); if (state.currentLevel < 7) { const rec = state.levelStore[state.currentLevel]; if (rec && rec.phases[rec.phaseIdx]) rec.phases[rec.phaseIdx].padData = ""; } else if (state.quizQuestions[state.quizIdx]) state.quizQuestions[state.quizIdx].padData = ""; }
+
+function bootstrapApp() { try { initScratchpadEngine(); switchLevel(1); } catch (err) { const stemEl = document.getElementById("problem-stem"); if (stemEl) stemEl.textContent = "啟動時發生錯誤：" + err.message; } }
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootstrapApp);
+else bootstrapApp();
+</script>
+</body>
+</html>
