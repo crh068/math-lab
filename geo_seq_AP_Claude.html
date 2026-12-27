@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>等比數列闖關學具</title>
+<style>
+:root{--o:#e0609a;--b:#1f5fa8;--g:#2e9e5b;--r:#d94040;--bg:#fdf1f7}
+*{box-sizing:border-box}html,body{height:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;margin:0;display:flex;flex-direction:column;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:#222;overflow:hidden;font-size:18px}
+header{background:var(--o);color:#fff;padding:6px 14px;display:flex;align-items:baseline;gap:12px}header h1{margin:0;font-size:19px}header small{font-size:13px;opacity:.95}
+nav{padding:4px 10px 0}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:3px 0}
+.tab{border:2px solid var(--b);background:#fff;color:var(--b);border-radius:18px;padding:3px 12px;font-size:15px;cursor:pointer}
+.tab.on{background:var(--b);color:#fff}.tab:disabled{border-color:#bbb;color:#999;cursor:not-allowed}
+.sub .tab{border-color:var(--o);color:#a8306a;font-size:14px}.sub .tab.on{background:var(--o);color:#fff}.sub .tab:disabled{border-color:#ccc;color:#aaa}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 10px 10px}main.wide{grid-template-columns:1fr}main.wide #R{display:none}
+section{background:#fff;border-radius:12px;padding:12px;box-shadow:0 2px 6px #0002;overflow:auto;min-height:0}
+#R{display:flex;flex-direction:column;gap:8px}#qa{flex:0 0 auto}#pb{flex:1;min-height:90px;display:flex;flex-direction:column}#pb[hidden]{display:none}
+#pad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;flex:1;width:100%;min-height:80px;border:2px dashed #aab;border-radius:10px;background:#fcfcff}
+.pl{font-size:13px;color:#667;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.tl{display:flex;gap:4px;flex-wrap:wrap}.tl button{font-size:14px;min-height:32px;padding:2px 9px;border:2px solid #aab;border-radius:8px;background:#fff;touch-action:manipulation}.tl button.on{background:#e6f0fb;border-color:var(--b)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.card{border:2px solid var(--o);border-radius:12px;padding:8px;min-height:84px;cursor:pointer;text-align:center;background:#fffafd}
+.card b{font-size:18px;color:var(--b);display:block;margin-bottom:4px}.card .bk{display:none;font-size:15px}.card.f .fr{display:none}.card.f .bk{display:block}.card small{color:#555;font-size:13px;display:block}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:8px 12px;font-size:17px;border:2px solid #ccc;border-radius:10px;background:#fff;cursor:pointer}
+.opt:hover{border-color:var(--b)}.ok{background:#dff5e7!important;border-color:var(--g)!important}.no{background:#fde3e3!important;border-color:var(--r)!important}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:8px 18px;font-size:16px;cursor:pointer;margin:8px 6px 0 0}.btn.alt{background:var(--b)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.m{padding:9px;border:2px solid #ccc;border-radius:10px;background:#fff;font-size:16px;text-align:center;cursor:pointer;margin:4px 0}.m.sel{border-color:var(--b);background:#e6f0fb}.m.dn{border-color:var(--g);background:#dff5e7;cursor:default}
+input{-webkit-user-select:text;user-select:text}input.num{font-size:20px;width:120px;padding:5px;border:2px solid #889;border-radius:8px;text-align:center}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:300px;margin:8px 0}.kp button{height:42px;font-size:20px;border:2px solid #889;border-radius:10px;background:#fff;touch-action:manipulation}.kp button:active{background:#dde}.kp .go{grid-column:span 3;background:var(--g);color:#fff;border-color:var(--g);font-size:18px}
+.q{margin:6px 0;font-size:18px}.prog{color:#667;font-size:14px}.hint{background:#fff6d6;border:1px solid #e8c84a;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:15px}
+.done{color:#2e7d4f;font-size:15px;margin:4px 0}.res{text-align:center;padding:8px}
+.ph{display:inline-block;border-radius:12px;padding:1px 10px;font-size:14px;color:#fff;margin-bottom:4px}.ph.W{background:#2a7fc4}.ph.S{background:#2e9e5b}.ph.Q{background:#d77a1d}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cp{border:2px solid var(--b);border-radius:8px;padding:2px 8px;text-align:center;min-width:48px}.cp b{display:block;font-size:19px}.cp i{font-size:13px;color:#557;font-style:normal}
+sub,sup{font-size:.7em;line-height:0}sub{vertical-align:sub}sup{vertical-align:super}
+.fq{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.15;margin:0 2px}.fq span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+</style></head><body>
+<header><h1>✖️ 等比數列闖關學具</h1><small>數學(Ⅰ) 4-2.1 等比數列｜iPad 橫向單一畫面</small></header>
+<nav id="nav"></nav>
+<main id="main"><section id="L"></section><section id="R"><div id="qa"></div><div id="pb" hidden><div class="pl"><span>✍️ 手寫計算區</span><span class="tl"><button class="on" data-c="#111" style="color:#111" onclick="tool(this)">● 黑</button><button data-c="#d62828" style="color:#d62828" onclick="tool(this)">● 紅</button><button data-c="#1f5fc4" style="color:#1f5fc4" onclick="tool(this)">● 藍</button><button data-c="E" onclick="tool(this)">🧽 橡皮擦</button><button onclick="undo()">↶ 返回</button><button onclick="clr()">清除</button></span></div><canvas id="pad"></canvas></div></section></main>
+<script>
+const $=s=>document.querySelector(s);
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[ri(0,a.length-1)],ng=v=>v<0?'−'+(-v):''+v,uq=a=>[...new Set(a)];
+const M=t=>String(t).replace(/\[\[([^\/\]]+)\/([^\]]+)\]\]/g,'<span class="fq"><span>$1</span><span>$2</span></span>').replace(/_\{([^}]+)\}|_(\w)/g,(m,a,b)=>`<sub>${a||b}</sub>`).replace(/\^\{([^}]+)\}|\^(\w)/g,(m,a,b)=>`<sup>${a||b}</sup>`);
+const an=k=>`a_{${k}}`,ar=(a,d,n)=>Array.from({length:n},(_,i)=>a+i*d);
+const mc=(q,a,w,h,x={})=>({t:'c',q,o:uq([a,...w]).slice(0,4),a:0,h,...x});
+const mn=(q,a,w,h,x={})=>{let o=uq([a,...w].map(ng));for(let k=1;o.length<4;k++)o=uq([...o,ng(a+k)]);return{t:'c',q,o:o.slice(0,4),a:0,h,calc:1,...x}};
+const nu=(q,a,h,x={})=>({t:'n',q,a,h,...x});
+const mx=(num,q,a,w,h,x={})=>num?nu(q,a,h,x):mn(q,a,w,h,x);
+const sumAP=(a1,d,n)=>n*(2*a1+(n-1)*d)/2;
+const P0=()=>{const a1=ri(1,12),d=pk([2,3,4,5,-2,-3]),n=ri(5,9);return{a1,d,n,an:a1+(n-1)*d,S:sumAP(a1,d,n)}};
+/* ---------- 示意圖 ---------- */
+const sb=s=>String(s).replace(/[0-9]/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]).replace('n','ₙ').replace('m','ₘ');
+const fgBox=(v,c)=>`<div style="font-size:14px;color:#667;margin-top:6px">${c}</div>${v}`;
+const fgBoard=()=>{let s='<svg viewBox="0 0 330 180" style="width:100%;max-width:360px">';for(let i=0;i<8;i++)for(let j=0;j<8;j++)s+=`<rect x="${10+j*20}" y="${10+i*20}" width="20" height="20" fill="${(i+j)%2?'#555':'#f1e3c0'}"/>`;
+ [1,2,4,8].forEach((v,j)=>s+=`<text x="${20+j*20}" y="24" text-anchor="middle" font-size="11" fill="${j%2?'#fff':'#222'}">${v}</text>`);
+ return s+'<text x="185" y="30" font-size="14">第 1 格：1 粒</text><text x="185" y="54" font-size="14">第 2 格：2 粒</text><text x="185" y="78" font-size="14">第 3 格：4 粒</text><text x="185" y="102" font-size="14">第 4 格：8 粒 …</text><text x="185" y="140" font-size="13" fill="#d94040">（棋盤共 64 格）</text></svg>'};
+const fgChain=(ls,hi)=>{const n=ls.length;let s=`<svg viewBox="0 0 ${n*100+10} 84" style="width:100%;max-width:${n*100+20}px">`;ls.forEach((l,i)=>{const x=10+i*100;s+=`<rect x="${x}" y="36" width="58" height="34" rx="6" fill="${i===hi?'#ffe9a8':'#e6f0fb'}" stroke="#1f5fa8" stroke-width="2"/><text x="${x+29}" y="59" text-anchor="middle" font-size="17">${l}</text>`;
+ if(i<n-1)s+=`<line x1="${x+60}" y1="53" x2="${x+96}" y2="53" stroke="#d94040" stroke-width="2"/><polygon points="${x+99},53 ${x+90},48 ${x+90},58" fill="#d94040"/><text x="${x+79}" y="44" text-anchor="middle" font-size="15" fill="#d94040">×r</text>`});return s+'</svg>'};
+const cpl=(v,l)=>`<div class="chips">${v.map((x,i)=>`<div class="cp"><b>${x}</b><i>${M(l[i]||'')}</i></div>`).join('')}</div>`;
+/* ---------- 題目產生器 ---------- */
+const geo=(a1,r,n)=>Array.from({length:n},(_,i)=>a1*r**i);
+const SQ=(a,e)=>a.map(ng).join('，')+(e?'，…':'');
+const rr=r=>ng(r),pwt=(b,k)=>`${b<0?'(':''}${ng(b)}${b<0?')':''}^${k}`;
+const defAP=()=>mc('等差數列：任意相鄰兩項的什麼都相等？','差（後一項減前一項）',['商（後一項除以前一項）','和','積'],['想想「等差」兩個字：差是什麼？']);
+const fAP=()=>mc('等差數列的一般項公式是？','a_n = a_1 ＋ (n−1)d',['a_n = a_1 × d^{n−1}','a_n = a_1 ＋ nd','a_n = a_1 ＋ (n＋1)d'],['等差：從第 1 項出發，走 (n−1) 步，每步「加」d']);
+const pw=(num)=>{const b=pk([2,3,5,-2,-3]),k=pk([2,3,4]),v=b**k,t=`${pwt(b,k)} = ？`;return mx(num,t,v,[Math.abs(v),b*k,v+b],['k 次方就是 k 個 b 連乘','負數的奇次方是負、偶次方是正'],{m:{type:'pw',b,k,v}})};
+const apT=(num)=>{const a1=ri(1,9),d=pk([2,3,-2]),k=ri(4,7),v=a1+(k-1)*d;return mx(num,`等差數列首項 a_1 = ${a1}，公差 d = ${ng(d)}，則 ${an(k)} = ？`,v,[a1+k*d,a1+(k-2)*d,a1*d**(k-1)],['等差：a_n = a_1 ＋ (n−1)d','先算 (n−1) 乘上 d，再加首項'],{m:{type:'apT',a1,d,k,v}})};
+const isgeo=()=>{const ty=pk([0,0,1,2]);let b,ok=ty==0;if(ty==0){const r=pk([2,3,-2,4]),a1=ri(1,4);b=geo(a1,r,5)}else if(ty==1){const a1=ri(1,9),d=pk([2,3,4,-2]);b=ar(a1,d,5)}else{const r=pk([2,3]),a1=ri(1,3);b=geo(a1,r,5);const j=ri(2,4);b[j]+=pk([1,2])}
+ return mc(`數列 ${SQ(b)} 是等比數列嗎？`,ok?'是等比數列':'不是等比數列',[ok?'不是等比數列':'是等比數列'],['算算每個「後一項 ÷ 前一項」是不是都一樣','只要有一個商不同，就不是等比數列'],{calc:1,m:{type:'isgeo',b,ok}})};
+const ratio=(num)=>{const r=pk([2,3,4,5,-2,-3]),a1=ri(1,4),b=geo(a1,r,5),t=`數列 ${SQ(b)}，公比 r = ？`;return mx(num,t,r,[-r,b[1]-b[0],r+1],['公比 = 後一項 ÷ 前一項（不是後減前）','拿第 2 項 ÷ 第 1 項，注意正負號'],{m:{type:'ratio',b,r}})};
+const nextT=(num)=>{const r=pk([2,3,4,-2]),a1=ri(1,4),b=geo(a1,r,5),t=`數列 ${SQ(b.slice(0,4))}，…，第 5 項是？`,v=b[4];return mx(num,t,v,[b[3]+(b[3]-b[2]),b[3]*r+1,b[3]*2],['先求公比：後一項 ÷ 前一項','第 5 項 = 第 4 項 × 公比'],{m:{type:'nextT',b,v}})};
+const ratioFr=()=>{const p=pk([2,3,5,10]),c=p==10?1:ri(1,5),neg=Math.random()<.5,t4=[c*p**3,c*p**2,c*p,c].map((v,i)=>neg&&i%2?-v:v),f=q=>`[[1/${q}]]`,ans=`${neg?'−':''}${f(p)}`;
+ return mc(`數列 ${SQ(t4)}，公比 r = ？`,ans,[`${neg?'':'−'}${f(p)}`,`${p}`,`${neg?'−':''}${f(p+1)}`],['公比 = 後一項 ÷ 前一項；後一項比前一項小，公比會是分數','第 2 項 ÷ 第 1 項，再約分；注意正負號'],{calc:1,m:{type:'ratioFr',t4,p,neg}})};
+const nPow=()=>{const r=pk([2,3,-2]),nmax=r==3?5:6,n=ri(4,nmax),a1=ri(1,4);return{r,n,a1,v:a1*r**(n-1)}};
+const aN=(num)=>{const{r,n,a1,v}=nPow();return mx(num,`等比數列首項 a_1 = ${a1}，公比 r = ${ng(r)}，則 ${an(n)} = ？`,v,[a1*r**n,a1*r*(n-1),a1+(n-1)*r],['用 a_n = a_1 × r^{n−1}：r 要乘幾次？','先算 r^{n−1}，再乘以首項 a_1'],{m:{type:'aN',a1,r,n,v}})};
+const fracFirst=(num)=>{const k=ri(1,3),n=ri(k+2,k+5),v=2**(n-1-k);return mx(num,`等比數列首項 a_1 = [[1/${2**k}]]，公比 r = 2，則 ${an(n)} = ？`,v,[v*2,v/2,2**(n-1)],['a_n = a_1 × r^{n−1}，先算 2^{n−1}','把 2^{n−1} 乘上分數，可以先約分'],{m:{type:'fracFirst',k,n,v}})};
+const whichT=(num)=>{const r=pk([2,3]),a1=pk([1,2,3,4]),k=ri(3,r==3?4:6),T=a1*r**k,b=geo(a1,r,3);return mx(num,`等比數列 ${SQ(b,true)}，${T} 是第幾項？`,k+1,[k,k+2,T/a1],['T = a_1 × r^{n−1}：先算 T ÷ a_1','把商寫成 r 的幾次方，再想想 n 是多少'],{m:{type:'whichT',a1,r,k,T}})};
+const aMN=(num)=>{const r=pk([2,3,-2]),m=ri(2,4),k=r==3?2:ri(2,3),n=m+k,c=ri(1,5),v=c*r**k;return mx(num,`等比數列 ${an(m)} = ${c}，公比 r = ${ng(r)}，則 ${an(n)} = ？`,v,[c*r**(n-1),c*r*k,c+k*r],['用 a_n = a_m × r^{n−m}：從第 m 項走到第 n 項，要乘幾次 r？','先算 r^{n−m}，再乘以 a_m'],{m:{type:'aMN',c,r,mm:m,n,v}})};
+const RN=()=>pk([[2,4],[2,6],[3,4],[-2,4],[-2,6],[-3,4]]);
+const findR=(num)=>{const[r,n]=RN(),a1=ri(1,3),an2=a1*r**(n-1);return mx(num,`等比數列首項 a_1 = ${a1}，${an(n)} = ${ng(an2)}，公比 r = ？`,r,[-r,r+1,an2/a1],['a_n = a_1 × r^{n−1}，先算 a_n ÷ a_1','想想：什麼數連乘 (n−1) 次，會得到這個商？'],{m:{type:'findR',a1,n,an:an2,r}})};
+const fGeo=()=>mc('等比數列的一般項公式（已知首項 a_1 與公比 r）是？','a_n = a_1 r^{n−1}',['a_n = a_1 ＋ (n−1)r','a_n = a_1 r^n','a_n = a_1 × (n−1)r'],['每往後一項就乘 r，從第 1 項走到第 n 項要走幾步？']);
+const fGeo2=()=>mc('已知第 m 項 a_m 與公比 r，求第 n 項 a_n，應該用？','a_n = a_m r^{n−m}',['a_n = a_m r^{n−1}','a_n = a_m ＋ (n−m)r','a_n = a_m r^{m−n}'],['從第 m 項走到第 n 項，要乘幾次 r？']);
+const defG=()=>mc('什麼是等比數列？','每一項都不為 0，且任意相鄰兩項的商（後一項 ÷ 前一項）都相等',['任意相鄰兩項的差都相等','每一項都是 2 的倍數','每一項都比前一項大'],['「等比」的「比」就是兩項相除','別忘了：每一項都不能是 0']);
+/* ---------- WSQ 引導 ---------- */
+const W=(g,L,q)=>({t:'w',ph:'W',grp:g,L,q});
+const gdG1=(g)=>{const G={grp:g},T=fgBox(fgBoard(),'希薩要米粒：棋盤每一格的米粒數')+cpl([1,2,4,8,16],['第1格','第2格','第3格','第4格','第5格']);
+ const A=(q,a,h,ok,L=T,ph='S')=>nu(q,a,h,{...G,L,ok,ph}),C=(q,a,w,h,ok,ph='S',L=T)=>mc(q,a,w,h,{...G,L,ok,ph});
+ const r1=pk([2,3,4,5]),a1=ri(1,4),s1=geo(a1,r1,5),r2=pk([-2,-3]),b1=ri(1,4),s2=geo(b1,r2,5),d=pk([2,3,4]),s3=ar(ri(1,6),d,5);
+ return[W(g,T,'👀 觀看：第 1 格 1 粒、第 2 格 2 粒、第 3 格 4 粒、第 4 格 8 粒……一格一格往後，你看出什麼規律？先算算看相鄰兩格的關係。'),
+ A('第 2 格 ÷ 第 1 格：2 ÷ 1 = ？',2,['用後面一格除以前面一格'],'2 ÷ 1 = 2'),A('第 3 格 ÷ 第 2 格：4 ÷ 2 = ？',2,['用後面一格除以前面一格'],'4 ÷ 2 = 2'),A('第 4 格 ÷ 第 3 格：8 ÷ 4 = ？',2,['用後面一格除以前面一格'],'8 ÷ 4 = 2'),
+ C('「後一項 ÷ 前一項」的結果，每一次都一樣嗎？','都一樣，都是 2',['都不一樣','只有第一次是 2','每次都比上次多 1'],['比較剛才算出的三個答案'],'每次的商都是 2'),
+ C('❓ 提問：這個規律和等差數列有什麼不同？','等差是「加」同一個數；這個是「乘」同一個數',['兩個都是「加」同一個數','兩個都是「乘」同一個數','等差是「乘」，這個是「加」'],['等差看的是「差」，這裡看的是「商」'],'等差：加同一個數；這個：乘同一個數','Q'),
+ C('相鄰兩項的商（後一項 ÷ 前一項）都相等的數列，叫做？','等比數列',['等差數列','無窮級數','有限數列'],['「等比」＝商（比）相等'],'這種數列叫等比數列'),
+ C('那個固定的商，稱為？','公比 r',['公差 d','首項 a_1','項數 n'],['等差的固定值叫公差，等比的固定值叫什麼？'],'固定的商 r 叫公比'),
+ A(`數列 ${SQ(s1)}，公比 r = ？`,r1,['公比 = 後一項 ÷ 前一項','拿第 2 項 ÷ 第 1 項'],`r = ${r1}`,`<div class="q">練習：數列 ${SQ(s1)}</div>`+cpl(s1.map(ng),s1.map((_,i)=>an(i+1)))),
+ A(`數列 ${SQ(s2)}，公比 r = ？`,r2,['後一項 ÷ 前一項，注意正負號','正負交替出現，公比會是負數'],`r = ${ng(r2)}`,`<div class="q">練習：數列 ${SQ(s2)}</div>`+cpl(s2.map(ng),s2.map((_,i)=>an(i+1)))),
+ C(`數列 ${SQ(s3)} 是等比數列嗎？`,'不是，相鄰兩項的商不相等',['是，公比是 '+d,'是，每項都加同一個數','不一定'],['算算每一個「後一項 ÷ 前一項」'],'商不相等，所以不是等比數列','S',`<div class="q">想一想：這是等差數列，也是等比數列嗎？</div>`+cpl(s3.map(ng),s3.map((_,i)=>an(i+1)))),
+ C('❓ 提問：等比數列的每一項可以是 0 嗎？為什麼？','不可以，因為「後一項 ÷ 前一項」不能除以 0',['可以，0 也是一個數','可以，只要公比是 0','不可以，因為 0 不是整數'],['想想除法：除數可以是 0 嗎？'],'每一項都不能是 0','Q')]};
+const gdG2=(g)=>{const G={grp:g},ls=[1,2,3,4].map(i=>'a'+sb(i)),T=fgBox(fgChain(ls),'每往後一項，就再乘以 r'),r=pk([2,3,-2]),n=ri(4,r==3?4:5),a1=ri(1,3),v=a1*r**(n-1);
+ const E=(q,a,h,ok)=>nu(q,a,h,{...G,L:T,ok,ph:'S'}),C=(q,a,w,h,ok,ph='S')=>mc(q,a,w,h,{...G,L:T,ok,ph}),L2=`<div class="q">首項 a_1 = ${a1}，公比 r = ${ng(r)}，求 ${an(n)}。</div>`,B=(q,a,h,ok)=>nu(q,a,h,{...G,L:L2,ok,ph:'S'});
+ return[W(g,T,'👀 觀看：每往後一項，就再乘以 r。從第 1 項出發，要走到第 2 項、第 3 項……各要乘幾次 r？'),
+ E('a_2 = a_1 × r = a_1 r^(＿)，括號內的指數是？',1,['從 a_1 走到 a_2，乘了 1 個 r'],'a_2 = a_1 r^1'),
+ E('a_3 = a_2 × r = (a_1 × r) × r = a_1 r^(＿)，指數是？',2,['a_1 乘了幾個 r？數一數'],'a_3 = a_1 r^2'),
+ E('a_4 = a_3 × r = a_1 r^(＿)，指數是？',3,['a_3 已經有 2 個 r，再乘一個 r'],'a_4 = a_1 r^3'),
+ E('a_5 = a_4 × r = a_1 r^(＿)，指數是？',4,['沿用上一題的規律往下推'],'a_5 = a_1 r^4'),
+ C('❓ 提問：觀察 a_2、a_3、a_4、a_5 的指數 1、2、3、4，指數和項數 n 有什麼關係？','指數比項數少 1',['指數和項數相同','指數比項數多 1','指數是項數的 2 倍'],['第 5 項的指數是 4，第 4 項的指數是 3……'],'指數 = 項數 − 1','Q'),
+ C('所以第 n 項 a_n = ？','a_n = a_1 r^{n−1}',['a_n = a_1 r^n','a_n = a_1 ＋ (n−1)r','a_n = a_1 × (n−1)r'],['指數是 n − 1'],'a_n = a_1 r^{n−1}'),
+ C('❓ 提問：和等差數列 a_n = a_1 ＋ (n−1)d 比一比，相同點與不同點是？','兩者都走 (n−1) 步：等差每步「加 d」，等比每步「乘 r」',['兩者都走 n 步','等差每步「乘 d」，等比每步「加 r」','兩者完全相同'],['都是從第 1 項出發，往後走幾步？每一步做什麼運算？'],'都走 (n−1) 步；等差加 d，等比乘 r','Q'),
+ B('試試看：從第 1 項走到第 n 項，要乘幾次 r？',n-1,['走了幾步？項數 n 減 1'],`要乘 ${n-1} 次 r`),
+ B(`r^{n−1} = (${ng(r)})^${n-1} = ？`,r**(n-1),['連乘：${n-1} 個 r 相乘'.replace('${n-1}',n-1),'負數的奇次方是負、偶次方是正'],`r^{n−1} = ${ng(r**(n-1))}`),
+ B('a_n = a_1 × r^{n−1} = ？',v,['首項 a_1 乘上上一步的結果'],`${an(n)} = ${ng(v)}`)]};
+const gdG3=(g)=>{const G={grp:g},r=pk([2,3]),m=ri(2,3),k=r==3?2:ri(2,3),n=m+k,c=ri(1,5),labs=[];for(let i=m;i<=n;i++)labs.push('a'+sb(i));
+ const T=`<div class="q">已知第 ${m} 項 a_{${m}} = ${c}，公比 r = ${r}，求 a_{${n}}。</div>`+fgBox(fgChain(labs,0),`從第 ${m} 項直接往後乘`);
+ const[rb,nb]=RN(),a1=ri(1,3),anb=a1*rb**(nb-1),T2=`<div class="q">首項 a_1 = ${a1}，a_{${nb}} = ${ng(anb)}，求公比 r。</div>`;
+ const S=(q,a,h,ok)=>nu(q,a,h,{...G,L:T,ok,ph:'S'}),C=(q,a,w,h,ok,ph='S')=>mc(q,a,w,h,{...G,L:T,ok,ph}),S2=(q,a,h,ok)=>nu(q,a,h,{...G,L:T2,ok,ph:'S'});
+ return[W(g,T,'👀 觀看：只知道第 m 項和公比，沒有首項。不必回到第 1 項，可以直接從第 m 項往後乘 r。'),
+ S(`從第 ${m} 項走到第 ${n} 項，要乘幾次 r？`,k,['走了幾步？項數相減'],`要乘 ${k} 次 r`),S(`r^(＿) = ${r}^${k} = ？`,r**k,[`${k} 個 ${r} 連乘`],`${r}^${k} = ${r**k}`),S(`a_{${n}} = a_{${m}} × r^{${k}} = ${c} × (上一步結果) = ？`,c*r**k,['第 m 項乘上剛才算出的 r 的次方'],`a_{${n}} = ${c*r**k}`),
+ C('❓ 提問：為什麼這裡可以不用先求出 a_1？','只要知道某一項和公比，就能往後推',['因為 a_1 一定是 1','因為公比可以不知道','因為每一項都相同'],['想想剛才的步驟用到了哪些已知數'],'只需某一項與公比','Q'),
+ C('一般地，已知 a_m 與公比 r，則 a_n = ？','a_n = a_m r^{n−m}',['a_n = a_m r^{n−1}','a_n = a_m ＋ (n−m)r','a_n = a_m r^{m−n}'],['從第 m 項走到第 n 項，乘了幾次 r？'],'a_n = a_m r^{n−m}'),
+ C('❓ 提問：當 m = 1 時，公式 a_n = a_m r^{n−m} 會變成什麼？','a_n = a_1 r^{n−1}（就是前一關的公式）',['a_n = a_1 r^n','a_n = a_1 ＋ (n−1)r','a_n = r^{n−1}'],['把 m 換成 1 代進去'],'m = 1 時就是 a_n = a_1 r^{n−1}','Q'),
+ W(g,T2,'👀 觀看：已知首項和第 n 項，想求公比。先用 a_n = a_1 r^{n−1} 找出 r^{n−1}。'),
+ S2(`r^{${nb-1}} = a_{${nb}} ÷ a_1 = ${ng(anb)} ÷ ${a1} = ？`,anb/a1,['第 n 項除以首項'],`r^{${nb-1}} = ${ng(anb/a1)}`),
+ S2(`什麼數連乘 ${nb-1} 個，會得到 ${ng(anb/a1)}？公比 r = ？`,rb,['試試看：2、3、…，或負數','記得乘方的正負號規則'],`r = ${ng(rb)}`)]};
+/* ---------- 關卡資料 ---------- */
+const V0=[['等差數列','相鄰兩項的差都相等'],['公差 d','後一項減前一項'],['乘方 r^k','k 個 r 連乘'],['a_n = a_1 ＋ (n−1)d','等差數列的一般項'],['首項 a_1','第 1 項'],['項數 n','共有幾項']];
+const mpR=()=>{const o=[],s=new Set;while(o.length<3){const r=pk([2,3,4,5,-2,-3]);if(!s.has(r)){s.add(r);o.push([`${SQ(geo(ri(1,4),r,4),true)}`,`公比 r = ${ng(r)}`])}}return o};
+const mpN=()=>{const o=[],s=new Set;while(o.length<3){const{r,n,a1,v}=nPow();if(!s.has(v)){s.add(v);o.push([`a_1 = ${a1}，r = ${ng(r)}，n = ${n}`,`a_n = ${ng(v)}`])}}return o};
+const mpM=()=>{const o=[],s=new Set;while(o.length<3){const r=pk([2,3,-2]),m=ri(2,4),k=r==3?2:ri(2,3),c=ri(1,5),v=c*r**k;if(!s.has(v)){s.add(v);o.push([`a_{${m}} = ${c}，r = ${ng(r)}，n = ${m+k}`,`a_n = ${ng(v)}`])}}return o};
+const L=[
+{k:'先備複習',ic:'📘',sg:['ch','mp','fl'],c:[['等差數列','相鄰兩項的差都相等','a_n = a_1 ＋ (n−1)d'],['乘方','r^k 表示 k 個 r 連乘','例：2^3 = 2 × 2 × 2 = 8'],['負數的乘方','奇次方是負、偶次方是正','(−2)^3 = −8，(−2)^2 = 4'],['為什麼複習','等比數列用「乘」，會一直用到乘方','先熟悉再進入']],
+ ch:[[defAP],[fAP],[()=>pw()]],mp:V0,fl:[[()=>pw(1)],[()=>apT(1)]]},
+{k:'認識等比數列',ic:'🎲',sg:['gd','ch','mp','fl'],cm:1,nm:{gd:'WSQ 推演'},c:[['引子','西洋棋發明者希薩向國王要米粒：第 1 格 1 粒、第 2 格 2 粒、第 3 格 4 粒、第 4 格 8 粒……','共 64 格，國王算了很久才知道米粒多到給不起'],['WSQ 學習法','W 觀看（Watch）→ S 摘要（Summarize）→ Q 提問（Question）','一步一步自己發現規律'],['比一比','等差：相鄰兩項的差一樣','這個規律是什麼？進入引導一起發現']],
+ gd:()=>gdG1(0),ch:[[defG],[isgeo],[()=>ratioFr()]],mp:mpR,fl:[[()=>ratio(1)],[()=>ratio(1)],[()=>nextT(1)]]},
+{k:'一般項公式①',ic:'✖️',sg:['gd','ch','mp','fl'],cm:1,nm:{gd:'WSQ 推演'},c:[['回想等差','a_n = a_1 ＋ (n−1)d：走 (n−1) 步，每步「加」d','等比每一步會怎麼樣？'],['乘方','r^k 表示 k 個 r 連乘','這一關會用在 a_2、a_3、a_4……'],['目標','自己推出等比數列的一般項公式','從 a_2、a_3、a_4 找規律']],
+ gd:()=>gdG2(0),ch:[[fGeo],[()=>aN()],[()=>fracFirst()]],mp:mpN,fl:[[()=>aN(1)],[()=>fracFirst(1)],[()=>whichT(1)]]},
+{k:'一般項公式②與公比',ic:'🔁',sg:['gd','ch','mp','fl'],cm:1,nm:{gd:'WSQ 推演'},c:[['回想公式①','a_n = a_1 r^{n−1}','從第 1 項出發'],['新問題','只知道第 m 項，沒有 a_1，怎麼求第 n 項？','在引導中自己推出公式②'],['反求公比','已知首項 a_1 與第 n 項 a_n，求 r','要用到乘方的逆向思考']],
+ gd:()=>gdG3(0),ch:[[fGeo2],[()=>aMN()],[()=>findR()]],mp:mpM,fl:[[()=>aMN(1)],[()=>findR(1)],[()=>whichT(1)]]},
+{k:'綜合小測驗',ic:'🏆',sg:['qz'],c:[['等比數列','相鄰兩項的商（後一項 ÷ 前一項）都相等，公比 r','每一項都不為 0'],['公式①','a_n = a_1 r^{n−1}','已知首項與公比'],['公式②','a_n = a_m r^{n−m}','已知某一項 a_m 與公比'],['通關方式','每題立即回饋；答錯會給逐步加深的提示','答錯的題型要以同類型新題重測，第一次答對才算通過']]}];
+L[4].qz=()=>[[isgeo],[()=>ratio(1)],[()=>aN()],[()=>fracFirst(1)],[()=>aMN()],[()=>findR(1)]];
+const NM={ch:'選擇題',mp:'配對',fl:'填充',fm:'一般項公式',gd:'引導推演',qz:'綜合小測'};
+let S0={lv:0,st:0,done:[0,0,0,0,0]},g={};
+try{const d=JSON.parse(localStorage.getItem('gs42')||'null');if(d)S0.done=d}catch(e){}
+const save=()=>{try{localStorage.setItem('gs42',JSON.stringify(S0.done))}catch(e){}};
+const need=i=>L[i].sg.length,lock=i=>i>0&&S0.done[i-1]<need(i-1);
+const go=(lv,st)=>{S0.lv=lv;S0.st=st;g={};render()};
+function render(){const lv=L[S0.lv];
+ $('#nav').innerHTML='<div class="tabs">'+L.map((l,i)=>`<button class="tab ${i==S0.lv?'on':''}" ${lock(i)?'disabled':''} onclick="go(${i},0)">${lock(i)?'🔒':l.ic} ${l.k}${S0.done[i]>=need(i)?' ✅':''}</button>`).join('')+'</div><div class="tabs sub">'+
+ ['📖 認識',...lv.sg.map((k,j)=>'①②③④'[j]+' '+((lv.nm||{})[k]||NM[k]))].map((t,j)=>`<button class="tab ${j==S0.st?'on':''}" ${j>0&&S0.done[S0.lv]<j-1?'disabled':''} onclick="go(${S0.lv},${j})">${j>0&&S0.done[S0.lv]<j-1?'🔒 ':''}${t}${j>0&&S0.done[S0.lv]>=j?' ✔':''}</button>`).join('')+'</div>';
+ const k=S0.st?lv.sg[S0.st-1]:'learn';
+ $('#main').className=k=='learn'||(k=='mp'&&!lv.cm)?'wide':'';
+ pad(false);({learn,mp:match}[k]||(()=>run(k)))()}
+const Lh=h=>$('#L').innerHTML=h,Qh=h=>$('#qa').innerHTML=h;
+function learn(){const lv=L[S0.lv];
+ Lh(`<div class="grid">`+lv.c.map(u=>`<div class="card" onclick="this.classList.toggle('f')"><div class="fr"><b>${M(u[0])}</b><small>（點一下翻面）</small></div><div class="bk"><b style="font-size:16px">${M(u[0])}</b>${M(u[1])}<small>${M(u[2])}</small></div></div>`).join('')+`</div><div class="prog" style="margin-top:8px">學習路徑：認識 → ${lv.sg.map(k=>(lv.nm||{})[k]||NM[k]).join(' → ')}</div><button class="btn" onclick="go(S0.lv,1)">我記好了，開始闖關 ▶</button>`)}
+function res(ok,txt){const st=S0.st;if(ok){S0.done[S0.lv]=Math.max(S0.done[S0.lv],st);save()}
+ let nx='';if(ok)nx=st<need(S0.lv)?`<button class="btn" onclick="go(S0.lv,${st+1})">下一關 ▶</button>`:S0.lv<4?`<button class="btn" onclick="go(${S0.lv+1},0)">解鎖下一單元：${L[S0.lv+1].k} ▶</button>`:'<h3>🏆 全部通關！</h3>';
+ $('#main').className='wide';pad(false);
+ Lh(`<div class="res"><h2>${ok?'✅ 通過':'❌ 未通過'}</h2><p>${txt}</p>${nx}<button class="btn alt" onclick="go(S0.lv,${st})">${ok?'再玩一次':'重新出題再挑戰'}</button>${ok?'':`<button class="btn alt" onclick="go(S0.lv,0)">回去複習</button>`}</div>`)}
+const mkI=t=>{const f=pk(t),x=typeof f=='function'?f():f;if(x.t=='c'){const a=x.o[x.a],o=sh(x.o);return{...x,o,a:o.indexOf(a),tier:t}}return{...x,tier:t}};
+function build(k){const lv=L[S0.lv];if(k=='gd')return lv.gd().map(x=>{if(x.t!='c')return x;const a=x.o[x.a],o=sh(x.o);return{...x,o,a:o.indexOf(a)}});
+ return (k=='qz'?lv.qz():lv[k]).map(mkI)}
+const GEN=['先把題目的已知條件一項一項寫出來','先寫出要用的公式，再代入數字，最後才計算'];
+const hintOf=(x,w)=>{const l=[...(Array.isArray(x.h)?x.h:[x.h||'再想想題目的條件']),...GEN];return l[Math.min(w-1,l.length-1)]};
+function run(k){
+ if(!g.it){g.it=build(k);g.i=0;g.err=0;g.w=0;g.wr=[];g.ok=false;g.hint='';g.rt=0;g.gd=k=='gd'}
+ const n=g.it.length;
+ if(g.i>=n)return res(true,g.gd?`完成引導推演（共 ${n} 步，過程中答錯 ${g.err} 次，已用提示修正）。`:`完成！答錯過的題型已用同類型新題重測 ${g.rt} 次，每個題型都第一次就答對了。`);
+ const x=g.it[g.i];
+ const dl=g.gd?g.it.filter((y,j)=>y.grp!==undefined&&y.grp===x.grp&&j<g.i+(g.ok?1:0)&&y.ok):[],dn=(dl.length>8?'<div class="done">⋮（前面的步驟已完成）</div>':'')+dl.slice(-8).map(y=>`<div class="done">✔ ${M(y.ok)}</div>`).join('');
+ $('#main').className='';
+ Lh(`<div class="prog">第 ${g.i+1} / ${n} ${g.gd?'步':'題'}　${g.gd?`答錯 ${g.err} 次`:(x.rt?'🔁 同類型新題':'')}</div>${M(x.L||'')}${dn}`);
+ let q=(x.ph?`<div class="ph ${x.ph}">${{W:'👀 觀看 Watch',S:'✍️ 摘要 Summarize',Q:'❓ 提問 Question'}[x.ph]}</div>`:'')+`<div class="q">${M(x.q)}</div>`;
+ if(x.t=='w'){Qh(q+`<button class="btn" onclick="nxt2()">我看完了，繼續 ▶</button>`);pad(false);return}
+ if(x.t=='c')q+=x.o.map((t,j)=>{let c='';if(g.ok&&j===x.a)c='ok';else if(g.wr.includes(j))c='no';return `<button class="opt ${c}" ${g.ok||g.wr.includes(j)?'disabled':''} onclick="pick(${j})">${M(t)}</button>`}).join('');
+ else q+=`<input id="in" class="num" inputmode="none" autocomplete="off" ${g.ok?'disabled':''} value="${g.v||''}" onkeydown="if(event.key=='Enter')chk()">`+(g.ok?'':`<div class="kp">${['7','8','9','⌫','4','5','6','清除','1','2','3','±','0','確定'].map(b=>`<button onclick="key('${b}')" class="${b=='確定'?'go':''}">${b}</button>`).join('')}</div>`);
+ if(g.hint&&!g.ok)q+=`<div class="hint">❌ 還不對。💡 提示：${M(g.hint)}</div>`;
+ if(g.ok)q+=`<div class="done">✅ 正確！${!g.gd&&g.w>0?'（這個題型稍後會再出一題新的）':''}</div><button class="btn" onclick="nxt2()">${g.i+1<n||(!g.gd&&g.w>0)?'下一題':'看結果'} ▶</button>`;
+ Qh(q);pad(x.t=='n'||!!x.calc)}
+function wrong(x){g.err++;g.w++;g.hint=hintOf(x,g.w)}
+function right(x){g.ok=true;if(!g.gd&&g.w>0){g.it.push({...mkI(x.tier),rt:1});g.rt++}}
+function pick(j){const x=g.it[g.i];if(j===x.a)right(x);else{g.wr.push(j);wrong(x)}run()}
+function chk(){const x=g.it[g.i],s=($('#in').value||'').trim().replace(/[−－]/g,'-');g.v=s;const v=/^-?\d+(\.\d+)?$/.test(s)?Number(s):NaN;if(v===x.a)right(x);else wrong(x);run()}
+function key(k){const e=$('#in');if(!e||g.ok)return;let v=e.value.replace('-','−');if(k=='⌫')v=v.slice(0,-1);else if(k=='清除')v='';else if(k=='±')v=v[0]=='−'?v.slice(1):'−'+v;else if(k=='確定'){g.v=v;chk();return}else if(v.length<8)v+=k;e.value=v;g.v=v}
+function nxt2(){g.i++;g.ok=false;g.wr=[];g.w=0;g.hint='';g.v='';clr();run()}
+function match(){const lv=L[S0.lv];
+ if(!g.p){g.p=typeof lv.mp=='function'?lv.mp():sh(lv.mp).slice(0,4);{let r;do{r=sh(g.p.map((_,i)=>i))}while(r.some((v,i)=>v===i));g.r=r}g.s=null;g.dn=[];g.e=0}
+ if(g.dn.length===g.p.length)return res(g.e<=1,`全部配對完成，錯誤 ${g.e} 次（需 1 次以內）`);
+ Lh(`<div class="q">左邊選一項，再點右邊配對。　<span class="prog">錯誤 ${g.e} 次</span></div><div class="cols"><div>`+g.p.map((u,i)=>`<div class="m ${g.dn.includes(i)?'dn':''} ${g.s===i?'sel':''}" onclick="ml(${i})">${M(u[0])}</div>`).join('')+'</div><div>'+g.r.map(i=>`<div class="m ${g.dn.includes(i)?'dn':''}" onclick="mr(${i})">${M(g.p[i][1])}</div>`).join('')+'</div></div>');
+ if(lv.cm){Qh('<div class="prog">這一關需要計算，可在下方手寫區演算</div>');pad(true)}}
+function ml(i){if(g.dn.includes(i))return;g.s=i;match()}
+function mr(i){if(g.s===null||g.dn.includes(i))return;if(g.s===i)g.dn.push(i);else g.e++;g.s=null;match()}
+let dr=false,pen=false,lx=0,ly=0,rc=null,cur='#111',SK=[],stk=null;const DPR=Math.min(window.devicePixelRatio||1,2);
+function sty(x,c){x.lineWidth=(c=='E'?16:2.5)*DPR;x.lineCap='round';x.lineJoin='round';x.globalCompositeOperation=c=='E'?'destination-out':'source-over';x.strokeStyle=x.fillStyle=c=='E'?'#000':c}
+function redraw(){const c=$('#pad'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);for(const k of SK){sty(x,k.c);const P=k.p.map(q=>[q[0]*c.width,q[1]*c.height]);if(P.length==1){x.beginPath();x.arc(P[0][0],P[0][1],x.lineWidth/2,0,6.3);x.fill()}else{x.beginPath();x.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++)x.lineTo(P[i][0],P[i][1]);x.stroke()}}x.globalCompositeOperation='source-over'}
+function pad(on){$('#pb').hidden=!on;if(on){const c=$('#pad'),w=c.clientWidth,h=c.clientHeight;if(c._w!==w||c._h!==h){c.width=Math.max(1,w*DPR);c.height=Math.max(1,h*DPR);c._w=w;c._h=h;redraw()}}}
+function clr(){SK=[];redraw()}
+function undo(){SK.pop();redraw()}
+function tool(b){cur=b.dataset.c;document.querySelectorAll('.tl button[data-c]').forEach(e=>e.classList.toggle('on',e===b))}
+(function(){const c=$('#pad'),x=c.getContext('2d'),pt=e=>[(e.clientX-rc.left)/rc.width,(e.clientY-rc.top)/rc.height];
+ c.addEventListener('pointerdown',e=>{if(e.pointerType=='pen')pen=true;if(e.pointerType=='touch'&&pen)return;e.preventDefault();dr=true;rc=c.getBoundingClientRect();try{c.setPointerCapture(e.pointerId)}catch(_){}
+  const q=pt(e);stk={c:cur,p:[q]};SK.push(stk);sty(x,cur);lx=q[0]*c.width;ly=q[1]*c.height;x.beginPath();x.arc(lx,ly,x.lineWidth/2,0,6.3);x.fill();x.globalCompositeOperation='source-over'});
+ c.addEventListener('pointermove',e=>{if(!dr)return;e.preventDefault();sty(x,stk.c);const ev=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const q0 of ev.length?ev:[e]){const q=pt(q0);stk.p.push(q);const a=q[0]*c.width,b=q[1]*c.height;x.beginPath();x.moveTo(lx,ly);x.lineTo(a,b);x.stroke();lx=a;ly=b}x.globalCompositeOperation='source-over'});
+ const u=()=>{dr=false};c.addEventListener('pointerup',u);c.addEventListener('pointercancel',u);
+ ['touchstart','touchmove','gesturestart','contextmenu','selectstart','dblclick'].forEach(n=>c.addEventListener(n,e=>e.preventDefault(),{passive:false}))})();
+render();
+</script></body></html>
