@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>常用對數工坊 Studio Log10｜2-3 常用對數及其應用（蘇格拉底 × WSQ）</title>
+<style>
+  :root {
+    --bg-cream: #FAF6F0;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F3ECE1;
+    --ink-main: #2F3344;
+    --ink-muted: #6C7085;
+    --terracotta: #D96B4F;
+    --terracotta-light: #FBEAE5;
+    --sage: #52917A;
+    --sage-light: #E4F3EC;
+    --mustard: #DF9E32;
+    --mustard-light: #FDF3DF;
+    --lavender: #76689E;
+    --lavender-light: #EFEBF7;
+    --danger: #D1495B;
+    --danger-light: #FCEBEC;
+    --border: #E3DBD0;
+    --shadow-sm: 0 3px 10px rgba(47, 51, 68, 0.06);
+    --radius-lg: 16px;
+    --c-char: #C84B31;   /* 首數 n：赤陶橘紅 */
+    --c-mant: #1B7F5C;   /* 尾數 α：翡翠森林綠 */
+    --c-exp:  #6C4AB6;   /* 次方/位數：皇家紫 */
+    --c-warn: #B26E12;
+  }
+
+  .cc { color: var(--c-char) !important; font-weight: 800; }
+  .cm { color: var(--c-mant) !important; font-weight: 800; }
+  .ce { color: var(--c-exp)  !important; font-weight: 800; }
+  .cw { color: var(--c-warn) !important; font-weight: 800; }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input, textarea {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: "PingFang TC", "Noto Sans TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--ink-main);
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .top-header {
+    height: 54px;
+    padding: 0 14px;
+    background: linear-gradient(90deg, #F3ECE0 0%, #EAE1D2 100%);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .brand-box { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .brand-badge {
+    width: 38px; height: 36px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--terracotta), var(--mustard));
+    color: #fff; font-weight: 800; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-title { font-size: 15px; font-weight: 800; line-height: 1.15; }
+  .brand-sub { font-size: 11px; color: var(--ink-muted); }
+
+  .level-pills {
+    display: flex; align-items: center; gap: 5px;
+    overflow-x: auto; padding: 2px; scrollbar-width: none;
+  }
+  .level-pills::-webkit-scrollbar { display: none; }
+  .lv-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 9px; border-radius: 99px;
+    border: 1.5px solid transparent;
+    background: rgba(255,255,255,0.72);
+    color: var(--ink-main); font-size: 12.5px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; font-family: inherit;
+    transition: 0.15s;
+  }
+  .lv-pill.active { background: var(--bg-card); border-color: var(--terracotta); color: var(--terracotta); box-shadow: var(--shadow-sm); }
+  .lv-pill.active .lv-num { background: var(--terracotta); color: #fff; }
+  .lv-pill.completed .lv-num { background: var(--sage); color: #fff; }
+  .lv-pill.active.completed { border-color: var(--sage); color: #1E5742; }
+  .lv-pill.locked { opacity: 0.42; cursor: not-allowed; }
+  .lv-num {
+    width: 19px; height: 19px; border-radius: 50%;
+    background: var(--bg-soft); color: var(--ink-muted);
+    font-size: 11px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .mini-btn {
+    border: 1px solid var(--border); background: var(--bg-card);
+    border-radius: 99px; padding: 5px 11px;
+    font-size: 12.5px; font-weight: 700; color: var(--ink-main);
+    cursor: pointer; font-family: inherit; white-space: nowrap;
+  }
+  .mini-btn:active { transform: scale(0.96); }
+
+  /* 左右雙欄主舞台 */
+  .stage-grid {
+    flex: 1; min-height: 0;
+    display: grid; grid-template-columns: 47% 53%;
+    gap: 12px; padding: 10px 14px 12px; overflow: hidden;
+  }
+  @media (orientation: portrait), (max-width: 820px) {
+    html, body, .app-shell { height: auto; min-height: 100dvh; overflow-y: auto; }
+    .top-header { height: auto; flex-wrap: wrap; padding: 8px 12px; }
+    .stage-grid { display: flex; flex-direction: column; overflow: visible; height: auto; }
+  }
+
+  .left-pane, .right-pane {
+    display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden;
+  }
+  @media (orientation: portrait), (max-width: 820px) {
+    .left-pane, .right-pane { overflow: visible; }
+  }
+
+  .panel-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 12px 15px;
+    box-shadow: var(--shadow-sm); display: flex; flex-direction: column; min-height: 0;
+  }
+  .problem-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; margin-bottom: 6px; flex-shrink: 0; flex-wrap: wrap;
+  }
+  .tag-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 800;
+    background: var(--lavender-light); color: var(--lavender);
+  }
+  .wsq-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+  .sub-pill {
+    border: 1.5px solid var(--border); background: var(--bg-soft); color: var(--ink-muted);
+    font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 99px;
+    cursor: pointer; font-family: inherit;
+  }
+  .sub-pill.active { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+  .sub-pill.done { border-color: var(--sage); color: #1E5742; background: var(--sage-light); }
+  .sub-pill.active.done { background: var(--sage); color: #fff; border-color: var(--sage); }
+  .sub-pill.locked-sub { opacity: 0.45; cursor: not-allowed; }
+
+  .problem-stem {
+    font-size: 16.5px; font-weight: 700; line-height: 1.68; color: var(--ink-main); flex-shrink: 0;
+  }
+
+  .diagram-box {
+    margin-top: 8px; background: #FCF9F4; border: 1px solid #EAE2D3;
+    border-radius: 12px; padding: 9px 11px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 146px; flex-shrink: 0;
+  }
+  .diag-caption { font-size: 12.8px; font-weight: 800; color: var(--ink-muted); margin-bottom: 6px; }
+  .diag-grid { display: grid; gap: 8px; flex: 1; align-items: stretch; }
+  .diag-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .diag-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .diag-card {
+    border-radius: 10px; padding: 8px 6px; border: 1.6px solid var(--border);
+    background: var(--bg-card); display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between; text-align: center;
+  }
+  .diag-card.unlocked { background: #F2FAF6 !important; border-color: var(--sage) !important; }
+  .dc-title { font-size: 12.8px; font-weight: 800; color: var(--ink-main); }
+  .dc-formula {
+    font-size: 16px; font-weight: 700; padding: 4px 0; min-height: 40px;
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  }
+  .dc-note { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+
+  /* 常用對數表迷你互動表格 */
+  .log-table {
+    width: 100%; border-collapse: collapse; font-size: 13.5px;
+    background: #fff; border-radius: 8px; overflow: hidden;
+    font-family: "Times New Roman", Georgia, serif;
+  }
+  .log-table th, .log-table td {
+    border: 1px solid #DDD3C3; padding: 4px 5px; text-align: center; font-weight: 700;
+  }
+  .log-table th { background: #F3ECE1; color: #554438; font-family: inherit; font-size: 12.5px; }
+  .log-table th.diff-head { background: #EFEBF7; color: var(--lavender); }
+  .log-table td.row-head { background: #FAF6F0; color: var(--c-char); font-weight: 800; }
+  .log-table td.hl-cell { background: #FDF3DF; color: #9A3412; font-weight: 800; }
+  .log-table td.diff-cell { background: #FAF8FE; color: #5C4E85; }
+
+  /* 推演紀錄板 */
+  .deduction-board {
+    flex: 1; min-height: 0; margin-top: 8px;
+    background: var(--bg-soft); border: 1px dashed #D3C8B6;
+    border-radius: 12px; padding: 9px 11px;
+    display: flex; flex-direction: column; overflow-y: auto;
+    touch-action: pan-y; -webkit-overflow-scrolling: touch;
+  }
+  .deduction-title {
+    font-size: 13px; font-weight: 800; color: #635847;
+    margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+  }
+  .deduction-list { display: flex; flex-direction: column; gap: 6px; }
+  .deduction-item {
+    background: var(--bg-card); border-left: 4px solid var(--sage);
+    border-radius: 8px; padding: 7px 10px; font-size: 14.8px; font-weight: 700;
+    color: var(--ink-main); display: flex; align-items: center; gap: 6px;
+    flex-wrap: wrap; line-height: 1.62;
+  }
+  .deduction-item.wsq-note { border-left-color: var(--lavender); background: #FAF8FE; }
+  .deduction-empty { font-size: 13.8px; color: var(--ink-muted); padding: 5px; line-height: 1.6; }
+
+  /* 右欄作答卡 */
+  .answer-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 12px 14px;
+    box-shadow: var(--shadow-sm); flex-shrink: 0; display: flex; flex-direction: column;
+  }
+  .step-progress-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 7px; gap: 6px; flex-wrap: wrap;
+  }
+  .step-badge {
+    font-size: 13px; font-weight: 800; color: var(--terracotta);
+    background: var(--terracotta-light); padding: 4px 11px; border-radius: 99px;
+  }
+  .step-badge.wsq-s { background: var(--lavender-light); color: var(--lavender); }
+  .step-badge.wsq-q { background: var(--mustard-light); color: #8A5D0B; }
+
+  .interact-split { display: grid; grid-template-columns: 1fr 224px; gap: 12px; align-items: center; }
+  .interact-split.choice-mode { grid-template-columns: 1fr; }
+  .socratic-prompt { font-size: 16.2px; font-weight: 700; line-height: 1.7; margin-bottom: 8px; }
+  .fill-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+
+  .slot-box {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 86px; min-height: 44px; padding: 3px 12px;
+    border-radius: 10px; border: 2px solid var(--terracotta);
+    background: var(--terracotta-light); font-size: 19px; font-weight: 800;
+    color: var(--terracotta); cursor: pointer;
+    box-shadow: 0 0 0 2px rgba(217,107,79,0.16);
+  }
+
+  .compact-keypad {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: 12px; padding: 7px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  }
+  .k-btn {
+    height: 40px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg-card); font-size: 16px; font-weight: 800;
+    color: var(--ink-main); cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .k-btn:active { transform: scale(0.93); background: var(--terracotta-light); }
+  .k-btn.fn { background: #EAE1D2; font-size: 13.5px; }
+  .k-btn.submit { background: var(--terracotta); color: #fff; border-color: var(--terracotta); font-size: 13.5px; }
+
+  .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 4px; }
+  .choice-btn {
+    padding: 9px 11px; border-radius: 10px; border: 1.8px solid var(--border);
+    background: var(--bg-soft); text-align: left; font-size: 15px; font-weight: 700;
+    color: var(--ink-main); cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; gap: 8px; line-height: 1.55;
+  }
+  .choice-btn.selected { border-color: var(--terracotta); background: var(--terracotta-light); }
+
+  .wsq-reflect-box {
+    margin-top: 7px; padding: 7px 10px; background: #F9F6F0;
+    border: 1px solid var(--border); border-radius: 9px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .wsq-input {
+    flex: 1; min-width: 140px; padding: 6px 10px; border-radius: 7px;
+    border: 1px solid #D3C8B6; font-size: 13.5px; font-family: inherit;
+    background: #FFF; color: var(--ink-main);
+  }
+
+  .feedback-strip {
+    margin-top: 7px; padding: 7px 11px; border-radius: 9px;
+    font-size: 14px; font-weight: 600; line-height: 1.58; display: none;
+  }
+  .feedback-strip.show { display: block; }
+  .feedback-strip.hint { background: var(--mustard-light); border: 1px solid var(--mustard); color: #6B4C10; }
+  .feedback-strip.hint2 { background: #FDEBD0; border: 1.5px solid #D97706; color: #7C2D12; }
+  .feedback-strip.success { background: var(--sage-light); border: 1px solid var(--sage); color: #1F523E; }
+  .feedback-strip.error { background: var(--danger-light); border: 1px solid var(--danger); color: #7D1F2C; }
+
+  .btn-action {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 8px 15px; border-radius: 10px; border: none;
+    font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .btn-action.primary { background: var(--terracotta); color: #fff; }
+  .btn-action.sage { background: var(--sage); color: #fff; }
+  .btn-action.lavender { background: var(--lavender); color: #fff; }
+  .btn-action.outline { background: var(--bg-card); color: var(--ink-main); border: 1.5px solid var(--border); }
+
+  .review-summary-list { display: flex; flex-direction: column; gap: 6px; margin: 5px 0 9px; max-height: 135px; overflow-y: auto; }
+  .review-step-row {
+    font-size: 14.5px; background: #F6FAF8; border: 1px solid #CBE5D8;
+    border-radius: 8px; padding: 6px 10px; color: var(--ink-main); font-weight: 700;
+  }
+
+  /* 向量手寫計算區 */
+  .scratchpad-card {
+    flex: 1; min-height: 138px; background: #FFFEFA;
+    border: 1.5px solid #DCD2C2; border-radius: var(--radius-lg);
+    display: flex; flex-direction: column; overflow: hidden;
+    touch-action: none; box-shadow: var(--shadow-sm);
+  }
+  .scratchpad-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 11px; background: #F4EDE2; border-bottom: 1px solid #E2D9C8;
+    flex-shrink: 0; gap: 6px; flex-wrap: wrap;
+  }
+  .scratchpad-title { font-size: 12.8px; font-weight: 800; color: #5A5347; }
+  .pad-tools { display: flex; align-items: center; gap: 5px; }
+  .pad-btn {
+    border: 1px solid var(--border); background: var(--bg-card);
+    border-radius: 7px; padding: 4px 9px; font-size: 12px; font-weight: 700;
+    color: var(--ink-main); cursor: pointer; display: inline-flex;
+    align-items: center; gap: 4px; font-family: inherit;
+  }
+  .pad-btn.active { border-color: var(--terracotta); background: var(--terracotta-light); color: var(--terracotta); }
+  .dot-ink { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .scratchpad-stage {
+    flex: 1; min-height: 110px; position: relative; width: 100%;
+    background-color: #FFFEFA;
+    background-image: radial-gradient(#D7CDBD 1.15px, transparent 1.15px);
+    background-size: 18px 18px;
+  }
+  .scratchpad-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    display: block; background: transparent !important;
+    touch-action: none !important; cursor: crosshair;
+  }
+
+  /* 修正後的大字體清晰數學排版（防止巢狀 .math 重複放大，並對齊基線） */
+  .math {
+    font-family: "Times New Roman", "Georgia", serif;
+    font-size: 1.2em; font-weight: 700;
+    display: inline-flex; align-items: center; vertical-align: middle; line-height: 1.2;
+  }
+  .math .math {
+    font-size: 1em;
+  }
+  .math-italic { font-style: italic; }
+  .math-frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; font-size: 0.92em; line-height: 1.1;
+  }
+  .math-frac > .num { border-bottom: 1.7px solid currentColor; padding: 0 4px 2px; width: 100%; text-align: center; }
+  .math-frac > .den { padding: 2px 4px 0; width: 100%; text-align: center; }
+  .math-pow-group {
+    display: inline-flex; align-items: baseline; vertical-align: baseline; margin: 0 1.5px;
+  }
+  .math-pow-group.has-frac-base {
+    align-items: flex-start; vertical-align: middle; margin-top: 0.14em;
+  }
+  .math-sup {
+    font-size: 0.72em; font-weight: 800; line-height: 1;
+    margin-left: 1px; position: relative; top: -0.44em;
+    letter-spacing: 0.3px;
+  }
+  .math-pow-group.has-frac-base .math-sup {
+    top: -0.15em;
+  }
+  .math-log-group { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 2px; }
+  .math-log-word { font-family: "Times New Roman", Georgia, serif; font-weight: 700; line-height: 1; }
+  .math-log-arg { font-family: "Times New Roman", Georgia, serif; line-height: 1.05; display: inline-flex; align-items: center; margin-left: 3px; }
+
+  .modal-mask {
+    display: none; position: fixed; inset: 0; background: rgba(47,51,68,0.6);
+    z-index: 9000; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-box {
+    background: var(--bg-card); border-radius: 18px; max-width: 650px; width: 100%;
+    max-height: 84dvh; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-head {
+    padding: 13px 18px; background: var(--bg-soft); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 15px;
+  }
+  .modal-body { padding: 16px 18px; overflow-y: auto; font-size: 15px; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="top-header">
+    <div class="brand-box">
+      <div class="brand-badge">log10</div>
+      <div>
+        <div class="brand-title">常用對數工坊</div>
+        <div class="brand-sub">2-3.1 對數表 ➔ 2-3.2 首數與尾數</div>
+      </div>
+    </div>
+    <nav class="level-pills" id="level-pills"></nav>
+    <div class="header-actions">
+      <button class="mini-btn" onclick="openWsqModal()">📝 WSQ 筆記</button>
+      <button class="mini-btn" onclick="rerollCurrentLevel()">🎲 隨機換題</button>
+      <button class="mini-btn" onclick="resetAllProgress()">↺ 全部重來</button>
+      <button class="mini-btn" id="sound-btn" onclick="toggleSound()">🔊 音效</button>
+    </div>
+  </header>
+
+  <main class="stage-grid">
+    <section class="left-pane">
+      <div class="panel-card" style="flex:1;">
+        <div class="problem-header">
+          <span class="tag-chip" id="left-tag">載入中</span>
+          <div class="wsq-pills" id="sub-pills"></div>
+        </div>
+        <div class="problem-stem" id="problem-stem">若畫面未自動顯示題目，請點選右上角「分享 ➔ 在 Safari 中打開」。</div>
+        <div class="diagram-box" id="diagram-box"></div>
+        <div class="deduction-board">
+          <div class="deduction-title">
+            <span id="deduction-header-text">📋 蘇格拉底推演紀錄（算對一步自動列於此處）</span>
+            <span id="deduction-count" style="color:var(--sage);">0 / 0</span>
+          </div>
+          <div class="deduction-list" id="deduction-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="right-pane">
+      <div class="answer-card" id="answer-card"></div>
+      <div class="scratchpad-card">
+        <div class="scratchpad-bar">
+          <span class="scratchpad-title" id="pad-title">✏️ 手寫計算區（向量筆跡・低記憶體・自動保留）</span>
+          <div class="pad-tools">
+            <button type="button" class="pad-btn active" id="ptool-dark" onclick="setPadTool('dark')"><span class="dot-ink" style="background:#1E2230;"></span>黑筆</button>
+            <button type="button" class="pad-btn" id="ptool-blue" onclick="setPadTool('blue')"><span class="dot-ink" style="background:#1D63B8;"></span>藍筆</button>
+            <button type="button" class="pad-btn" id="ptool-red" onclick="setPadTool('red')"><span class="dot-ink" style="background:#D95338;"></span>紅筆</button>
+            <button type="button" class="pad-btn" id="ptool-eraser" onclick="setPadTool('eraser')">橡皮擦</button>
+            <button type="button" class="pad-btn" onclick="undoScratchpad()">↩ 返回</button>
+            <button type="button" class="pad-btn" onclick="clearScratchpad()">清除</button>
+          </div>
+        </div>
+        <div class="scratchpad-stage">
+          <canvas id="scratchpad-canvas" class="scratchpad-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-mask" id="wsq-modal" onclick="if(event.target===this)closeWsqModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>📝 我的 2-3 常用對數與首尾數 WSQ 筆記</span>
+      <button class="mini-btn" onclick="closeWsqModal()">✕ 關閉</button>
+    </div>
+    <div class="modal-body" id="wsq-modal-body"></div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "common_log_studio_2_3_v1";
+const LEVELS = [
+  { id: 1, title: "複習：科學記號" },
+  { id: 2, title: "2-3.1 對數表" },
+  { id: 3, title: "首數與尾數概念" },
+  { id: 4, title: "例5~6：正負首尾數" },
+  { id: 5, title: "例7：反求真數 x" },
+  { id: 6, title: "例8：位數與小數位" },
+  { id: 7, title: "綜合測驗(錯題重測)" }
+];
+
+const state = {
+  currentLevel: 1,
+  unlockedLevel: 1,
+  completedLevels: { 1:false, 2:false, 3:false, 4:false, 5:false, 6:false, 7:false },
+  levelStore: {},
+  wsqJournal: {},
+  soundOn: true,
+  padTool: "dark",
+  quizAttempt: 0,
+  quizActiveTypes: ["negChar", "revX", "digitExp"],
+  quizQuestions: [],
+  quizIdx: 0,
+  quizLocked: false,
+  quizFeedbackHtml: "",
+  quizMissedTypes: []
+};
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      currentLevel: state.currentLevel,
+      unlockedLevel: state.unlockedLevel,
+      completedLevels: state.completedLevels,
+      wsqJournal: state.wsqJournal
+    }));
+  } catch (e) {}
+}
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved && typeof saved.unlockedLevel === "number") state.unlockedLevel = Math.min(7, Math.max(1, saved.unlockedLevel));
+    if (saved && typeof saved.currentLevel === "number") state.currentLevel = Math.min(state.unlockedLevel, Math.max(1, saved.currentLevel));
+    if (saved && saved.completedLevels) state.completedLevels = { ...state.completedLevels, ...saved.completedLevels };
+    if (saved && saved.wsqJournal) state.wsqJournal = saved.wsqJournal;
+  } catch (e) {}
+}
+function resetAllProgress() {
+  if (!window.confirm("確定要清除全部關卡進度與筆記，從第 1 關重新開始嗎？")) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  state.currentLevel = 1;
+  state.unlockedLevel = 1;
+  state.completedLevels = { 1:false, 2:false, 3:false, 4:false, 5:false, 6:false, 7:false };
+  state.levelStore = {};
+  state.wsqJournal = {};
+  state.quizAttempt = 0;
+  state.quizQuestions = [];
+  state.quizIdx = 0;
+  state.quizLocked = false;
+  state.quizFeedbackHtml = "";
+  state.quizMissedTypes = [];
+  switchLevel(1);
+}
+
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function fmtSigned(n) { return String(n).replace("-", "&minus;"); }
+function mVar(v) { return `<span class="math-italic">${v}</span>`; }
+function mFrac(n, d) { return `<span class="math-frac"><span class="num">${n}</span><span class="den">${d}</span></span>`; }
+function mPow(b, e) {
+  const tall = String(b).includes("math-frac");
+  return `<span class="math math-pow-group${tall ? ' has-frac-base' : ''}"><span class="math-pow-base">${b}</span><span class="math-sup">${e}</span></span>`;
+}
+function mLog(a) { return `<span class="math math-log-group"><span class="math-log-word">log</span><span class="math-log-arg">${a}</span></span>`; }
+
+function formatSlotValue(str) {
+  if (!str) return `<span style="color:#C2B8A8;font-size:14px;">點擊輸入</span>`;
+  return `<span class="math">${str.replace("-", "&minus;")}</span>`;
+}
+function parseDecimalInput(str) {
+  if (!str) return { valid: false };
+  const s = str.trim();
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return { valid: false };
+  return { valid: true, value: parseFloat(s) };
+}
+
+let audioCtx = null;
+function playTone(type) {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const play = (freq, delay, dur, vol, wave) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = wave || "triangle"; o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(freq, now + delay);
+      g.gain.setValueAtTime(vol, now + delay);
+      g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+      o.start(now + delay); o.stop(now + delay + dur);
+    };
+    if (type === "tap") play(540, 0, 0.06, 0.04, "sine");
+    else if (type === "step") { play(587, 0, 0.16, 0.09); play(784, 0.07, 0.2, 0.09); }
+    else if (type === "success") { [523, 659, 784, 1046].forEach((f, i) => play(f, i * 0.08, 0.24, 0.1)); }
+    else if (type === "hint") play(280, 0, 0.18, 0.08, "sine");
+  } catch (e) {}
+}
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  document.getElementById("sound-btn").textContent = state.soundOn ? "🔊 音效" : "🔇 靜音";
+}
+
+function diagThreeCards(caption, cards, unlockedCount = 0) {
+  return `
+    <div class="diag-caption">${caption}</div>
+    <div class="diag-grid cols-3">
+      ${cards.map((c, idx) => `
+        <div class="diag-card ${idx < unlockedCount ? 'unlocked' : ''}">
+          <div class="dc-title">${c.t}</div>
+          <div class="dc-formula">${c.f}</div>
+          <div class="dc-note">${c.n}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+/* 精簡版常用對數表渲染（供第 2 關查表與反查使用） */
+function renderMiniLogTable(highlightRow = "") {
+  const rows = [
+    { x: "26", cols: { 7:"4265", 8:"4281", 9:"4298" }, diff: { 2:3, 3:5, 4:6 } },
+    { x: "36", cols: { 1:"5575", 2:"5587", 3:"5599" }, diff: { 2:2, 3:4, 4:5 } },
+    { x: "52", cols: { 6:"7210", 7:"7218", 8:"7226" }, diff: { 2:2, 3:2, 4:3 } },
+    { x: "64", cols: { 6:"8102", 7:"8109", 8:"8116" }, diff: { 2:1, 3:2, 4:3 } },
+    { x: "76", cols: { 4:"8831", 5:"8837", 6:"8842" }, diff: { 2:1, 3:2, 4:2 } }
+  ];
+  return `
+    <div class="diag-caption">📖 常用對數表（節錄：表中數值前皆省略小數點 0.，表尾差加在第 4 位小數）</div>
+    <table class="log-table">
+      <thead>
+        <tr>
+          <th>x</th>
+          <th>欄 1 / 4 / 6</th>
+          <th>欄 2 / 5 / 7 / 8</th>
+          <th>欄 3 / 6 / 8 / 9</th>
+          <th class="diff-head">表尾差 2</th>
+          <th class="diff-head">表尾差 3</th>
+          <th class="diff-head">表尾差 4</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(r => {
+          const keys = Object.keys(r.cols);
+          const isHl = r.x === highlightRow;
+          return `
+            <tr>
+              <td class="row-head">${r.x}</td>
+              <td class="${isHl ? 'hl-cell' : ''}">(${keys[0]}) ${r.cols[keys[0]]}</td>
+              <td class="${isHl ? 'hl-cell' : ''}">(${keys[1]}) ${r.cols[keys[1]]}</td>
+              <td class="${isHl ? 'hl-cell' : ''}">(${keys[2]}) ${r.cols[keys[2]]}</td>
+              <td class="diff-cell">${r.diff[2]}</td>
+              <td class="diff-cell">${r.diff[3]}</td>
+              <td class="diff-cell">${r.diff[4]}</td>
+            </tr>
+          `;
+        }).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+function createLevelRecord(lv) {
+  const phases = generatePhases(lv);
+  phases.forEach(ph => {
+    ph.stepIdx = 0;
+    ph.done = false;
+    ph.logs = [];
+    ph.answeredSteps = [];
+    ph.slotVal = "";
+    ph.selectedChoice = null;
+    ph.padStrokes = [];
+    ph.qNote = "";
+    ph.wrongCount = 0;
+  });
+  return { phaseIdx: 0, phases };
+}
+
+function generatePhases(lv) {
+  /* 第 1 關：先備複習（科學記號與 log 10^n） */
+  if (lv === 1) {
+    const sc1 = pick([
+      { num: "30000", a: 3, n: 4 },
+      { num: "5000", a: 5, n: 3 },
+      { num: "700000", a: 7, n: 5 }
+    ]);
+    const sc2 = pick([
+      { num: "0.002", a: 2, n: -3 },
+      { num: "0.0004", a: 4, n: -4 },
+      { num: "0.05", a: 5, n: -2 }
+    ]);
+    return [{
+      pillName: "複習：科學記號與常用對數",
+      tag: "先備複習｜科學記號與 10 的次方",
+      stem: `2-3 常用對數的核心就是把任何正數寫成科學記號 <span class="math">${mVar("a")} &times; ${mPow(10, mVar("n"))}</span>（<span class="math">1 &le; ${mVar("a")} &lt; 10</span>），再套用對數性質拆開！`,
+      renderDiag: (s) => diagThreeCards("🔑 2-3 常用對數必備先備知識", [
+        { t: "科學記號", f: `<span class="math">${mVar("a")} &times; ${mPow(10, mVar("n"))}</span>`, n: "1 ≤ a < 10，n 為整數" },
+        { t: "10 的次方", f: `${mLog(mPow(10, mVar("n")))}<span class="math"> = ${mVar("n")}</span>`, n: "省略底數 10 直接得次方" },
+        { t: "乘法拆相加", f: `${mLog(`(${mVar("a")}&times;${mPow(10, mVar("n"))})`)}`, n: "= n + log a" }
+      ], s),
+      steps: [
+        {
+          type: "fill",
+          prompt: `步驟 1：將 <strong>${sc1.num}</strong> 寫成科學記號 <span class="math">${sc1.a} &times; ${mPow(10, mVar("n"))}</span>，請問次方 <span class="math">${mVar("n")}</span> 是多少？`,
+          prefix: `次方 <span class="math">${mVar("n")} =</span>`,
+          ans: sc1.n,
+          hint1: `數一數 ${sc1.a} 後面總共有幾個 0。`,
+          hint2: `小數點往左移幾位才會變成 ${sc1.a}，次方 n 就是正幾！`,
+          logHtml: `科學記號：<span class="math">${sc1.num} = ${sc1.a} &times; ${mPow(10, sc1.n)}</span>`
+        },
+        {
+          type: "fill",
+          prompt: `步驟 2：將純小數 <strong>${sc2.num}</strong> 寫成科學記號 <span class="math">${sc2.a} &times; ${mPow(10, mVar("n"))}</span>，請問負次方 <span class="math">${mVar("n")}</span> 是多少？`,
+          prefix: `次方 <span class="math">${mVar("n")} =</span>`,
+          ans: sc2.n,
+          hint1: "純小數的科學記號次方為負數，請數小數點往右移幾位才變成個位數。",
+          hint2: `觀察數字 ${sc2.a} 出現在小數點後第 ${Math.abs(sc2.n)} 位，故次方為負 ${Math.abs(sc2.n)}（請按負號鍵）！`,
+          logHtml: `純小數科學記號：<span class="math">${sc2.num} = ${sc2.a} &times; ${mPow(10, fmtSigned(sc2.n))}</span>`
+        },
+        {
+          type: "choice",
+          prompt: `步驟 3：利用性質 3(1)，將 ${mLog(`(3 &times; ${mPow(10, 4)})`)} 拆開化簡後等於何者？`,
+          options: [
+            `<span class="math">4 +</span> ${mLog(3)}`,
+            `<span class="math">4 &times;</span> ${mLog(3)}`,
+            `<span class="math">10000 +</span> ${mLog(3)}`
+          ],
+          ans: `<span class="math">4 +</span> ${mLog(3)}`,
+          hint1: "真數相乘拆成兩個對數「相加」，且 log(10⁴) = 4。",
+          hint2: `log(3 × 10⁴) = log 3 + log 10⁴ = 4 + log 3！`,
+          logHtml: `拆分轉換：${mLog(`(3 &times; ${mPow(10, 4)})`)} <span class="math">= 4 +</span> ${mLog(3)}`
+        }
+      ]
+    }];
+  }
+
+  /* 第 2 關：2-3.1 常用對數表（例題 1 查表與表尾差、例題 2 反查） */
+  if (lv === 2) {
+    const fwd1 = pick([
+      { xStr: "3.62", row: "36", col: "2", val: 0.5587 },
+      { xStr: "2.68", row: "26", col: "8", val: 0.4281 },
+      { xStr: "7.65", row: "76", col: "5", val: 0.8837 }
+    ]);
+    const fwd2 = pick([
+      { xStr: "7.653", baseStr: "7.65", row: "76", col: "5", baseVal: 0.8837, dCol: 3, dVal: 0.0002, ans: 0.8839 },
+      { xStr: "2.684", baseStr: "2.68", row: "26", col: "8", baseVal: 0.4281, dCol: 4, dVal: 0.0006, ans: 0.4287 },
+      { xStr: "3.623", baseStr: "3.62", row: "36", col: "2", baseVal: 0.5587, dCol: 3, dVal: 0.0004, ans: 0.5591 }
+    ]);
+    const rev = pick([
+      { logVal: "0.8109", row: "64", col: "7", ans: 6.47 },
+      { logVal: "0.7218", row: "52", col: "7", ans: 5.27 },
+      { logVal: "0.5599", row: "36", col: "3", ans: 3.63 }
+    ]);
+
+    return [
+      {
+        wsqType: "W",
+        pillName: "W 順查與表尾差",
+        tag: "2-3.1 W｜例題 1 查常用對數表",
+        stem: `常用對數表提供 <span class="math">1.00</span> 到 <span class="math">9.99</span> 的對數近似值（至小數點第 4 位）。請對照下方節錄表完成順查與表尾差修正：`,
+        renderDiag: (s) => renderMiniLogTable(s === 0 ? fwd1.row : fwd2.row),
+        steps: [
+          {
+            type: "fill",
+            prompt: `步驟 1【基本順查】：查表求 ${mLog(fwd1.xStr)} 的近似值（先找左行「${fwd1.row}」，再對上方欄「(${fwd1.col})」，記得前面補 <strong>0.</strong>）：`,
+            prefix: `${mLog(fwd1.xStr)} <span class="math">&approx;</span>`,
+            ans: fwd1.val,
+            hint1: `對照表中黃底列「${fwd1.row}」與欄「(${fwd1.col})」交會的四位數字。`,
+            hint2: `表中四位數代表小數點後四位，請輸入 0.${String(Math.round(fwd1.val * 10000))}（請善用小數點鍵 .）！`,
+            logHtml: `基本查表：${mLog(fwd1.xStr)} <span class="math">&approx; ${fwd1.val.toFixed(4)}</span>`
+          },
+          {
+            type: "fill",
+            prompt: `步驟 2【加入表尾差】：求 ${mLog(fwd2.xStr)}！先查 ${mLog(fwd2.baseStr)} &approx; ${fwd2.baseVal.toFixed(4)}，再往右找同列「表尾差 ${fwd2.dCol}」的數字，加在小數點第 4 位上：`,
+            prefix: `${mLog(fwd2.xStr)} <span class="math">&approx;</span>`,
+            ans: fwd2.ans,
+            hint1: `表尾差數字為 ${Math.round(fwd2.dVal * 10000)}，代表要加上 ${fwd2.dVal.toFixed(4)}。`,
+            hint2: `在手寫區計算 ${fwd2.baseVal.toFixed(4)} + ${fwd2.dVal.toFixed(4)}！`,
+            logHtml: `表尾差修正：${mLog(fwd2.xStr)} <span class="math">&approx; ${fwd2.baseVal.toFixed(4)} + ${fwd2.dVal.toFixed(4)} = ${fwd2.ans.toFixed(4)}</span>`
+          }
+        ]
+      },
+      {
+        wsqType: "S",
+        pillName: "S 反查真數",
+        tag: "2-3.1 S｜例題 2 由對數值反查真數 x",
+        stem: `已知對數值時，可以「反著查表」找出對應的真數 <span class="math">${mVar("x")}</span>：`,
+        renderDiag: () => renderMiniLogTable(rev.row),
+        steps: [
+          {
+            type: "fill",
+            prompt: `【S 反查練習】若 ${mLog(mVar("x"))} <span class="math">&approx; ${rev.logVal}</span>，請在黃底列找到四位數「${rev.logVal.slice(2)}」，向左看「x 行」、向上看「欄號」，組出真數 <span class="math">${mVar("x")}</span>：`,
+            prefix: `真數 <span class="math">${mVar("x")} &approx;</span>`,
+            ans: rev.ans,
+            hint1: `對照左行「${rev.row}」與上方欄號「(${rev.col})」，記得把小數點放在第一位數字後面。`,
+            hint2: `左行 ${rev.row} 代表 ${rev.row[0]}.${rev.row[1]}，加上百分位 ${rev.col} 就是 ${rev.ans}！`,
+            logHtml: `【S 摘要】反查真數：${mLog(mVar("x"))} <span class="math">&approx; ${rev.logVal} &rArr; ${mVar("x")} &approx; ${rev.ans}</span>`,
+            isWsqSummary: true
+          }
+        ]
+      },
+      {
+        wsqType: "Q",
+        pillName: "Q 提問反思",
+        tag: "2-3.1 Q｜查表範圍思考",
+        stem: `想一想常用對數表的適用範圍限制：`,
+        renderDiag: () => renderMiniLogTable(""),
+        steps: [
+          {
+            type: "choice",
+            prompt: `常用對數表只列出 <span class="math">1.00</span> 到 <span class="math">9.99</span> 的對數值；如果要查 ${mLog(3620)}，我們應該先怎麼轉換？`,
+            options: [
+              `寫成科學記號 ${mLog(`(3.62 &times; ${mPow(10, 3)})`)} <span class="math">= 3 +</span> ${mLog(3.62)} 再查表`,
+              `直接把 ${mLog(3.62)} 乘以 1000`,
+              `無法使用常用對數表計算`
+            ],
+            ans: `寫成科學記號 ${mLog(`(3.62 &times; ${mPow(10, 3)})`)} <span class="math">= 3 +</span> ${mLog(3.62)} 再查表`,
+            hint1: "回想第 1 關的科學記號拆分法！",
+            hint2: "3620 = 3.62 × 10³，取 log 後變成 3 + log 3.62，就能直接查表！",
+            logHtml: `【Q 銜接】大於 10 或小於 1 的數，先寫成科學記號再查表（引出 2-3.2 首數與尾數）`,
+            hasQuestionInput: true,
+            qPlaceholder: "選填提問：例如「如果真數小於 1（如 0.0362），寫成科學記號後會發生什麼事？」"
+          }
+        ]
+      }
+    ];
+  }
+
+  /* 第 3 關：2-3.2 首數與尾數概念（觀察推演，WSQ） */
+  if (lv === 3) {
+    return [
+      {
+        wsqType: "W",
+        pillName: "W 觀察規律",
+        tag: "2-3.2 W｜首數與尾數定義推演",
+        stem: `觀察已知 ${mLog(2)} <span class="math">&approx; 0.3010</span> 時的這組算式：${mLog(200)} <span class="math">= 2 + 0.3010</span>、${mLog(2)} <span class="math">= 0 + 0.3010</span>、${mLog(0.02)} <span class="math">= &minus;2 + 0.3010</span>。任何正數的常用對數都可寫成 <span class="math">${mLog(mVar("x"))} = <span class="cc">${mVar("n")}</span> + <span class="cm">&alpha;</span></span>：`,
+        renderDiag: (s) => diagThreeCards("🔍 首數 n 與尾數 α 黃金定義", [
+          { t: "首數 n（整數）", f: `<span class="cc">${mVar("n")} &isin; 整數</span>`, n: "可正、可負、可為 0" },
+          { t: "尾數 α（非負純小數）", f: `<span class="cm">0 &le; &alpha; &lt; 1</span>`, n: "絕不可為負數！" },
+          { t: "位數對應規則", f: `<span class="ce">${s >= 2 ? 'x>1⇒n+1位' : '?'}</span>`, n: "0<x<1 ⇒ 小數點後第 |n| 位" }
+        ], s),
+        steps: [
+          {
+            type: "choice",
+            prompt: `步驟 1【尾數限制】：根據定義 <span class="math">${mLog(mVar("x"))} = <span class="cc">${mVar("n")}</span> + <span class="cm">&alpha;</span></span>，下列關於「尾數 <span class="cm">&alpha;</span>」的條件何者正確？`,
+            options: [
+              `必須滿足 <span class="math cm">0 &le; &alpha; &lt; 1</span>（只能是 0 或正純小數，不可為負）`,
+              `尾數可以是負小數（例如 &minus;0.3）`,
+              `尾數可以是大於 1 的數字`
+            ],
+            ans: `必須滿足 <span class="math cm">0 &le; &alpha; &lt; 1</span>（只能是 0 或正純小數，不可為負）`,
+            hint1: "因為科學記號中 1 ≤ a < 10，取 log 後 log 1 = 0、log 10 = 1，所以 log a 的範圍在？",
+            hint2: "因為 1 ≤ a < 10 ⇒ 0 ≤ log a < 1，因此尾數 α 絕對不可以是負數！",
+            logHtml: `尾數定義：<span class="math cm">0 &le; &alpha; &lt; 1</span>（不得為負）；首數 <span class="cc">n</span> 可為任意整數`
+          },
+          {
+            type: "choice",
+            prompt: `步驟 2【首數與位數關係】：觀察 200 是 3 位數（首數 2）、2000 是 4 位數（首數 3）；0.02 自小數點後第 2 位開始不為 0（首數 &minus;2）。下列對應關係何者正確？`,
+            options: [
+              `若 <span class="math">x &gt; 1</span>（首數 <span class="cc">n &ge; 0</span>），整數部分為 <span class="ce">n + 1</span> 位；若 <span class="math">0 &lt; x &lt; 1</span>（<span class="cc">n &lt; 0</span>），小數點後第 <span class="ce">|n|</span> 位不為 0`,
+              `若 <span class="math">x &gt; 1</span>，整數部分為 <span class="ce">n</span> 位；若 <span class="math">0 &lt; x &lt; 1</span>，小數點後第 <span class="ce">|n| + 1</span> 位不為 0`,
+              `首數正負與位數無關`
+            ],
+            ans: `若 <span class="math">x &gt; 1</span>（首數 <span class="cc">n &ge; 0</span>），整數部分為 <span class="ce">n + 1</span> 位；若 <span class="math">0 &lt; x &lt; 1</span>（<span class="cc">n &lt; 0</span>），小數點後第 <span class="ce">|n|</span> 位不為 0`,
+            hint1: "用 200（3位數，首數 2）與 0.02（小數點後第 2 位不為 0，首數 −2）代進去檢查！",
+            hint2: "大於 1 要「首數 + 1」位；小於 1 直接看負首數的絕對值「|n|」（不需 +1）！",
+            logHtml: `位數法則：<span class="math">x &gt; 1</span> 為 <span class="ce">n+1</span> 位數；<span class="math">0 &lt; x &lt; 1</span> 自小數點後第 <span class="ce">|n|</span> 位不為 0`
+          }
+        ]
+      },
+      {
+        wsqType: "S",
+        pillName: "S 重點摘要",
+        tag: "2-3.2 S｜破除負對數首尾數最大陷阱",
+        stem: `初學者看到負對數（如 <span class="math">&minus;2.3</span>）最常誤認首數是 &minus;2、尾數是 &minus;0.3！請確認正確寫法：`,
+        renderDiag: () => diagThreeCards("⚠️ 負對數拆解口訣：首數減 1、尾數補 1", [
+          { t: "錯誤拆法", f: `&minus;2 + (&minus;0.3)`, n: "✗ 尾數不能為負！" },
+          { t: "借 1 補 1", f: `(&minus;2&minus;1) + (1&minus;0.3)`, n: "把尾數轉成正小數" },
+          { t: "正確結果", f: `<span class="cc">&minus;3</span> + <span class="cm">0.7</span>`, n: "首數 −3、尾數 0.7 ✓" }
+        ], 3),
+        steps: [
+          {
+            type: "choice",
+            prompt: `【S 迷思破除】若 ${mLog(mVar("x"))} <span class="math">= &minus;2.3</span>，則它的正確「首數」與「尾數」分別為何？`,
+            options: [
+              `首數 <span class="cc">&minus;3</span>，尾數 <span class="cm">0.7</span>`,
+              `首數 &minus;2，尾數 0.3`,
+              `首數 &minus;2，尾數 &minus;0.3`
+            ],
+            ans: `首數 <span class="cc">&minus;3</span>，尾數 <span class="cm">0.7</span>`,
+            hint1: "尾數必須大於等於 0，所以要向整數部分借 1！",
+            hint2: "−2.3 = −2 − 0.3 = (−2 − 1) + (1 − 0.3) = −3 + 0.7！",
+            logHtml: `【S 摘要】負對數拆解必「首數減 1、尾數用 1 減去小數部分」，確保尾數 <span class="cm">0 &le; &alpha; &lt; 1</span>`,
+            isWsqSummary: true
+          }
+        ]
+      },
+      {
+        wsqType: "Q",
+        pillName: "Q 提問反思",
+        tag: "2-3.2 Q｜快速檢核",
+        stem: `試著口算這題，確認自己能一眼看穿首數與位數：`,
+        renderDiag: () => diagThreeCards("位數速記卡", [
+          { t: "首數 = 0", f: `1 &le; x &lt; 10`, n: "1 位數" },
+          { t: "首數 = 5", f: `位數 = 5 + 1`, n: "6 位數" },
+          { t: "首數 = −4", f: `|−4| = 4`, n: "小數點後第 4 位" }
+        ], 3),
+        steps: [
+          {
+            type: "fill",
+            prompt: `若 ${mLog(mVar("x"))} <span class="math">&approx; 4.6021</span>，請問 <span class="math">${mVar("x")}</span> 的整數部分是幾位數？`,
+            prefix: `整數部分為`,
+            suffix: `位數`,
+            ans: 5,
+            hint1: "先找出正對數 4.6021 的首數 n。",
+            hint2: "首數 n = 4，大於 1 的數之整數部分位數 = n + 1！",
+            logHtml: `【Q 通過】首數 4 ⇒ 整數部分為 5 位數`,
+            hasQuestionInput: true,
+            qPlaceholder: "選填提問：例如「如果 log x 剛好是負整數 −3（沒有小數），尾數是多少？」"
+          }
+        ]
+      }
+    ];
+  }
+
+  /* 第 4 關：例題 5 & 例題 6 變體（正對數與負對數的首數、尾數與位數判定） */
+  if (lv === 4) {
+    const posCase = pick([
+      { logVal: "5.4942", ch: 5, man: 0.4942, digits: 6 },
+      { logVal: "7.9435", ch: 7, man: 0.9435, digits: 8 },
+      { logVal: "3.6281", ch: 3, man: 0.6281, digits: 4 }
+    ]);
+    const negCase = pick([
+      { logVal: "-6.25", rawInt: -6, ch: -7, man: 0.75, posDec: 7 },
+      { logVal: "-4.35", rawInt: -4, ch: -5, man: 0.65, posDec: 5 },
+      { logVal: "-8.20", rawInt: -8, ch: -9, man: 0.8, posDec: 9 },
+      { logVal: "-5.301", rawInt: -5, ch: -6, man: 0.699, posDec: 6 },
+      { logVal: "-3.15", rawInt: -3, ch: -4, man: 0.85, posDec: 4 }
+    ]);
+
+    return [
+      {
+        wsqType: "W",
+        pillName: "W 例5 正對數",
+        tag: "例題 5 變體｜正對數的首數、尾數與位數",
+        stem: `已知 ${mLog(mVar("x"))} <span class="math">&approx; ${posCase.logVal}</span>，請依序求出其首數、尾數與 <span class="math">${mVar("x")}</span> 的位數：`,
+        renderDiag: (s) => diagThreeCards("例題 5 推演進度", [
+          { t: "拆成 n + α", f: `<span class="cc">${posCase.ch}</span> + <span class="cm">${posCase.man}</span>`, n: "正對數直接拆" },
+          { t: "首數 n", f: `<span class="cc">${s >= 1 ? posCase.ch : '?'}</span>`, n: "整數部分" },
+          { t: "位數 n + 1", f: `<span class="ce">${s >= 2 ? posCase.digits + ' 位數' : '?'}</span>`, n: "整數部分位數" }
+        ], s),
+        steps: [
+          {
+            type: "fill",
+            prompt: `步驟 1：${posCase.logVal} 為正數，直接拆成 <span class="math">${posCase.ch} + ${posCase.man}</span>，請問首數 <span class="cc">n</span> 是多少？`,
+            prefix: `首數 <span class="cc">n</span> <span class="math">=</span>`,
+            ans: posCase.ch,
+            hint1: "正對數的首數就是小數點左邊的整數部分。",
+            hint2: `在 ${posCase.logVal} 中，整數部分就是 ${posCase.ch}！`,
+            logHtml: `正對數 ${posCase.logVal}：首數 <span class="cc">${posCase.ch}</span>，尾數 <span class="cm">${posCase.man}</span>`
+          },
+          {
+            type: "fill",
+            prompt: `步驟 2：由此首數判斷，<span class="math">${mVar("x")}</span> 的整數部分共有幾位數？`,
+            prefix: `整數部分共`,
+            suffix: `位數`,
+            ans: posCase.digits,
+            hint1: "大於 1 的數，位數 = 首數 + 1。",
+            hint2: `計算 ${posCase.ch} + 1！`,
+            logHtml: `位數判斷：<span class="math">${mVar("x")}</span> 為 <span class="ce">${posCase.digits}</span> 位數 ✓`
+          }
+        ]
+      },
+      {
+        wsqType: "S",
+        pillName: "S 例6 負對數",
+        tag: "例題 6 變體｜負對數借 1 拆解與小數位",
+        stem: `設 ${mLog(mVar("x"))} <span class="math">&approx; ${fmtSigned(negCase.logVal)}</span>，請在手寫區進行「首數減 1、尾數用 1 減」轉換：`,
+        renderDiag: (s) => diagThreeCards("例題 6 負對數借 1 推演", [
+          { t: "原負對數", f: `<span class="math">${fmtSigned(negCase.logVal)}</span>`, n: "小數帶有負號" },
+          { t: "借 1 轉正尾數", f: `<span class="cc">${s >= 1 ? fmtSigned(negCase.ch) : '?'}</span> + <span class="cm">${s >= 2 ? negCase.man : '?'}</span>`, n: "0 ≤ 尾數 < 1" },
+          { t: "小數點後不為0", f: `<span class="ce">${s >= 3 ? '第 ' + negCase.posDec + ' 位' : '?'}</span>`, n: "取首數絕對值 |n|" }
+        ], s),
+        steps: [
+          {
+            type: "fill",
+            prompt: `步驟 1【求首數】：將 <span class="math">${fmtSigned(negCase.logVal)}</span> 寫成 <span class="math">(<span class="cc">n</span>) + <span class="cm">&alpha;</span></span>（尾數為正），請問首數 <span class="cc">n</span> 是多少？`,
+            prefix: `首數 <span class="cc">n</span> <span class="math">=</span>`,
+            ans: negCase.ch,
+            hint1: `負對數不能直接取 ${negCase.rawInt}，需要再減 1 借給小數部分。`,
+            hint2: `計算 ${negCase.rawInt} − 1（記得按負號鍵 −）！`,
+            logHtml: `【S 摘要】負對數 ${fmtSigned(negCase.logVal)} 的首數為 <span class="cc">${fmtSigned(negCase.ch)}</span>`,
+            isWsqSummary: true
+          },
+          {
+            type: "fill",
+            prompt: `步驟 2【求正尾數】：用 1 減去原本的小數部分，求出正尾數 <span class="cm">&alpha;</span>：`,
+            prefix: `尾數 <span class="cm">&alpha;</span> <span class="math">=</span>`,
+            ans: negCase.man,
+            hint1: `在手寫區計算 1 − ${Math.abs(parseFloat(negCase.logVal) - negCase.rawInt).toFixed(3).replace(/0+$/,'')}。`,
+            hint2: `確認首數 (${negCase.ch}) 加上你算出的正小數，結果會剛好等於 ${negCase.logVal}！`,
+            logHtml: `正尾數 <span class="cm">&alpha; = ${negCase.man}</span>（驗算：${fmtSigned(negCase.ch)} + ${negCase.man} = ${fmtSigned(negCase.logVal)} ✓）`
+          },
+          {
+            type: "fill",
+            prompt: `步驟 3【小數第幾位不為 0】：由首數 <span class="cc">${fmtSigned(negCase.ch)}</span> 判斷，<span class="math">${mVar("x")}</span> 自小數點後第幾位開始出現不為 0 的數字？`,
+            prefix: `自小數點後第`,
+            suffix: `位`,
+            ans: negCase.posDec,
+            hint1: "純小數看負首數的「絕對值 |n|」（不需要再加 1 喔）。",
+            hint2: `首數為 ${negCase.ch}，取絕對值即得 ${negCase.posDec}！`,
+            logHtml: `<span class="math">${mVar("x")}</span> 自小數點後第 <span class="ce">${negCase.posDec}</span> 位開始不為 0 ✓`
+          }
+        ]
+      },
+      {
+        wsqType: "Q",
+        pillName: "Q 提問反思",
+        tag: "例題 5~6 Q｜乘除 10 的次方變化",
+        stem: `課本習題 3 觀念：已知 ${mLog(mVar("x"))} <span class="math">= 2.8069</span>，思考乘上 100 後首數與尾數怎麼變？`,
+        renderDiag: () => diagThreeCards("乘以 100 的變化", [
+          { t: "拆成加法", f: `${mLog("100")} + ${mLog(mVar("x"))}`, n: "log 100 = 2" },
+          { t: "首數變化", f: `2 + 2 = 4`, n: "首數加 2" },
+          { t: "尾數不變", f: `0.8069`, n: "有效數字不變" }
+        ], 3),
+        steps: [
+          {
+            type: "fill",
+            prompt: `已知 ${mLog(mVar("x"))} <span class="math">= 2.8069</span>，請問 ${mLog(`100${mVar("x")}`)} 的<strong>首數</strong>是多少？`,
+            prefix: `${mLog(`100${mVar("x")}`)} 首數 <span class="math">=</span>`,
+            ans: 4,
+            hint1: "log(100x) = log 100 + log x = 2 + 2.8069。",
+            hint2: "2 + 2.8069 = 4.8069，取整數部分即為首數！",
+            logHtml: `【Q 通過】${mLog(`100${mVar("x")}`)} <span class="math">= 4.8069</span>，首數為 4（尾數仍為 0.8069）`,
+            hasQuestionInput: true,
+            qPlaceholder: "選填提問：例如「若改成 log(x/10)，首數和尾數會怎麼變化？」"
+          }
+        ]
+      }
+    ];
+  }
+
+  /* 第 5 關：例題 7 變體（已知 log a，反求真數 x） */
+  if (lv === 5) {
+    const revNeg = pick([
+      { a: 5.64, mant: "0.7513", logX: "-2.2487", ch: -3, ans: 0.00564, ansStr: "0.00564" },
+      { a: 3.06, mant: "0.4857", logX: "-1.5143", ch: -2, ans: 0.0306, ansStr: "0.0306" },
+      { a: 2.83, mant: "0.4518", logX: "-2.5482", ch: -3, ans: 0.00283, ansStr: "0.00283" }
+    ]);
+    const revPos = pick([
+      { a: 3.06, mant: "0.4857", logX: "3.4857", ch: 3, ans: 3060 },
+      { a: 1.98, mant: "0.2967", logX: "2.2967", ch: 2, ans: 198 },
+      { a: 5.64, mant: "0.7513", logX: "3.7513", ch: 3, ans: 5640 }
+    ]);
+
+    return [
+      {
+        wsqType: "W",
+        pillName: "W 例7 負對數反求",
+        tag: "例題 7 變體｜由負對數反求真數 x",
+        stem: `已知 ${mLog(revNeg.a)} <span class="math">&approx; ${revNeg.mant}</span>，若 ${mLog(mVar("x"))} <span class="math">= ${fmtSigned(revNeg.logX)}</span>，請逐步反求出真數 <span class="math">${mVar("x")}</span>：`,
+        renderDiag: (s) => diagThreeCards("例題 7 反求真數三步驟", [
+          { t: "1. 改寫首尾數", f: `<span class="cc">${s >= 1 ? fmtSigned(revNeg.ch) : '?'}</span> + <span class="cm">${revNeg.mant}</span>`, n: "湊出已知尾數" },
+          { t: "2. 合成 log", f: `${mLog(`(${revNeg.a}&times;${mPow(10, s >= 1 ? fmtSigned(revNeg.ch) : 'n')})`)}`, n: "逆用性質 3(1)" },
+          { t: "3. 寫成小數", f: `<span class="ce">${s >= 2 ? revNeg.ansStr : '?'}</span>`, n: `小數點左移 ${Math.abs(revNeg.ch)} 位` }
+        ], s),
+        steps: [
+          {
+            type: "fill",
+            prompt: `步驟 1【求首數】：將 <span class="math">${fmtSigned(revNeg.logX)}</span> 改寫成「首數 <span class="cc">n</span> + 正尾數 ${revNeg.mant}」，請問首數 <span class="cc">n</span> 是多少？`,
+            prefix: `首數 <span class="cc">n</span> <span class="math">=</span>`,
+            ans: revNeg.ch,
+            hint1: `檢查看看哪個負整數加上 ${revNeg.mant} 會等於 ${revNeg.logX}。`,
+            hint2: `由負對數借 1 法則：整數部分再減 1，得到 ${revNeg.ch}！`,
+            logHtml: `改寫首尾數：${mLog(mVar("x"))} <span class="math">= ${fmtSigned(revNeg.ch)} + ${revNeg.mant} =</span> ${mLog(mPow(10, fmtSigned(revNeg.ch)))} <span class="math">+</span> ${mLog(revNeg.a)}`
+          },
+          {
+            type: "fill",
+            prompt: `步驟 2【還原成小數】：合併得 ${mLog(mVar("x"))} = ${mLog(`(${revNeg.a} &times; ${mPow(10, fmtSigned(revNeg.ch))})`)}，請將 <span class="math">${revNeg.a} &times; ${mPow(10, fmtSigned(revNeg.ch))}</span> 寫成一般小數：`,
+            prefix: `<span class="math">${mVar("x")} =</span>`,
+            ans: revNeg.ans,
+            hint1: `把 ${revNeg.a} 的小數點往左移 ${Math.abs(revNeg.ch)} 位（首位非零數字會落在小數點後第 ${Math.abs(revNeg.ch)} 位）。`,
+            hint2: `小數點後前面要補 ${Math.abs(revNeg.ch) - 1} 個 0，再接上 ${String(revNeg.a).replace(".","")}！`,
+            logHtml: `反求得真數 <span class="math">${mVar("x")} = ${revNeg.ansStr}</span> ✓`
+          }
+        ]
+      },
+      {
+        wsqType: "S",
+        pillName: "S 隨堂7 正對數反求",
+        tag: "隨堂練習 7 變體｜由正對數反求真數 x",
+        stem: `現在換成正對數：已知 ${mLog(revPos.a)} <span class="math">&approx; ${revPos.mant}</span>，若 ${mLog(mVar("x"))} <span class="math">= ${revPos.logX}</span>，求 <span class="math">${mVar("x")}</span>：`,
+        renderDiag: () => diagThreeCards("正對數反求真數", [
+          { t: "尾數相同", f: `${revPos.mant}`, n: "有效數字與 " + revPos.a + " 相同" },
+          { t: "首數為 " + revPos.ch, f: `乘以 ${mPow(10, revPos.ch)}`, n: `小數點右移 ${revPos.ch} 位` },
+          { t: "位數驗算", f: `${revPos.ch + 1} 位數`, n: "首數 + 1 位" }
+        ], 3),
+        steps: [
+          {
+            type: "fill",
+            prompt: `【S 實戰摘要】由 ${mLog(mVar("x"))} <span class="math">= ${revPos.ch} + ${revPos.mant} =</span> ${mLog(`(${revPos.a} &times; ${mPow(10, revPos.ch)})`)}，算出真數 <span class="math">${mVar("x")}</span>：`,
+            prefix: `<span class="math">${mVar("x")} =</span>`,
+            ans: revPos.ans,
+            hint1: `將 ${revPos.a} 的小數點往右移 ${revPos.ch} 位。`,
+            hint2: `計算 ${revPos.a} × ${Math.pow(10, revPos.ch)}（結果會是一個 ${revPos.ch + 1} 位數）！`,
+            logHtml: `【S 摘要】尾數相同代表「有效數字排列完全相同」，首數則決定小數點位置（本題 <span class="math">${mVar("x")} = ${revPos.ans}</span>）`,
+            isWsqSummary: true
+          }
+        ]
+      },
+      {
+        wsqType: "Q",
+        pillName: "Q 提問反思",
+        tag: "例題 7 Q｜有效數字與首數觀念",
+        stem: `總結「首數」與「尾數」各自控制真數的哪項特徵：`,
+        renderDiag: () => diagThreeCards("首數 vs 尾數 分工表", [
+          { t: "首數 n", f: "控制位數", n: "決定小數點位置" },
+          { t: "尾數 α", f: "控制數字排列", n: "決定最高位與有效數字" },
+          { t: "範例", f: "3060 與 0.0306", n: "尾數完全相同！" }
+        ], 3),
+        steps: [
+          {
+            type: "choice",
+            prompt: "兩個正數的常用對數如果「尾數完全相同」，代表這兩個正數有什麼共同點？",
+            options: [
+              "它們的有效數字排列順序相同，只差在小數點位置（差 10 的整數次方倍）",
+              "它們的位數完全相同",
+              "它們相加一定等於 10"
+            ],
+            ans: "它們的有效數字排列順序相同，只差在小數點位置（差 10 的整數次方倍）",
+            hint1: "比較 3.06、3060 與 0.0306 的對數，它們的尾數都是 0.4857。",
+            hint2: "尾數相同代表科學記號裡的 a 相同，只差在 10ⁿ 的倍數！",
+            logHtml: "【Q 通過】尾數相同 ⇔ 有效數字排列相同，只差 10 的整數次方倍",
+            hasQuestionInput: true,
+            qPlaceholder: "選填提問：寫下你對反求真數步驟的心得或疑問..."
+          }
+        ]
+      }
+    ];
+  }
+
+  /* 第 6 關：例題 8 變體（乘方大數幾位數與純小數乘方第幾位不為 0） */
+  if (lv === 6) {
+    const bigCase = pick([
+      { b: 2, p: 50, logB: "0.3010", prod: 15.05, ch: 15, digits: 16 },
+      { b: 2, p: 20, logB: "0.3010", prod: 6.02, ch: 6, digits: 7 },
+      { b: 3, p: 20, logB: "0.4771", prod: 9.542, ch: 9, digits: 10 },
+      { b: 3, p: 10, logB: "0.4771", prod: 4.771, ch: 4, digits: 5 }
+    ]);
+    const smallCase = pick([
+      { den: 5, p: 10, logDen: "0.6990", prod: -6.99, ch: -7, posDec: 7, extraNote: "（提示：log 5 = 1 − log 2 = 0.6990）" },
+      { den: 2, p: 20, logDen: "0.3010", prod: -6.02, ch: -7, posDec: 7, extraNote: "（已知 log 2 ≈ 0.3010）" },
+      { den: 3, p: 10, logDen: "0.4771", prod: -4.771, ch: -5, posDec: 5, extraNote: "（已知 log 3 ≈ 0.4771）" }
+    ]);
+
+    return [
+      {
+        wsqType: "W",
+        pillName: "W 例8(1) 大數幾位數",
+        tag: "例題 8(1) 變體｜求乘方展開後的位數",
+        stem: `設 ${mLog(bigCase.b)} <span class="math">&approx; ${bigCase.logB}</span>，試求 ${mPow(bigCase.b, bigCase.p)} 展開後是幾位數？`,
+        renderDiag: (s) => diagThreeCards("例題 8(1) 解題三步驟", [
+          { t: "1. 取 log 搬次方", f: `<span class="math">${bigCase.p} &times; ${bigCase.logB}</span>`, n: "性質 4 次方提前" },
+          { t: "2. 算出對數值", f: `<span class="math">${s >= 1 ? bigCase.prod : '?'}</span>`, n: "首數為 " + (s >= 1 ? bigCase.ch : "?") },
+          { t: "3. 位數 = n + 1", f: `<span class="ce">${s >= 2 ? bigCase.digits + ' 位數' : '?'}</span>`, n: "別忘了加 1！" }
+        ], s),
+        steps: [
+          {
+            type: "fill",
+            prompt: `步驟 1【取常用對數】：利用性質 4 得 ${mLog(mPow(bigCase.b, bigCase.p))} <span class="math">= ${bigCase.p} &times;</span> ${mLog(bigCase.b)} <span class="math">&approx; ${bigCase.p} &times; ${bigCase.logB}</span>，請在手寫區算出此乘積：`,
+            prefix: `${mLog(mPow(bigCase.b, bigCase.p))} <span class="math">&approx;</span>`,
+            ans: bigCase.prod,
+            hint1: `先算 ${bigCase.p / 10} × ${bigCase.logB}，再把小數點右移 1 位。`,
+            hint2: `在手寫區細心計算 ${bigCase.p} × ${bigCase.logB}（可用小數點鍵輸入）！`,
+            logHtml: `取常用對數：${mLog(mPow(bigCase.b, bigCase.p))} <span class="math">&approx; ${bigCase.prod}</span>（首數為 <span class="cc">${bigCase.ch}</span>）`
+          },
+          {
+            type: "fill",
+            prompt: `步驟 2【判斷位數】：既然首數為 <span class="cc">${bigCase.ch}</span>，請問 ${mPow(bigCase.b, bigCase.p)} 展開後共有幾位數？`,
+            prefix: `展開後為`,
+            suffix: `位數`,
+            ans: bigCase.digits,
+            hint1: "大於 1 的數，位數 = 首數 + 1。",
+            hint2: `計算 ${bigCase.ch} + 1！`,
+            logHtml: `${mPow(bigCase.b, bigCase.p)} 展開後為 <span class="ce">${bigCase.digits}</span> 位數 ✓`
+          }
+        ]
+      },
+      {
+        wsqType: "S",
+        pillName: "S 例8(2) 小數第幾位",
+        tag: "例題 8(2) 變體｜純小數乘方第幾位不為 0",
+        stem: `求 <span class="math">${mPow(`(${mFrac(1, smallCase.den)})`, smallCase.p)}</span> 展開後，自小數點後第幾位開始出現不為 0 的數字？${smallCase.extraNote}`,
+        renderDiag: (s) => diagThreeCards("例題 8(2) 解題三步驟", [
+          { t: "1. 改負次方取 log", f: `<span class="math">&minus;${smallCase.p} &times; ${smallCase.logDen}</span>`, n: `(${mFrac(1,smallCase.den)})^${smallCase.p} = ${smallCase.den}^(-${smallCase.p})` },
+          { t: "2. 算出負對數", f: `<span class="math">${s >= 1 ? fmtSigned(smallCase.prod) : '?'}</span>`, n: "再借 1 找負首數" },
+          { t: "3. 取首數絕對值", f: `<span class="ce">${s >= 2 ? '第 ' + smallCase.posDec + ' 位' : '?'}</span>`, n: "負首數借 1 後看 |n|" }
+        ], s),
+        steps: [
+          {
+            type: "fill",
+            prompt: `步驟 1【取對數計算】：原式取 log 得 <span class="math">&minus;${smallCase.p} &times; ${smallCase.logDen}</span>，請算出這個負數值：`,
+            prefix: `對數值 <span class="math">&approx;</span>`,
+            ans: smallCase.prod,
+            hint1: `先算 ${smallCase.p} × ${smallCase.logDen}，記得加上負號 −。`,
+            hint2: `把 ${smallCase.logDen} 乘以 ${smallCase.p} 後，前面加上負號！`,
+            logHtml: `取常用對數：<span class="math">${fmtSigned(smallCase.prod)} = <span class="cc">${fmtSigned(smallCase.ch)}</span> + <span class="cm">${(smallCase.prod - smallCase.ch).toFixed(3).replace(/0+$/,'')}</span></span>`
+          },
+          {
+            type: "fill",
+            prompt: `步驟 2【借 1 求首數並判位】：將 <span class="math">${fmtSigned(smallCase.prod)}</span> 借 1 轉為「負首數 + 正尾數」，請問自小數點後第幾位開始出現不為 0 的數字？`,
+            prefix: `小數點後第`,
+            suffix: `位`,
+            ans: smallCase.posDec,
+            hint1: `別直接看 ${Math.trunc(smallCase.prod)}！要先把 ${smallCase.prod} 借 1 變成「首數 ${smallCase.ch} + 正尾數」。`,
+            hint2: `負首數為 ${smallCase.ch}，取絕對值 |${smallCase.ch}| = ${smallCase.posDec}！`,
+            logHtml: `【S 摘要】乘方求位數口訣：<strong>取 log 搬次方 ➔ 算首數 n ➔ 大數看 n+1，純小數看 |n|</strong>（本題第 <span class="ce">${smallCase.posDec}</span> 位）`,
+            isWsqSummary: true
+          }
+        ]
+      },
+      {
+        wsqType: "Q",
+        pillName: "Q 提問反思",
+        tag: "例題 8 Q｜常見錯誤檢查",
+        stem: `反思大數與純小數乘方題型最容易搞混的細節：`,
+        renderDiag: () => diagThreeCards("最後總檢核", [
+          { t: "log 5 速算", f: `1 &minus; log 2`, n: "≈ 0.6990" },
+          { t: "正對數 9.542", f: `首數 9`, n: "9 + 1 = 10 位數" },
+          { t: "負對數 −4.771", f: `首數 −5`, n: "小數點後第 5 位" }
+        ], 3),
+        steps: [
+          {
+            type: "choice",
+            prompt: "若計算得某正數的常用對數為 &minus;4.771，有同學說「小數點後第 4 位開始不為 0」，他哪裡做錯了？",
+            options: [
+              "忘記將負小數借 1 轉正尾數（−4.771 = −5 + 0.229，首數應是 −5，故為第 5 位）",
+              "他應該用 4 + 1 = 5（大數才加 1）",
+              "負對數不能判斷小數位數"
+            ],
+            ans: "忘記將負小數借 1 轉正尾數（−4.771 = −5 + 0.229，首數應是 −5，故為第 5 位）",
+            hint1: "−4.771 的首數真的是 −4 嗎？",
+            hint2: "尾數不得為負，必須改寫為 −5 + 0.229，所以正確首數是 −5！",
+            logHtml: "【Q 通過】負對數必先借 1 找正確首數，再取絕對值判位",
+            hasQuestionInput: true,
+            qPlaceholder: "選填提問：寫下你在 2-3 最容易失誤或想再練習的地方..."
+          }
+        ]
+      }
+    ];
+  }
+  return [];
+}
+
+/* =========================================================
+   第 7 關：綜合測驗（只針對答錯的題型出新題重測！）
+   ========================================================= */
+function makeQuizQuestionByType(type, num) {
+  if (type === "negChar") {
+    const c = pick([
+      { logVal: "-3.1589", ch: -4 },
+      { logVal: "-5.4200", ch: -6 },
+      { logVal: "-7.0812", ch: -8 }
+    ]);
+    return {
+      num, type: "negChar", tag: "題型 1｜負對數首數判定",
+      stem: `若 ${mLog(mVar("a"))} <span class="math">= ${fmtSigned(c.logVal)}</span>，請問 ${mLog(mVar("a"))} 的<strong>首數</strong>為何？`,
+      prefix: `首數 <span class="math">=</span>`, suffix: "",
+      ans: c.ch, userStr: "",
+      hint1: "尾數必須大於等於 0，負對數要向整數部分借 1！",
+      padStrokes: []
+    };
+  }
+  if (type === "revX") {
+    const c = pick([
+      { a: 1.98, mant: "0.2967", logX: "3.2967", ans: 1980 },
+      { a: 3.06, mant: "0.4857", logX: "2.4857", ans: 306 },
+      { a: 5.64, mant: "0.7513", logX: "-1.2487", ans: 0.0564 }
+    ]);
+    return {
+      num, type: "revX", tag: "題型 2｜由首尾數反求真數 x",
+      stem: `已知 ${mLog(c.a)} <span class="math">&approx; ${c.mant}</span>，若 ${mLog(mVar("x"))} <span class="math">= ${fmtSigned(c.logX)}</span>，試求真數 <span class="math">${mVar("x")}</span>：`,
+      prefix: `<span class="math">${mVar("x")} =</span>`, suffix: "",
+      ans: c.ans, userStr: "",
+      hint1: `先找出首數 n（負對數記得借 1），再將 ${c.a} 乘上 10ⁿ 移動小數點！`,
+      padStrokes: []
+    };
+  }
+  const c = pick([
+    { stem: `已知 ${mLog(3)} <span class="math">&approx; 0.4771</span>，試問 ${mPow(3, 20)} 乘開後為幾位數？`, prefix: "共", suffix: "位數", ans: 10, hint1: "先算 20 × 0.4771 = 9.542 得首數 9，再加 1！" },
+    { stem: `已知 ${mLog(2)} <span class="math">&approx; 0.3010</span>，試問 ${mPow(2, 50)} 乘開後為幾位數？`, prefix: "共", suffix: "位數", ans: 16, hint1: "先算 50 × 0.3010 = 15.05 得首數 15，再加 1！" },
+    { stem: `已知 ${mLog(2)} <span class="math">&approx; 0.3010</span>，試問 <span class="math">${mPow(`(${mFrac(1, 2)})`, 30)}</span> 化為小數，自小數點後第幾位開始出現不為 0 的數字？`, prefix: "小數點後第", suffix: "位", ans: 10, hint1: "先算 −30 × 0.3010 = −9.03，借 1 得首數 −10，取絕對值！" }
+  ]);
+  return {
+    num, type: "digitExp", tag: "題型 3｜乘方位數與小數位判定",
+    stem: c.stem, prefix: c.prefix, suffix: c.suffix,
+    ans: c.ans, userStr: "", hint1: c.hint1,
+    padStrokes: []
+  };
+}
+
+function buildQuizForTypes(types) {
+  state.quizAttempt += 1;
+  state.quizActiveTypes = types.slice();
+  state.quizQuestions = types.map((t, i) => makeQuizQuestionByType(t, i + 1));
+  state.quizIdx = 0;
+  state.quizLocked = false;
+  state.quizFeedbackHtml = "";
+  state.quizMissedTypes = [];
+}
+
+function getCurrentStrokes() {
+  if (state.currentLevel < 7) {
+    const rec = state.levelStore[state.currentLevel];
+    if (rec && rec.phases[rec.phaseIdx]) {
+      if (!rec.phases[rec.phaseIdx].padStrokes) rec.phases[rec.phaseIdx].padStrokes = [];
+      return rec.phases[rec.phaseIdx].padStrokes;
+    }
+    return [];
+  }
+  const q = state.quizQuestions[state.quizIdx];
+  if (q) {
+    if (!q.padStrokes) q.padStrokes = [];
+    return q.padStrokes;
+  }
+  return [];
+}
+
+function saveCurrentNote() {
+  if (state.currentLevel < 7) {
+    const rec = state.levelStore[state.currentLevel];
+    if (rec && rec.phases[rec.phaseIdx]) {
+      const qInp = document.getElementById("wsq-q-input");
+      if (qInp) {
+        rec.phases[rec.phaseIdx].qNote = qInp.value;
+        state.wsqJournal["L" + state.currentLevel + "_Q"] = qInp.value;
+        saveProgress();
+      }
+    }
+  }
+}
+
+function renderTopNav() {
+  document.getElementById("level-pills").innerHTML = LEVELS.map(lv => {
+    const locked = lv.id > state.unlockedLevel;
+    const active = lv.id === state.currentLevel;
+    const done = Boolean(state.completedLevels[lv.id]);
+    const cls = ["lv-pill", active ? "active" : "", locked ? "locked" : "", done ? "completed" : ""].filter(Boolean).join(" ");
+    return `<button class="${cls}" onclick="switchLevel(${lv.id})"><span class="lv-num">${locked ? "🔒" : (done ? "✓" : lv.id)}</span><span>${lv.title}</span></button>`;
+  }).join("");
+}
+
+function switchLevel(lvId) {
+  if (lvId > state.unlockedLevel) { playTone("hint"); return; }
+  saveCurrentNote();
+  playTone("tap");
+  state.currentLevel = lvId;
+  if (lvId < 7) {
+    if (!state.levelStore[lvId]) state.levelStore[lvId] = createLevelRecord(lvId);
+  } else {
+    if (state.quizQuestions.length === 0) buildQuizForTypes(["negChar", "revX", "digitExp"]);
+  }
+  saveProgress();
+  renderStage();
+}
+
+function rerollCurrentLevel() {
+  playTone("tap");
+  if (state.currentLevel < 7) {
+    state.levelStore[state.currentLevel] = createLevelRecord(state.currentLevel);
+    state.completedLevels[state.currentLevel] = false;
+  } else {
+    buildQuizForTypes(["negChar", "revX", "digitExp"]);
+  }
+  saveProgress();
+  renderStage();
+}
+
+function switchPhase(idx) {
+  const rec = state.levelStore[state.currentLevel];
+  if (!rec || (idx > 0 && !rec.phases[idx - 1].done)) { playTone("hint"); return; }
+  saveCurrentNote();
+  playTone("tap");
+  rec.phaseIdx = idx;
+  renderStage();
+}
+
+function renderStage() {
+  renderTopNav();
+  if (state.currentLevel < 7) renderGuidedStage();
+  else renderQuizStage();
+  requestAnimationFrame(redrawPad);
+}
+
+/* 2-3 專屬數字鍵盤（含小數點 . 與負號 −） */
+function renderKeypad() {
+  return `
+    <div class="compact-keypad">
+      <button class="k-btn" onclick="pressKey('7')">7</button>
+      <button class="k-btn" onclick="pressKey('8')">8</button>
+      <button class="k-btn" onclick="pressKey('9')">9</button>
+      <button class="k-btn fn" onclick="pressKey('BACK')">⌫</button>
+      <button class="k-btn" onclick="pressKey('4')">4</button>
+      <button class="k-btn" onclick="pressKey('5')">5</button>
+      <button class="k-btn" onclick="pressKey('6')">6</button>
+      <button class="k-btn fn" onclick="pressKey('-')">負 &minus;</button>
+      <button class="k-btn" onclick="pressKey('1')">1</button>
+      <button class="k-btn" onclick="pressKey('2')">2</button>
+      <button class="k-btn" onclick="pressKey('3')">3</button>
+      <button class="k-btn fn" onclick="pressKey('.')" style="font-size:20px;">.</button>
+      <button class="k-btn fn" onclick="pressKey('CLR')">清除</button>
+      <button class="k-btn" onclick="pressKey('0')">0</button>
+      <button class="k-btn submit" style="grid-column: span 2;" onclick="submitStep()">✓ 確認送出</button>
+    </div>
+  `;
+}
+
+function renderGuidedStage() {
+  const rec = state.levelStore[state.currentLevel];
+  const p = rec.phases[rec.phaseIdx];
+  document.getElementById("left-tag").textContent = `第 ${state.currentLevel} 關｜${p.tag}`;
+
+  document.getElementById("sub-pills").innerHTML = rec.phases.map((ph, idx) => {
+    const locked = idx > 0 && !rec.phases[idx - 1].done;
+    const cls = ["sub-pill", idx === rec.phaseIdx ? "active" : "", ph.done ? "done" : "", locked ? "locked-sub" : ""].filter(Boolean).join(" ");
+    return `<button class="${cls}" onclick="switchPhase(${idx})">${ph.pillName}${ph.done ? ' ✓' : ''}</button>`;
+  }).join("");
+
+  document.getElementById("problem-stem").innerHTML = p.stem;
+  document.getElementById("diagram-box").innerHTML = p.renderDiag(p.stepIdx);
+
+  let allLogs = [];
+  rec.phases.forEach(ph => ph.logs.forEach(x => allLogs.push(x)));
+  document.getElementById("deduction-header-text").textContent = "📋 蘇格拉底推演紀錄（算對自動保留）";
+  document.getElementById("deduction-count").textContent = `此小關 ${Math.min(p.stepIdx, p.steps.length)} / ${p.steps.length}`;
+  const dList = document.getElementById("deduction-list");
+  dList.innerHTML = allLogs.length === 0
+    ? `<div class="deduction-empty">💡 在右側依序完成每一步，答對後系統會自動記錄於此。</div>`
+    : allLogs.map(t => `<div class="deduction-item ${t.includes('【S ')||t.includes('【Q ')?'wsq-note':''}"><span>✓</span><span>${t}</span></div>`).join("");
+
+  document.getElementById("pad-title").textContent = `✏️ ${p.pillName} 專屬手寫計算區（向量筆跡・自動保留）`;
+  const ansCard = document.getElementById("answer-card");
+
+  if (p.stepIdx >= p.steps.length) {
+    const hasNext = rec.phaseIdx < rec.phases.length - 1;
+    const allDone = rec.phases.every(ph => ph.done);
+    ansCard.innerHTML = `
+      <div class="step-progress-bar">
+        <span class="step-badge" style="background:var(--sage-light);color:#1E5742;">✓ ${p.pillName} 已完成</span>
+      </div>
+      <div class="review-summary-list">
+        ${p.answeredSteps.map((s, i) => `<div class="review-step-row"><span style="color:var(--sage);">✓ 步${i+1}：</span>${s}</div>`).join("")}
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+        ${hasNext ? `<button class="btn-action lavender" onclick="switchPhase(${rec.phaseIdx + 1})">進入 ${rec.phases[rec.phaseIdx + 1].pillName} →</button>` : ""}
+        ${allDone ? `<button class="btn-action sage" onclick="switchLevel(${state.currentLevel + 1})">🏆 前往第 ${state.currentLevel + 1} 關 →</button>` : ""}
+        <button class="btn-action outline" onclick="rerollCurrentLevel()">🎲 換新數據重練</button>
+      </div>
+    `;
+    return;
+  }
+
+  const cur = p.steps[p.stepIdx];
+  const badgeCls = p.wsqType === "S" ? "step-badge wsq-s" : (p.wsqType === "Q" ? "step-badge wsq-q" : "step-badge");
+  const badgeText = p.wsqType ? `WSQ [${p.wsqType}]｜步驟 ${p.stepIdx+1}/${p.steps.length}` : `蘇格拉底引導｜步驟 ${p.stepIdx+1}/${p.steps.length}`;
+  const qInput = cur.hasQuestionInput ? `<div class="wsq-reflect-box"><span style="font-size:13px;font-weight:800;color:#635847;">💬 提問筆記：</span><input type="text" id="wsq-q-input" class="wsq-input" placeholder="${cur.qPlaceholder||''}" value="${(p.qNote||'').replace(/"/g,'&quot;')}"></div>` : "";
+
+  if (cur.type === "fill") {
+    ansCard.innerHTML = `
+      <div class="step-progress-bar"><span class="${badgeCls}">${badgeText}</span><span style="font-size:12px;color:var(--ink-muted);">答錯會給予逐步提示</span></div>
+      <div class="interact-split">
+        <div>
+          <div class="socratic-prompt">${cur.prompt}</div>
+          <div class="fill-row"><span>${cur.prefix||""}</span><span class="slot-box" id="slot-ans">${formatSlotValue(p.slotVal)}</span><span>${cur.suffix||""}</span></div>
+          ${qInput}
+          <div class="feedback-strip" id="step-fb"></div>
+        </div>
+        ${renderKeypad()}
+      </div>
+    `;
+  } else {
+    if (!cur._opts) cur._opts = shuffle(cur.options);
+    const singleCol = cur._opts.some(o => o.replace(/<[^>]*>/g,"").length > 16);
+    ansCard.innerHTML = `
+      <div class="step-progress-bar"><span class="${badgeCls}">${badgeText}</span><span style="font-size:12px;color:var(--ink-muted);">下方附手寫區可驗算</span></div>
+      <div class="interact-split choice-mode">
+        <div>
+          <div class="socratic-prompt">${cur.prompt}</div>
+          <div class="choice-grid" style="${singleCol?'grid-template-columns:1fr;':''}">
+            ${cur._opts.map((o, i) => `<button class="choice-btn ${p.selectedChoice===o?'selected':''}" onclick="pickChoice(${i})"><span style="width:24px;height:24px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;flex-shrink:0;">${String.fromCharCode(65+i)}</span><span>${o}</span></button>`).join("")}
+          </div>
+          ${qInput}
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px;">
+            <div class="feedback-strip" id="step-fb" style="margin-top:0;flex:1;"></div>
+            <button class="btn-action primary" onclick="submitStep()">✓ 確認送出</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function pickChoice(i) {
+  playTone("tap");
+  const rec = state.levelStore[state.currentLevel];
+  const p = rec.phases[rec.phaseIdx];
+  p.selectedChoice = p.steps[p.stepIdx]._opts[i];
+  renderGuidedStage();
+}
+
+function pressKey(k) {
+  playTone("tap");
+  const edit = (cur) => {
+    if (k === "CLR") return "";
+    if (k === "BACK") return cur.slice(0, -1);
+    if (k === "-") return cur.startsWith("-") ? cur.slice(1) : "-" + cur;
+    if (k === ".") {
+      if (cur.includes(".")) return cur;
+      if (cur === "" || cur === "-") return cur + "0.";
+      return cur + ".";
+    }
+    return cur.length < 10 ? cur + k : cur;
+  };
+  if (state.currentLevel === 7) {
+    if (state.quizLocked) return;
+    const q = state.quizQuestions[state.quizIdx];
+    q.userStr = edit(q.userStr || "");
+    const el = document.getElementById("slot-quiz");
+    if (el) el.innerHTML = formatSlotValue(q.userStr);
+    const pill = document.getElementById(`qz-pill-${state.quizIdx}`);
+    if (pill) pill.classList.toggle("done", Boolean(q.userStr));
+  } else {
+    const rec = state.levelStore[state.currentLevel];
+    const p = rec.phases[rec.phaseIdx];
+    p.slotVal = edit(p.slotVal || "");
+    const el = document.getElementById("slot-ans");
+    if (el) el.innerHTML = formatSlotValue(p.slotVal);
+  }
+}
+
+function submitStep() {
+  if (state.currentLevel === 7) {
+    if (state.quizIdx < state.quizQuestions.length - 1) jumpQuiz(state.quizIdx + 1);
+    return;
+  }
+  saveCurrentNote();
+  const rec = state.levelStore[state.currentLevel];
+  const p = rec.phases[rec.phaseIdx];
+  const cur = p.steps[p.stepIdx];
+  const fb = document.getElementById("step-fb");
+  const qInp = document.getElementById("wsq-q-input");
+  const note = qInp ? qInp.value.trim() : "";
+
+  let isOk = false, ansDisp = "";
+  if (cur.type === "fill") {
+    if (!p.slotVal) {
+      playTone("hint"); fb.className = "feedback-strip show hint"; fb.innerHTML = "💡 請先使用數字鍵盤輸入答案！"; return;
+    }
+    const parsed = parseDecimalInput(p.slotVal);
+    isOk = parsed.valid && Math.abs(parsed.value - cur.ans) < 1e-6;
+    ansDisp = `${cur.prefix||""} <strong style="color:var(--terracotta);">${formatSlotValue(p.slotVal)}</strong> ${cur.suffix||""}`;
+  } else {
+    if (!p.selectedChoice) {
+      playTone("hint"); fb.className = "feedback-strip show hint"; fb.innerHTML = "💡 請先點選一個選項！"; return;
+    }
+    isOk = p.selectedChoice === cur.ans;
+    ansDisp = p.selectedChoice;
+  }
+
+  if (!isOk) {
+    p.wrongCount += 1;
+    playTone("hint");
+    if (p.wrongCount === 1) {
+      fb.className = "feedback-strip show hint";
+      fb.innerHTML = `💡 提示 1：${cur.hint1}`;
+    } else {
+      fb.className = "feedback-strip show hint2";
+      fb.innerHTML = `💡 進階提示：${cur.hint2}`;
+    }
+    return;
+  }
+
+  p.logs.push(cur.logHtml);
+  p.answeredSteps.push(ansDisp);
+  if (cur.isWsqSummary) state.wsqJournal["L" + state.currentLevel + "_S"] = cur.logHtml;
+  if (cur.hasQuestionInput && note) {
+    const clean = note.replace(/</g, "&lt;");
+    p.logs.push(`【Q 我的提問】${clean}`);
+    p.answeredSteps.push(`提問：${clean}`);
+  }
+  p.stepIdx += 1;
+  p.wrongCount = 0;
+  p.slotVal = "";
+  p.selectedChoice = null;
+
+  if (p.stepIdx >= p.steps.length) {
+    p.done = true;
+    if (rec.phases.every(ph => ph.done)) {
+      state.completedLevels[state.currentLevel] = true;
+      if (state.unlockedLevel < state.currentLevel + 1) state.unlockedLevel = state.currentLevel + 1;
+      playTone("success");
+    } else playTone("step");
+  } else playTone("step");
+
+  saveProgress();
+  renderStage();
+}
+
+function jumpQuiz(idx) {
+  saveCurrentNote(); playTone("tap"); state.quizIdx = idx; renderQuizStage();
+  requestAnimationFrame(redrawPad);
+}
+function renderQuizStage() {
+  const tot = state.quizQuestions.length;
+  const q = state.quizQuestions[state.quizIdx];
+  document.getElementById("left-tag").textContent = `第 ${state.quizAttempt} 次測驗｜${q.tag}`;
+  document.getElementById("sub-pills").innerHTML = state.quizQuestions.map((it, i) => {
+    const cls = ["sub-pill", i === state.quizIdx ? "active" : "", it.userStr ? "done" : ""].join(" ");
+    return `<button class="${cls}" id="qz-pill-${i}" onclick="jumpQuiz(${i})">Q${it.num}${it.userStr ? '·已填' : ''}</button>`;
+  }).join("");
+
+  document.getElementById("problem-stem").innerHTML = q.stem;
+  document.getElementById("diagram-box").innerHTML = diagThreeCards("綜合測驗速記卡", [
+    { t: "負對數首數", f: "借 1 轉正尾數", n: "0 ≤ α < 1" },
+    { t: "位數判定", f: "n+1 位 / 第|n|位", n: "大於1 vs 小於1" },
+    { t: "針對重測", f: `本次 ${tot} 題`, n: "僅錯題重出新題" }
+  ], tot);
+
+  const dList = document.getElementById("deduction-list");
+  document.getElementById("deduction-header-text").textContent = "📋 綜合測驗狀態與回饋";
+  document.getElementById("deduction-count").textContent = `已填 ${state.quizQuestions.filter(x=>x.userStr).length} / ${tot}`;
+  dList.innerHTML = state.quizFeedbackHtml || `<div class="deduction-empty">🎯 全部答對即通關！若有答錯，下次測驗將<strong>只針對答錯的題型重新出新數據</strong>再挑戰。</div>`;
+
+  document.getElementById("pad-title").textContent = `✏️ Q${q.num} 專屬手寫計算區（向量筆跡・自動保留）`;
+  document.getElementById("answer-card").innerHTML = `
+    <div class="step-progress-bar">
+      <span class="step-badge">第 ${q.num} / ${tot} 題</span>
+      <div style="display:flex;gap:6px;">
+        <button class="mini-btn" onclick="jumpQuiz(${Math.max(0, state.quizIdx-1)})" ${state.quizIdx===0?'disabled':''}>← 上題</button>
+        <button class="mini-btn" onclick="jumpQuiz(${Math.min(tot-1, state.quizIdx+1)})" ${state.quizIdx===tot-1?'disabled':''}>下題 →</button>
+        ${state.quizLocked
+          ? `<button class="btn-action primary" onclick="retryMissedOnly()">🔄 只針對錯題出新題重測 (${state.quizMissedTypes.length} 題)</button>`
+          : `<button class="btn-action sage" onclick="submitQuiz()">🏆 交卷批改</button>`}
+      </div>
+    </div>
+    <div class="interact-split">
+      <div>
+        <div class="socratic-prompt">請於下方手寫區演算並輸入答案：</div>
+        <div class="fill-row"><span>${q.prefix}</span><span class="slot-box" id="slot-quiz">${formatSlotValue(q.userStr)}</span><span>${q.suffix}</span></div>
+        <div class="feedback-strip" id="quiz-warn"></div>
+      </div>
+      ${renderKeypad()}
+    </div>
+  `;
+}
+
+function submitQuiz() {
+  saveCurrentNote();
+  const unans = state.quizQuestions.filter(q => !q.userStr);
+  if (unans.length > 0) {
+    playTone("hint");
+    const w = document.getElementById("quiz-warn");
+    w.className = "feedback-strip show hint";
+    w.innerHTML = `💡 還有 Q${unans.map(q=>q.num).join("、Q")} 尚未作答喔！`;
+    return;
+  }
+  const wrongs = state.quizQuestions.filter(q => {
+    const p = parseDecimalInput(q.userStr);
+    return !(p.valid && Math.abs(p.value - q.ans) < 1e-6);
+  });
+  if (wrongs.length === 0) {
+    state.completedLevels[7] = true;
+    playTone("success");
+    state.quizFeedbackHtml = `<div class="deduction-item" style="border-left-color:var(--sage);">🎓 <strong>恭喜全部通過【2-3 常用對數大師認證】！</strong>第 7 關已正式打勾通關。</div>`;
+    saveProgress();
+    renderStage();
+  } else {
+    playTone("hint");
+    state.quizLocked = true;
+    state.quizMissedTypes = wrongs.map(w => w.type);
+    state.quizFeedbackHtml = `<div style="font-size:14px;font-weight:800;color:var(--danger);margin-bottom:4px;">📋 本次錯 ${wrongs.length} 題（點擊右上方按鈕，系統將<strong>只針對答錯的 ${wrongs.length} 種題型</strong>重新出新題）：</div>` +
+      wrongs.map(w => `<div class="deduction-item" style="border-left-color:var(--mustard);">💡 <strong>Q${w.num}（${w.tag}）：</strong>${w.hint1}</div>`).join("");
+    renderQuizStage();
+  }
+}
+
+function retryMissedOnly() {
+  playTone("tap");
+  buildQuizForTypes(state.quizMissedTypes);
+  renderStage();
+}
+
+function openWsqModal() {
+  saveCurrentNote(); playTone("tap");
+  const list = [
+    { lv: 2, n: "2-3.1 常用對數表（查表與反查）" },
+    { lv: 3, n: "2-3.2 首數與尾數概念" },
+    { lv: 4, n: "例題 5~6：正負對數首尾數" },
+    { lv: 5, n: "例題 7：由首尾數反求真數" },
+    { lv: 6, n: "例題 8：大數位數與小數位" }
+  ];
+  document.getElementById("wsq-modal-body").innerHTML = list.map(it => `
+    <div style="background:var(--bg-soft);border-radius:12px;padding:12px 14px;margin-bottom:10px;border:1px solid var(--border);">
+      <div style="font-weight:800;color:var(--terracotta);margin-bottom:4px;">第 ${it.lv} 關｜${it.n} ${state.completedLevels[it.lv]?'<span style="color:var(--sage);">✓ 完成</span>':''}</div>
+      <div style="font-size:14px;margin-bottom:3px;"><strong>📌 S 摘要：</strong>${state.wsqJournal['L'+it.lv+'_S'] || '<span style="color:var(--ink-muted);">完成本關 S 階段後收錄</span>'}</div>
+      <div style="font-size:14px;"><strong>💬 Q 提問：</strong>${state.wsqJournal['L'+it.lv+'_Q'] ? state.wsqJournal['L'+it.lv+'_Q'].replace(/</g,'&lt;') : '<span style="color:var(--ink-muted);">（未填寫）</span>'}</div>
+    </div>
+  `).join("");
+  document.getElementById("wsq-modal").classList.add("show");
+}
+function closeWsqModal() { document.getElementById("wsq-modal").classList.remove("show"); }
+
+/* 低記憶體向量手寫計算區 */
+let padCanvas, padCtx, padRect, padW = 0, padH = 0;
+
+function applyStrokeStyle(tool) {
+  padCtx.lineCap = "round";
+  padCtx.lineJoin = "round";
+  if (tool === "eraser") {
+    padCtx.globalCompositeOperation = "destination-out";
+    padCtx.strokeStyle = "rgba(0,0,0,1)";
+    padCtx.lineWidth = 22;
+  } else {
+    padCtx.globalCompositeOperation = "source-over";
+    padCtx.strokeStyle = tool === "red" ? "#D95338" : (tool === "blue" ? "#1D63B8" : "#1E2230");
+    padCtx.lineWidth = 2.5;
+  }
+}
+
+function redrawPad() {
+  if (!padCanvas || !padCtx) return;
+  refreshPadSize();
+  if (!padW || !padH) return;
+  padCtx.save();
+  padCtx.globalCompositeOperation = "source-over";
+  padCtx.clearRect(0, 0, padW, padH);
+  const strokes = getCurrentStrokes();
+  for (let s = 0; s < strokes.length; s++) {
+    const st = strokes[s];
+    if (!st.pts || st.pts.length === 0) continue;
+    applyStrokeStyle(st.t);
+    padCtx.beginPath();
+    if (st.pts.length === 1) {
+      const x = st.pts[0][0] * padW, y = st.pts[0][1] * padH;
+      padCtx.moveTo(x, y);
+      padCtx.lineTo(x + 0.1, y + 0.1);
+    } else {
+      let prevX = st.pts[0][0] * padW, prevY = st.pts[0][1] * padH;
+      padCtx.moveTo(prevX, prevY);
+      for (let i = 1; i < st.pts.length; i++) {
+        const curX = st.pts[i][0] * padW, curY = st.pts[i][1] * padH;
+        const midX = (prevX + curX) * 0.5, midY = (prevY + curY) * 0.5;
+        padCtx.quadraticCurveTo(prevX, prevY, midX, midY);
+        prevX = curX; prevY = curY;
+      }
+      padCtx.lineTo(prevX, prevY);
+    }
+    padCtx.stroke();
+  }
+  padCtx.restore();
+}
+
+function refreshPadSize() {
+  if (!padCanvas || !padCtx) return;
+  const r = padCanvas.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const tw = Math.floor(r.width * dpr), th = Math.floor(r.height * dpr);
+  padRect = r;
+  padW = r.width;
+  padH = r.height;
+  if (Math.abs(padCanvas.width - tw) > 2 || Math.abs(padCanvas.height - th) > 2) {
+    padCanvas.width = tw;
+    padCanvas.height = th;
+    padCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    padCtx.lineCap = "round";
+    padCtx.lineJoin = "round";
+  }
+}
+
+function initPad() {
+  padCanvas = document.getElementById("scratchpad-canvas");
+  padCtx = padCanvas.getContext("2d", { alpha: true });
+  refreshPadSize();
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => requestAnimationFrame(redrawPad)).observe(padCanvas.parentElement);
+  }
+  window.addEventListener("resize", () => requestAnimationFrame(redrawPad));
+
+  const block = (e) => { if (e.cancelable) e.preventDefault(); };
+  padCanvas.addEventListener("touchstart", block, { passive: false });
+  padCanvas.addEventListener("touchmove", block, { passive: false });
+
+  let activeId = null, curStroke = null, lastPt = null, lastMid = null;
+
+  padCanvas.onpointerdown = (e) => {
+    if (activeId !== null) return;
+    if (e.cancelable) e.preventDefault();
+    refreshPadSize();
+    if (!padW || !padH) return;
+    activeId = e.pointerId;
+    try { padCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+
+    const pt = { x: e.clientX - padRect.left, y: e.clientY - padRect.top };
+    curStroke = { t: state.padTool, pts: [[+(pt.x / padW).toFixed(4), +(pt.y / padH).toFixed(4)]] };
+    getCurrentStrokes().push(curStroke);
+    lastPt = pt; lastMid = pt;
+
+    applyStrokeStyle(curStroke.t);
+    padCtx.beginPath();
+    padCtx.moveTo(pt.x, pt.y);
+    padCtx.lineTo(pt.x + 0.1, pt.y + 0.1);
+    padCtx.stroke();
+  };
+
+  padCanvas.onpointermove = (e) => {
+    if (e.pointerId !== activeId || !curStroke || !lastPt) return;
+    if (e.cancelable) e.preventDefault();
+    const list = (typeof e.getCoalescedEvents === "function" && e.getCoalescedEvents().length > 0) ? e.getCoalescedEvents() : [e];
+    applyStrokeStyle(curStroke.t);
+    padCtx.beginPath();
+    padCtx.moveTo(lastMid.x, lastMid.y);
+    for (let i = 0; i < list.length; i++) {
+      const pt = { x: list[i].clientX - padRect.left, y: list[i].clientY - padRect.top };
+      const mid = { x: (lastPt.x + pt.x) * 0.5, y: (lastPt.y + pt.y) * 0.5 };
+      padCtx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y);
+      curStroke.pts.push([+(pt.x / padW).toFixed(4), +(pt.y / padH).toFixed(4)]);
+      lastPt = pt; lastMid = mid;
+    }
+    padCtx.stroke();
+  };
+
+  const end = (e) => {
+    if (e.pointerId !== activeId) return;
+    if (lastPt && lastMid && curStroke) {
+      applyStrokeStyle(curStroke.t);
+      padCtx.beginPath();
+      padCtx.moveTo(lastMid.x, lastMid.y);
+      padCtx.lineTo(lastPt.x, lastPt.y);
+      padCtx.stroke();
+    }
+    try { if (padCanvas.hasPointerCapture(e.pointerId)) padCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+    activeId = null; curStroke = null; lastPt = null; lastMid = null;
+  };
+
+  padCanvas.onpointerup = end;
+  padCanvas.onpointercancel = end;
+}
+
+function setPadTool(t) {
+  state.padTool = t;
+  ["dark", "blue", "red", "eraser"].forEach(k => {
+    const b = document.getElementById("ptool-" + k);
+    if (b) b.classList.toggle("active", k === t);
+  });
+}
+function undoScratchpad() {
+  const strokes = getCurrentStrokes();
+  if (strokes.length === 0) return;
+  strokes.pop();
+  redrawPad();
+}
+function clearScratchpad() {
+  const strokes = getCurrentStrokes();
+  strokes.length = 0;
+  redrawPad();
+}
+
+function bootstrap() {
+  loadProgress();
+  initPad();
+  const target = state.currentLevel;
+  if (target < 7 && !state.levelStore[target]) {
+    state.levelStore[target] = createLevelRecord(target);
+  } else if (target === 7 && state.quizQuestions.length === 0) {
+    buildQuizForTypes(["negChar", "revX", "digitExp"]);
+  }
+  renderStage();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootstrap);
+else bootstrap();
+</script>
+</body>
+</html>
